@@ -251,8 +251,8 @@
       "name": "showArea",
       "type": "boolean",
       "required": false,
-      "default": "true",
-      "description": "Fill a soft gradient under each line. for one series, `false` for several."
+      "default": "true for one series, false for several",
+      "description": "Fill a soft gradient under each line."
     },
     {
       "name": "showGrid",
@@ -816,8 +816,8 @@
       "name": "color",
       "type": "ColorValue",
       "required": false,
-      "default": "\"accent\"",
-      "description": "Highlight color: theme token or CSS color. (tinted for markers)."
+      "default": "\"accent\" (tinted for markers)",
+      "description": "Highlight color: theme token or CSS color."
     },
     {
       "name": "easing",
@@ -938,8 +938,8 @@
       "name": "screenshotAlt",
       "type": "string",
       "required": false,
-      "default": "\"\"",
-      "description": "Alt text for the screenshot. (decorative)."
+      "default": "\"\" (decorative)",
+      "description": "Alt text for the screenshot."
     },
     {
       "name": "scroll",
@@ -993,8 +993,8 @@
       "name": "screenshotAlt",
       "type": "string",
       "required": false,
-      "default": "\"\"",
-      "description": "Alt text for the screenshot. (decorative)."
+      "default": "\"\" (decorative)",
+      "description": "Alt text for the screenshot."
     },
     {
       "name": "scroll",
@@ -1359,8 +1359,8 @@
       "name": "easing",
       "type": "EasingName",
       "required": false,
-      "default": "\"easeOutCubic\"",
-      "description": "Easing. (`\"pop\"` always uses a slight overshoot)."
+      "default": "\"easeOutCubic\" (\"pop\" always uses a slight overshoot)",
+      "description": "Easing."
     },
     {
       "name": "children",
@@ -1392,8 +1392,8 @@
       "name": "direction",
       "type": "\"left\" | \"right\" | \"up\" | \"down\"",
       "required": false,
-      "default": "\"right\"",
-      "description": "Direction the wipe travels. (reveals left to right)."
+      "default": "\"right\" (reveals left to right)",
+      "description": "Direction the wipe travels."
     },
     {
       "name": "shape",
@@ -1440,8 +1440,8 @@
       "name": "positions",
       "type": "number[]",
       "required": false,
-      "default": "[1, 0.15, 0.5]",
-      "description": "Divider positions the animation passes through (0 = left edge, 1 = right edge), evenly spaced in time.: all \"before\", sweep to \"after\", settle in the middle."
+      "default": "[1, 0.15, 0.5]: all \"before\", sweep to \"after\", settle in the middle",
+      "description": "Divider positions the animation passes through (0 = left edge, 1 = right edge), evenly spaced in time."
     },
     {
       "name": "easing",
@@ -1454,15 +1454,15 @@
       "name": "beforeLabel",
       "type": "string",
       "required": false,
-      "default": "\"Before\"",
-      "description": "Label of the left side.; empty string hides it."
+      "default": "\"Before\"; empty string hides it",
+      "description": "Label of the left side."
     },
     {
       "name": "afterLabel",
       "type": "string",
       "required": false,
-      "default": "\"After\"",
-      "description": "Label of the right side.; empty string hides it."
+      "default": "\"After\"; empty string hides it",
+      "description": "Label of the right side."
     },
     {
       "name": "className",

@@ -176,8 +176,28 @@ const logo = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" v
 <path d="M18 26 H30" stroke="#0b1020" stroke-width="5" stroke-linecap="round"/>
 </svg>\n`;
 
+/** The same dashboard in a plain, dated light style: the "before" image for comparisons. */
+function legacyDashboard() {
+  const swap = {
+    [C.bg]: "#e5e7eb",
+    [C.panel]: "#ffffff",
+    [C.border]: "#c4c8d0",
+    [C.text]: "#1f2937",
+    [C.muted]: "#6b7280",
+    [C.primary]: "#6b7280",
+    [C.green]: "#4b5563",
+    [C.cyan]: "#9ca3af",
+    [C.amber]: "#9ca3af",
+    [C.pink]: "#9ca3af",
+  };
+  return dashboard()
+    .replace(/#[0-9a-f]{6}/gi, (hex) => swap[hex.toLowerCase()] ?? hex)
+    .replaceAll(FONT, `font-family="Georgia, 'Times New Roman', serif"`);
+}
+
 const files = {
   "dashboard.svg": dashboard(),
+  "dashboard-legacy.svg": legacyDashboard(),
   "phone-insights.svg": phoneScreen(),
   "avatar-ada.svg": avatar("AP", "#7c83ff", "#38bdf8"),
   "avatar-marcus.svg": avatar("MO", "#f472b6", "#fbbf24"),

@@ -1,0 +1,82 @@
+// @framekit/kit/schemas: Zod prop schemas, sample props and UI hints for every component.
+// Needs `zod` and `@remotion/zod-types` (optional peer dependencies of the kit).
+import { animatedCursorProps } from "./animatedCursor.schema.js";
+import { barChartProps } from "./barChart.schema.js";
+import { browserFrameProps } from "./browserFrame.schema.js";
+import { codeTyperProps } from "./codeTyper.schema.js";
+import { comparisonBarsProps } from "./comparisonBars.schema.js";
+import { counterProps } from "./counter.schema.js";
+import { enterProps } from "./enter.schema.js";
+import { gridRevealProps } from "./gridReveal.schema.js";
+import { highlightSweepProps } from "./highlightSweep.schema.js";
+import { kpiCardProps } from "./kpiCard.schema.js";
+import { lineChartProps } from "./lineChart.schema.js";
+import { logoRevealProps } from "./logoReveal.schema.js";
+import { lowerThirdProps } from "./lowerThird.schema.js";
+import { phoneFrameProps } from "./phoneFrame.schema.js";
+import { progressRingProps } from "./progressRing.schema.js";
+import { quoteCardProps } from "./quoteCard.schema.js";
+import { splitCompareProps } from "./splitCompare.schema.js";
+import { staggerListProps } from "./staggerList.schema.js";
+import { titleCardProps } from "./titleCard.schema.js";
+import { toastPopProps } from "./toastPop.schema.js";
+import { typewriterProps } from "./typewriter.schema.js";
+import { typingInputProps } from "./typingInput.schema.js";
+import { wipeTransitionProps } from "./wipeTransition.schema.js";
+import { wordRevealProps } from "./wordReveal.schema.js";
+
+export * from "./shared.js";
+export * from "./animatedCursor.schema.js";
+export * from "./barChart.schema.js";
+export * from "./browserFrame.schema.js";
+export * from "./codeTyper.schema.js";
+export * from "./comparisonBars.schema.js";
+export * from "./counter.schema.js";
+export * from "./enter.schema.js";
+export * from "./gridReveal.schema.js";
+export * from "./highlightSweep.schema.js";
+export * from "./kpiCard.schema.js";
+export * from "./lineChart.schema.js";
+export * from "./logoReveal.schema.js";
+export * from "./lowerThird.schema.js";
+export * from "./phoneFrame.schema.js";
+export * from "./progressRing.schema.js";
+export * from "./quoteCard.schema.js";
+export * from "./splitCompare.schema.js";
+export * from "./staggerList.schema.js";
+export * from "./titleCard.schema.js";
+export * from "./toastPop.schema.js";
+export * from "./typewriter.schema.js";
+export * from "./typingInput.schema.js";
+export * from "./wipeTransition.schema.js";
+export * from "./wordReveal.schema.js";
+
+/** Every component's prop spec, keyed by the exported component name. */
+export const COMPONENT_PROPS = {
+  Counter: counterProps,
+  BarChart: barChartProps,
+  LineChart: lineChartProps,
+  ProgressRing: progressRingProps,
+  KpiCard: kpiCardProps,
+  ComparisonBars: comparisonBarsProps,
+  WordReveal: wordRevealProps,
+  Typewriter: typewriterProps,
+  HighlightSweep: highlightSweepProps,
+  TitleCard: titleCardProps,
+  QuoteCard: quoteCardProps,
+  BrowserFrame: browserFrameProps,
+  PhoneFrame: phoneFrameProps,
+  TypingInput: typingInputProps,
+  AnimatedCursor: animatedCursorProps,
+  ToastPop: toastPopProps,
+  CodeTyper: codeTyperProps,
+  StaggerList: staggerListProps,
+  GridReveal: gridRevealProps,
+  Enter: enterProps,
+  WipeTransition: wipeTransitionProps,
+  SplitCompare: splitCompareProps,
+  LogoReveal: logoRevealProps,
+  LowerThird: lowerThirdProps,
+} as const;
+
+export type ComponentName = keyof typeof COMPONENT_PROPS;

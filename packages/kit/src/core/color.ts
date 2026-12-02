@@ -17,7 +17,8 @@ export type ThemeColor =
 /** A theme token (e.g. `"primary"`, `"chart-2"`) or any CSS color. */
 export type ColorValue = ThemeColor | (string & {});
 
-const TOKENS = new Set<string>([
+/** Every theme color token, in a stable order (used by schemas and pickers). */
+export const THEME_COLORS = [
   "primary",
   "accent",
   "positive",
@@ -31,7 +32,9 @@ const TOKENS = new Set<string>([
   "chart-3",
   "chart-4",
   "chart-5",
-]);
+] as const satisfies readonly ThemeColor[];
+
+const TOKENS = new Set<string>(THEME_COLORS);
 
 /** Resolves a theme token to its CSS variable; passes any other CSS color through. */
 export function resolveColor(

@@ -31,6 +31,10 @@
       "types": "./dist/remotion/index.d.ts",
       "default": "./dist/remotion/index.js"
     },
+    "./schemas": {
+      "types": "./dist/schemas/index.d.ts",
+      "default": "./dist/schemas/index.js"
+    },
     "./framekit.css": {
       "style": "./dist/framekit.css",
       "default": "./dist/framekit.css"
@@ -46,16 +50,25 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
+    "@remotion/zod-types": "^4.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "^4.0.0"
+    "remotion": "^4.0.0",
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
+    "@remotion/zod-types": {
+      "optional": true
+    },
     "remotion": {
+      "optional": true
+    },
+    "zod": {
       "optional": true
     }
   },
   "devDependencies": {
+    "@remotion/zod-types": "4.0.548",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.3",
@@ -68,6 +81,7 @@
     "tsx": "^4.20.0",
     "typescript": "~6.0.3",
     "vite": "^8.0.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "4.6.7"
   }
 }

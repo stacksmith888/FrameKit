@@ -10,7 +10,8 @@
     "./compositions": "./src/compositions/index.ts",
     "./demos": "./src/demos/index.ts",
     "./templates": "./src/templates/index.tsx",
-    "./templates/meta": "./src/templates/meta.ts"
+    "./templates/meta": "./src/templates/meta.ts",
+    "./props": "./src/props/index.ts"
   },
   "scripts": {
     "dev": "remotion studio",
@@ -30,6 +31,7 @@
     "@remotion/cli": "4.0.548",
     "@remotion/google-fonts": "4.0.548",
     "@remotion/tailwind-v4": "4.0.548",
+    "@remotion/zod-types": "4.0.548",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "4.0.548",

@@ -10,12 +10,14 @@
     "typecheck": "next typegen && tsc --noEmit",
     "gen": "pnpm gen:props && pnpm gen:registry && node scripts/copy-assets.mjs",
     "gen:props": "tsx scripts/gen-props.ts",
-    "gen:registry": "tsx scripts/build-registry.ts"
+    "gen:registry": "tsx scripts/build-registry.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@framekit/kit": "workspace:*",
     "@framekit/studio": "workspace:*",
     "@remotion/player": "4.0.548",
+    "@remotion/zod-types": "4.0.548",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -31,6 +33,7 @@
     "shadcn": "^4.23.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

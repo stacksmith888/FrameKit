@@ -1,20 +1,34 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
-const IMPORT_RE =
-  /(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
 
-/** Static + dynamic import specifiers of a file, ignoring type-only imports. */
+/**
+ * Static + dynamic import specifiers of a file, ignoring type-only imports. Parsed with the
+ * TypeScript compiler, so import-like text inside strings (code samples) is not mistaken for one.
+ */
 function specifiers(file: string): string[] {
-  const code = readFileSync(file, "utf8");
+  const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest);
   const out: string[] = [];
-  for (const m of code.matchAll(IMPORT_RE)) {
-    if (/^(?:import|export)\s+type\s/.test(m[0])) continue;
-    out.push((m[1] ?? m[2])!);
-  }
+  const visit = (node: ts.Node) => {
+    if (ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly) {
+      out.push((node.moduleSpecifier as ts.StringLiteral).text);
+    } else if (ts.isExportDeclaration(node) && node.moduleSpecifier && !node.isTypeOnly) {
+      out.push((node.moduleSpecifier as ts.StringLiteral).text);
+    } else if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments[0] &&
+      ts.isStringLiteral(node.arguments[0])
+    ) {
+      out.push(node.arguments[0].text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
   return out;
 }
 
@@ -88,6 +102,31 @@ describe("entry point boundaries", () => {
     for (const file of views) {
       for (const spec of specifiers(file)) {
         const ok = spec === "react" || spec.startsWith("../core/") || spec.startsWith("./");
+        expect(ok, `${file} imports ${spec}`).toBe(true);
+      }
+    }
+  });
+
+  it("schemas stay out of the web and remotion entries", () => {
+    for (const entry of ["web/index.ts", "remotion/index.ts"]) {
+      const { files, packages } = graph(join(SRC, entry));
+      const schemaFiles = [...files].filter((f) => f.includes(`${join(SRC, "schemas")}`));
+      expect(schemaFiles, `${entry} reaches schemas/`).toEqual([]);
+      expect(packages.has("zod"), `${entry} imports zod`).toBe(false);
+    }
+  });
+
+  it("schemas/ only import zod, @remotion/zod-types, react and kit code", () => {
+    const files = walk(join(SRC, "schemas")).filter(
+      (f) => /\.tsx?$/.test(f) && !f.includes(".test."),
+    );
+    expect(files.length).toBeGreaterThan(24);
+    for (const file of files) {
+      for (const spec of specifiers(file)) {
+        const ok =
+          ["zod", "@remotion/zod-types", "react"].includes(spec) ||
+          /^\.\.\/(core|views)\//.test(spec) ||
+          spec.startsWith("./");
         expect(ok, `${file} imports ${spec}`).toBe(true);
       }
     }

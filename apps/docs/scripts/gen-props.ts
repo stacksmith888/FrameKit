@@ -32,7 +32,8 @@ if (!source) throw new Error(`Cannot read ${entry}`);
 const moduleSymbol = checker.getSymbolAtLocation(source);
 if (!moduleSymbol) throw new Error("No module symbol");
 
-const DEFAULT_RE = /\s*Default(?::)?\s+(`[^`]+`|[^.]+)\.?/;
+// "Default `x`." or a sentence such as "Default `true` for one series, `false` for several."
+const DEFAULT_RE = /\s*Default(?::)?\s+((?:`[^`]*`|[^.`])+)\.?/;
 const result: Record<string, PropDoc[]> = {};
 
 for (const exp of checker.getExportsOfModule(moduleSymbol)) {
@@ -65,7 +66,7 @@ for (const exp of checker.getExportsOfModule(moduleSymbol)) {
       name: prop.name,
       type: typeText,
       required,
-      ...(def ? { default: def[1]!.replace(/^`|`$/g, "").trim() } : {}),
+      ...(def ? { default: def[1]!.replace(/`/g, "").trim() } : {}),
       description: (def ? doc.replace(def[0], "") : doc).trim(),
     });
   }

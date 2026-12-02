@@ -102,6 +102,12 @@ packages/kit/src/
   remotion/<Name>.tsx     progress from the current frame
 ```
 
+`packages/kit/src/schemas/<name>.schema.ts` holds each component's Zod prop schema (exported from
+`@framekit/kit/schemas`, which needs `zod` and `@remotion/zod-types`). A schema's `.default()`
+values are the component's own defaults (a test renders each View both ways to prove it), and
+`defaults` holds realistic sample props. Remotion Studio's "Props" folder edits every component
+through these schemas, and the docs playground builds its controls from them.
+
 Views never animate themselves: no CSS transitions or keyframes, no timers, no `Date.now()`, no
 `Math.random()` (use `random(seed)` from `core/random`). Lint rules and the `purity` and
 `boundaries` tests enforce this, including that `@framekit/kit/web` never imports `remotion`.
