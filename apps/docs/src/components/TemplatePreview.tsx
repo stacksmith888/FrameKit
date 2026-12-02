@@ -6,8 +6,9 @@
 //   - scrolling the preview into view (a visitor scrolling down to it, not one landing on it);
 // and their code is fetched ahead on hover or focus, so starting is quick.
 import type { ThemePresetName } from "@framekit/kit/web";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { ThemePicker } from "./ThemePicker";
+import { useScrolledIntoView } from "./useScrolledIntoView";
 
 const loadLive = () => import("./TemplatePlayerLive");
 const Live = lazy(loadLive);
@@ -44,32 +45,7 @@ export function TemplatePreview(props: {
 
   // Mount when the visitor scrolls the preview into view (not when the page opens with it
   // already on screen: that visitor sees the poster and can press play).
-  useEffect(() => {
-    const el = box.current;
-    if (!el || live) return;
-    let scrolled = false;
-    let visible = false;
-    const maybeMount = () => {
-      if (scrolled && visible) setLive((l) => l ?? { autoPlay: false });
-    };
-    const onScroll = () => {
-      scrolled = true;
-      maybeMount();
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.5;
-        maybeMount();
-      },
-      { threshold: [0, 0.5] },
-    );
-    observer.observe(el);
-    window.addEventListener("scroll", onScroll, { passive: true, once: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [live]);
+  useScrolledIntoView(box, !live, () => setLive((l) => l ?? { autoPlay: false }));
 
   const preload = () => void loadLive();
   const poster = (

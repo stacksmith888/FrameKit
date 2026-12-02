@@ -1,5 +1,5 @@
 import { Counter, ThemeProvider, type ThemePresetName } from "@framekit/kit/web";
-import { counterShowcaseDefaults as d } from "@framekit/studio/compositions";
+import { COUNTER_SHOWCASE_DEFAULTS as d } from "@framekit/studio/compositions/defaults";
 
 /**
  * The web twin of the studio's CounterShowcase composition. Sizes use container-query units

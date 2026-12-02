@@ -1,6 +1,7 @@
 import { Counter, ThemeProvider, presetNames, useSeconds } from "@framekit/kit/remotion";
 import { AbsoluteFill } from "remotion";
 import { z } from "zod";
+import { COUNTER_SHOWCASE_DEFAULTS } from "./defaults";
 
 export const counterShowcaseSchema = z.object({
   theme: z.enum(presetNames as [string, ...string[]]),
@@ -13,14 +14,7 @@ export const counterShowcaseSchema = z.object({
 
 export type CounterShowcaseProps = z.infer<typeof counterShowcaseSchema>;
 
-export const counterShowcaseDefaults: CounterShowcaseProps = {
-  theme: "dark",
-  label: "Monthly recurring revenue",
-  from: 0,
-  to: 128400,
-  prefix: "$",
-  suffix: "",
-};
+export const counterShowcaseDefaults: CounterShowcaseProps = { ...COUNTER_SHOWCASE_DEFAULTS };
 
 /** Phase 1 demo: one AnimatedCounter, centered, themed. */
 export function CounterShowcase({ theme, label, from, to, prefix, suffix }: CounterShowcaseProps) {

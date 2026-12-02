@@ -4,6 +4,8 @@
 //     apps/docs/public/posters/<slug>-<format>.jpg
 //   - every component demo at its last frame, dark theme (the component pages' default):
 //     apps/docs/public/posters/components/<slug>.jpg
+//   - the home page's CounterShowcase at its last frame, default props:
+//     apps/docs/public/posters/counter-showcase.jpg
 //
 //   pnpm --filter @framekit/studio render:posters
 import { spawnSync } from "node:child_process";
@@ -33,6 +35,17 @@ const demos = [
 ].map(([, slug, id, frames]) => ({ slug, id, frames: Number(frames) }));
 if (demos.length !== 24) {
   console.error(`expected 24 demos in specs.tsx, found ${demos.length}`);
+  process.exit(1);
+}
+
+// CounterShowcase length from compositions/index.ts.
+const showcaseFrames = Number(
+  /COUNTER_SHOWCASE_FRAMES = (\d+)/.exec(
+    readFileSync(join(studio, "src/compositions/index.ts"), "utf8"),
+  )?.[1],
+);
+if (!showcaseFrames) {
+  console.error("COUNTER_SHOWCASE_FRAMES not found in compositions/index.ts");
   process.exit(1);
 }
 
@@ -76,4 +89,14 @@ for (const d of demos) {
     "--scale=0.5",
   ]);
 }
+remotion([
+  "still",
+  bundleDir,
+  "CounterShowcase",
+  join(outDir, "counter-showcase.jpg"),
+  `--frame=${showcaseFrames - 1}`,
+  "--image-format=jpeg",
+  "--jpeg-quality=80",
+  "--scale=0.5",
+]);
 console.log(`posters -> ${outDir}`);

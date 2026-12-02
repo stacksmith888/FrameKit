@@ -18,14 +18,15 @@ export default function ComponentsPage() {
           the same props and theme.
         </p>
       </header>
-      {CATEGORIES.map((category) => (
+      {CATEGORIES.map((category, i) => (
         <section key={category} className="space-y-4">
           <h2 className="m-0 text-xl font-semibold">{category}</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {catalog
               .filter((c) => c.category === category)
-              .map((entry) => (
-                <GalleryCard key={entry.slug} entry={entry} />
+              .map((entry, j) => (
+                // The first row is above the fold on most screens.
+                <GalleryCard key={entry.slug} entry={entry} priority={i === 0 && j < 3} />
               ))}
           </div>
         </section>

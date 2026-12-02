@@ -1,19 +1,37 @@
-"use client";
-
 import Link from "next/link";
 import type { CatalogEntry } from "@/lib/catalog";
 import { TierBadge } from "./TierBadge";
-import { WebDemo } from "./WebDemo";
 
-/** A gallery card with the component's demo running live. */
-export function GalleryCard({ entry }: { entry: CatalogEntry }) {
+/**
+ * A gallery card showing a still of the component's demo (its last frame, rendered by Remotion:
+ * apps/studio render:posters). The live demo is one click away on the component page. Stills
+ * keep gallery pages light: a live demo per card meant a large DOM to lay out and hydrate.
+ */
+export function GalleryCard({
+  entry,
+  priority = false,
+}: {
+  entry: CatalogEntry;
+  /** Load the still eagerly, for cards above the fold. */
+  priority?: boolean;
+}) {
   return (
     <Link
       href={`/components/${entry.slug}`}
       className="group block overflow-hidden rounded-xl border border-slate-200 transition-shadow hover:shadow-lg"
     >
-      <div className="pointer-events-none">
-        <WebDemo slug={entry.slug} theme="dark" />
+      <div className="bg-slate-950">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a fixed-size still, served as is */}
+        <img
+          src={`/posters/components/${entry.slug}.jpg`}
+          alt=""
+          width={640}
+          height={360}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          className="block aspect-video h-auto w-full"
+        />
       </div>
       <div className="space-y-1 p-4">
         <div className="flex items-center gap-2">
