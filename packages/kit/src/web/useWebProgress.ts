@@ -68,7 +68,9 @@ export function progressAt(
 /**
  * Drives a web component: returns its animation progress (0..1), advanced with
  * requestAnimationFrame once the trigger fires. Respects `prefers-reduced-motion` by
- * returning 1 straight away. Returns 0 during server rendering.
+ * returning 1 straight away. Returns 0 during server rendering, except for an animation with
+ * no length (`durationMs` and `delayMs` 0, no loop): that one is already finished, so it
+ * renders its final state everywhere, server included.
  */
 export function useWebProgress({
   durationMs = 1000,
@@ -80,10 +82,11 @@ export function useWebProgress({
   ref,
 }: WebProgressOptions = {}): number {
   const reduced = usePrefersReducedMotion();
+  const instant = !loop && durationMs <= 0 && delayMs <= 0;
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || instant) return;
     let raf = 0;
     let start: number | null = null;
     const opts = { durationMs, delayMs, loop, loopDelayMs };
@@ -118,7 +121,7 @@ export function useWebProgress({
 
     begin();
     return () => cancelAnimationFrame(raf);
-  }, [reduced, durationMs, delayMs, trigger, loop, loopDelayMs, threshold, ref]);
+  }, [reduced, instant, durationMs, delayMs, trigger, loop, loopDelayMs, threshold, ref]);
 
-  return reduced ? 1 : progress;
+  return reduced || instant ? 1 : progress;
 }

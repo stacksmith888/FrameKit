@@ -1,4 +1,8 @@
-import Link from "next/link";
+import { IntentLink as Link } from "./IntentLink";
+
+// Every page shows these links on load, so they prefetch on intent (hover, focus, touch) rather
+// than on sight: prefetching them all right after load (the home page and the playground bring
+// Remotion with them) slows the page being opened, on phones especially.
 
 const NAV = [
   { href: "/components", label: "Components" },

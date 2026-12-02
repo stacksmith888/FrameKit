@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ComponentDemo } from "@/components/ComponentDemo";
 import { LockedCode } from "@/components/LockedCode";
@@ -50,60 +51,68 @@ export default async function ComponentPage({ params }: Params) {
         <p className="m-0 text-lg text-slate-600">{entry.summary}</p>
       </header>
 
-      <ComponentDemo slug={entry.slug} />
+      {/* Suspense boundaries (no fallback is ever shown: everything is server-rendered) let React
+          hydrate the demo and the rest of the page as separate, shorter tasks instead of one
+          long one, so the page stays responsive on slow phones. */}
+      <Suspense>
+        <ComponentDemo slug={entry.slug} title={entry.title} />
+      </Suspense>
 
-      <section className="space-y-4">
-        <h2 className="m-0 text-2xl font-semibold">Installation</h2>
-        {free ? (
-          <>
-            <CodeBlock
-              lang="bash"
-              title="shadcn registry: copy the source into your project"
-              code={`npx shadcn add ${SITE_URL}/r/${entry.slug}.json`}
-            />
-            <p className="m-0 text-slate-600 [overflow-wrap:anywhere]">
-              The files land in <code>components/framekit/</code> (run <code>npx shadcn init</code>{" "}
-              first if the project has no <code>components.json</code>). Import from{" "}
-              <code>{`@/components/framekit/web/${entry.name}`}</code> or{" "}
-              <code>{`@/components/framekit/remotion/${entry.name}`}</code>, add{" "}
-              <code>@import &quot;../components/framekit/framekit.css&quot;;</code> after Tailwind
-              in your global CSS, and wrap content in <code>ThemeProvider</code>.
+      <Suspense>
+        <section className="space-y-4">
+          <h2 className="m-0 text-2xl font-semibold">Installation</h2>
+          {free ? (
+            <>
+              <CodeBlock
+                lang="bash"
+                title="shadcn registry: copy the source into your project"
+                code={`npx shadcn add ${SITE_URL}/r/${entry.slug}.json`}
+              />
+              <p className="m-0 text-slate-600 [overflow-wrap:anywhere]">
+                The files land in <code>components/framekit/</code> (run{" "}
+                <code>npx shadcn init</code> first if the project has no{" "}
+                <code>components.json</code>). Import from{" "}
+                <code>{`@/components/framekit/web/${entry.name}`}</code> or{" "}
+                <code>{`@/components/framekit/remotion/${entry.name}`}</code>, add{" "}
+                <code>@import &quot;../components/framekit/framekit.css&quot;;</code> after Tailwind
+                in your global CSS, and wrap content in <code>ThemeProvider</code>.
+              </p>
+            </>
+          ) : (
+            <p className="m-0 text-slate-600">
+              Included in FrameKit Pro. Buyers install it from the private registry or repository (
+              <Link href="/pricing" className="text-indigo-600 underline">
+                see pricing
+              </Link>
+              ).
             </p>
-          </>
-        ) : (
-          <p className="m-0 text-slate-600">
-            Included in FrameKit Pro. Buyers install it from the private registry or repository (
-            <Link href="/pricing" className="text-indigo-600 underline">
-              see pricing
-            </Link>
-            ).
+          )}
+          <p className="m-0 text-sm text-slate-500">
+            Video rendering needs <code>remotion</code> (optional peer dependency) and your own{" "}
+            <a href="https://remotion.dev/pricing" className="underline">
+              Remotion license
+            </a>
+            .
           </p>
-        )}
-        <p className="m-0 text-sm text-slate-500">
-          Video rendering needs <code>remotion</code> (optional peer dependency) and your own{" "}
-          <a href="https://remotion.dev/pricing" className="underline">
-            Remotion license
-          </a>
-          .
-        </p>
-      </section>
+        </section>
 
-      <section className="space-y-4">
-        <h2 className="m-0 text-2xl font-semibold">Usage</h2>
-        {free ? (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-            <CodeBlock title="Web (Next.js / React)" code={snippet(entry, "web")} />
-            <CodeBlock title="Video (Remotion)" code={snippet(entry, "remotion")} />
-          </div>
-        ) : (
-          <LockedCode name={entry.title} />
-        )}
-      </section>
+        <section className="space-y-4">
+          <h2 className="m-0 text-2xl font-semibold">Usage</h2>
+          {free ? (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+              <CodeBlock title="Web (Next.js / React)" code={snippet(entry, "web")} />
+              <CodeBlock title="Video (Remotion)" code={snippet(entry, "remotion")} />
+            </div>
+          ) : (
+            <LockedCode name={entry.title} />
+          )}
+        </section>
 
-      <section className="space-y-4">
-        <h2 className="m-0 text-2xl font-semibold">Props</h2>
-        <PropsTable component={entry.name} />
-      </section>
+        <section className="space-y-4">
+          <h2 className="m-0 text-2xl font-semibold">Props</h2>
+          <PropsTable component={entry.name} />
+        </section>
+      </Suspense>
     </main>
   );
 }

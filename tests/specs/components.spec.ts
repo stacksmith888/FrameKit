@@ -18,7 +18,12 @@ for (const { slug, tier } of COMPONENTS) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     // Live web demo and Remotion Player both render the component.
     await expect(page.getByTestId("web-demo").locator("[data-fk-theme]")).toBeVisible();
-    await expect(page.getByTestId("video-demo").locator("[data-fk-theme]")).toBeVisible();
+    // The video side opens on a still of the last frame; Play loads the Remotion Player.
+    const video = page.getByTestId("video-demo");
+    await expect(video.locator("img")).toHaveJSProperty("complete", true);
+    expect(await video.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(640);
+    await page.getByRole("button", { name: "Play the video demo" }).click();
+    await expect(video.locator("[data-fk-theme]")).toBeVisible();
     // Props table generated from the TypeScript types.
     await expect(page.locator("table").first().locator("tbody tr").first()).toBeVisible();
 
@@ -35,11 +40,16 @@ for (const { slug, tier } of COMPONENTS) {
 test("demos open on their final state and play on request", async ({ page }) => {
   await page.goto("/components/counter");
   const value = page.getByTestId("web-demo").locator("[data-fk-value]");
-  // Nothing moves on load: the web demo shows the end value, the video sits paused on its last frame.
+  // Nothing moves on load: the web demo shows the end value, the video side a still of its last
+  // frame. Changing the theme swaps the still for the Player, paused on that same frame.
   await expect(value).toHaveText("$128,400");
-  await expect(page.getByTestId("video-demo").locator("[data-fk-value]")).toHaveText("$128,400");
+  const video = page.getByTestId("video-demo");
+  await expect(video).toHaveAttribute("data-live", "false");
+  await page.getByRole("button", { name: "light" }).click();
+  await expect(video).toHaveAttribute("data-live", "true");
+  await expect(video.locator("[data-fk-value]")).toHaveText("$128,400");
   await page.waitForTimeout(500);
-  await expect(page.getByTestId("video-demo").locator("[data-fk-value]")).toHaveText("$128,400");
+  await expect(video.locator("[data-fk-value]")).toHaveText("$128,400");
 
   // Play animates the web demo from the start and it still ends on the final value.
   await page.getByRole("button", { name: "Play the web demo" }).click();

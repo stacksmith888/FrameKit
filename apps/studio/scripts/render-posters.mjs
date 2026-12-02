@@ -1,6 +1,9 @@
-// Renders the poster stills the docs site shows before a template's Player loads: every template
-// in every format, at its `posterSeconds` moment, with the sample props. Half size JPEGs, written
-// to apps/docs/public/posters/<slug>-<format>.jpg and committed (re-run after changing a template).
+// Renders the poster stills the docs site shows before a Remotion Player loads. Half size JPEGs,
+// committed (re-run after changing a template or a demo):
+//   - every template in every format, at its `posterSeconds` moment, with the sample props:
+//     apps/docs/public/posters/<slug>-<format>.jpg
+//   - every component demo at its last frame, dark theme (the component pages' default):
+//     apps/docs/public/posters/components/<slug>.jpg
 //
 //   pnpm --filter @framekit/studio render:posters
 import { spawnSync } from "node:child_process";
@@ -20,6 +23,16 @@ const templates = [
 ].map(([, slug, seconds, id]) => ({ slug, seconds: Number(seconds), id }));
 if (templates.length !== 4) {
   console.error(`expected 4 templates in meta.ts, found ${templates.length}`);
+  process.exit(1);
+}
+
+// slug, composition id and length from demos/specs.tsx.
+const specs = readFileSync(join(studio, "src/demos/specs.tsx"), "utf8");
+const demos = [
+  ...specs.matchAll(/slug: "([\w-]+)",\s*component: "(\w+)",\s*durationInFrames: (\d+)/g),
+].map(([, slug, id, frames]) => ({ slug, id, frames: Number(frames) }));
+if (demos.length !== 24) {
+  console.error(`expected 24 demos in specs.tsx, found ${demos.length}`);
   process.exit(1);
 }
 
@@ -49,5 +62,18 @@ for (const t of templates) {
       "--scale=0.5",
     ]);
   }
+}
+mkdirSync(join(outDir, "components"), { recursive: true });
+for (const d of demos) {
+  remotion([
+    "still",
+    bundleDir,
+    d.id,
+    join(outDir, "components", `${d.slug}.jpg`),
+    `--frame=${d.frames - 1}`,
+    "--image-format=jpeg",
+    "--jpeg-quality=80",
+    "--scale=0.5",
+  ]);
 }
 console.log(`posters -> ${outDir}`);

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Counter } from "./Counter.js";
 import { progressAt } from "./useWebProgress.js";
@@ -103,6 +104,15 @@ describe("useWebProgress via <Counter>", () => {
   it("prefers-reduced-motion jumps straight to the final state", () => {
     reducedMotion = true;
     const { container } = render(<Counter from={0} to={100} trigger="load" />);
+    expect(shown(container)).toBe("100");
+    expect(rafCallbacks).toHaveLength(0);
+  });
+
+  it("a zero-length animation renders finished, on the server too, without frames", () => {
+    const el = <Counter from={0} to={100} durationMs={0} delayMs={0} />;
+    const html = renderToString(el);
+    expect(html).toContain('data-fk-value="">100<');
+    const { container } = render(el);
     expect(shown(container)).toBe("100");
     expect(rafCallbacks).toHaveLength(0);
   });
