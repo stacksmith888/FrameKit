@@ -45,11 +45,12 @@ function CopyButton({ text, label, onCopy }: { text: string; label: string; onCo
 }
 
 function Code({ tab }: { tab: CodeTab }) {
-  const html = useHighlighted(tab.code, tab.lang);
+  const area = useRef<HTMLDivElement>(null);
+  const html = useHighlighted(tab.code, tab.lang, area);
   return html ? (
-    <div className={CODE_AREA} dangerouslySetInnerHTML={{ __html: html }} />
+    <div ref={area} className={CODE_AREA} dangerouslySetInnerHTML={{ __html: html }} />
   ) : (
-    <div className={CODE_AREA}>
+    <div ref={area} className={CODE_AREA}>
       <pre>
         <code>{tab.code}</code>
       </pre>

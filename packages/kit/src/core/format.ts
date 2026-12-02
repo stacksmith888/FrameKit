@@ -12,16 +12,29 @@ export type NumberFormatProps = {
   locale?: string;
 };
 
+// One Intl.NumberFormat per locale and decimal count. Building one is far slower than using it,
+// and animated numbers format several values on every frame.
+const formatters = new Map<string, Intl.NumberFormat>();
+
+function intlFormatter(locale: string, decimals: number): Intl.NumberFormat {
+  const key = `${locale}|${decimals}`;
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+    formatters.set(key, f);
+  }
+  return f;
+}
+
 /** Formats a number with the default formatter: grouping, fixed decimals, prefix and suffix. */
 export function formatNumber(
   n: number,
   { decimals = 0, prefix = "", suffix = "", locale = "en-US" }: NumberFormatProps = {},
 ): string {
-  const formatted = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(n);
-  return `${prefix}${formatted}${suffix}`;
+  return `${prefix}${intlFormatter(locale, decimals).format(n)}${suffix}`;
 }
 
 /** Returns the formatter a component should use for its props. */

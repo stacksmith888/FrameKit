@@ -183,8 +183,12 @@ export function PreviewArea({
   dispatch: PlaygroundDispatch;
 }) {
   const [loop, setLoop] = useState(true);
-  // A template's still renders a whole composition; let the page and the video go first.
-  const posterReady = useAfterIdle();
+  // Both wait until the page has painted and the browser is idle, showing a skeleton of the
+  // final size meanwhile:
+  //   - the Remotion Player (the largest download here), so it doesn't compete with the page's
+  //     own code and first paint on slow connections;
+  //   - a template's still, which renders a whole composition (after the Player).
+  const afterIdle = useAfterIdle();
   const size = item.sizes[Math.min(state.size, item.sizes.length - 1)]!;
   const showWeb = state.view !== "video";
   const showVideo = state.view !== "web";
@@ -213,7 +217,7 @@ export function PreviewArea({
       </Panel>
     ) : (
       <Panel title="Web" detail="poster frame" testId="pg-web">
-        {posterReady ? (
+        {afterIdle ? (
           <Suspense fallback={<Skeleton size={size} />}>
             <TemplatePoster
               key={item.id}
@@ -253,17 +257,21 @@ export function PreviewArea({
         </button>
       }
     >
-      <Suspense fallback={<Skeleton size={size} />}>
-        <VideoPreview
-          key={item.id}
-          item={item}
-          values={state.committed}
-          theme={state.theme}
-          speed={state.speed}
-          loop={loop}
-          size={size}
-        />
-      </Suspense>
+      {afterIdle ? (
+        <Suspense fallback={<Skeleton size={size} />}>
+          <VideoPreview
+            key={item.id}
+            item={item}
+            values={state.committed}
+            theme={state.theme}
+            speed={state.speed}
+            loop={loop}
+            size={size}
+          />
+        </Suspense>
+      ) : (
+        <Skeleton size={size} />
+      )}
     </Panel>
   );
 

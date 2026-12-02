@@ -60,6 +60,12 @@ describe("helpers", () => {
   it("formatNumber", () => {
     expect(formatNumber(1234.5, { decimals: 1, prefix: "$" })).toBe("$1,234.5");
   });
+  it("formatNumber keeps cached formatters apart by locale and decimals", () => {
+    expect(formatNumber(1234.5)).toBe("1,235");
+    expect(formatNumber(1234.5, { decimals: 2 })).toBe("1,234.50");
+    expect(formatNumber(1234.5, { locale: "de-DE", decimals: 1 })).toBe("1.234,5");
+    expect(formatNumber(1234.5, { decimals: 1, suffix: "%" })).toBe("1,234.5%");
+  });
 });
 
 describe("barChartState", () => {
