@@ -32,8 +32,8 @@ export function WaitlistForm({ source = "site" }: { source?: string }) {
         kind: "done",
         message:
           body.status === "exists"
-            ? "You're already on the list. We'll be in touch."
-            : "Thanks! You're on the list.",
+            ? "You're already subscribed. We'll be in touch."
+            : "Thanks! We'll email you when something new ships.",
       });
     } catch (error) {
       setState({ kind: "error", message: (error as Error).message });
@@ -77,7 +77,7 @@ export function WaitlistForm({ source = "site" }: { source?: string }) {
         disabled={state.kind === "sending"}
         className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
       >
-        {state.kind === "sending" ? "Joining…" : "Join the waitlist"}
+        {state.kind === "sending" ? "Sending…" : "Get updates"}
       </button>
       {state.kind === "error" && (
         <p role="alert" className="m-0 text-sm text-red-600 sm:basis-full">

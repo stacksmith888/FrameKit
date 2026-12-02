@@ -1,0 +1,36 @@
+// Refunds (or disputes) a mock order (tests and offline development only): sends the signed
+// webhook the provider would. JSON body: { providerOrderId, kind?: "refund" | "dispute" }.
+import { and, eq } from "drizzle-orm";
+import type { NextRequest } from "next/server";
+import { z } from "zod";
+import { getDb } from "@/server/db";
+import { customers, orders } from "@/server/db/schema";
+import { mockPaymentsAllowed } from "@/server/payments";
+import { deliverMockEvent } from "@/server/payments/mock-deliver";
+
+const bodySchema = z.object({
+  providerOrderId: z.string().min(1).max(100),
+  kind: z.enum(["refund", "dispute"]).default("refund"),
+});
+
+export async function POST(request: NextRequest) {
+  if (!mockPaymentsAllowed()) return new Response("Not found", { status: 404 });
+  const body = bodySchema.safeParse(await request.json().catch(() => null));
+  if (!body.success) return Response.json({ error: "invalid_input" }, { status: 400 });
+
+  const db = await getDb();
+  const [order] = await db
+    .select({ tier: orders.tier, email: customers.email })
+    .from(orders)
+    .innerJoin(customers, eq(customers.id, orders.customerId))
+    .where(and(eq(orders.provider, "mock"), eq(orders.providerOrderId, body.data.providerOrderId)));
+  if (!order) return Response.json({ error: "not_found" }, { status: 404 });
+
+  const response = await deliverMockEvent(
+    request.nextUrl.origin,
+    body.data.kind === "refund"
+      ? { type: "order.refunded", orderId: body.data.providerOrderId, ...order }
+      : { type: "dispute.created", orderId: body.data.providerOrderId },
+  );
+  return Response.json(await response.json(), { status: response.status });
+}

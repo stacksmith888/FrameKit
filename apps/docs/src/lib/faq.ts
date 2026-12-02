@@ -19,7 +19,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "How do I install it?",
-    a: "Free components install with the shadcn CLI, which copies the source into your project, or with npm. Paid plans include an invite to a private GitHub repository with the source of every component (and, on Pro and Team, the templates).",
+    a: "Free components install with the shadcn CLI, which copies the source into your project, or with npm. After you buy, you get a license key by email: add it to your environment and the shadcn CLI installs Pro components from the private FrameKit registry. Pro and Team also include access to the private GitHub repository and a zip download of the templates.",
   },
   {
     q: "Can I use FrameKit in client projects?",

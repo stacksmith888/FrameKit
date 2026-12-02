@@ -23,11 +23,15 @@ test("pricing lists four tiers and the Remotion license note", async ({ page }) 
   await expect(box.getByRole("link")).toHaveAttribute("href", "https://remotion.dev/pricing");
 });
 
-test("paid tiers fall back to the waitlist without checkout URLs", async ({ page }) => {
+test("paid tiers check out through the server", async ({ page }) => {
   await page.goto("/pricing");
   for (const tier of ["personal", "pro", "team"]) {
-    const cta = page.locator(`[data-checkout="${tier}"]`);
-    await expect(cta).toHaveAttribute("href", /#waitlist$|^https?:\/\//);
+    const button = page.locator(`[data-checkout="${tier}"]`);
+    await expect(button).toHaveAttribute("type", "submit");
+    const form = page.locator("form", { has: button });
+    await expect(form).toHaveAttribute("action", "/api/checkout");
+    await expect(form).toHaveAttribute("method", "post");
+    await expect(form.locator('input[name="tier"]')).toHaveValue(tier);
   }
 });
 

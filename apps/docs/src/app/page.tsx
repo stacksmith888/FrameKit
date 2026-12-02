@@ -137,8 +137,8 @@ export default function Home() {
 
       <Section
         id="waitlist"
-        title="Get launch updates"
-        intro="New components, templates and the Pro launch. No spam, unsubscribe any time."
+        title="Get updates"
+        intro="An email when new components and templates ship. No spam, unsubscribe any time."
       >
         <WaitlistForm source="home" />
       </Section>

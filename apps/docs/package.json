@@ -13,7 +13,8 @@
     "gen:registry": "tsx scripts/build-registry.ts",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/db-migrate.ts"
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "fulfill:retry": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/fulfill-retry.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",

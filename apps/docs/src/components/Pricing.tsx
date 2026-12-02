@@ -2,30 +2,26 @@ import Link from "next/link";
 import { REMOTION_LICENSE_NOTE, REMOTION_PRICING_URL, TIERS, type Tier } from "@/lib/pricing";
 
 function TierCta({ tier }: { tier: Tier }) {
-  const base =
-    "mt-auto block rounded-lg px-4 py-2.5 text-center text-sm font-semibold transition-colors";
-  const style = tier.highlighted
-    ? "bg-indigo-600 text-white hover:bg-indigo-500"
-    : "border border-slate-300 text-slate-900 hover:bg-slate-50";
-  if (tier.cta.href?.startsWith("/")) {
+  const className = `mt-auto block w-full rounded-lg px-4 py-2.5 text-center text-sm font-semibold transition-colors ${
+    tier.highlighted
+      ? "bg-indigo-600 text-white hover:bg-indigo-500"
+      : "border border-slate-300 text-slate-900 hover:bg-slate-50"
+  }`;
+  if (tier.cta.href) {
     return (
-      <Link href={tier.cta.href} className={`${base} ${style}`}>
+      <Link href={tier.cta.href} className={className}>
         {tier.cta.label}
       </Link>
     );
   }
-  if (tier.cta.href) {
-    return (
-      <a href={tier.cta.href} className={`${base} ${style}`} data-checkout={tier.id}>
-        {tier.cta.label}
-      </a>
-    );
-  }
-  // No checkout configured yet (NEXT_PUBLIC_CHECKOUT_URL_* unset): collect interest instead.
+  // A plain form post: the server creates the checkout and redirects (works without JavaScript).
   return (
-    <Link href="/#waitlist" className={`${base} ${style}`} data-checkout={tier.id}>
-      Join the waitlist
-    </Link>
+    <form action="/api/checkout" method="post" className="mt-auto">
+      <input type="hidden" name="tier" value={tier.id} />
+      <button type="submit" className={className} data-checkout={tier.id}>
+        {tier.cta.label}
+      </button>
+    </form>
   );
 }
 

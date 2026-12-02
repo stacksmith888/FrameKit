@@ -32,7 +32,8 @@ export type Tier = {
   blurb: string;
   features: string[];
   highlighted?: boolean;
-  cta: { label: string; href: string | null };
+  /** Paid tiers check out through POST /api/checkout; free links to `href`. */
+  cta: { label: string; href?: string };
 };
 
 export const TIERS: Tier[] = [
@@ -60,7 +61,7 @@ export const TIERS: Tier[] = [
       "Unlimited personal and client projects",
       "1 developer",
     ],
-    cta: { label: "Buy Personal", href: null },
+    cta: { label: "Buy Personal" },
   },
   {
     id: "pro",
@@ -75,7 +76,7 @@ export const TIERS: Tier[] = [
       "1 developer",
     ],
     highlighted: true,
-    cta: { label: "Buy Pro", href: null },
+    cta: { label: "Buy Pro" },
   },
   {
     id: "team",
@@ -83,7 +84,7 @@ export const TIERS: Tier[] = [
     price: 349,
     blurb: "Pro for your whole team.",
     features: ["Everything in Pro", "Up to 10 developers"],
-    cta: { label: "Buy Team", href: null },
+    cta: { label: "Buy Team" },
   },
 ];
 
