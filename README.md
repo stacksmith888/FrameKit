@@ -208,6 +208,20 @@ sitemap, robots and Open Graph images. Environment variables:
 | `WAITLIST_FILE`                    | `data/waitlist.json`    | File for the `json` provider (dev)                                     |
 | `WAITLIST_WEBHOOK_URL` / `_SECRET` | unset                   | POST target for the `webhook` provider (secret sent as a bearer token) |
 
+### Playground
+
+`/playground` (code in `apps/docs/src/playground`) previews every component and template on the
+web and in the Remotion Player, side by side, with controls generated from the Zod schemas. It
+exports Web / Remotion / props JSON / install / render code (`codegen.ts`) and keeps a share link
+in the address bar (`?s=`, `share.ts`). Each item's code is loaded only when it is selected.
+
+- **Gating** lives in `gating.ts`. Pro items can be previewed and edited, but their code is never
+  generated in the browser, and their video preview carries a "FrameKit Pro preview" watermark.
+- **Analytics** in `analytics.ts` are typed and do nothing until you call `setAnalyticsSink()`.
+  The events are `playground_open`, `item_select`, `prop_change` (throttled per prop),
+  `view_change`, `code_copy`, `share_click` and `unlock_click`. They carry ids and choices,
+  never prop values.
+
 The waitlist form posts to `/api/waitlist`. Providers implement one `add(entry)` method in
 `apps/docs/src/lib/waitlist.ts`; add your own there. On serverless hosts the file provider does
 not persist, so use `webhook` (or a custom provider) in production.

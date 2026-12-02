@@ -1,10 +1,12 @@
 "use client";
 
-// Client-side syntax highlighting for the code panel: Shiki's core with the JavaScript regex
-// engine (no WebAssembly) and only the three grammars the panel uses, loaded on first use.
+// Client-side syntax highlighting for the code panel: Shiki's core with precompiled grammars and
+// the raw JavaScript engine (no WebAssembly, no regex translation at run time, so the first
+// highlight is cheap), only the three grammars the panel uses, loaded once the page is idle.
 import type { HighlighterCore } from "@shikijs/core";
 import { useEffect, useMemo, useState } from "react";
 import type { CodeLang } from "../codegen";
+import { onIdle } from "./idle";
 
 export const CODE_THEME = "github-dark-default";
 
@@ -12,18 +14,18 @@ let loading: Promise<HighlighterCore> | null = null;
 
 function loadHighlighter(): Promise<HighlighterCore> {
   loading ??= (async () => {
-    const [{ createHighlighterCore }, { createJavaScriptRegexEngine }] = await Promise.all([
+    const [{ createHighlighterCore }, { createJavaScriptRawEngine }] = await Promise.all([
       import("@shikijs/core"),
       import("@shikijs/engine-javascript"),
     ]);
     return createHighlighterCore({
       themes: [import("@shikijs/themes/github-dark-default")],
       langs: [
-        import("@shikijs/langs/tsx"),
-        import("@shikijs/langs/json"),
-        import("@shikijs/langs/bash"),
+        import("@shikijs/langs-precompiled/tsx"),
+        import("@shikijs/langs-precompiled/json"),
+        import("@shikijs/langs-precompiled/bash"),
       ],
-      engine: createJavaScriptRegexEngine(),
+      engine: createJavaScriptRawEngine(),
     });
   })().catch((error: unknown) => {
     loading = null;
@@ -40,12 +42,16 @@ export function useHighlighted(code: string, lang: CodeLang): string | null {
   const [highlighter, setHighlighter] = useState<HighlighterCore | null>(null);
   useEffect(() => {
     let live = true;
-    loadHighlighter().then(
-      (h) => live && setHighlighter(h),
-      () => undefined, // plain text is a fine fallback
-    );
+    const start = () =>
+      loadHighlighter().then(
+        (h) => live && setHighlighter(h),
+        () => undefined, // plain text is a fine fallback
+      );
+    // After hydration and the first paints: plain text shows meanwhile, in the same layout.
+    const cancel = onIdle(start);
     return () => {
       live = false;
+      cancel();
     };
   }, []);
   return useMemo(

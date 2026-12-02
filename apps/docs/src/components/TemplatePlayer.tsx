@@ -77,6 +77,7 @@ export function TemplatePlayer({ id }: { id: string }) {
           }}
           controls
           loop
+          spaceKeyToPlayOrPause={false}
           acknowledgeRemotionLicense
         />
       </div>

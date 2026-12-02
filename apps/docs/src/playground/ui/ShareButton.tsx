@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Copies the playground's current link (kept up to date in the address bar). */
-export function ShareButton({ url, localImages }: { url: string; localImages: boolean }) {
+export function ShareButton({
+  url,
+  localImages,
+  onShare,
+}: {
+  url: string;
+  localImages: boolean;
+  onShare: () => void;
+}) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -18,6 +26,7 @@ export function ShareButton({ url, localImages }: { url: string; localImages: bo
         type="button"
         aria-describedby={localImages ? "pg-share-note" : undefined}
         onClick={async () => {
+          onShare();
           await navigator.clipboard.writeText(new URL(url, window.location.origin).href);
           setCopied(true);
           clearTimeout(timer.current);

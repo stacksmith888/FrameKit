@@ -60,6 +60,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
               loop
               autoPlay
               initiallyMuted
+              spaceKeyToPlayOrPause={false}
               acknowledgeRemotionLicense
             />
           </div>

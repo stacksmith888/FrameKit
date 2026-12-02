@@ -68,6 +68,7 @@ export function CounterDemo() {
               loop
               autoPlay
               initiallyMuted
+              spaceKeyToPlayOrPause={false}
               acknowledgeRemotionLicense
             />
           </div>

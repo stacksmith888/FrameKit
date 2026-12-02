@@ -6,8 +6,10 @@
 import { presetNames, type ThemePresetName } from "@framekit/kit/theme";
 import dynamic from "next/dynamic";
 import { Suspense, useState, type ReactNode } from "react";
+import { track } from "../analytics";
 import type { PlaygroundItem, Size } from "../catalog";
 import { SPEEDS, type PlaygroundDispatch, type PlaygroundState, type View } from "../state";
+import { useAfterIdle } from "./idle";
 import { WebPreview } from "./WebPreview";
 
 function Skeleton({ size }: { size: Size }) {
@@ -38,7 +40,7 @@ const GROUP = "flex rounded-lg bg-slate-100 p-0.5";
 const SEG =
   "rounded-md px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900 aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-slate-900 aria-pressed:shadow-sm focus-visible:outline-2 focus-visible:outline-indigo-500";
 const BUTTON =
-  "rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-500";
+  "rounded-md border whitespace-nowrap border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-500";
 
 const VIEWS: Array<{ id: View; label: string }> = [
   { id: "web", label: "Web" },
@@ -67,7 +69,10 @@ export function Toolbar({
             key={v.id}
             type="button"
             aria-pressed={state.view === v.id}
-            onClick={() => dispatch({ type: "view", view: v.id })}
+            onClick={() => {
+              if (state.view !== v.id) track("view_change", { itemId: item.id, view: v.id });
+              dispatch({ type: "view", view: v.id });
+            }}
             className={SEG}
           >
             {v.label}
@@ -178,6 +183,8 @@ export function PreviewArea({
   dispatch: PlaygroundDispatch;
 }) {
   const [loop, setLoop] = useState(true);
+  // A template's still renders a whole composition; let the page and the video go first.
+  const posterReady = useAfterIdle();
   const size = item.sizes[Math.min(state.size, item.sizes.length - 1)]!;
   const showWeb = state.view !== "video";
   const showVideo = state.view !== "web";
@@ -206,16 +213,20 @@ export function PreviewArea({
       </Panel>
     ) : (
       <Panel title="Web" detail="poster frame" testId="pg-web">
-        <Suspense fallback={<Skeleton size={size} />}>
-          <TemplatePoster
-            key={item.id}
-            item={item}
-            values={state.committed}
-            theme={state.theme}
-            size={size}
-          />
-        </Suspense>
-        <p className="m-0 text-xs text-slate-500">
+        {posterReady ? (
+          <Suspense fallback={<Skeleton size={size} />}>
+            <TemplatePoster
+              key={item.id}
+              item={item}
+              values={state.committed}
+              theme={state.theme}
+              size={size}
+            />
+          </Suspense>
+        ) : (
+          <Skeleton size={size} />
+        )}
+        <p className="m-0 text-xs opacity-75">
           Templates are videos. On a web page, use the poster frame or embed the MP4, or use the
           components they are built from.
         </p>

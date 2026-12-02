@@ -544,7 +544,7 @@ function ListControl({ field, path, ...ctx }: ControlProps<ListField>) {
     >
       <div className="flex items-center justify-between gap-2">
         <legend className="float-left text-sm font-medium text-slate-700">
-          {field.label} <span className="font-normal text-slate-400">({list.length})</span>
+          {field.label} <span className="font-normal text-slate-500">({list.length})</span>
         </legend>
         <ResetButton path={path} label={field.label} ctx={ctx} />
       </div>

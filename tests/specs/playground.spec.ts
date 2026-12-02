@@ -1,0 +1,151 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const items = (page: Page) => page.getByRole("navigation", { name: "Playground items" });
+const code = (page: Page) => page.getByTestId("pg-code");
+
+/** Opens the playground on a free item, then selects AnimatedCounter from the catalog. */
+async function openCounter(page: Page) {
+  await page.goto("/playground?item=bar-chart");
+  await expect(page.getByRole("heading", { level: 1, name: "BarChart" })).toBeVisible();
+  await items(page)
+    .getByRole("button", { name: /AnimatedCounter/ })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: "AnimatedCounter" })).toBeVisible();
+}
+
+test.describe("playground", () => {
+  test("editing a free component updates the preview, the code and the URL", async ({ page }) => {
+    await openCounter(page);
+    await page.getByRole("spinbutton", { name: "To" }).fill("4321");
+
+    await expect(page.getByTestId("pg-web")).toContainText("$4,321", { timeout: 10_000 });
+    await expect(code(page).getByRole("tabpanel")).toContainText("to={4321}");
+    await expect(page).toHaveURL(/[?&]item=counter&s=/);
+
+    await code(page).getByRole("tab", { name: "Props JSON" }).click();
+    await expect(code(page).getByRole("tabpanel")).toContainText('"to": 4321');
+  });
+
+  test("invalid values show an error and keep the last valid preview", async ({ page }) => {
+    await openCounter(page);
+    const to = page.getByRole("spinbutton", { name: "To" });
+    await to.fill("4321");
+    await expect(code(page).getByRole("tabpanel")).toContainText("to={4321}");
+    await to.fill("");
+    await expect(page.getByText(/invalid value.*preview paused/)).toBeVisible();
+    await expect(code(page).getByRole("tabpanel")).toContainText("to={4321}");
+  });
+
+  test("a share link restores props, theme and view", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openCounter(page);
+    await page.getByRole("spinbutton", { name: "To" }).fill("777");
+    await page.getByLabel("Theme").selectOption("sunset");
+    await page.getByRole("button", { name: "Web", exact: true }).click();
+    await expect(page).toHaveURL(/[?&]s=/);
+
+    await page.getByRole("button", { name: "Share" }).click();
+    await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(link).toBe(page.url());
+
+    const restored = await context.newPage();
+    await restored.goto(link);
+    await expect(
+      restored.getByRole("heading", { level: 1, name: "AnimatedCounter" }),
+    ).toBeVisible();
+    await expect(restored.getByRole("spinbutton", { name: "To" })).toHaveValue("777");
+    await expect(restored.getByLabel("Theme")).toHaveValue("sunset");
+    await expect(restored.getByRole("button", { name: "Web", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(restored.getByTestId("pg-video")).toHaveCount(0);
+    await expect(code(restored).getByRole("tabpanel")).toContainText('theme="sunset"');
+  });
+
+  test("Pro items preview and edit freely, but their code is locked", async ({ page }) => {
+    await page.goto("/playground?item=line-chart");
+    await expect(page.getByRole("heading", { level: 1, name: "LineChart" })).toBeVisible();
+
+    const panel = code(page);
+    await expect(panel.getByRole("tab")).toHaveCount(0);
+    await expect(panel.getByRole("link", { name: "Unlock with Pro" })).toHaveAttribute(
+      "href",
+      "/pricing",
+    );
+    // The real snippet never reaches the page.
+    expect(await page.content()).not.toContain("import { LineChart }");
+
+    // Watermark on the video preview only.
+    await expect(page.getByTestId("pg-video").getByTestId("pg-watermark")).toContainText(
+      "FrameKit Pro preview",
+    );
+    await expect(page.getByTestId("pg-web").getByTestId("pg-watermark")).toHaveCount(0);
+
+    // Editing still works.
+    await page.getByRole("spinbutton", { name: "Duration (s)" }).fill("3");
+    await expect(page.getByText("Edits update the preview live")).toBeVisible();
+  });
+
+  test("free items have no watermark", async ({ page }) => {
+    await page.goto("/playground?item=counter");
+    await expect(page.getByTestId("pg-video")).toBeVisible();
+    await expect(page.getByTestId("pg-watermark")).toHaveCount(0);
+  });
+
+  test("code tabs follow the WAI-ARIA keyboard pattern", async ({ page }) => {
+    await page.goto("/playground?item=counter");
+    const web = code(page).getByRole("tab", { name: "Web" });
+    await web.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(code(page).getByRole("tab", { name: "Remotion" })).toBeFocused();
+    await expect(code(page).getByRole("tab", { name: "Remotion" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await page.keyboard.press("End");
+    await expect(code(page).getByRole("tab", { name: "Render" })).toBeFocused();
+    await expect(code(page).getByRole("tabpanel")).toContainText("npx remotion render");
+  });
+
+  test("video autoplay does not move keyboard focus", async ({ page }) => {
+    await page.goto("/playground?item=counter");
+    const search = page.getByRole("searchbox", { name: "Search components and templates" });
+    await search.focus();
+    // The Player starts, loops and restarts within this time.
+    await page.waitForTimeout(3500);
+    await expect(search).toBeFocused();
+  });
+
+  test("docs pages open their item in the playground", async ({ page }) => {
+    await page.goto("/components/word-reveal");
+    await page.getByRole("link", { name: /Open in playground/ }).click();
+    await expect(page).toHaveURL(/\/playground\?item=word-reveal/);
+    await expect(page.getByRole("heading", { level: 1, name: "WordReveal" })).toBeVisible();
+  });
+});
+
+test.describe("playground on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("preview comes first and props open in a bottom sheet", async ({ page }) => {
+    await page.goto("/playground?item=counter");
+    const props = page.getByRole("heading", { name: "Props", exact: true });
+    const toggle = page.getByRole("button", { name: "Edit props" });
+
+    await expect(page.getByTestId("pg-web")).toBeInViewport();
+    await expect(props).toBeHidden();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(props).toBeVisible();
+    await expect(page.getByRole("button", { name: "Done" })).toBeFocused();
+    await page.getByRole("spinbutton", { name: "To" }).fill("99");
+    await expect(code(page).getByRole("tabpanel")).toContainText("to={99}");
+
+    await page.keyboard.press("Escape");
+    await expect(props).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+});

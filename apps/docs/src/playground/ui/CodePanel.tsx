@@ -5,6 +5,7 @@
 // generated in the browser (see gating.ts).
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { track } from "../analytics";
 import type { PlaygroundItem } from "../catalog";
 import { exportCode, type CodeTab, type CodeTabId } from "../codegen";
 import { isCodeLocked, PLACEHOLDER_CODE, UNLOCK_HREF } from "../gating";
@@ -15,7 +16,7 @@ const FRAME = "overflow-hidden rounded-xl border border-slate-800 bg-[#0d1117] t
 const CODE_AREA =
   "max-h-[480px] min-h-48 overflow-auto p-4 font-mono text-[13px] leading-relaxed [&_pre]:m-0 [&_pre]:!bg-transparent";
 
-function CopyButton({ text, label }: { text: string; label: string }) {
+function CopyButton({ text, label, onCopy }: { text: string; label: string; onCopy: () => void }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -24,6 +25,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       <button
         type="button"
         onClick={async () => {
+          onCopy();
           await navigator.clipboard.writeText(text);
           setCopied(true);
           clearTimeout(timer.current);
@@ -77,6 +79,7 @@ function Locked({ item }: { item: PlaygroundItem }) {
           </p>
           <Link
             href={UNLOCK_HREF}
+            onClick={() => track("unlock_click", { itemId: item.id })}
             className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Unlock with Pro
@@ -153,7 +156,11 @@ function Unlocked({ item, state }: { item: PlaygroundItem; state: PlaygroundStat
             </button>
           ))}
         </div>
-        <CopyButton text={active.code} label={active.label} />
+        <CopyButton
+          text={active.code}
+          label={active.label}
+          onCopy={() => track("code_copy", { itemId: item.id, tab: active.id })}
+        />
       </div>
       <div
         role="tabpanel"

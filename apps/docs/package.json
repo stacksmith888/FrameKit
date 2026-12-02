@@ -20,7 +20,7 @@
     "@remotion/zod-types": "4.0.548",
     "@shikijs/core": "4.6.0",
     "@shikijs/engine-javascript": "4.6.0",
-    "@shikijs/langs": "4.6.0",
+    "@shikijs/langs-precompiled": "4.6.0",
     "@shikijs/themes": "4.6.0",
     "lz-string": "^1.5.0",
     "next": "^16.4.6",

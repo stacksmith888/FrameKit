@@ -10,6 +10,13 @@ export function isCodeLocked(item: PlaygroundItem): boolean {
   return item.tier === "pro";
 }
 
+/** True if the video preview carries the "FrameKit Pro preview" watermark (web preview never). */
+export function hasPreviewWatermark(item: PlaygroundItem): boolean {
+  return item.tier === "pro";
+}
+
+export const WATERMARK_TEXT = "FrameKit Pro preview";
+
 /** Shown, blurred, in place of withheld code. Generic on purpose: no item's real code. */
 export const PLACEHOLDER_CODE = [
   'import { Component } from "@framekit/kit/web";',

@@ -8,6 +8,7 @@ import { ThemeProvider } from "@framekit/kit/theme";
 import { frameTiming, type DemoKit } from "@framekit/studio/demos";
 import { componentDuration, renderProps } from "@framekit/studio/props";
 import { Player, Thumbnail, type RenderLoading } from "@remotion/player";
+import { usePrefersReducedMotion } from "@framekit/kit/web/useWebProgress";
 import { use, useMemo, type ComponentType } from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import {
@@ -18,6 +19,7 @@ import {
   type TemplateItem,
 } from "../catalog";
 import { splitTiming } from "../form";
+import { hasPreviewWatermark, WATERMARK_TEXT } from "../gating";
 import { loadOnce } from "../load";
 import type { Values } from "../values";
 
@@ -31,8 +33,8 @@ type ComponentCompositionProps = {
 
 const loading: RenderLoading = () => <div className="h-full w-full animate-pulse bg-slate-800" />;
 
-/** Player sizing: fill the width, keep the composition's aspect ratio, cap tall formats. */
-function playerStyle(size: Size) {
+/** Frame sizing: fill the width, keep the composition's aspect ratio, cap tall formats. */
+function frameStyle(size: Size) {
   const tall = size.height > size.width;
   return {
     width: "100%",
@@ -42,18 +44,21 @@ function playerStyle(size: Size) {
   } as const;
 }
 
+const FILL = { width: "100%", height: "100%" } as const;
+
+/** How the Player behaves: shared by components and templates. */
+type PlayerOptions = { speed: number; loop: boolean; autoPlay: boolean; allowFullscreen: boolean };
+
 function ComponentVideo({
   item,
   values,
   theme,
-  speed,
-  loop,
+  options,
 }: {
   item: ComponentItem;
   values: Values;
   theme: ThemePresetName;
-  speed: number;
-  loop: boolean;
+  options: PlayerOptions;
 }) {
   const Remote = use(loadOnce(`remotion:${item.name}`, item.loadRemotion));
   const Browser =
@@ -91,13 +96,15 @@ function ComponentVideo({
       fps={item.fps}
       compositionWidth={size.width}
       compositionHeight={size.height}
-      style={playerStyle(size)}
+      style={FILL}
       controls
-      autoPlay
-      loop={loop}
-      playbackRate={speed}
+      autoPlay={options.autoPlay}
+      allowFullscreen={options.allowFullscreen}
+      loop={options.loop}
+      playbackRate={options.speed}
       renderLoading={loading}
       initiallyMuted
+      spaceKeyToPlayOrPause={false}
       acknowledgeRemotionLicense
     />
   );
@@ -107,16 +114,14 @@ function TemplateVideo({
   item,
   values,
   theme,
-  speed,
-  loop,
   size,
+  options,
 }: {
   item: TemplateItem;
   values: Values;
   theme: ThemePresetName;
-  speed: number;
-  loop: boolean;
   size: Size;
+  options: PlayerOptions;
 }) {
   const template = use(loadOnce(`template:${item.id}`, item.load));
   const inputProps = useMemo(() => ({ ...values, theme }), [values, theme]);
@@ -130,13 +135,15 @@ function TemplateVideo({
       fps={item.fps}
       compositionWidth={size.width}
       compositionHeight={size.height}
-      style={playerStyle(size)}
+      style={FILL}
       controls
-      autoPlay
-      loop={loop}
-      playbackRate={speed}
+      autoPlay={options.autoPlay}
+      allowFullscreen={options.allowFullscreen}
+      loop={options.loop}
+      playbackRate={options.speed}
       renderLoading={loading}
       initiallyMuted
+      spaceKeyToPlayOrPause={false}
       acknowledgeRemotionLicense
     />
   );
@@ -166,14 +173,32 @@ export function TemplatePoster({
       durationInFrames={duration}
       fps={item.fps}
       frameToDisplay={Math.min(duration - 1, Math.round(item.posterSeconds * item.fps))}
-      style={playerStyle(size)}
+      style={frameStyle(size)}
     />
+  );
+}
+
+/** The Pro preview mark, over the video only; the Player stays usable underneath. */
+function Watermark() {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      data-testid="pg-watermark"
+    >
+      <span className="-rotate-12 rounded-md border border-white/30 bg-slate-950/35 px-4 py-2 text-[clamp(14px,3.2vw,30px)] font-bold tracking-wide whitespace-nowrap text-white/80 shadow-sm backdrop-blur-[1px] select-none">
+        {WATERMARK_TEXT}
+      </span>
+    </div>
   );
 }
 
 export default function VideoPreview({
   item,
-  ...rest
+  values,
+  theme,
+  speed,
+  loop,
+  size,
 }: {
   item: PlaygroundItem;
   values: Values;
@@ -182,9 +207,20 @@ export default function VideoPreview({
   loop: boolean;
   size: Size;
 }) {
-  return item.kind === "component" ? (
-    <ComponentVideo item={item} {...rest} />
-  ) : (
-    <TemplateVideo item={item} {...rest} />
+  const reduced = usePrefersReducedMotion();
+  const watermark = hasPreviewWatermark(item);
+  // No autoplay for people who asked for reduced motion (they can press play); no fullscreen
+  // while watermarked, since fullscreen shows the Player element without the overlay.
+  const options: PlayerOptions = { speed, loop, autoPlay: !reduced, allowFullscreen: !watermark };
+  const frame = item.kind === "component" ? item.sizes[0]! : size;
+  return (
+    <div className="relative" style={frameStyle(frame)}>
+      {item.kind === "component" ? (
+        <ComponentVideo item={item} values={values} theme={theme} options={options} />
+      ) : (
+        <TemplateVideo item={item} values={values} theme={theme} size={size} options={options} />
+      )}
+      {watermark && <Watermark />}
+    </div>
   );
 }
