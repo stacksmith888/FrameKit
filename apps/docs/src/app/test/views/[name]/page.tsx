@@ -1,24 +1,12 @@
-import { ThemeProvider, presetNames, type ThemePresetName } from "@framekit/kit/theme";
-import { CounterView } from "@framekit/kit/views";
+import { presetNames, type ThemePresetName } from "@framekit/kit/theme";
+import { demoBySlug } from "@framekit/studio/demos";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { ViewStage } from "./ViewStage";
 
-// Renders a single View at a fixed progress for Playwright visual snapshots:
-// /test/views/counter?progress=0.5&theme=dark
+// Renders a demo with the raw Views at a fixed progress, for Playwright visual snapshots:
+// /test/views/bar-chart?progress=0.5&theme=dark
 export const metadata: Metadata = { robots: { index: false, follow: false } };
-
-const VIEWS: Record<string, (progress: number) => ReactNode> = {
-  counter: (progress) => (
-    <CounterView
-      progress={progress}
-      from={0}
-      to={128400}
-      prefix="$"
-      className="text-8xl font-bold tracking-tight"
-    />
-  ),
-};
 
 export default async function ViewTestPage({
   params,
@@ -28,16 +16,8 @@ export default async function ViewTestPage({
   searchParams: Promise<{ progress?: string; theme?: string }>;
 }) {
   const { name } = await params;
-  const { progress = "1", theme = "light" } = await searchParams;
-  const view = VIEWS[name];
-  if (!view) notFound();
-  const t = presetNames.includes(theme as ThemePresetName) ? (theme as ThemePresetName) : "light";
-
-  return (
-    <div data-testid="view" className="inline-block">
-      <ThemeProvider theme={t} className="p-8">
-        {view(Number(progress))}
-      </ThemeProvider>
-    </div>
-  );
+  const { progress = "1", theme = "dark" } = await searchParams;
+  if (!demoBySlug[name]) notFound();
+  const t = presetNames.includes(theme as ThemePresetName) ? (theme as ThemePresetName) : "dark";
+  return <ViewStage slug={name} progress={Number(progress)} theme={t} />;
 }

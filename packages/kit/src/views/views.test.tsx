@@ -1,0 +1,145 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { fixtures } from "../test/fixtures.js";
+import { BarChartView } from "./BarChartView.js";
+import { ComparisonBarsView } from "./ComparisonBarsView.js";
+import { HighlightSweepView } from "./HighlightSweepView.js";
+import { KpiCardView } from "./KpiCardView.js";
+import { LineChartView } from "./LineChartView.js";
+import { ImageProvider } from "./media.js";
+import { ProgressRingView } from "./ProgressRingView.js";
+import { QuoteCardView } from "./QuoteCardView.js";
+import { TitleCardView } from "./TitleCardView.js";
+import { TypewriterView } from "./TypewriterView.js";
+import { WordRevealView } from "./WordRevealView.js";
+
+afterEach(cleanup);
+
+describe("charts are accessible images", () => {
+  it.each([
+    [
+      "BarChart",
+      () => <BarChartView progress={0} {...fixtures.BarChart} />,
+      /^Bar chart\. Jan: 120/,
+    ],
+    [
+      "LineChart",
+      () => <LineChartView progress={0} {...fixtures.LineChart} />,
+      /^Line chart\. Revenue: 12, 18/,
+    ],
+    [
+      "ProgressRing",
+      () => <ProgressRingView progress={0} {...fixtures.ProgressRing} />,
+      /^Goal: 72%/,
+    ],
+    [
+      "ComparisonBars",
+      () => <ComparisonBarsView progress={0} {...fixtures.ComparisonBars} />,
+      /^Comparison chart, Before versus After\. Build time \(s\): 92 to 31/,
+    ],
+  ])("%s has role=img and a final-value aria-label even at progress 0", (_n, el, label) => {
+    render(el());
+    expect(screen.getAllByRole("img")[0]!.getAttribute("aria-label")).toMatch(label);
+  });
+
+  it("ariaLabel overrides the generated description", () => {
+    render(<BarChartView progress={1} {...fixtures.BarChart} ariaLabel="Signups by month" />);
+    expect(screen.getByRole("img", { name: "Signups by month" })).toBeTruthy();
+  });
+
+  it("horizontal bar chart renders one row per datum", () => {
+    const { container } = render(
+      <BarChartView progress={1} {...fixtures.BarChart} orientation="horizontal" />,
+    );
+    expect(container.querySelectorAll(".grid")).toHaveLength(4);
+    expect(container.textContent).toContain("240");
+  });
+
+  it("donut lists its segments", () => {
+    render(
+      <ProgressRingView
+        progress={1}
+        segments={[
+          { label: "Pro", value: 60 },
+          { label: "Free", value: 40 },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("list").textContent).toBe("Pro60Free40");
+  });
+});
+
+describe("text components read the full text to screen readers", () => {
+  it.each([
+    [
+      "WordReveal",
+      <WordRevealView key="w" progress={0} {...fixtures.WordReveal} />,
+      fixtures.WordReveal.text,
+    ],
+    [
+      "Typewriter",
+      <TypewriterView key="t" progress={0} {...fixtures.Typewriter} />,
+      fixtures.Typewriter.text,
+    ],
+  ])("%s", (_n, el, text) => {
+    const { container } = render(el);
+    expect(container.querySelector(".sr-only")?.textContent).toBe(text);
+  });
+
+  it("Typewriter keeps the untyped text laid out invisibly", () => {
+    const { container } = render(<TypewriterView progress={0.5} {...fixtures.Typewriter} />);
+    const visible = container.querySelector("[aria-hidden] > span")!.textContent!;
+    const rest = container.querySelector(".invisible")!.textContent!;
+    expect(visible + rest).toBe(fixtures.Typewriter.text);
+  });
+
+  it("HighlightSweep marks the phrase and keeps the text readable", () => {
+    const { container } = render(
+      <HighlightSweepView progress={0.5} {...fixtures.HighlightSweep} />,
+    );
+    expect(container.querySelector("mark")?.textContent).toBe("in half");
+    expect(container.textContent).toBe(fixtures.HighlightSweep.text);
+  });
+
+  it("WordReveal renders the chosen element", () => {
+    const { container } = render(<WordRevealView progress={1} text="Hi" as="h1" />);
+    expect(container.querySelector("h1")).not.toBeNull();
+  });
+});
+
+describe("composed cards", () => {
+  it("KpiCard announces the final value and the delta", () => {
+    render(<KpiCardView progress={0} {...fixtures.KpiCard} />);
+    expect(screen.getByText("$48,200", { selector: ".sr-only" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "up 12.4% vs last month" })).toBeTruthy();
+  });
+
+  it("TitleCard renders eyebrow, an h2 title and subtitle", () => {
+    const { container } = render(<TitleCardView progress={1} {...fixtures.TitleCard} />);
+    expect(container.querySelector("h2 .sr-only")?.textContent).toBe("Meet FrameKit 2.0");
+    expect(container.textContent).toContain("Launch week");
+    expect(container.textContent).toContain(fixtures.TitleCard.subtitle);
+  });
+
+  it("QuoteCard shows initials without an avatar, and uses the provided image component", () => {
+    const { container, rerender } = render(<QuoteCardView progress={1} {...fixtures.QuoteCard} />);
+    expect(container.textContent).toContain("AP");
+    const Img = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+      <img data-custom="" {...props} />
+    );
+    rerender(
+      <ImageProvider value={Img}>
+        <QuoteCardView progress={1} {...fixtures.QuoteCard} avatar="/a.png" />
+      </ImageProvider>,
+    );
+    expect(container.querySelector("img[data-custom]")?.getAttribute("src")).toBe("/a.png");
+  });
+
+  it("QuoteCard renderQuote replaces the default quote body", () => {
+    const { container } = render(
+      <QuoteCardView progress={1} {...fixtures.QuoteCard} renderQuote={(p) => <b>custom {p}</b>} />,
+    );
+    expect(container.querySelector("blockquote")?.textContent).toBe("custom 1");
+  });
+});

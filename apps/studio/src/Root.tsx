@@ -1,25 +1,43 @@
 import "./index.css";
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
 import {
   COUNTER_SHOWCASE_FRAMES,
   CounterShowcase,
+  DemoComposition,
   VIDEO,
   counterShowcaseDefaults,
   counterShowcaseSchema,
+  demoCompositionSchema,
 } from "./compositions";
+import { DEMO_STAGE, demos } from "./demos";
 import { loadFrameKitFonts } from "./fonts";
 
 loadFrameKitFonts();
 
 export function RemotionRoot() {
   return (
-    <Composition
-      id="CounterShowcase"
-      component={CounterShowcase}
-      schema={counterShowcaseSchema}
-      defaultProps={counterShowcaseDefaults}
-      durationInFrames={COUNTER_SHOWCASE_FRAMES}
-      {...VIDEO}
-    />
+    <>
+      <Composition
+        id="CounterShowcase"
+        component={CounterShowcase}
+        schema={counterShowcaseSchema}
+        defaultProps={counterShowcaseDefaults}
+        durationInFrames={COUNTER_SHOWCASE_FRAMES}
+        {...VIDEO}
+      />
+      <Folder name="Components">
+        {demos.map((demo) => (
+          <Composition
+            key={demo.slug}
+            id={demo.component}
+            component={DemoComposition}
+            schema={demoCompositionSchema}
+            defaultProps={{ slug: demo.slug, theme: "dark" as const }}
+            durationInFrames={demo.durationInFrames}
+            {...DEMO_STAGE}
+          />
+        ))}
+      </Folder>
+    </>
   );
 }

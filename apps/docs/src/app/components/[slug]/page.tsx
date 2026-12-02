@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CodeBlock } from "@/components/CodeBlock";
+import { ComponentDemo } from "@/components/ComponentDemo";
+import { LockedCode } from "@/components/LockedCode";
+import { PropsTable } from "@/components/PropsTable";
+import { TierBadge } from "@/components/TierBadge";
+import { catalog, catalogBySlug, snippet } from "@/lib/catalog";
+import { SITE_URL } from "@/lib/site";
+
+type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return catalog.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const entry = catalogBySlug[(await params).slug];
+  if (!entry) return {};
+  return {
+    title: { absolute: entry.seoTitle },
+    description: entry.seoDescription,
+    alternates: { canonical: `/components/${entry.slug}` },
+  };
+}
+
+export default async function ComponentPage({ params }: Params) {
+  const entry = catalogBySlug[(await params).slug];
+  if (!entry) notFound();
+  const free = entry.tier === "free";
+
+  return (
+    <main className="mx-auto max-w-6xl space-y-12 px-6 py-12">
+      <header className="max-w-3xl space-y-3">
+        <nav className="text-sm text-slate-500">
+          <Link href="/components" className="hover:text-slate-900">
+            Components
+          </Link>{" "}
+          / {entry.category}
+        </nav>
+        <div className="flex items-center gap-3">
+          <h1 className="m-0 text-4xl font-bold tracking-tight">{entry.title}</h1>
+          <TierBadge tier={entry.tier} />
+        </div>
+        <p className="m-0 text-lg text-slate-600">{entry.summary}</p>
+      </header>
+
+      <ComponentDemo slug={entry.slug} />
+
+      <section className="space-y-4">
+        <h2 className="m-0 text-2xl font-semibold">Installation</h2>
+        {free ? (
+          <>
+            <CodeBlock
+              lang="bash"
+              title="shadcn registry: copy the source into your project"
+              code={`npx shadcn add ${SITE_URL}/r/${entry.slug}.json`}
+            />
+            <CodeBlock lang="bash" title="or the npm package" code="pnpm add @framekit/kit" />
+          </>
+        ) : (
+          <p className="m-0 text-slate-600">
+            Included in FrameKit Pro. Buyers install it from the private registry or repository (
+            <Link href="/pricing" className="text-indigo-600 underline">
+              see pricing
+            </Link>
+            ).
+          </p>
+        )}
+        <p className="m-0 text-sm text-slate-500">
+          Video rendering needs <code>remotion</code> (optional peer dependency) and your own{" "}
+          <a href="https://remotion.dev/pricing" className="underline">
+            Remotion license
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="m-0 text-2xl font-semibold">Usage</h2>
+        {free ? (
+          <div className="grid gap-6 lg:grid-cols-2">
+            <CodeBlock title="Web (Next.js / React)" code={snippet(entry, "web")} />
+            <CodeBlock title="Video (Remotion)" code={snippet(entry, "remotion")} />
+          </div>
+        ) : (
+          <LockedCode name={entry.title} />
+        )}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="m-0 text-2xl font-semibold">Props</h2>
+        <PropsTable component={entry.name} />
+      </section>
+    </main>
+  );
+}

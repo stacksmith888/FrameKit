@@ -1,0 +1,930 @@
+{
+  "Counter": [
+    {
+      "name": "from",
+      "type": "number",
+      "required": true,
+      "description": "Value shown at the start of the animation (progress 0)."
+    },
+    {
+      "name": "to",
+      "type": "number",
+      "required": true,
+      "description": "Value shown at the end of the animation (progress 1). Screen readers always get this."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing curve name."
+    },
+    {
+      "name": "align",
+      "type": "keyof typeof ALIGN",
+      "required": false,
+      "default": "\"end\"",
+      "description": "Horizontal alignment of the digits inside the reserved width."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "BarChart": [
+    {
+      "name": "data",
+      "type": "Datum[]",
+      "required": true,
+      "description": "The bars, in order. Values are auto-scaled to round axis numbers."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "required": false,
+      "default": "\"vertical\"",
+      "description": "Bars grow up (`\"vertical\"`) or to the right (`\"horizontal\"`)."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Bar color: a theme token like `\"primary\"` / `\"chart-2\"`, or any CSS color."
+    },
+    {
+      "name": "multicolor",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Color each bar with the next theme chart color instead of `color`."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "auto-scaled from the data",
+      "description": "Fixed top of the value axis."
+    },
+    {
+      "name": "showValues",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show each bar's value, counting up as it grows."
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the category labels."
+    },
+    {
+      "name": "showGrid",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show horizontal gridlines at round values."
+    },
+    {
+      "name": "overlap",
+      "type": "number",
+      "required": false,
+      "default": "0.7",
+      "description": "How much consecutive bars overlap in time, 0 (one by one) to 1 (all together)."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of each bar."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "required": false,
+      "default": "240",
+      "description": "Chart height (vertical orientation), any CSS length or pixels."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale all labels."
+    }
+  ],
+  "LineChart": [
+    {
+      "name": "series",
+      "type": "LineSeries[]",
+      "required": true,
+      "description": "One or more lines. All series share the same y-axis."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": false,
+      "description": "X-axis labels, one per point."
+    },
+    {
+      "name": "curve",
+      "type": "\"smooth\" | \"linear\"",
+      "required": false,
+      "default": "\"smooth\"",
+      "description": "`\"smooth\"` draws a curve that never overshoots the data; `\"linear\"` draws straight segments."
+    },
+    {
+      "name": "showDots",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw a dot on each data point."
+    },
+    {
+      "name": "showArea",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Fill a soft gradient under each line. for one series, `false` for several."
+    },
+    {
+      "name": "showGrid",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show y-axis gridlines and tick labels."
+    },
+    {
+      "name": "showEndValue",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Label the last point of each line with its value."
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a legend (only drawn with 2+ series)."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "default": "auto (includes zero)",
+      "description": "Fixed bottom of the y-axis."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "auto",
+      "description": "Fixed top of the y-axis."
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "default": "3",
+      "description": "Line thickness in pixels."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of the draw-on."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "required": false,
+      "default": "240",
+      "description": "Chart height, any CSS length or pixels."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale all labels."
+    }
+  ],
+  "ProgressRing": [
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "Ring mode: the value to fill to (out of `max`). Ignored when `segments` is set."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "100",
+      "description": "Ring mode: the value of a full circle."
+    },
+    {
+      "name": "segments",
+      "type": "RingSegment[]",
+      "required": false,
+      "description": "Donut mode: slices that sweep in one after another, sized by value."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "default": "160",
+      "description": "Diameter in pixels."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "required": false,
+      "default": "size / 10",
+      "description": "Ring thickness in pixels."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Ring mode fill color."
+    },
+    {
+      "name": "trackColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"border\"",
+      "description": "Color of the unfilled track."
+    },
+    {
+      "name": "rounded",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Round the ends of the ring-mode arc."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "default": "2",
+      "description": "Gap between donut slices, in degrees."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the counting value in the center."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Caption under the center value."
+    },
+    {
+      "name": "centerText",
+      "type": "string",
+      "required": false,
+      "description": "Donut mode: text in the center instead of the counting total."
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Donut mode: list the slices beside the ring."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of the sweep."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the value or segments",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "KpiCard": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Metric name, e.g. `\"Active users\"`."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "The metric's value; the card counts up to it."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "from",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Value the count starts from."
+    },
+    {
+      "name": "delta",
+      "type": "number",
+      "required": false,
+      "description": "Change versus the previous period, e.g. `12.4` for +12.4%. Omit to hide the delta badge."
+    },
+    {
+      "name": "deltaSuffix",
+      "type": "string",
+      "required": false,
+      "default": "\"%\"",
+      "description": "Text after the delta number."
+    },
+    {
+      "name": "deltaDecimals",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Decimal places of the delta."
+    },
+    {
+      "name": "invertDelta",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Treat a decrease as good (e.g. churn, latency): down turns positive-colored."
+    },
+    {
+      "name": "deltaLabel",
+      "type": "string",
+      "required": false,
+      "description": "Context after the delta badge, e.g. `\"vs last month\"`."
+    },
+    {
+      "name": "sparkline",
+      "type": "number[]",
+      "required": false,
+      "description": "Optional trend values drawn as a small line under the number."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of the count."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the card. Set the font size here to scale the whole card."
+    }
+  ],
+  "ComparisonBars": [
+    {
+      "name": "items",
+      "type": "ComparisonItem[]",
+      "required": true,
+      "description": "Rows to compare. All rows share one scale."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "beforeLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"Before\"",
+      "description": "Legend text for the first bar."
+    },
+    {
+      "name": "afterLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"After\"",
+      "description": "Legend text for the second bar."
+    },
+    {
+      "name": "beforeColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"muted\"",
+      "description": "Color of the \"before\" bars."
+    },
+    {
+      "name": "afterColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color of the \"after\" bars."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "auto",
+      "description": "Fixed scale maximum."
+    },
+    {
+      "name": "showValues",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show values at the end of the bars."
+    },
+    {
+      "name": "showChange",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the percent change badge per row."
+    },
+    {
+      "name": "lowerIsBetter",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "A decrease is an improvement (e.g. load time)."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of each bar."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the items",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale everything."
+    }
+  ],
+  "WordReveal": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The text to reveal."
+    },
+    {
+      "name": "by",
+      "type": "\"word\" | \"letter\"",
+      "required": false,
+      "default": "\"word\"",
+      "description": "Reveal word by word or letter by letter."
+    },
+    {
+      "name": "effect",
+      "type": "RevealEffect",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "Entrance effect for each unit."
+    },
+    {
+      "name": "overlap",
+      "type": "number",
+      "required": false,
+      "default": "0.85",
+      "description": "How much consecutive units overlap, 0 (one after another) to 1 (all at once)."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing for each unit."
+    },
+    {
+      "name": "as",
+      "type": "TextTag",
+      "required": false,
+      "default": "\"p\"",
+      "description": "Element to render."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "Typewriter": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The text to type. Line breaks are kept."
+    },
+    {
+      "name": "cursor",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a caret after the typed text."
+    },
+    {
+      "name": "hideCursorAtEnd",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Fade the caret out once typing is done."
+    },
+    {
+      "name": "humanize",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Vary the time between keystrokes (seeded, so every render is identical) and pause briefly after punctuation."
+    },
+    {
+      "name": "seed",
+      "type": "number | string",
+      "required": false,
+      "default": "1",
+      "description": "Seed for the keystroke rhythm. Change it for a different, still repeatable, rhythm."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"linear\"",
+      "description": "Easing of overall typing progress."
+    },
+    {
+      "name": "as",
+      "type": "TextTag",
+      "required": false,
+      "default": "\"p\"",
+      "description": "Element to render."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "HighlightSweep": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The full sentence."
+    },
+    {
+      "name": "highlight",
+      "type": "string | string[]",
+      "required": false,
+      "default": "the whole text",
+      "description": "Phrase(s) inside `text` to highlight, swept in reading order. Each is matched once."
+    },
+    {
+      "name": "variant",
+      "type": "\"marker\" | \"underline\"",
+      "required": false,
+      "default": "\"marker\"",
+      "description": "`\"marker\"` paints behind the text; `\"underline\"` draws a thick line under it."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"accent\"",
+      "description": "Highlight color: theme token or CSS color. (tinted for markers)."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of each sweep."
+    },
+    {
+      "name": "as",
+      "type": "TextTag",
+      "required": false,
+      "default": "\"p\"",
+      "description": "Element to render."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "TitleCard": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Main title; revealed word by word."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "description": "Supporting line under the title."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "Small uppercase label above the title."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"left\"",
+      "required": false,
+      "default": "\"center\"",
+      "description": "Text alignment."
+    },
+    {
+      "name": "effect",
+      "type": "RevealEffect",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "Entrance effect for the title words."
+    },
+    {
+      "name": "showRule",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a short accent rule under the title."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Sizes are in em: set the font size here to scale the card."
+    }
+  ],
+  "QuoteCard": [
+    {
+      "name": "quote",
+      "type": "string",
+      "required": true,
+      "description": "The quote, without quotation marks."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Who said it."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "description": "Their role and/or company, e.g. `\"CTO, Acme\"`."
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "required": false,
+      "default": "initials on a colored circle",
+      "description": "Avatar image URL."
+    },
+    {
+      "name": "renderQuote",
+      "type": "(progress: number) => ReactNode",
+      "required": false,
+      "default": "the quote revealed word by word",
+      "description": "Optional custom quote body (e.g. a HighlightSweep). Receives the quote's reveal progress."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the card. Sizes are in em: set the font size here to scale the card."
+    }
+  ]
+}

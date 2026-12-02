@@ -1,1 +1,12 @@
 export { CounterView, type CounterViewProps } from "./CounterView.js";
+export { BarChartView, type BarChartViewProps } from "./BarChartView.js";
+export { LineChartView, type LineChartViewProps } from "./LineChartView.js";
+export { ProgressRingView, type ProgressRingViewProps } from "./ProgressRingView.js";
+export { KpiCardView, type KpiCardViewProps } from "./KpiCardView.js";
+export { ComparisonBarsView, type ComparisonBarsViewProps } from "./ComparisonBarsView.js";
+export { WordRevealView, type WordRevealViewProps } from "./WordRevealView.js";
+export { TypewriterView, type TypewriterViewProps } from "./TypewriterView.js";
+export { HighlightSweepView, type HighlightSweepViewProps } from "./HighlightSweepView.js";
+export { TitleCardView, type TitleCardViewProps } from "./TitleCardView.js";
+export { QuoteCardView, type QuoteCardViewProps } from "./QuoteCardView.js";
+export { ImageProvider, FkImage, type ImageComponent, type TextTag } from "./media.js";

@@ -7,7 +7,8 @@
     "*.css"
   ],
   "exports": {
-    "./compositions": "./src/compositions/index.ts"
+    "./compositions": "./src/compositions/index.ts",
+    "./demos": "./src/demos/index.ts"
   },
   "scripts": {
     "dev": "remotion studio",

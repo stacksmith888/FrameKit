@@ -1,26 +1,23 @@
 "use client";
 
-import { useRef } from "react";
 import { CounterView, type CounterViewProps } from "../views/CounterView.js";
-import { useWebProgress, type WebTimingProps } from "./useWebProgress.js";
+import { useWebAnimation } from "./useWebAnimation.js";
+import type { WebTimingProps } from "./useWebProgress.js";
 
 export type WebCounterProps = CounterViewProps & WebTimingProps;
 
 /**
- * AnimatedCounter for the web. Counts from `from` to `to` on load or when scrolled into view.
+ * AnimatedCounter for the web. Counts from `from` to `to`.
+ * Animates on load or when scrolled into view (default), over `durationMs` (default 1200).
  *
  * @example
- * <Counter from={0} to={12840} prefix="$" durationMs={1500} />
+ * <Counter from={0} to={12840} prefix="$" />
  */
-export function Counter({
-  durationMs = 1200,
-  delayMs,
-  trigger = "inView",
-  loop,
-  ...props
-}: WebCounterProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const progress = useWebProgress({ ref, durationMs, delayMs, trigger, loop });
+export function Counter({ durationMs, delayMs, trigger, loop, ...props }: WebCounterProps) {
+  const { ref, progress } = useWebAnimation<HTMLSpanElement>(
+    { durationMs, delayMs, trigger, loop },
+    1200,
+  );
   return <CounterView ref={ref} progress={progress} {...props} />;
 }
 

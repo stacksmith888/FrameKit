@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { GalleryCard } from "@/components/GalleryCard";
+import { CATEGORIES, catalog } from "@/lib/catalog";
+
+export const metadata: Metadata = {
+  title: "Components: animated charts, counters and text for React and Remotion",
+  description:
+    "Every FrameKit component: animated bar charts, line charts, counters, KPI cards and text effects that run live in React and render to MP4 with Remotion.",
+};
+
+export default function ComponentsPage() {
+  return (
+    <main className="mx-auto max-w-6xl space-y-12 px-6 py-12">
+      <header className="max-w-2xl space-y-3">
+        <h1 className="m-0 text-4xl font-bold tracking-tight">Components</h1>
+        <p className="m-0 text-lg text-slate-600">
+          Each component runs live in your React app and renders frame by frame in Remotion, from
+          the same props and theme.
+        </p>
+      </header>
+      {CATEGORIES.map((category) => (
+        <section key={category} className="space-y-4">
+          <h2 className="m-0 text-xl font-semibold">{category}</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {catalog
+              .filter((c) => c.category === category)
+              .map((entry) => (
+                <GalleryCard key={entry.slug} entry={entry} />
+              ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
