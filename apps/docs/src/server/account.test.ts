@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { getItem } from "@/playground/catalog";
+import { getInfo as getItem } from "@/playground/catalog";
 import { isCodeLocked, isUnlocked, NO_ACCESS } from "@/playground/gating";
 import type { PaidTierId } from "@/lib/pricing";
 import { accessFor, addGitHubSeat, getAccount, regenerateKey, removeGitHubSeat } from "./account";

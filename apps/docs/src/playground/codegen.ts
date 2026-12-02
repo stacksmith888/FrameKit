@@ -6,7 +6,7 @@
 // stage classes, same timing), plus props JSON, install and render commands. Templates get a
 // <video> embed, a Remotion <Composition>, their props file, and the `pnpm render:*` command.
 import type { ThemePresetName } from "@framekit/kit/theme";
-import { SLOTS } from "@framekit/kit/schemas";
+import { SLOTS } from "@framekit/kit/schemas/slots";
 import { BACKDROP_CLASS, CURSOR_FRAME, componentDuration } from "@framekit/studio/props";
 import { SITE_URL } from "@/lib/site";
 import type { ComponentItem, PlaygroundItem, Size, TemplateItem } from "./catalog";

@@ -3,7 +3,9 @@
 // The catalog: searchable, grouped by category, with Free / Pro badges.
 import { useId, useMemo, useState } from "react";
 import { TierBadge } from "@/components/TierBadge";
-import { PLAYGROUND_CATEGORIES, PLAYGROUND_ITEMS } from "../catalog";
+import { ITEM_INFOS, loadItem, PLAYGROUND_CATEGORIES } from "../catalog";
+
+const prefetch = (id: string) => void loadItem(id).catch(() => {});
 
 export function Sidebar({
   selected,
@@ -19,7 +21,7 @@ export function Sidebar({
     const match = (text: string) => text.toLowerCase().includes(q);
     return PLAYGROUND_CATEGORIES.map((category) => ({
       category,
-      items: PLAYGROUND_ITEMS.filter(
+      items: ITEM_INFOS.filter(
         (i) =>
           i.category === category && (!q || match(i.title) || match(i.name) || match(category)),
       ),
@@ -57,6 +59,9 @@ export function Sidebar({
                   <button
                     type="button"
                     onClick={() => onSelect(i.id)}
+                    // Fetch the item's definition ahead, so picking it switches at once.
+                    onPointerEnter={() => prefetch(i.id)}
+                    onFocus={() => prefetch(i.id)}
                     aria-current={i.id === selected ? "true" : undefined}
                     className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500 aria-[current=true]:bg-indigo-50 aria-[current=true]:font-semibold aria-[current=true]:text-indigo-900"
                   >

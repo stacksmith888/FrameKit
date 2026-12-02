@@ -205,15 +205,14 @@ export function PreviewArea({
           </button>
         }
       >
-        <Suspense fallback={<Skeleton size={size} />}>
-          <WebPreview
-            key={`${item.id}-${state.replay}`}
-            item={item}
-            values={state.committed}
-            theme={state.theme}
-            speed={state.speed}
-          />
-        </Suspense>
+        {/* No Suspense: the loaded item carries its web adapter (see catalog.ts). */}
+        <WebPreview
+          key={`${item.id}-${state.replay}`}
+          item={item}
+          values={state.committed}
+          theme={state.theme}
+          speed={state.speed}
+        />
       </Panel>
     ) : (
       <Panel title="Web" detail="poster frame" testId="pg-web">

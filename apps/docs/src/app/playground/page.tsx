@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { Suspense } from "react";
 import { AccessProvider } from "@/playground/access";
 import { Playground } from "@/playground/ui/Playground";
 
@@ -11,20 +10,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/playground" },
 };
 
-function Loading() {
-  return <div className="min-h-[calc(100dvh-57px)]" aria-busy="true" />;
-}
-
 export default async function PlaygroundPage() {
   // Rendered per request, so the HTML already holds the item in ?item= / ?s= (the preview,
   // controls and catalog), instead of an empty shell that only fills in once all the JavaScript
   // has run. That first paint is what slow phones wait on.
+  //
+  // No Suspense boundary around it, on purpose: React streams a large boundary (over ~12.8 kB of
+  // HTML, which the playground is) as a fallback first and swaps the content in later, with
+  // reveals throttled; the playground would paint hundreds of milliseconds after the HTML
+  // arrived (seconds on a slow phone). In the shell it paints with the first bytes. The server
+  // waits for the item's definition (Playground suspends on it), which is already loaded after
+  // the first request.
   await connection();
   return (
     <AccessProvider>
-      <Suspense fallback={<Loading />}>
-        <Playground />
-      </Suspense>
+      <Playground />
     </AccessProvider>
   );
 }

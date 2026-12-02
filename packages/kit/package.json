@@ -43,6 +43,10 @@
       "types": "./dist/schemas/index.d.ts",
       "default": "./dist/schemas/index.js"
     },
+    "./schemas/*": {
+      "types": "./dist/schemas/*.d.ts",
+      "default": "./dist/schemas/*.js"
+    },
     "./framekit.css": {
       "style": "./dist/framekit.css",
       "default": "./dist/framekit.css"

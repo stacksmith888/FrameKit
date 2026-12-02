@@ -12,7 +12,8 @@ import { usePrefersReducedMotion } from "@framekit/kit/web/useWebProgress";
 import { use, useMemo, type ComponentType } from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import {
-  getItem,
+  getInfo,
+  type ComponentInfo,
   type ComponentItem,
   type PlaygroundItem,
   type Size,
@@ -24,7 +25,7 @@ import { hasPreviewWatermark, WATERMARK_TEXT } from "../gating";
 import { loadOnce } from "../load";
 import type { Values } from "../values";
 
-const browserFrame = getItem("browser-frame") as ComponentItem;
+const browserFrame = getInfo("browser-frame") as ComponentInfo;
 
 type ComponentCompositionProps = {
   values: Values;
@@ -75,13 +76,20 @@ function ComponentVideo({
       return (
         <AbsoluteFill>
           <ThemeProvider theme={th} className="flex h-full w-full items-center justify-center">
-            {renderProps({ name: item.name, K, t: frameTiming(fps), values: v, timing })}
+            {renderProps({
+              name: item.name,
+              spec: item.spec,
+              K,
+              t: frameTiming(fps),
+              values: v,
+              timing,
+            })}
           </ThemeProvider>
         </AbsoluteFill>
       );
     }
     return PlaygroundComposition;
-  }, [item.name, Remote, Browser]);
+  }, [item.name, item.spec, Remote, Browser]);
 
   // Memoized so the Player only re-renders when the committed values change.
   const inputProps = useMemo(() => {

@@ -1,6 +1,7 @@
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { getItem, PLAYGROUND_ITEMS, type ComponentItem, type TemplateItem } from "./catalog";
+import type { ComponentItem, TemplateItem } from "./catalog";
+import { getItem, PLAYGROUND_ITEMS } from "./test-items";
 import { exportCode, LOCAL_IMAGE_PLACEHOLDER, orderedEntries, propsJson, toJs } from "./codegen";
 import { formOf } from "./form";
 import type { Values } from "./values";

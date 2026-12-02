@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getItem, PLAYGROUND_ITEMS } from "./catalog";
+import { getItem, PLAYGROUND_ITEMS } from "./test-items";
 import type { Field } from "./fields";
 import { formOf } from "./form";
 import { emptyValue, errorsOf, getIn, sameValue, setIn } from "./values";

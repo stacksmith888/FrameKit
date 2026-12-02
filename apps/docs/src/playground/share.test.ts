@@ -1,6 +1,6 @@
 import { compressToEncodedURIComponent } from "lz-string";
 import { describe, expect, it } from "vitest";
-import { getItem, PLAYGROUND_ITEMS } from "./catalog";
+import { getItem, PLAYGROUND_ITEMS } from "./test-items";
 import { formOf } from "./form";
 import {
   decodeShare,
@@ -24,12 +24,14 @@ const fresh = (itemId: string): ShareState => {
   };
 };
 
+const encode = (state: ShareState) => encodeShare(getItem(state.itemId)!, state, "dark");
+
 describe("share links", () => {
   it("are not needed for an item as it starts", () => {
-    for (const item of PLAYGROUND_ITEMS) expect(encodeShare(fresh(item.id), "dark")).toBeNull();
+    for (const item of PLAYGROUND_ITEMS) expect(encode(fresh(item.id))).toBeNull();
   });
 
-  it("round-trip edited props, theme, view and size", () => {
+  it("round-trip edited props, theme, view and size", async () => {
     const start = fresh("bar-chart");
     const state: ShareState = {
       ...start,
@@ -37,23 +39,23 @@ describe("share links", () => {
       theme: "sunset",
       view: "video",
     };
-    const s = encodeShare(state, "dark")!;
+    const s = encode(state)!;
     expect(s).toMatch(/^[\w+$-]+$/);
-    expect(decodeShare(s)).toEqual(state);
+    expect(await decodeShare(s)).toEqual(state);
   });
 
-  it("round-trip a removed optional prop", () => {
+  it("round-trip a removed optional prop", async () => {
     const start = fresh("counter");
     const { prefix: _removed, ...values } = start.values;
-    const decoded = decodeShare(encodeShare({ ...start, values }, "dark"));
+    const decoded = await decodeShare(encode({ ...start, values }));
     expect(decoded?.values).toEqual(values);
     expect(decoded?.values).not.toHaveProperty("prefix");
   });
 
-  it("round-trip a template's size and nested edits", () => {
+  it("round-trip a template's size and nested edits", async () => {
     const start = fresh("changelog");
     const values = { ...start.values, version: "9.9" };
-    const decoded = decodeShare(encodeShare({ ...start, values, size: 0 }, "dark"));
+    const decoded = await decodeShare(encode({ ...start, values, size: 0 }));
     expect(decoded).toEqual({ ...start, values, size: 0 });
   });
 
@@ -64,11 +66,11 @@ describe("share links", () => {
     });
   });
 
-  it("leave out local images and fall back to the starting image", () => {
+  it("leave out local images and fall back to the starting image", async () => {
     const start = fresh("logo-reveal");
     const values = { ...start.values, logo: "blob:http://localhost:3000/abc", wordmark: "Hi" };
-    const s = encodeShare({ ...start, values }, "dark")!;
-    const decoded = decodeShare(s)!;
+    const s = encode({ ...start, values })!;
+    const decoded = (await decodeShare(s))!;
     expect(JSON.stringify(decoded)).not.toContain("blob:");
     expect(decoded.values.logo).toBe(start.values.logo);
     expect(decoded.values.wordmark).toBe("Hi");
@@ -82,18 +84,18 @@ describe("share links", () => {
     });
   });
 
-  it("reject garbage, unknown items and bad fields", () => {
+  it("reject garbage, unknown items and bad fields", async () => {
     const enc = (x: unknown) => compressToEncodedURIComponent(JSON.stringify(x));
     const ok = { v: 1, itemId: "counter", props: {}, theme: "dark", view: "web", size: 0 };
-    expect(decodeShare(null)).toBeNull();
-    expect(decodeShare("not-lz")).toBeNull();
-    expect(decodeShare(enc({ ...ok, itemId: "nope" }))).toBeNull();
-    expect(decodeShare(enc({ ...ok, theme: "neon" }))).toBeNull();
-    expect(decodeShare(enc({ ...ok, view: "grid" }))).toBeNull();
-    expect(decodeShare(enc(ok))?.view).toBe("web");
+    expect(await decodeShare(null)).toBeNull();
+    expect(await decodeShare("not-lz")).toBeNull();
+    expect(await decodeShare(enc({ ...ok, itemId: "nope" }))).toBeNull();
+    expect(await decodeShare(enc({ ...ok, theme: "neon" }))).toBeNull();
+    expect(await decodeShare(enc({ ...ok, view: "grid" }))).toBeNull();
+    expect((await decodeShare(enc(ok)))?.view).toBe("web");
   });
 
-  it("fall back to the starting props when shared props no longer validate", () => {
+  it("fall back to the starting props when shared props no longer validate", async () => {
     const enc = compressToEncodedURIComponent(
       JSON.stringify({
         v: 1,
@@ -104,13 +106,13 @@ describe("share links", () => {
         size: 0,
       }),
     );
-    expect(decodeShare(enc)?.values).toEqual(formOf(getItem("counter")!).initial);
+    expect((await decodeShare(enc))?.values).toEqual(formOf(getItem("counter")!).initial);
   });
 
-  it("clamp the size to the item's sizes", () => {
+  it("clamp the size to the item's sizes", async () => {
     const enc = compressToEncodedURIComponent(
       JSON.stringify({ v: 1, itemId: "counter", props: {}, theme: "dark", view: "split", size: 7 }),
     );
-    expect(decodeShare(enc)?.size).toBe(0);
+    expect((await decodeShare(enc))?.size).toBe(0);
   });
 });

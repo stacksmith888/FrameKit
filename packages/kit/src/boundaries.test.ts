@@ -116,6 +116,17 @@ describe("entry point boundaries", () => {
     }
   });
 
+  it("schemas/slots and schemas/timing load without Remotion", () => {
+    // Pages import these alone to render from schema values without pulling in Remotion.
+    for (const entry of ["schemas/slots.tsx", "schemas/timing.ts"]) {
+      const { packages } = graph(join(SRC, entry));
+      expect(packages.has("@remotion/zod-types"), `${entry} imports @remotion/zod-types`).toBe(
+        false,
+      );
+      expect(packages.has("remotion"), `${entry} imports remotion`).toBe(false);
+    }
+  });
+
   it("schemas/ only import zod, @remotion/zod-types, react and kit code", () => {
     const files = walk(join(SRC, "schemas")).filter(
       (f) => /\.tsx?$/.test(f) && !f.includes(".test."),

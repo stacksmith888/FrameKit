@@ -3,9 +3,10 @@
 // Playground state. Controls edit `draft` immediately (so typing stays smooth); the preview reads
 // `committed`, which follows the draft ~150 ms after the last change, and only while the draft is
 // valid. An invalid draft shows inline errors and leaves the last valid preview on screen.
+// Only loaded items (catalog.ts, loadItem) enter the state: selecting one loads it first.
 import type { ThemePresetName } from "@framekit/kit/theme";
 import { useEffect, useMemo, useReducer } from "react";
-import { getItem, PLAYGROUND_ITEMS, type PlaygroundItem } from "./catalog";
+import { loadedItem, type PlaygroundItem } from "./catalog";
 import { formOf } from "./form";
 import { DEFAULT_VIEW, startingSize, startingTheme, type ShareState, type View } from "./share";
 import { errorsOf, setIn, type Errors, type Path, type Values } from "./values";
@@ -33,7 +34,7 @@ export type PlaygroundState = {
 };
 
 type Action =
-  | { type: "select"; itemId: string }
+  | { type: "select"; item: PlaygroundItem }
   | { type: "change"; path: Path; value: unknown }
   | { type: "commit" }
   | { type: "theme"; theme: ThemePresetName }
@@ -58,31 +59,25 @@ function freshFor(item: PlaygroundItem, theme: ThemePresetName) {
   };
 }
 
-/** Where the playground starts: an item id (`?item=`) or a restored share link (`?s=`). */
-export type StartAt = string | ShareState;
+/** Where the playground starts: an item, and the state a share link (`?s=`) restores for it. */
+export type StartAt = { item: PlaygroundItem; shared: ShareState | null };
 
-export function initialState(start: StartAt): PlaygroundState {
-  if (typeof start !== "string") {
-    const item = getItem(start.itemId)!;
-    return {
-      ...freshFor(item, DEFAULT_THEME),
-      draft: start.values,
-      committed: start.values,
-      theme: start.theme,
-      view: start.view,
-      size: start.size,
-      speed: 1,
-      pageBg: "dark",
-      replay: 0,
-    };
-  }
-  const item = getItem(start) ?? PLAYGROUND_ITEMS[0]!;
-  return {
+export function initialState({ item, shared }: StartAt): PlaygroundState {
+  const base = {
     ...freshFor(item, DEFAULT_THEME),
     view: DEFAULT_VIEW,
-    speed: 1,
-    pageBg: "dark",
+    speed: 1 as Speed,
+    pageBg: "dark" as PageBg,
     replay: 0,
+  };
+  if (!shared) return base;
+  return {
+    ...base,
+    draft: shared.values,
+    committed: shared.values,
+    theme: shared.theme,
+    view: shared.view,
+    size: shared.size,
   };
 }
 
@@ -92,11 +87,11 @@ function validate(item: PlaygroundItem, draft: Values): Errors {
 }
 
 function reducer(state: PlaygroundState, action: Action): PlaygroundState {
-  const item = getItem(state.itemId)!;
+  const item = loadedItem(state.itemId)!;
   switch (action.type) {
     case "select": {
-      const next = getItem(action.itemId);
-      if (!next || next.id === state.itemId) return state;
+      const next = action.item;
+      if (next.id === state.itemId) return state;
       return { ...state, ...freshFor(next, state.theme), replay: state.replay + 1 };
     }
     case "change": {
@@ -139,7 +134,7 @@ export function usePlayground(start: StartAt) {
     return () => clearTimeout(timer);
   }, [state.draft, state.committed, state.errors]);
 
-  const item = useMemo(() => getItem(state.itemId)!, [state.itemId]);
+  const item = useMemo(() => loadedItem(state.itemId)!, [state.itemId]);
   return { state, item, dispatch };
 }
 

@@ -4,14 +4,20 @@
 // is on screen: `?item=` for the item and, once something differs from how it starts, `?s=`
 // for the edits (see share.ts). It is kept current with replaceState, so the back button is not
 // flooded with entries, and the Share button copies it.
+//
+// Each item's definition (schema, sample props) is loaded when the item is opened (loadItem in
+// catalog.ts). The page suspends until the starting item's has arrived: on the server that is
+// part of rendering, in the browser it delays hydration of the playground until the small
+// chunk is in. Picking another item loads its definition first (fetched ahead on hover or focus
+// in the sidebar) and then switches.
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TierBadge } from "@/components/TierBadge";
 import { track } from "../analytics";
-import { DEFAULT_ITEM_ID, getItem } from "../catalog";
+import { DEFAULT_ITEM_ID, getInfo, loadItem } from "../catalog";
 import { hasLocalImages } from "../codegen";
-import { decodeShare, encodeShare } from "../share";
-import { DEFAULT_THEME, usePlayground, type StartAt } from "../state";
+import { encodeShare, parseShare, restoreShare, type SharedLink } from "../share";
+import { DEFAULT_THEME, usePlayground } from "../state";
 import { CodePanel } from "./CodePanel";
 import { ControlsPanel } from "./ControlsPanel";
 import { PreviewArea, Toolbar } from "./Preview";
@@ -22,18 +28,41 @@ export function Playground() {
   const params = useSearchParams();
   const requested = params.get("item");
   // Read once: later ?s= changes are this page's own replaceState calls.
-  const [start] = useState<StartAt>(
-    () => decodeShare(params.get("s")) ?? (getItem(requested) ? requested! : DEFAULT_ITEM_ID),
+  const [start] = useState<{ itemId: string; link: SharedLink | null }>(() => {
+    const link = parseShare(params.get("s"));
+    if (link) return { itemId: link.itemId, link };
+    return { itemId: getInfo(requested) ? requested! : DEFAULT_ITEM_ID, link: null };
+  });
+  const startItem = use(loadItem(start.itemId));
+  const { state, item, dispatch } = usePlayground({
+    item: startItem,
+    shared: start.link && restoreShare(start.link, startItem),
+  });
+
+  // Shows item `id` once its definition is loaded. Only the latest request counts, so a slow
+  // load can't replace an item picked after it.
+  const latest = useRef<string | null>(null);
+  const show = useCallback(
+    (id: string) => {
+      latest.current = id;
+      loadItem(id).then(
+        (next) => {
+          if (latest.current === id) dispatch({ type: "select", item: next });
+        },
+        // Nothing to switch to; picking it again retries the request.
+        () => {},
+      );
+    },
+    [dispatch],
   );
-  const { state, item, dispatch } = usePlayground(start);
 
   const select = useCallback(
     (id: string) => {
-      const next = getItem(id);
+      const next = getInfo(id);
       if (next && id !== state.itemId) track("item_select", { itemId: id, tier: next.tier });
-      dispatch({ type: "select", itemId: id });
+      show(id);
     },
-    [dispatch, state.itemId],
+    [show, state.itemId],
   );
 
   // Once per page load (a ref, not an effect dependency, so it also holds in Strict Mode).
@@ -41,14 +70,13 @@ export function Playground() {
   useEffect(() => {
     if (opened.current) return;
     opened.current = true;
-    const shared = typeof start !== "string";
-    track("playground_open", { itemId: shared ? start.itemId : start, shared });
+    track("playground_open", { itemId: start.itemId, shared: start.link !== null });
   }, [start]);
 
   // Follow ?item= when it changes from outside (links within the site).
   useEffect(() => {
-    if (requested && getItem(requested)) dispatch({ type: "select", itemId: requested });
-  }, [requested, dispatch]);
+    if (requested && getInfo(requested)) show(requested);
+  }, [requested, show]);
 
   // Small screens: the props bottom sheet. Opening moves focus into it, closing moves it back.
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -71,6 +99,7 @@ export function Playground() {
   const localImages = hasLocalImages(state.committed);
   const url = useMemo(() => {
     const s = encodeShare(
+      item,
       {
         itemId: state.itemId,
         values: state.committed,
@@ -83,7 +112,7 @@ export function Playground() {
     const query = new URLSearchParams({ item: state.itemId });
     if (s) query.set("s", s);
     return `/playground?${query}`;
-  }, [state.itemId, state.committed, state.theme, state.view, state.size]);
+  }, [item, state.itemId, state.committed, state.theme, state.view, state.size]);
 
   useEffect(() => {
     if (url !== window.location.pathname + window.location.search) {

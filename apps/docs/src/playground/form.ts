@@ -1,7 +1,8 @@
 // The editable form of a playground item: what the controls edit and what gets validated.
 // Components edit their props plus timing (seconds); templates edit their props, with `theme`
 // driven by the toolbar instead of a control.
-import { timingSchema, type MetaMap, type Timing } from "@framekit/kit/schemas";
+import type { MetaMap } from "@framekit/kit/schemas";
+import { timingSchema, type Timing } from "@framekit/kit/schemas/timing";
 import type { z } from "zod";
 import type { PlaygroundItem, Props } from "./catalog";
 import { fieldsOf, sectionsOf, type Field, type Section } from "./fields";

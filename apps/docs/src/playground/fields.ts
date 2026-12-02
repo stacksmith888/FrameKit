@@ -2,7 +2,7 @@
 // the item's Zod schema (via its JSON Schema, Zod's public introspection format) plus the kit's
 // meta map (labels, groups, hints). Template schemas have no meta map; their labels come from
 // the keys and their `.describe()` text, and their sections from the top-level keys.
-import { type FieldMeta, type MetaMap, type PropGroup } from "@framekit/kit/schemas";
+import type { FieldMeta, MetaMap, PropGroup } from "@framekit/kit/schemas";
 import { z } from "zod";
 
 /** The subset of JSON Schema that Zod emits and the playground reads. */

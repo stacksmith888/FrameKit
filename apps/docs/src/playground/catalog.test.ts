@@ -6,12 +6,15 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
   componentDuration,
-  getItem,
+  getInfo,
+  ITEM_INFOS,
+  loadedItem,
+  loadItem,
   PLAYGROUND_CATEGORIES,
-  PLAYGROUND_ITEMS,
   type ComponentItem,
   type TemplateItem,
 } from "./catalog";
+import { getItem, PLAYGROUND_ITEMS } from "./test-items";
 
 const components = PLAYGROUND_ITEMS.filter((i): i is ComponentItem => i.kind === "component");
 const templates = PLAYGROUND_ITEMS.filter((i): i is TemplateItem => i.kind === "template");
@@ -37,11 +40,25 @@ describe("playground catalog", () => {
     expect(getItem("nope")).toBeUndefined();
   });
 
+  it("lists items without their definitions and loads each one once, on demand", async () => {
+    expect(ITEM_INFOS.map((i) => i.id)).toEqual(PLAYGROUND_ITEMS.map((i) => i.id));
+    const info = getInfo("kpi-card")!;
+    expect(info).not.toHaveProperty("schema");
+    expect(info).not.toHaveProperty("defaultProps");
+    expect(loadItem("kpi-card")).toBe(loadItem("kpi-card"));
+    const item = await loadItem("kpi-card");
+    expect(item).toMatchObject(info);
+    expect(loadedItem("kpi-card")).toBe(item);
+    await expect(loadItem("nope")).rejects.toThrow("no item nope");
+  });
+
   it("loads the kit's own web and Remotion adapters, one module per component", async () => {
     const web = WebKit as unknown as Record<string, unknown>;
     const remotion = RemotionKit as unknown as Record<string, unknown>;
     for (const c of components) {
       expect(await c.loadWeb(), c.name).toBe(web[c.name]);
+      expect(c.web, c.name).toBe(web[c.name]);
+      expect(c.webFrame, c.name).toBe(c.frame === "browser" ? web.BrowserFrame : undefined);
       expect(await c.loadRemotion(), c.name).toBe(remotion[c.name]);
     }
   });

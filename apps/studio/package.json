@@ -12,6 +12,8 @@
     "./demos": "./src/demos/index.ts",
     "./templates": "./src/templates/index.tsx",
     "./templates/meta": "./src/templates/meta.ts",
+    "./templates/info": "./src/templates/info.ts",
+    "./templates/*/schema": "./src/templates/*/schema.ts",
     "./props": "./src/props/index.ts",
     "./templates/product-launch": "./src/templates/product-launch/ProductLaunch.tsx",
     "./templates/stats-recap": "./src/templates/stats-recap/StatsRecap.tsx",

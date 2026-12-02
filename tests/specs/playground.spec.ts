@@ -90,6 +90,32 @@ test.describe("playground", () => {
     await expect(page.getByText("Edits update the preview live")).toBeVisible();
   });
 
+  test("the first HTML holds the item, not streamed in after the first paint", async ({
+    request,
+  }) => {
+    const html = await (await request.get("/playground?item=bar-chart")).text();
+    // A streamed Suspense boundary: fallback first, content swapped in later (see page.tsx).
+    expect(html).not.toContain('<template id="B:');
+    expect(html).toContain('data-testid="pg-web"');
+    expect(html).toContain("import { BarChart }");
+  });
+
+  test("picking items in quick succession ends on the last one", async ({ page }) => {
+    await page.goto("/playground?item=bar-chart");
+    await expect(page.getByRole("heading", { level: 1, name: "BarChart" })).toBeVisible();
+    await items(page)
+      .getByRole("button", { name: /Stats recap/ })
+      .click();
+    await items(page)
+      .getByRole("button", { name: /LineChart/ })
+      .click();
+    await expect(page.getByRole("heading", { level: 1, name: "LineChart" })).toBeVisible();
+    // The template's definition arriving later must not switch back to it.
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByRole("heading", { level: 1, name: "LineChart" })).toBeVisible();
+    await expect(page).toHaveURL(/[?&]item=line-chart/);
+  });
+
   test("free items have no watermark", async ({ page }) => {
     await page.goto("/playground?item=counter");
     await expect(page.getByTestId("pg-video")).toBeVisible();

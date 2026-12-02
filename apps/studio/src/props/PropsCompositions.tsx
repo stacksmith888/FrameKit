@@ -40,6 +40,7 @@ function makePropsComposition(name: ComponentName) {
         <R.ThemeProvider theme={theme} className="flex h-full w-full items-center justify-center">
           {renderProps({
             name,
+            spec: COMPONENT_PROPS[name] as unknown as PropsSpec,
             K: remotionKit,
             t: frameTiming(fps),
             values,

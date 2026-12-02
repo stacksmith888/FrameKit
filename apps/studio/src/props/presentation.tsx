@@ -1,14 +1,10 @@
 // How one component is shown on its own, driven by schema props: on the 1280×720 stage in
 // Remotion Studio ("Props" folder) and in the docs playground (web adapter and Player).
 // Mode-independent like the demos: it renders with whatever component set `K` it is given.
-import {
-  COMPONENT_PROPS,
-  toComponentProps,
-  type AssetResolver,
-  type ComponentName,
-  type PropsSpec,
-  type Timing,
-} from "@framekit/kit/schemas";
+import type { ComponentName, PropsSpec } from "@framekit/kit/schemas";
+// The slot helpers alone: the schemas barrel would bring every schema and Remotion with it.
+import { toComponentProps, type AssetResolver } from "@framekit/kit/schemas/slots";
+import type { Timing } from "@framekit/kit/schemas/timing";
 import type { ComponentType, ReactNode } from "react";
 import { DEMO_STAGE, type DemoKit, type DemoTiming } from "../demos/types";
 
@@ -77,11 +73,12 @@ export function componentDuration(timing: Timing, fps: number = DEMO_STAGE.fps):
 type AnyComponent = ComponentType<Record<string, unknown>>;
 
 /**
- * Renders component `name` with schema values `values` (already validated), using the
- * component set `K` (web or Remotion adapters) and timing helper `t`.
+ * Renders component `name` with schema values `values` (already validated against `spec`),
+ * using the component set `K` (web or Remotion adapters) and timing helper `t`.
  */
 export function renderProps({
   name,
+  spec,
   K,
   t,
   values,
@@ -89,13 +86,14 @@ export function renderProps({
   asset,
 }: {
   name: ComponentName;
+  /** The component's spec (COMPONENT_PROPS[name]); its meta says which fields are slots. */
+  spec: PropsSpec;
   K: DemoKit;
   t: DemoTiming;
   values: Record<string, unknown>;
   timing: Timing;
   asset?: AssetResolver;
 }): ReactNode {
-  const spec = COMPONENT_PROPS[name] as unknown as PropsSpec;
   const { className, frame } = PRESENTATION[name];
   const Component = K[name] as unknown as AnyComponent;
   const element = (
