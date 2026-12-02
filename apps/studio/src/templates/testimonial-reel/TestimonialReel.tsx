@@ -1,14 +1,10 @@
 import * as R from "@framekit/kit/remotion";
 import { useFormat } from "../shared/format";
 import { asset, Center } from "../shared/Stage";
+import { testimonialReelMeta } from "../meta";
 import { defineTemplate } from "../shared/template";
 import type { Scene } from "../shared/timeline";
-import {
-  testimonialReelSample,
-  testimonialReelSchema,
-  type Testimonial,
-  type TestimonialReelProps,
-} from "./schema";
+import { type Testimonial, type TestimonialReelProps } from "./schema";
 
 type P = TestimonialReelProps;
 
@@ -104,13 +100,7 @@ function Outro({ p }: { p: P }) {
 }
 
 export const testimonialReel = defineTemplate<P>({
-  id: "TestimonialReel",
-  title: "Testimonial reel",
-  description:
-    "Two or three customer quotes, each with highlighted key phrases and a lower third, bookended by a title and a logo outro.",
-  script: "testimonials",
-  schema: testimonialReelSchema,
-  sample: testimonialReelSample,
+  ...testimonialReelMeta,
   scenes: (p): Scene[] => [
     { id: "intro", seconds: 3, render: () => <Intro p={p} /> },
     ...p.testimonials.map((t, i) => ({

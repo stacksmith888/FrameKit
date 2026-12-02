@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from "react";
 import { cx } from "../core/cx.js";
 import { entranceStyle } from "../core/enter.js";
-import { staggerListState, type StaggerListOptions } from "../core/layout.js";
+import { staggerListState, type StaggerListOptions } from "../core/staggerList.js";
 
 export type StaggerListViewProps = StaggerListOptions & {
   /** The items, in order. Strings or any React content. */

@@ -2,14 +2,10 @@ import * as R from "@framekit/kit/remotion";
 import { useFormat } from "../shared/format";
 import { Heading } from "../shared/Heading";
 import { asset, Center } from "../shared/Stage";
+import { changelogMeta } from "../meta";
 import { defineTemplate } from "../shared/template";
 import type { Scene } from "../shared/timeline";
-import {
-  changelogSample,
-  changelogSchema,
-  type ChangelogHighlight,
-  type ChangelogProps,
-} from "./schema";
+import { type ChangelogHighlight, type ChangelogProps } from "./schema";
 
 type P = ChangelogProps;
 
@@ -157,13 +153,7 @@ function Outro({ p }: { p: P }) {
 }
 
 export const changelog = defineTemplate<P>({
-  id: "Changelog",
-  title: "Changelog",
-  description:
-    "A release video: version title, a staggered list of tagged changes, highlight scenes with a toast or a phone screen, and an outro.",
-  script: "changelog",
-  schema: changelogSchema,
-  sample: changelogSample,
+  ...changelogMeta,
   scenes: (p): Scene[] => [
     { id: "intro", seconds: 4, render: () => <Intro p={p} /> },
     {

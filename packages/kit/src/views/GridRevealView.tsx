@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from "react";
 import { cx } from "../core/cx.js";
 import { entranceStyle } from "../core/enter.js";
-import { gridRevealState, type GridRevealOptions } from "../core/layout.js";
+import { gridRevealState, type GridRevealOptions } from "../core/gridReveal.js";
 
 export type GridRevealViewProps = GridRevealOptions & {
   /** Grid cells, in reading order. */

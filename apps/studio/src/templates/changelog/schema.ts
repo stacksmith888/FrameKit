@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { imageSchema, themeSchema } from "../shared/template";
+import { imageSchema, themeSchema } from "../shared/schema";
 
 export const changeTypes = ["new", "improved", "fixed"] as const;
 

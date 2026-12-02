@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.FRAMEKIT_TEST_PORT ?? 3917);
@@ -22,5 +24,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // The waitlist API writes here instead of apps/docs/data during tests.
+    env: { WAITLIST_FILE: join(tmpdir(), `framekit-waitlist-${PORT}-${Date.now()}.json`) },
   },
 });

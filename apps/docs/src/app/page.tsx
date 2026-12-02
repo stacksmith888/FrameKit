@@ -1,4 +1,27 @@
+import { TEMPLATE_META } from "@framekit/studio/templates/meta";
+import Link from "next/link";
+import { CodeBlock } from "@/components/CodeBlock";
 import { CounterDemo } from "@/components/CounterDemo";
+import { FaqList } from "@/components/FaqList";
+import { GalleryCard } from "@/components/GalleryCard";
+import { HeroVisual } from "@/components/HeroVisual";
+import { PricingTable } from "@/components/Pricing";
+import { TemplateCard } from "@/components/TemplateCard";
+import { WaitlistForm } from "@/components/WaitlistForm";
+import { catalog, catalogBySlug } from "@/lib/catalog";
+import { SITE_URL } from "@/lib/site";
+
+const FEATURED = [
+  "counter",
+  "bar-chart",
+  "line-chart",
+  "kpi-card",
+  "typewriter",
+  "browser-frame",
+  "animated-cursor",
+  "code-typer",
+  "logo-reveal",
+];
 
 const usage = `// Web: animates when scrolled into view
 import { Counter } from "@framekit/kit/web";
@@ -8,25 +31,117 @@ import { Counter } from "@framekit/kit/web";
 import { Counter } from "@framekit/kit/remotion";
 <Counter from={0} to={128400} prefix="$" durationInFrames={60} />`;
 
-export default function Home() {
+function Section({
+  id,
+  title,
+  intro,
+  children,
+}: {
+  id?: string;
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-6 py-16">
-      <header className="max-w-2xl space-y-4">
-        <p className="text-sm font-semibold tracking-wide text-indigo-600 uppercase">FrameKit</p>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          One component. Web and video.
-        </h1>
-        <p className="text-lg text-slate-600">
-          The same AnimatedCounter, with the same props and theme, running live on the left and
-          rendered frame by frame by Remotion on the right.
-        </p>
+    <section id={id} className="scroll-mt-20 space-y-8" aria-labelledby={`${id ?? title}-title`}>
+      <header className="max-w-2xl space-y-2">
+        <h2 id={`${id ?? title}-title`} className="m-0 text-3xl font-bold tracking-tight">
+          {title}
+        </h2>
+        {intro && <p className="m-0 text-lg text-slate-600">{intro}</p>}
       </header>
+      {children}
+    </section>
+  );
+}
 
-      <CounterDemo />
+export default function Home() {
+  const free = catalog.filter((c) => c.tier === "free").length;
+  return (
+    <main className="mx-auto max-w-6xl space-y-28 px-6 py-16">
+      <section className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+        <div className="space-y-6">
+          <p className="m-0 text-sm font-semibold tracking-wide text-indigo-600 uppercase">
+            React components · Remotion videos
+          </p>
+          <h1 className="m-0 text-5xl leading-[1.05] font-bold tracking-tight">
+            Animated components for your site and your videos
+          </h1>
+          <p className="m-0 text-lg text-slate-600">
+            Charts, counters, text effects and product mockups for SaaS. Every component animates
+            live in your React app and renders to MP4 with Remotion, from the same code and props.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/components"
+              className="rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500"
+            >
+              Browse {catalog.length} components
+            </Link>
+            <Link
+              href="/pricing"
+              className="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold hover:bg-slate-50"
+            >
+              Pricing
+            </Link>
+          </div>
+          <CodeBlock
+            lang="bash"
+            title={`${free} components are free (MIT)`}
+            code={`npx shadcn add ${SITE_URL}/r/counter.json`}
+          />
+        </div>
+        <HeroVisual />
+      </section>
 
-      <pre className="overflow-x-auto rounded-xl bg-slate-950 p-5 font-mono text-sm leading-relaxed text-slate-100">
-        <code>{usage}</code>
-      </pre>
+      <Section
+        title="One component. Web and video."
+        intro="The same AnimatedCounter, with the same props and theme: live on the left, rendered frame by frame by Remotion on the right."
+      >
+        <CounterDemo />
+        <CodeBlock lang="tsx" code={usage} />
+      </Section>
+
+      <Section
+        title="Components"
+        intro="Data and charts, text and titles, product UI mockups, layout and transitions, and brand elements."
+      >
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED.map((slug) => (
+            <GalleryCard key={slug} entry={catalogBySlug[slug]!} />
+          ))}
+        </div>
+        <Link href="/components" className="inline-block font-semibold text-indigo-600">
+          See all {catalog.length} components →
+        </Link>
+      </Section>
+
+      <Section
+        title="Video templates"
+        intro="Four ready-made videos built from the kit. Fill in one typed props object and render vertical, square and landscape MP4s."
+      >
+        <div className="grid gap-6 sm:grid-cols-2">
+          {TEMPLATE_META.map((m) => (
+            <TemplateCard key={m.slug} meta={m} />
+          ))}
+        </div>
+      </Section>
+
+      <Section id="pricing" title="Pricing">
+        <PricingTable />
+      </Section>
+
+      <Section id="faq" title="Questions">
+        <FaqList />
+      </Section>
+
+      <Section
+        id="waitlist"
+        title="Get launch updates"
+        intro="New components, templates and the Pro launch. No spam, unsubscribe any time."
+      >
+        <WaitlistForm source="home" />
+      </Section>
     </main>
   );
 }

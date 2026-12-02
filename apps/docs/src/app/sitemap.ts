@@ -1,0 +1,21 @@
+import { TEMPLATE_META } from "@framekit/studio/templates/meta";
+import type { MetadataRoute } from "next";
+import { catalog } from "@/lib/catalog";
+import { SITE_URL } from "@/lib/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
+    url: `${SITE_URL}${path}`,
+    changeFrequency: "weekly",
+    priority,
+  });
+  return [
+    page("/", 1),
+    page("/components", 0.9),
+    page("/templates", 0.9),
+    page("/pricing", 0.8),
+    page("/license", 0.4),
+    ...catalog.map((c) => page(`/components/${c.slug}`, 0.7)),
+    ...TEMPLATE_META.map((m) => page(`/templates/${m.slug}`, 0.7)),
+  ];
+}

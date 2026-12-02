@@ -57,7 +57,14 @@ export default async function ComponentPage({ params }: Params) {
               title="shadcn registry: copy the source into your project"
               code={`npx shadcn add ${SITE_URL}/r/${entry.slug}.json`}
             />
-            <CodeBlock lang="bash" title="or the npm package" code="pnpm add @framekit/kit" />
+            <p className="m-0 text-slate-600">
+              The files land in <code>components/framekit/</code> (run <code>npx shadcn init</code>{" "}
+              first if the project has no <code>components.json</code>). Import from{" "}
+              <code>{`@/components/framekit/web/${entry.name}`}</code> or{" "}
+              <code>{`@/components/framekit/remotion/${entry.name}`}</code>, add{" "}
+              <code>@import &quot;../components/framekit/framekit.css&quot;;</code> after Tailwind
+              in your global CSS, and wrap content in <code>ThemeProvider</code>.
+            </p>
           </>
         ) : (
           <p className="m-0 text-slate-600">

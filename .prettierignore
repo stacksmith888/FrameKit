@@ -10,3 +10,6 @@ playwright-report
 next-env.d.ts
 .remotion
 packages/kit/src/theme/framekit.css
+
+apps/docs/.registry
+apps/docs/public/r

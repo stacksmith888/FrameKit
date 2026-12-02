@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm gen:props && next dev",
-    "build": "pnpm gen:props && next build",
+    "dev": "pnpm gen && next dev",
+    "build": "pnpm gen && next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "gen:props": "tsx scripts/gen-props.ts"
+    "gen": "pnpm gen:props && pnpm gen:registry && node scripts/copy-assets.mjs",
+    "gen:props": "tsx scripts/gen-props.ts",
+    "gen:registry": "tsx scripts/build-registry.ts"
   },
   "dependencies": {
     "@framekit/kit": "workspace:*",
@@ -18,13 +20,15 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "4.0.548",
-    "shiki": "^4.6.0"
+    "shiki": "^4.6.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
+    "shadcn": "^4.23.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"

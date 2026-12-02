@@ -2,9 +2,10 @@ import * as R from "@framekit/kit/remotion";
 import { useFormat } from "../shared/format";
 import { Heading } from "../shared/Heading";
 import { asset, Center } from "../shared/Stage";
+import { statsRecapMeta } from "../meta";
 import { defineTemplate } from "../shared/template";
 import type { Scene } from "../shared/timeline";
-import { statsRecapSample, statsRecapSchema, type StatsRecapProps } from "./schema";
+import { type StatsRecapProps } from "./schema";
 
 type P = StatsRecapProps;
 
@@ -117,13 +118,7 @@ function Closing({ p }: { p: P }) {
 }
 
 export const statsRecap = defineTemplate<P>({
-  id: "StatsRecap",
-  title: "Stats recap",
-  description:
-    "A monthly metrics video: title, animated KPI cards, a bar chart, a line chart and a branded close.",
-  script: "stats",
-  schema: statsRecapSchema,
-  sample: statsRecapSample,
+  ...statsRecapMeta,
   scenes: (p): Scene[] => [
     { id: "title", seconds: 4, render: () => <Title p={p} /> },
     { id: "kpis", seconds: 4.5 + 0.3 * p.kpis.length, render: () => <Kpis p={p} /> },

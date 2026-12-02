@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { cx } from "../core/cx.js";
-import { wipeState, type WipeTransitionOptions } from "../core/layout.js";
+import { wipeState, type WipeTransitionOptions } from "../core/wipeTransition.js";
 
 export type WipeTransitionViewProps = WipeTransitionOptions & {
   /** Outgoing content. It sets the size of the transition box. */

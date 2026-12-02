@@ -1,17 +1,11 @@
-import { presetNames, type ThemePresetName } from "@framekit/kit/remotion";
+import type { ThemePresetName } from "@framekit/kit/remotion";
 import type { ComponentType } from "react";
 import { z } from "zod";
 import { FORMATS, TEMPLATE_FPS, type FormatName } from "./format";
 import { Stage } from "./Stage";
 import { Scenes, scenesDuration, type Scene } from "./timeline";
 
-/** Theme preset picker shared by every template schema. */
-export const themeSchema = z
-  .enum(presetNames as [ThemePresetName, ...ThemePresetName[]])
-  .describe("Theme preset");
-
-/** An image: a URL, an absolute path, or a file in the studio's public/ folder. */
-export const imageSchema = z.string().min(1).describe("Image URL or public/ path");
+export { imageSchema, themeSchema } from "./schema";
 
 export type TemplateDef<P extends { theme: ThemePresetName }> = {
   /** Composition id prefix, e.g. "ProductLaunch" → ProductLaunch-Vertical, -Square, -Landscape. */

@@ -5,8 +5,55 @@ Animated React components that run in two modes from the same code and props:
 - **Web**: live in a Next.js/React page, animating on load or when scrolled into view.
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
-> Status: Phase 4. All 24 components and the 4 video templates are done; the shadcn registry
-> and the marketing site come next.
+It is aimed at SaaS and data content: animated charts, counters, text effects, product UI
+mockups, transitions and brand pieces. 6 components are free (MIT); 18 more components and 4
+video templates come with a paid license (see [Pricing](#pricing-and-pro-access)).
+
+## Install
+
+### Web only (React / Next.js)
+
+The free components install with the [shadcn CLI](https://ui.shadcn.com/docs/cli), which copies
+the source into your project. Run `npx shadcn init` first if the project has no `components.json`.
+
+```sh
+npx shadcn add https://<your-framekit-domain>/r/counter.json
+```
+
+Free items: `counter`, `bar-chart`, `word-reveal`, `typewriter`, `browser-frame`,
+`stagger-list` (list: `/r/registry.json`). Each pulls in `framekit-base` (core math, theme,
+hooks, `framekit.css`) once; files that are already there and identical are skipped. Files go to
+`components/framekit/`. Then add the theme to your global CSS after Tailwind v4:
+
+```css
+@import "tailwindcss";
+@import "../components/framekit/framekit.css"; /* path relative to this CSS file */
+```
+
+```tsx
+import { Counter } from "@/components/framekit/web/Counter";
+import { ThemeProvider } from "@/components/framekit/theme/ThemeProvider";
+
+<ThemeProvider theme="dark">
+  <Counter from={0} to={128400} prefix="$" durationMs={2000} trigger="inView" />
+</ThemeProvider>;
+```
+
+The `web/` files never import `remotion`. The item also adds the `remotion/` adapter and lists
+`remotion` as a dependency; if you only need the web half you can delete the `remotion/` folder
+and uninstall it.
+
+### With Remotion (video)
+
+Install `remotion` (and `@remotion/cli` for rendering) in your Remotion project, then use the
+`remotion/` adapters with the same props, timed in frames:
+
+```tsx
+import { Counter } from "@/components/framekit/remotion/Counter";
+<Counter from={0} to={128400} prefix="$" durationInFrames={60} delayInFrames={9} />;
+```
+
+Using the Remotion half requires your own Remotion license (see [License note](#license-note)).
 
 ## Components
 
@@ -113,6 +160,52 @@ use fake data for "Acme Analytics" and placeholder images in `apps/studio/public
 (regenerate with `pnpm --filter @framekit/studio gen:placeholders`). Image props take a URL, an
 absolute path, or a path inside `public/`.
 
+## Pricing and Pro access
+
+| Tier     | Price | What you get                                                |
+| -------- | ----- | ----------------------------------------------------------- |
+| Free     | $0    | 6 components, MIT                                           |
+| Personal | $79   | all 24 components                                           |
+| Pro      | $149  | all 24 components + the 4 video templates + 5 theme presets |
+| Team     | $349  | everything in Pro, for up to 10 developers                  |
+
+Payments are handled by an external checkout; this repo only links to it. Set the checkout
+links as environment variables for the docs site (buttons fall back to the waitlist when unset):
+
+```sh
+NEXT_PUBLIC_CHECKOUT_URL_PERSONAL=https://...
+NEXT_PUBLIC_CHECKOUT_URL_PRO=https://...
+NEXT_PUBLIC_CHECKOUT_URL_TEAM=https://...
+```
+
+**Pro access is a private GitHub repository.** After each purchase, invite the buyer's GitHub
+account to the private FrameKit repo by hand, as a collaborator with read access. The repo
+holds the source of every component and template. Pro registry items are built by
+`pnpm --filter @framekit/docs gen:registry` into `apps/docs/.registry/pro-out/r/`, which is
+git-ignored and never copied to `public/`, so they are not served by the docs site. Buyers can
+install Pro items from a local checkout with a relative path (absolute Windows paths are not
+accepted), e.g. `npx shadcn add ../framekit/apps/docs/.registry/pro-out/r/line-chart.json`, or
+use `packages/kit` directly. Pro items depend on `framekit-base` from the public site
+(`NEXT_PUBLIC_SITE_URL` at build time). The registry build fails if a free item would include Pro code.
+
+## Docs site
+
+`apps/docs` is the marketing and docs site: landing page, `/components/<slug>`,
+`/templates/<slug>` (Player preview, props schema, render commands), `/pricing`, `/license`,
+sitemap, robots and Open Graph images. Environment variables:
+
+| Variable                           | Default                 | Purpose                                                                |
+| ---------------------------------- | ----------------------- | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`             | `http://localhost:3000` | Canonical URLs, sitemap, registry dependency URLs                      |
+| `NEXT_PUBLIC_CHECKOUT_URL_*`       | unset                   | Checkout links (see above)                                             |
+| `WAITLIST_PROVIDER`                | `json`                  | `json` (file) or `webhook`                                             |
+| `WAITLIST_FILE`                    | `data/waitlist.json`    | File for the `json` provider (dev)                                     |
+| `WAITLIST_WEBHOOK_URL` / `_SECRET` | unset                   | POST target for the `webhook` provider (secret sent as a bearer token) |
+
+The waitlist form posts to `/api/waitlist`. Providers implement one `add(entry)` method in
+`apps/docs/src/lib/waitlist.ts`; add your own there. On serverless hosts the file provider does
+not persist, so use `webhook` (or a custom provider) in production.
+
 ## Development
 
 Requires Node 22+ and pnpm 11.
@@ -121,7 +214,8 @@ Requires Node 22+ and pnpm 11.
 pnpm install
 pnpm dev:docs          # docs site at http://localhost:3000 (web demo + Remotion Player)
 pnpm dev:studio        # Remotion Studio: component demos + the 12 template compositions
-pnpm render:launch     # out/launch-{vertical,square,landscape}.mp4 (see Video templates)
+pnpm render:launch     # out/launch-{vertical,square,landscape}.mp4 (also render:stats,
+                       # render:changelog, render:testimonials; see Video templates)
 pnpm render:counter    # renders out/counter.mp4
 # Each component demo is also a Studio composition (folder "Components"), e.g.:
 pnpm --filter @framekit/studio exec remotion render BarChart ../../out/bar-chart.mp4
@@ -132,10 +226,16 @@ pnpm test:visual       # Playwright snapshots (needs `pnpm build` and, once,
 ```
 
 Playwright serves the docs on port 3917 (override with `FRAMEKIT_TEST_PORT`). Snapshot baselines
-are per platform; generate the Linux ones in CI with `pnpm test:visual:update`.
+are per platform. CI (`.github/workflows/ci.yml`) runs typecheck, lint, format check, unit tests,
+the build, the Playwright suite and a 2-second render of each template. Linux baselines that are
+missing are written on the first CI run and uploaded as the `linux-snapshots` artifact; commit them
+to `tests/specs/__snapshots__/`.
 
 ## License note
 
-Using the Remotion half requires your own Remotion license: free for individuals and companies of
-up to 3 people; larger companies need a Remotion Company License. See
-https://remotion.dev/pricing.
+Using the Remotion half requires your own Remotion license: free for individuals and companies up
+to 3 people; larger companies need a Remotion Company License. See https://remotion.dev/pricing.
+
+The free components are MIT. Paid licenses allow unlimited personal and client projects; what you
+make belongs to you; FrameKit itself may not be resold or redistributed as a kit, template pack or
+library. The full text in plain language is at `/license` on the docs site.

@@ -20,11 +20,8 @@ export type { AnimatedCursorProps, CursorWaypoint } from "./cursor.js";
 export type { ToastPopProps, ToastVariant } from "./toast.js";
 export type { CodeTyperProps } from "./codeTyper.js";
 export type { CodeLanguage, Token, TokenType } from "./highlight.js";
-export type {
-  StaggerListOptions,
-  GridRevealOptions,
-  GridPattern,
-  WipeTransitionOptions,
-  SplitCompareOptions,
-} from "./layout.js";
+export type { StaggerListOptions } from "./staggerList.js";
+export type { GridRevealOptions, GridPattern } from "./gridReveal.js";
+export type { WipeTransitionOptions } from "./wipeTransition.js";
+export type { SplitCompareOptions } from "./splitCompare.js";
 export type { LogoRevealProps, LowerThirdProps } from "./brand.js";

@@ -21,6 +21,8 @@ export default tseslint.config(
       "**/test-results/**",
       "**/playwright-report/**",
       "**/.remotion/**",
+      "**/.registry/**",
+      "apps/docs/public/r/**",
       "**/next-env.d.ts",
     ],
   },

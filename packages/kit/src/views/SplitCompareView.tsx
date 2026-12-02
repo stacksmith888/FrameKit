@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { cx } from "../core/cx.js";
-import { splitCompareState, type SplitCompareOptions } from "../core/layout.js";
+import { splitCompareState, type SplitCompareOptions } from "../core/splitCompare.js";
 
 export type SplitCompareViewProps = SplitCompareOptions & {
   /** Content on the left of the divider. Stretched over `after`. */

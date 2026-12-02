@@ -6,13 +6,10 @@ import { animatedCursorState, cursorTimeline } from "./cursor.js";
 import { deviceFrameState } from "./device.js";
 import { enterState, entrance, entranceStyle, type EnterEffect } from "./enter.js";
 import { tokenize } from "./highlight.js";
-import {
-  gridOrder,
-  gridRevealState,
-  splitCompareState,
-  staggerListState,
-  wipeState,
-} from "./layout.js";
+import { gridOrder, gridRevealState } from "./gridReveal.js";
+import { splitCompareState } from "./splitCompare.js";
+import { staggerListState } from "./staggerList.js";
+import { wipeState } from "./wipeTransition.js";
 import { toastPopState } from "./toast.js";
 import { typingInputState } from "./typingInput.js";
 

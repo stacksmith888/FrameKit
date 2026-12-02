@@ -9,7 +9,8 @@
   "exports": {
     "./compositions": "./src/compositions/index.ts",
     "./demos": "./src/demos/index.ts",
-    "./templates": "./src/templates/index.tsx"
+    "./templates": "./src/templates/index.tsx",
+    "./templates/meta": "./src/templates/meta.ts"
   },
   "scripts": {
     "dev": "remotion studio",

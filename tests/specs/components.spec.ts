@@ -26,7 +26,7 @@ for (const { slug, tier } of COMPONENTS) {
       await expect(page.getByText(`/r/${slug}.json`)).toBeVisible();
       await expect(page.getByText(`from "@framekit/kit/remotion"`)).toBeVisible();
     } else {
-      await expect(page.getByRole("link", { name: "Get Pro" })).toBeVisible();
+      await expect(page.locator("main").getByRole("link", { name: "Get Pro" })).toBeVisible();
     }
     expect(errors).toEqual([]);
   });

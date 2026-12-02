@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, unit tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm test
+      # Builds the kit, the docs (including the shadcn registry) and the studio.
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-build
+          path: |
+            apps/docs/.next
+            !apps/docs/.next/cache
+            apps/docs/public/r
+            apps/docs/public/templates
+            packages/kit/dist
+          include-hidden-files: true
+          retention-days: 3
+
+  visual:
+    name: Playwright snapshots
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs-build
+          path: .
+      - run: pnpm --filter @framekit/tests exec playwright install --with-deps chromium
+      # Baselines are per platform. Linux ones that are not committed yet are written on the
+      # first run and uploaded below, so they can be committed; existing ones are compared.
+      - run: pnpm --filter @framekit/tests exec playwright test --update-snapshots=missing
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            tests/playwright-report
+            tests/test-results
+          retention-days: 7
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-snapshots
+          path: tests/specs/__snapshots__/**/*-linux.png
+          retention-days: 7
+
+  render:
+    name: Render ${{ matrix.template }}
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [launch, stats, changelog, testimonials]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Remotion's Chrome dependencies
+        run: pnpm --filter @framekit/studio exec remotion browser ensure
+      # A 2-second clip (frames 0-59 at 30 fps) of the square format.
+      - run: pnpm render:${{ matrix.template }} --format=square --frames=0-59
+      - run: test -s out/${{ matrix.template }}-square.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.template }}
+          path: out/${{ matrix.template }}-square.mp4
+          retention-days: 3

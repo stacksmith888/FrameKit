@@ -2,9 +2,10 @@ import { cursorTimeline, type CursorWaypoint } from "@framekit/kit/core";
 import * as R from "@framekit/kit/remotion";
 import { useFormat, type Format } from "../shared/format";
 import { asset, Center } from "../shared/Stage";
+import { productLaunchMeta } from "../meta";
 import { defineTemplate } from "../shared/template";
 import type { Scene } from "../shared/timeline";
-import { productLaunchSample, productLaunchSchema, type ProductLaunchProps } from "./schema";
+import { type ProductLaunchProps } from "./schema";
 
 type P = ProductLaunchProps;
 
@@ -216,13 +217,7 @@ function Outro({ p }: { p: P }) {
 // ---------------------------------------------------------------- template
 
 export const productLaunch = defineTemplate<P>({
-  id: "ProductLaunch",
-  title: "Product launch",
-  description:
-    "Title card, a product demo in a browser with a typed prompt and cursor clicks, a feature list, and a logo outro with a call to action.",
-  script: "launch",
-  schema: productLaunchSchema,
-  sample: productLaunchSample,
+  ...productLaunchMeta,
   scenes: (p): Scene[] => [
     { id: "intro", seconds: 5, render: () => <Intro p={p} /> },
     { id: "demo", seconds: 12, render: () => <Demo p={p} /> },

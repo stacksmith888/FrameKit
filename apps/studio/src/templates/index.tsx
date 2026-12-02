@@ -8,6 +8,9 @@ import { TEMPLATE_FPS } from "./shared/format";
 import type { Template } from "./shared/template";
 
 export { changelog, productLaunch, statsRecap, testimonialReel };
+
+/** Every template, in display order (same order as TEMPLATE_META in ./meta). */
+export const TEMPLATES = [productLaunch, statsRecap, changelog, testimonialReel] as const;
 export { FORMATS, TEMPLATE_FPS, type FormatName } from "./shared/format";
 export type { Template } from "./shared/template";
 

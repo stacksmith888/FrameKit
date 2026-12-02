@@ -3,9 +3,9 @@ import { GalleryCard } from "@/components/GalleryCard";
 import { CATEGORIES, catalog } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "Components: animated charts, counters and text for React and Remotion",
+  title: "Components: animated charts, text, mockups and transitions for React and Remotion",
   description:
-    "Every FrameKit component: animated bar charts, line charts, counters, KPI cards and text effects that run live in React and render to MP4 with Remotion.",
+    "Every FrameKit component: animated bar charts, counters, KPI cards, text effects, browser and phone mockups, transitions and logo reveals that run live in React and render to MP4 with Remotion.",
 };
 
 export default function ComponentsPage() {
