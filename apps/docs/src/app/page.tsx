@@ -59,8 +59,8 @@ export default function Home() {
   const free = catalog.filter((c) => c.tier === "free").length;
   return (
     <main className="mx-auto max-w-6xl space-y-28 px-6 py-16">
-      <section className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-        <div className="space-y-6">
+      <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+        <div className="min-w-0 space-y-6">
           <p className="m-0 text-sm font-semibold tracking-wide text-indigo-600 uppercase">
             React components · Remotion videos
           </p>

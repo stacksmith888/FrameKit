@@ -19,6 +19,7 @@ import {
   type TemplateItem,
 } from "../catalog";
 import { splitTiming } from "../form";
+import { useAccess } from "../access";
 import { hasPreviewWatermark, WATERMARK_TEXT } from "../gating";
 import { loadOnce } from "../load";
 import type { Values } from "../values";
@@ -208,7 +209,7 @@ export default function VideoPreview({
   size: Size;
 }) {
   const reduced = usePrefersReducedMotion();
-  const watermark = hasPreviewWatermark(item);
+  const watermark = hasPreviewWatermark(item, useAccess());
   // No autoplay for people who asked for reduced motion (they can press play); no fullscreen
   // while watermarked, since fullscreen shows the Player element without the overlay.
   const options: PlayerOptions = { speed, loop, autoPlay: !reduced, allowFullscreen: !watermark };

@@ -13,19 +13,25 @@ export function SiteHeader() {
     <header className="border-b border-slate-200">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6 text-sm"
+        className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 text-sm sm:gap-6 sm:px-6"
       >
-        <Link href="/" className="font-bold tracking-tight text-slate-900">
+        <Link href="/" className="shrink-0 font-bold tracking-tight text-slate-900">
           FrameKit
         </Link>
-        {NAV.map((n) => (
-          <Link key={n.href} href={n.href} className="text-slate-600 hover:text-slate-900">
-            {n.label}
-          </Link>
-        ))}
+        {/* On narrow screens the section links scroll sideways; the rest stays put. */}
+        <div className="-my-2 flex min-w-0 flex-1 gap-4 overflow-x-auto py-2 whitespace-nowrap [scrollbar-width:none] sm:gap-6">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} className="text-slate-600 hover:text-slate-900">
+              {n.label}
+            </Link>
+          ))}
+        </div>
+        <Link href="/account" className="shrink-0 text-slate-600 hover:text-slate-900">
+          Account
+        </Link>
         <Link
           href="/pricing"
-          className="ml-auto rounded-md bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-700"
+          className="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-slate-700"
         >
           Get Pro
         </Link>

@@ -113,7 +113,7 @@ export function PropsTable({ component }: { component: string }) {
   return (
     <div className="space-y-6">
       <Table rows={rows} />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-2">
           <h3 className="text-sm font-semibold">
             Timing on the web <code className="font-normal text-slate-500">@framekit/kit/web</code>

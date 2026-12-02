@@ -1,10 +1,11 @@
 "use client";
 
 // Code export: Web, Remotion, Props JSON, Install and Render tabs for the committed (valid)
-// values, with copy-to-clipboard. Pro items show a locked placeholder; their code is never
-// generated in the browser (see gating.ts).
+// values, with copy-to-clipboard. Pro items show a locked placeholder unless the visitor's
+// license unlocks them; locked code is never generated in the browser (see gating.ts).
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useAccess } from "../access";
 import { track } from "../analytics";
 import type { PlaygroundItem } from "../catalog";
 import { exportCode, type CodeTab, type CodeTabId } from "../codegen";
@@ -91,7 +92,8 @@ function Locked({ item }: { item: PlaygroundItem }) {
 }
 
 export function CodePanel({ item, state }: { item: PlaygroundItem; state: PlaygroundState }) {
-  if (isCodeLocked(item)) return <Locked item={item} />;
+  const access = useAccess();
+  if (isCodeLocked(item, access)) return <Locked item={item} />;
   return <Unlocked item={item} state={state} />;
 }
 

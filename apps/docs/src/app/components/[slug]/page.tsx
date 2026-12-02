@@ -61,7 +61,7 @@ export default async function ComponentPage({ params }: Params) {
               title="shadcn registry: copy the source into your project"
               code={`npx shadcn add ${SITE_URL}/r/${entry.slug}.json`}
             />
-            <p className="m-0 text-slate-600">
+            <p className="m-0 text-slate-600 [overflow-wrap:anywhere]">
               The files land in <code>components/framekit/</code> (run <code>npx shadcn init</code>{" "}
               first if the project has no <code>components.json</code>). Import from{" "}
               <code>{`@/components/framekit/web/${entry.name}`}</code> or{" "}
@@ -91,7 +91,7 @@ export default async function ComponentPage({ params }: Params) {
       <section className="space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Usage</h2>
         {free ? (
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
             <CodeBlock title="Web (Next.js / React)" code={snippet(entry, "web")} />
             <CodeBlock title="Video (Remotion)" code={snippet(entry, "remotion")} />
           </div>

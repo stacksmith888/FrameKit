@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { AccessProvider } from "@/playground/access";
 import { Playground } from "@/playground/ui/Playground";
 
 export const metadata: Metadata = {
@@ -16,8 +17,10 @@ function Loading() {
 export default function PlaygroundPage() {
   // useSearchParams() needs a Suspense boundary on a prerendered page.
   return (
-    <Suspense fallback={<Loading />}>
-      <Playground />
-    </Suspense>
+    <AccessProvider>
+      <Suspense fallback={<Loading />}>
+        <Playground />
+      </Suspense>
+    </AccessProvider>
   );
 }

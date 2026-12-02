@@ -127,3 +127,62 @@ export function revokedEmail(input: {
     idempotencyKey: `revoked/${input.orderId}`,
   };
 }
+
+const button = (href: string, label: string) =>
+  `<p style="margin:0 0 16px"><a href="${esc(href)}" style="display:inline-block;background:#4f46e5;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px">${esc(label)}</a></p>`;
+
+/** The magic sign-in link. Valid once, for `minutes`. */
+export function signInEmail(input: { to: string; link: string; minutes: number }): Email {
+  const html = layout(
+    "Sign in to FrameKit",
+    [
+      p(
+        `Use this button to sign in to your FrameKit account. It works once, for ${input.minutes} minutes.`,
+      ),
+      button(input.link, "Sign in"),
+      p(`Or paste this link into your browser:<br>${link(input.link, input.link)}`),
+      p("If you didn't ask to sign in, ignore this email: nothing happens without the link."),
+    ].join("\n"),
+  );
+  const text = `Sign in to FrameKit (works once, for ${input.minutes} minutes):\n${input.link}\n\nIf you didn't ask to sign in, ignore this email.`;
+  return { to: input.to, subject: "Your FrameKit sign-in link", html, text, tag: "sign-in" };
+}
+
+/** Sent instead of a sign-in link when the address has no purchases. */
+export function noAccountEmail(input: { to: string; site: string }): Email {
+  const html = layout(
+    "No FrameKit purchase for this address",
+    [
+      p(
+        "Someone (hopefully you) asked to sign in to FrameKit with this email address, but we have no purchase for it. Sign in with the address you used at checkout.",
+      ),
+      p(`Plans: ${link(`${input.site}/pricing`, `${input.site}/pricing`)}`),
+    ].join("\n"),
+  );
+  const text = `Someone asked to sign in to FrameKit with this address, but we have no purchase for it. Sign in with the address you used at checkout.\n\nPlans: ${input.site}/pricing`;
+  return { to: input.to, subject: "Signing in to FrameKit", html, text, tag: "no-account" };
+}
+
+/** Security notice after a key was replaced. Never contains the key. */
+export function keyRegeneratedEmail(input: { to: string; site: string; keyLast4: string }): Email {
+  const account = `${input.site}/account`;
+  const html = layout(
+    "Your FrameKit license key was replaced",
+    [
+      p(
+        `A new license key (ending in <strong>${esc(input.keyLast4)}</strong>) was created from your account, and the old key stopped working. Update <code>FRAMEKIT_LICENSE_KEY</code> wherever you use it, including CI.`,
+      ),
+      p(
+        `If this wasn't you, sign in at ${link(account, account)} and replace the key again, then reply to this email.`,
+      ),
+    ].join("\n"),
+  );
+  const text = `A new FrameKit license key (ending in ${input.keyLast4}) was created from your account and the old key stopped working. Update FRAMEKIT_LICENSE_KEY wherever you use it, including CI.\n\nIf this wasn't you: ${account}`;
+  return {
+    to: input.to,
+    subject: "Your FrameKit license key was replaced",
+    html,
+    text,
+    tag: "key-regenerated",
+  };
+}

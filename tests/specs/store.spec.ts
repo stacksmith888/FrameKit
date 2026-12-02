@@ -1,25 +1,6 @@
 // The purchase flow in test mode: pricing → (mock) checkout → webhook → license email.
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-
-const EMAILS = join(process.env.FRAMEKIT_TEST_DIR!, "emails");
-
-type SavedEmail = { to: string; subject: string; text: string; tag: string };
-
-/** Emails the server saved for `to` (newest last), waiting briefly for the first. */
-async function emailsTo(to: string, tag: string): Promise<SavedEmail[]> {
-  let found: SavedEmail[] = [];
-  await expect(async () => {
-    const files = (await readdir(EMAILS).catch(() => [] as string[])).sort();
-    const all = await Promise.all(
-      files.map(async (f) => JSON.parse(await readFile(join(EMAILS, f), "utf8")) as SavedEmail),
-    );
-    found = all.filter((e) => e.to === to && e.tag === tag);
-    expect(found.length).toBeGreaterThan(0);
-  }).toPass({ timeout: 10_000 });
-  return found;
-}
+import { emailsTo } from "./store-helpers";
 
 test("buying Pro: checkout redirect, thank-you page and license email", async ({ page }) => {
   const email = `buyer-${Date.now()}@example.com`;
