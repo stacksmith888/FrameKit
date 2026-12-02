@@ -2,7 +2,13 @@
 
 import { ThemeProvider, type ThemePresetName } from "@framekit/kit/theme";
 import * as V from "@framekit/kit/views";
-import { DEMO_STAGE, demoBySlug, type AnyTiming, type DemoKit } from "@framekit/studio/demos";
+import {
+  DEMO_STAGE,
+  demoBySlug,
+  makeKit,
+  type AnyTiming,
+  type DemoKit,
+} from "@framekit/studio/demos";
 import type { ComponentType } from "react";
 
 /** Wraps a View so it ignores timing props and draws a fixed progress. */
@@ -15,19 +21,7 @@ function at<P extends { progress: number }>(View: ComponentType<P>, progress: nu
 }
 
 function viewKit(p: number): DemoKit {
-  return {
-    Counter: at(V.CounterView, p),
-    BarChart: at(V.BarChartView, p),
-    LineChart: at(V.LineChartView, p),
-    ProgressRing: at(V.ProgressRingView, p),
-    KpiCard: at(V.KpiCardView, p),
-    ComparisonBars: at(V.ComparisonBarsView, p),
-    WordReveal: at(V.WordRevealView, p),
-    Typewriter: at(V.TypewriterView, p),
-    HighlightSweep: at(V.HighlightSweepView, p),
-    TitleCard: at(V.TitleCardView, p),
-    QuoteCard: at(V.QuoteCardView, p),
-  };
+  return makeKit((n) => at(V[`${n}View`] as ComponentType<{ progress: number }>, p));
 }
 
 export function ViewStage({

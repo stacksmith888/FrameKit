@@ -1,5 +1,6 @@
 export type Tier = "free" | "pro";
-export type Category = "Data & charts" | "Text & titles";
+export type Category =
+  "Data & charts" | "Text & titles" | "Product UI mockups" | "Layout & transitions" | "Brand";
 
 export type CatalogEntry = {
   /** URL and registry slug. */
@@ -19,11 +20,19 @@ export type CatalogEntry = {
   setup?: string;
   /** JSX usage; `{TIMING}` becomes the web (ms) or Remotion (frames) timing props. */
   usage: string;
+  /** Other kit components the usage needs, imported alongside `name`. */
+  also?: string[];
   /** Timing used in snippets. */
   seconds: number;
 };
 
-export const CATEGORIES: Category[] = ["Data & charts", "Text & titles"];
+export const CATEGORIES: Category[] = [
+  "Data & charts",
+  "Text & titles",
+  "Product UI mockups",
+  "Layout & transitions",
+  "Brand",
+];
 
 export const catalog: CatalogEntry[] = [
   {
@@ -217,6 +226,213 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 2.4,
   },
+  {
+    slug: "browser-frame",
+    name: "BrowserFrame",
+    title: "BrowserFrame",
+    category: "Product UI mockups",
+    tier: "free",
+    summary:
+      "A clean browser window that rises in around your product: pass live React children or a screenshot that scrolls.",
+    seoTitle: "Animated Browser Mockup React Component | Remotion browser frame",
+    seoDescription:
+      "An animated browser window mockup for React that wraps a screenshot or live UI, with optional scroll. Render it to MP4 with Remotion for product videos. Free and MIT licensed.",
+    usage: `<BrowserFrame url="app.acme.com" screenshot="/dashboard.png" scroll={0.4} {TIMING} />`,
+    seconds: 1.2,
+  },
+  {
+    slug: "phone-frame",
+    name: "PhoneFrame",
+    title: "PhoneFrame",
+    category: "Product UI mockups",
+    tier: "pro",
+    summary:
+      "A modern phone with status bar and dynamic island that enters, then shows your app screen or a scrolling screenshot.",
+    seoTitle: "Animated Phone Mockup React Component | Remotion iPhone frame",
+    seoDescription:
+      "An animated phone mockup for React: wrap a screenshot or live UI, scale with one prop, and render the same animation to video with Remotion.",
+    usage: `<PhoneFrame width={300} screenshot="/app.png" scroll={0.5} {TIMING} />`,
+    seconds: 1.2,
+  },
+  {
+    slug: "typing-input",
+    name: "TypingInput",
+    title: "TypingInput",
+    category: "Product UI mockups",
+    tier: "pro",
+    summary:
+      "A mock text field that focuses, types with a human rhythm and presses its button: search bars, signups, prompts.",
+    seoTitle: "Animated Typing Input React Component | Remotion search bar typing",
+    seoDescription:
+      "A mock input that types text with a seeded human rhythm and clicks its button. For product demos on the web and in Remotion videos.",
+    usage: `<TypingInput
+  label="Work email"
+  placeholder="you@company.com"
+  text="ada@northwind.io"
+  icon="mail"
+  buttonLabel="Join waitlist"
+  {TIMING}
+/>`,
+    seconds: 2.4,
+  },
+  {
+    slug: "animated-cursor",
+    name: "AnimatedCursor",
+    title: "AnimatedCursor",
+    category: "Product UI mockups",
+    tier: "pro",
+    summary:
+      "A cursor that glides between waypoints and clicks with a ripple. Drop it into any relative box, like a BrowserFrame.",
+    seoTitle: "Animated Cursor React Component | Remotion mouse click animation",
+    seoDescription:
+      "Animate a mouse cursor along waypoints with click ripples over your UI, live in React and rendered frame by frame in Remotion.",
+    also: ["BrowserFrame"],
+    usage: `<BrowserFrame url="app.acme.com">
+  <Dashboard />
+  <AnimatedCursor
+    waypoints={[
+      { x: 60, y: 85 },
+      { x: 12, y: 30, click: true, pause: 0.4 },
+      { x: 90, y: 8, click: true },
+    ]}
+    {TIMING}
+  />
+</BrowserFrame>`,
+    seconds: 3,
+  },
+  {
+    slug: "toast-pop",
+    name: "ToastPop",
+    title: "ToastPop",
+    category: "Product UI mockups",
+    tier: "pro",
+    summary:
+      "A notification toast that springs in from the top, bottom or side, with success, info, warning and error styles.",
+    seoTitle: "Animated Toast Notification React Component | Remotion notification",
+    seoDescription:
+      "An animated toast notification for React with spring entrance, variants and an optional timer bar. Renders identically in Remotion videos.",
+    usage: `<ToastPop title="Deploy finished" description="Production is live." showTimer {TIMING} />`,
+    seconds: 1.6,
+  },
+  {
+    slug: "code-typer",
+    name: "CodeTyper",
+    title: "CodeTyper",
+    category: "Product UI mockups",
+    tier: "pro",
+    summary:
+      "Types syntax-highlighted code into an editor window. Colors follow the theme; the window never changes size.",
+    seoTitle: "Animated Code Typing React Component | Remotion code animation",
+    seoDescription:
+      "Typewriter-style code animation with built-in syntax highlighting for TSX, JS, JSON, CSS and bash. Live in React, rendered to MP4 with Remotion.",
+    setup: `const code = \`export const total = items.reduce((a, b) => a + b, 0);\`;`,
+    usage: `<CodeTyper filename="total.ts" language="ts" code={code} {TIMING} />`,
+    seconds: 3,
+  },
+  {
+    slug: "stagger-list",
+    name: "StaggerList",
+    title: "StaggerList",
+    category: "Layout & transitions",
+    tier: "free",
+    summary:
+      "List items that enter one after another, with optional dot, check or number markers and eight entrance effects.",
+    seoTitle: "Animated Stagger List React Component | Remotion list animation",
+    seoDescription:
+      "A staggered list animation for React: items rise, slide or fade in one by one with optional check markers. Same animation renders to MP4 with Remotion. Free and MIT licensed.",
+    usage: `<StaggerList
+  marker="check"
+  items={["24 animated components", "Live on the web, rendered to MP4", "5 theme presets"]}
+  {TIMING}
+/>`,
+    seconds: 1.4,
+  },
+  {
+    slug: "grid-reveal",
+    name: "GridReveal",
+    title: "GridReveal",
+    category: "Layout & transitions",
+    tier: "pro",
+    summary:
+      "Grid cells enter by rows, columns, diagonal, center-out or a seeded random order: feature grids and logo walls.",
+    seoTitle: "Animated Grid Reveal React Component | Remotion grid animation",
+    seoDescription:
+      "Reveal a grid of cards in rows, diagonals or seeded random order, on scroll in React and frame by frame in Remotion.",
+    usage: `<GridReveal columns={3} pattern="diagonal" items={cards} {TIMING} />`,
+    seconds: 1.6,
+  },
+  {
+    slug: "enter",
+    name: "Enter",
+    title: "Enter",
+    category: "Layout & transitions",
+    tier: "pro",
+    summary:
+      "A wrapper that fades, rises, slides, zooms, pops or un-blurs anything in, so any content can join the timeline.",
+    seoTitle: "React Enter Animation Wrapper | Remotion fade and slide in",
+    seoDescription:
+      "Wrap any React content to fade, slide, zoom or blur it in on scroll, with the same entrance rendered deterministically in Remotion.",
+    usage: `<Enter effect="rise" {TIMING}>
+  <PricingCard />
+</Enter>`,
+    seconds: 0.8,
+  },
+  {
+    slug: "wipe-transition",
+    name: "WipeTransition",
+    title: "WipeTransition",
+    category: "Layout & transitions",
+    tier: "pro",
+    summary:
+      "Wipes from one piece of content to another in any direction, or as an expanding circle, with a glowing edge.",
+    seoTitle: "Wipe Transition React Component | Remotion wipe transition",
+    seoDescription:
+      "A wipe transition between two React elements: directional or circular, with an accent edge. Use it on the web or between scenes in Remotion.",
+    usage: `<WipeTransition from={<OldScreen />} to={<NewScreen />} direction="right" {TIMING} />`,
+    seconds: 1,
+  },
+  {
+    slug: "split-compare",
+    name: "SplitCompare",
+    title: "SplitCompare",
+    category: "Layout & transitions",
+    tier: "pro",
+    summary:
+      "A before/after comparison whose divider sweeps across on its own, with labels that fade as each side is covered.",
+    seoTitle: "Before After Slider React Component | Remotion split comparison",
+    seoDescription:
+      "An animated before/after comparison for React and Remotion. The divider sweeps through positions you choose, no dragging needed.",
+    usage: `<SplitCompare before={<OldUI />} after={<NewUI />} positions={[1, 0.15, 0.5]} {TIMING} />`,
+    seconds: 2.4,
+  },
+  {
+    slug: "logo-reveal",
+    name: "LogoReveal",
+    title: "LogoReveal",
+    category: "Brand",
+    tier: "pro",
+    summary:
+      "Your mark pops in with a ring burst, then the name types in letter by letter and the tagline follows.",
+    seoTitle: "Logo Reveal Animation React Component | Remotion logo animation",
+    seoDescription:
+      "A logo reveal animation for React: mark pop, ring burst, letter-by-letter name and tagline. Render it as an intro or outro with Remotion.",
+    usage: `<LogoReveal logo="/logo.svg" name="Acme" tagline="Ship faster" {TIMING} />`,
+    seconds: 1.8,
+  },
+  {
+    slug: "lower-third",
+    name: "LowerThird",
+    title: "LowerThird",
+    category: "Brand",
+    tier: "pro",
+    summary:
+      "A broadcast-style name and role caption: accent bar, panel wipe, then text, with an optional exit.",
+    seoTitle: "Lower Third React Component | Remotion lower third animation",
+    seoDescription:
+      "An animated lower third for React and Remotion: name, role and an accent bar that wipe in over video or slides.",
+    usage: `<LowerThird name="Ada Park" role="CTO, Northwind" {TIMING} />`,
+    seconds: 1.4,
+  },
 ];
 
 export const catalogBySlug = Object.fromEntries(catalog.map((c) => [c.slug, c])) as Record<
@@ -239,7 +455,7 @@ export function snippet(entry: CatalogEntry, mode: "web" | "remotion"): string {
     : `  return ${usage};`;
   const fn = mode === "web" ? "Example" : "ExampleScene";
   return [
-    `import { ${entry.name} } from "@framekit/kit/${mode}";`,
+    `import { ${[entry.name, ...(entry.also ?? [])].join(", ")} } from "@framekit/kit/${mode}";`,
     "",
     ...(entry.setup ? [entry.setup, ""] : []),
     `export function ${fn}() {`,

@@ -2,22 +2,10 @@ import * as R from "@framekit/kit/remotion";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { demoBySlug } from "../demos/specs";
-import { frameTiming, type DemoKit } from "../demos/types";
+import { frameTiming, makeKit, type DemoKit } from "../demos/types";
 
 /** Remotion adapters as a demo kit. */
-export const remotionKit: DemoKit = {
-  Counter: R.Counter,
-  BarChart: R.BarChart,
-  LineChart: R.LineChart,
-  ProgressRing: R.ProgressRing,
-  KpiCard: R.KpiCard,
-  ComparisonBars: R.ComparisonBars,
-  WordReveal: R.WordReveal,
-  Typewriter: R.Typewriter,
-  HighlightSweep: R.HighlightSweep,
-  TitleCard: R.TitleCard,
-  QuoteCard: R.QuoteCard,
-};
+export const remotionKit: DemoKit = makeKit((n) => R[n]);
 
 export const demoCompositionSchema = z.object({
   slug: z.string(),

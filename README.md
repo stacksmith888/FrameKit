@@ -5,19 +5,40 @@ Animated React components that run in two modes from the same code and props:
 - **Web**: live in a Next.js/React page, animating on load or when scrolled into view.
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
-> Status: Phase 2. Data and text components are done; mockups, layout, brand components,
-> templates, registry and the marketing site come in later phases.
+> Status: Phase 3. All 24 components are done; video templates, the shadcn registry and the
+> marketing site come in later phases.
 
 ## Components
 
-| Component                   | Tier |     | Component      | Tier |
-| --------------------------- | ---- | --- | -------------- | ---- |
-| AnimatedCounter (`Counter`) | Free |     | WordReveal     | Free |
-| BarChart                    | Free |     | Typewriter     | Free |
-| LineChart                   | Pro  |     | HighlightSweep | Pro  |
-| ProgressRing / Donut        | Pro  |     | TitleCard      | Pro  |
-| KpiCard                     | Pro  |     | QuoteCard      | Pro  |
-| ComparisonBars              | Pro  |     |                |      |
+| Category             | Component                   | Tier |
+| -------------------- | --------------------------- | ---- |
+| Data & charts        | AnimatedCounter (`Counter`) | Free |
+|                      | BarChart                    | Free |
+|                      | LineChart                   | Pro  |
+|                      | ProgressRing / Donut        | Pro  |
+|                      | KpiCard                     | Pro  |
+|                      | ComparisonBars              | Pro  |
+| Text & titles        | WordReveal                  | Free |
+|                      | Typewriter                  | Free |
+|                      | HighlightSweep              | Pro  |
+|                      | TitleCard                   | Pro  |
+|                      | QuoteCard                   | Pro  |
+| Product UI mockups   | BrowserFrame                | Free |
+|                      | PhoneFrame                  | Pro  |
+|                      | TypingInput                 | Pro  |
+|                      | AnimatedCursor              | Pro  |
+|                      | ToastPop                    | Pro  |
+|                      | CodeTyper                   | Pro  |
+| Layout & transitions | StaggerList                 | Free |
+|                      | GridReveal                  | Pro  |
+|                      | Enter                       | Pro  |
+|                      | WipeTransition              | Pro  |
+|                      | SplitCompare                | Pro  |
+| Brand                | LogoReveal                  | Pro  |
+|                      | LowerThird                  | Pro  |
+
+Components compose: put an `AnimatedCursor` inside a `BrowserFrame`, wrap anything in `Enter`,
+or pass any React content as `StaggerList` / `GridReveal` items.
 
 Every component is exported from both `@framekit/kit/web` and `@framekit/kit/remotion` under the
 same name, with the same props (plus the timing props of its mode). The docs site has a page per

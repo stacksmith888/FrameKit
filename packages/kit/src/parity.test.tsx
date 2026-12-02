@@ -46,6 +46,14 @@ afterEach(() => {
 
 const names = Object.keys(fixtures) as FixtureName[];
 
+it("has a fixture for every exported View", () => {
+  const viewNames = Object.keys(views)
+    .filter((k) => k.endsWith("View"))
+    .map((k) => k.slice(0, -4))
+    .sort();
+  expect(viewNames).toEqual([...names].sort());
+});
+
 describe.each(names)("%s", (name) => {
   const props = fixtures[name];
   const View = views[`${name}View`]!;

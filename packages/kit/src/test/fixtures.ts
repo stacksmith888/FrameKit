@@ -1,4 +1,17 @@
 // Realistic props per component, shared by unit tests.
+import type { AnimatedCursorViewProps } from "../views/AnimatedCursorView.js";
+import type { BrowserFrameViewProps } from "../views/BrowserFrameView.js";
+import type { CodeTyperViewProps } from "../views/CodeTyperView.js";
+import type { EnterViewProps } from "../views/EnterView.js";
+import type { GridRevealViewProps } from "../views/GridRevealView.js";
+import type { LogoRevealViewProps } from "../views/LogoRevealView.js";
+import type { LowerThirdViewProps } from "../views/LowerThirdView.js";
+import type { PhoneFrameViewProps } from "../views/PhoneFrameView.js";
+import type { SplitCompareViewProps } from "../views/SplitCompareView.js";
+import type { StaggerListViewProps } from "../views/StaggerListView.js";
+import type { ToastPopViewProps } from "../views/ToastPopView.js";
+import type { TypingInputViewProps } from "../views/TypingInputView.js";
+import type { WipeTransitionViewProps } from "../views/WipeTransitionView.js";
 import type { BarChartViewProps } from "../views/BarChartView.js";
 import type { ComparisonBarsViewProps } from "../views/ComparisonBarsView.js";
 import type { CounterViewProps } from "../views/CounterView.js";
@@ -59,6 +72,65 @@ export const fixtures = {
     name: "Ada Park",
     role: "CTO, Northwind",
   } satisfies QuoteCardViewProps,
+  BrowserFrame: {
+    url: "app.acme.com",
+    screenshot: "/dashboard.png",
+    screenshotAlt: "Acme dashboard",
+    scroll: 0.4,
+  } satisfies BrowserFrameViewProps,
+  PhoneFrame: {
+    screenshot: "/app.png",
+    screenshotAlt: "Acme app",
+    time: "9:41",
+  } satisfies PhoneFrameViewProps,
+  TypingInput: {
+    label: "Work email",
+    placeholder: "you@company.com",
+    text: "ada@northwind.io",
+    icon: "mail",
+    buttonLabel: "Join",
+  } satisfies TypingInputViewProps,
+  AnimatedCursor: {
+    waypoints: [
+      { x: 10, y: 20 },
+      { x: 60, y: 40, click: true },
+      { x: 80, y: 70 },
+    ],
+  } satisfies AnimatedCursorViewProps,
+  ToastPop: {
+    title: "Deploy finished",
+    description: "Production is live.",
+    variant: "success",
+    showTimer: true,
+  } satisfies ToastPopViewProps,
+  CodeTyper: {
+    filename: "sum.ts",
+    language: "ts",
+    code: "// add numbers\nexport const sum = (a: number, b: number) => a + b;",
+  } satisfies CodeTyperViewProps,
+  StaggerList: {
+    items: ["Fast", "Typed", "Deterministic"],
+    marker: "check",
+  } satisfies StaggerListViewProps,
+  GridReveal: {
+    items: ["A", "B", "C", "D", "E", "F"],
+    columns: 3,
+    pattern: "random",
+    seed: 7,
+  } satisfies GridRevealViewProps,
+  Enter: { effect: "zoom", children: "Hello" } satisfies EnterViewProps,
+  WipeTransition: {
+    from: "Old screen",
+    to: "New screen",
+    direction: "right",
+  } satisfies WipeTransitionViewProps,
+  SplitCompare: { before: "Old UI", after: "New UI" } satisfies SplitCompareViewProps,
+  LogoReveal: {
+    logo: "/logo.svg",
+    name: "Acme",
+    tagline: "Ship faster",
+  } satisfies LogoRevealViewProps,
+  LowerThird: { name: "Ada Park", role: "CTO, Northwind" } satisfies LowerThirdViewProps,
 };
 
 export type FixtureName = keyof typeof fixtures;

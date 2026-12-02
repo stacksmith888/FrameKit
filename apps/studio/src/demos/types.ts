@@ -1,14 +1,27 @@
 import type {
+  AnimatedCursorViewProps,
   BarChartViewProps,
+  BrowserFrameViewProps,
+  CodeTyperViewProps,
   ComparisonBarsViewProps,
   CounterViewProps,
+  EnterViewProps,
+  GridRevealViewProps,
   HighlightSweepViewProps,
   KpiCardViewProps,
   LineChartViewProps,
+  LogoRevealViewProps,
+  LowerThirdViewProps,
+  PhoneFrameViewProps,
   ProgressRingViewProps,
   QuoteCardViewProps,
+  SplitCompareViewProps,
+  StaggerListViewProps,
   TitleCardViewProps,
+  ToastPopViewProps,
   TypewriterViewProps,
+  TypingInputViewProps,
+  WipeTransitionViewProps,
   WordRevealViewProps,
 } from "@framekit/kit/views";
 import type { ComponentType, ReactNode } from "react";
@@ -36,7 +49,53 @@ export type DemoKit = {
   HighlightSweep: C<HighlightSweepViewProps>;
   TitleCard: C<TitleCardViewProps>;
   QuoteCard: C<QuoteCardViewProps>;
+  BrowserFrame: C<BrowserFrameViewProps>;
+  PhoneFrame: C<PhoneFrameViewProps>;
+  TypingInput: C<TypingInputViewProps>;
+  AnimatedCursor: C<AnimatedCursorViewProps>;
+  ToastPop: C<ToastPopViewProps>;
+  CodeTyper: C<CodeTyperViewProps>;
+  StaggerList: C<StaggerListViewProps>;
+  GridReveal: C<GridRevealViewProps>;
+  Enter: C<EnterViewProps>;
+  WipeTransition: C<WipeTransitionViewProps>;
+  SplitCompare: C<SplitCompareViewProps>;
+  LogoReveal: C<LogoRevealViewProps>;
+  LowerThird: C<LowerThirdViewProps>;
 };
+
+/** Every component name in the kit, in catalog order. */
+export const KIT_COMPONENTS = [
+  "Counter",
+  "BarChart",
+  "LineChart",
+  "ProgressRing",
+  "KpiCard",
+  "ComparisonBars",
+  "WordReveal",
+  "Typewriter",
+  "HighlightSweep",
+  "TitleCard",
+  "QuoteCard",
+  "BrowserFrame",
+  "PhoneFrame",
+  "TypingInput",
+  "AnimatedCursor",
+  "ToastPop",
+  "CodeTyper",
+  "StaggerList",
+  "GridReveal",
+  "Enter",
+  "WipeTransition",
+  "SplitCompare",
+  "LogoReveal",
+  "LowerThird",
+] as const satisfies readonly (keyof DemoKit)[];
+
+/** Builds a demo kit by picking each component from a module (or mapping it). */
+export function makeKit(pick: (name: keyof DemoKit) => unknown): DemoKit {
+  return Object.fromEntries(KIT_COMPONENTS.map((n) => [n, pick(n)])) as DemoKit;
+}
 
 /** Converts seconds to the timing props of the current mode (ms on web, frames in video). */
 export type DemoTiming = (durationSeconds: number, delaySeconds?: number) => AnyTiming;

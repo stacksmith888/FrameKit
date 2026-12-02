@@ -13,3 +13,18 @@ export type { QuoteCardProps } from "./quoteCard.js";
 export type { ColorValue, ThemeColor } from "./color.js";
 export type { EasingName } from "./easing.js";
 export type { NumberFormatProps } from "./format.js";
+export type { EnterProps, EnterEffect } from "./enter.js";
+export type { BrowserFrameProps, PhoneFrameProps, DeviceFrameProps } from "./device.js";
+export type { TypingInputProps } from "./typingInput.js";
+export type { AnimatedCursorProps, CursorWaypoint } from "./cursor.js";
+export type { ToastPopProps, ToastVariant } from "./toast.js";
+export type { CodeTyperProps } from "./codeTyper.js";
+export type { CodeLanguage, Token, TokenType } from "./highlight.js";
+export type {
+  StaggerListOptions,
+  GridRevealOptions,
+  GridPattern,
+  WipeTransitionOptions,
+  SplitCompareOptions,
+} from "./layout.js";
+export type { LogoRevealProps, LowerThirdProps } from "./brand.js";

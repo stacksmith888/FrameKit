@@ -19,6 +19,19 @@ export { Typewriter, type WebTypewriterProps } from "./Typewriter.js";
 export { HighlightSweep, type WebHighlightSweepProps } from "./HighlightSweep.js";
 export { TitleCard, type WebTitleCardProps } from "./TitleCard.js";
 export { QuoteCard, type WebQuoteCardProps } from "./QuoteCard.js";
+export { BrowserFrame, type WebBrowserFrameProps } from "./BrowserFrame.js";
+export { PhoneFrame, type WebPhoneFrameProps } from "./PhoneFrame.js";
+export { TypingInput, type WebTypingInputProps } from "./TypingInput.js";
+export { AnimatedCursor, type WebAnimatedCursorProps } from "./AnimatedCursor.js";
+export { ToastPop, type WebToastPopProps } from "./ToastPop.js";
+export { CodeTyper, type WebCodeTyperProps } from "./CodeTyper.js";
+export { StaggerList, type WebStaggerListProps } from "./StaggerList.js";
+export { GridReveal, type WebGridRevealProps } from "./GridReveal.js";
+export { Enter, type WebEnterProps } from "./Enter.js";
+export { WipeTransition, type WebWipeTransitionProps } from "./WipeTransition.js";
+export { SplitCompare, type WebSplitCompareProps } from "./SplitCompare.js";
+export { LogoReveal, type WebLogoRevealProps } from "./LogoReveal.js";
+export { LowerThird, type WebLowerThirdProps } from "./LowerThird.js";
 
 export type {
   CounterViewProps,
@@ -32,6 +45,19 @@ export type {
   HighlightSweepViewProps,
   TitleCardViewProps,
   QuoteCardViewProps,
+  BrowserFrameViewProps,
+  PhoneFrameViewProps,
+  TypingInputViewProps,
+  AnimatedCursorViewProps,
+  ToastPopViewProps,
+  CodeTyperViewProps,
+  StaggerListViewProps,
+  GridRevealViewProps,
+  EnterViewProps,
+  WipeTransitionViewProps,
+  SplitCompareViewProps,
+  LogoRevealViewProps,
+  LowerThirdViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

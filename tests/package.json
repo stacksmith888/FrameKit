@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "test:update": "playwright test --update-snapshots",
+    "test:update": "playwright test --update-snapshots=all",
     "typecheck": "tsc --noEmit",
     "install:browsers": "playwright install chromium"
   },

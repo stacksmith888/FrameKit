@@ -15,6 +15,19 @@ export { Typewriter, type RemotionTypewriterProps } from "./Typewriter.js";
 export { HighlightSweep, type RemotionHighlightSweepProps } from "./HighlightSweep.js";
 export { TitleCard, type RemotionTitleCardProps } from "./TitleCard.js";
 export { QuoteCard, type RemotionQuoteCardProps } from "./QuoteCard.js";
+export { BrowserFrame, type RemotionBrowserFrameProps } from "./BrowserFrame.js";
+export { PhoneFrame, type RemotionPhoneFrameProps } from "./PhoneFrame.js";
+export { TypingInput, type RemotionTypingInputProps } from "./TypingInput.js";
+export { AnimatedCursor, type RemotionAnimatedCursorProps } from "./AnimatedCursor.js";
+export { ToastPop, type RemotionToastPopProps } from "./ToastPop.js";
+export { CodeTyper, type RemotionCodeTyperProps } from "./CodeTyper.js";
+export { StaggerList, type RemotionStaggerListProps } from "./StaggerList.js";
+export { GridReveal, type RemotionGridRevealProps } from "./GridReveal.js";
+export { Enter, type RemotionEnterProps } from "./Enter.js";
+export { WipeTransition, type RemotionWipeTransitionProps } from "./WipeTransition.js";
+export { SplitCompare, type RemotionSplitCompareProps } from "./SplitCompare.js";
+export { LogoReveal, type RemotionLogoRevealProps } from "./LogoReveal.js";
+export { LowerThird, type RemotionLowerThirdProps } from "./LowerThird.js";
 export { secondsToFrames, msToFrames, framesToMs, frameProgress } from "../core/timing.js";
 
 export type {
@@ -29,6 +42,19 @@ export type {
   HighlightSweepViewProps,
   TitleCardViewProps,
   QuoteCardViewProps,
+  BrowserFrameViewProps,
+  PhoneFrameViewProps,
+  TypingInputViewProps,
+  AnimatedCursorViewProps,
+  ToastPopViewProps,
+  CodeTyperViewProps,
+  StaggerListViewProps,
+  GridRevealViewProps,
+  EnterViewProps,
+  WipeTransitionViewProps,
+  SplitCompareViewProps,
+  LogoRevealViewProps,
+  LowerThirdViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

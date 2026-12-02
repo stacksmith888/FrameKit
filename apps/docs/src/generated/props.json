@@ -926,5 +926,629 @@
       "required": false,
       "description": "Extra classes for the card. Sizes are in em: set the font size here to scale the card."
     }
+  ],
+  "BrowserFrame": [
+    {
+      "name": "screenshot",
+      "type": "string",
+      "required": false,
+      "description": "Screenshot image URL shown as the content. Ignored when children are given."
+    },
+    {
+      "name": "screenshotAlt",
+      "type": "string",
+      "required": false,
+      "default": "\"\"",
+      "description": "Alt text for the screenshot. (decorative)."
+    },
+    {
+      "name": "scroll",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Scroll a tall screenshot during the animation: 0 = stay at the top, 1 = end at the bottom."
+    },
+    {
+      "name": "enter",
+      "type": "\"rise\" | \"zoom\" | \"fade\" | \"none\"",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "How the frame enters."
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "required": false,
+      "default": "\"framekit.dev\"",
+      "description": "Text in the address bar."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Page content. Takes precedence over `screenshot`."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "required": false,
+      "default": "\"16 / 10\"",
+      "description": "Aspect ratio of the page area (CSS), or `\"auto\"` to size to the children."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the frame. Set its width here (it fills a block parent by default); sizes are in em, so the font size scales the chrome."
+    }
+  ],
+  "PhoneFrame": [
+    {
+      "name": "screenshot",
+      "type": "string",
+      "required": false,
+      "description": "Screenshot image URL shown as the content. Ignored when children are given."
+    },
+    {
+      "name": "screenshotAlt",
+      "type": "string",
+      "required": false,
+      "default": "\"\"",
+      "description": "Alt text for the screenshot. (decorative)."
+    },
+    {
+      "name": "scroll",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Scroll a tall screenshot during the animation: 0 = stay at the top, 1 = end at the bottom."
+    },
+    {
+      "name": "enter",
+      "type": "\"rise\" | \"zoom\" | \"fade\" | \"none\"",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "How the frame enters."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false,
+      "default": "\"9:41\"",
+      "description": "Time shown in the status bar."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Screen content. Takes precedence over `screenshot`."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "default": "300",
+      "description": "Phone width in pixels; everything else scales with it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the phone."
+    }
+  ],
+  "TypingInput": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "Text typed into the field."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Placeholder shown before typing starts."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Label above the field."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "required": false,
+      "description": "Text of a submit button that gets pressed once typing ends. Omit for no button."
+    },
+    {
+      "name": "icon",
+      "type": "\"none\" | \"search\" | \"mail\" | \"sparkle\"",
+      "required": false,
+      "default": "\"none\"",
+      "description": "Leading icon in the field."
+    },
+    {
+      "name": "humanize",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Natural, seeded keystroke rhythm."
+    },
+    {
+      "name": "seed",
+      "type": "number | string",
+      "required": false,
+      "default": "1",
+      "description": "Seed for the keystroke rhythm."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root. Sizes are in em: set the font size here to scale it."
+    }
+  ],
+  "AnimatedCursor": [
+    {
+      "name": "waypoints",
+      "type": "CursorWaypoint[]",
+      "required": true,
+      "description": "Path of the cursor. It starts at the first waypoint."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "default": "\"accent\"",
+      "description": "Click ripple color: theme token or CSS color."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "default": "28",
+      "description": "Cursor size in pixels."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of each move."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the overlay."
+    }
+  ],
+  "ToastPop": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Bold first line."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Optional second line."
+    },
+    {
+      "name": "variant",
+      "type": "ToastVariant",
+      "required": false,
+      "default": "\"success\"",
+      "description": "Icon and accent color."
+    },
+    {
+      "name": "from",
+      "type": "\"top\" | \"bottom\" | \"right\"",
+      "required": false,
+      "default": "\"bottom\"",
+      "description": "Side the toast enters from."
+    },
+    {
+      "name": "exit",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Leave again at the end of the animation."
+    },
+    {
+      "name": "showTimer",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show a bar that empties while the toast is visible."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the toast. Sizes are in em: set the font size here to scale it."
+    }
+  ],
+  "CodeTyper": [
+    {
+      "name": "code",
+      "type": "string",
+      "required": true,
+      "description": "The code to type. Leading/trailing blank lines are trimmed."
+    },
+    {
+      "name": "language",
+      "type": "CodeLanguage",
+      "required": false,
+      "default": "\"tsx\"",
+      "description": "Language for syntax colors."
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "required": false,
+      "description": "File name shown in the window tab. Omit to hide the title bar."
+    },
+    {
+      "name": "showLineNumbers",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show line numbers."
+    },
+    {
+      "name": "cursor",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a caret while typing."
+    },
+    {
+      "name": "humanize",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Natural, seeded typing rhythm with pauses at line ends."
+    },
+    {
+      "name": "seed",
+      "type": "number | string",
+      "required": false,
+      "default": "1",
+      "description": "Seed for the rhythm."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the window. Sizes are in em: set the font size here to scale it."
+    }
+  ],
+  "StaggerList": [
+    {
+      "name": "items",
+      "type": "ReactNode[]",
+      "required": true,
+      "description": "The items, in order. Strings or any React content."
+    },
+    {
+      "name": "effect",
+      "type": "EnterEffect",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "Entrance of each item."
+    },
+    {
+      "name": "overlap",
+      "type": "number",
+      "required": false,
+      "default": "0.6",
+      "description": "How much consecutive items overlap in time, 0..1."
+    },
+    {
+      "name": "marker",
+      "type": "\"none\" | \"dot\" | \"check\" | \"number\"",
+      "required": false,
+      "default": "\"none\"",
+      "description": "Bullet before each item."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of each item."
+    },
+    {
+      "name": "as",
+      "type": "\"ul\" | \"ol\" | \"div\"",
+      "required": false,
+      "default": "\"ul\"",
+      "description": "List element."
+    },
+    {
+      "name": "gap",
+      "type": "string",
+      "required": false,
+      "default": "\"0.6em\"",
+      "description": "Space between items, any CSS length."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the list."
+    }
+  ],
+  "GridReveal": [
+    {
+      "name": "items",
+      "type": "ReactNode[]",
+      "required": true,
+      "description": "Grid cells, in reading order."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "required": false,
+      "default": "3",
+      "description": "Number of columns."
+    },
+    {
+      "name": "pattern",
+      "type": "GridPattern",
+      "required": false,
+      "default": "\"diagonal\"",
+      "description": "Order in which cells appear."
+    },
+    {
+      "name": "effect",
+      "type": "EnterEffect",
+      "required": false,
+      "default": "\"zoom\"",
+      "description": "Entrance of each cell."
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "required": false,
+      "default": "0.6",
+      "description": "Share of the animation over which cell start times are spread, 0..1."
+    },
+    {
+      "name": "seed",
+      "type": "number | string",
+      "required": false,
+      "default": "1",
+      "description": "Seed for the `\"random\"` pattern."
+    },
+    {
+      "name": "gap",
+      "type": "string",
+      "required": false,
+      "default": "\"1em\"",
+      "description": "Space between cells, any CSS length."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the grid."
+    }
+  ],
+  "Enter": [
+    {
+      "name": "effect",
+      "type": "EnterEffect",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "Entrance effect."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "required": false,
+      "default": "1.25",
+      "description": "Travel distance for slides, in em."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing. (`\"pop\"` always uses a slight overshoot)."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to animate in. Anything: text, images, other FrameKit components."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the wrapper div."
+    }
+  ],
+  "WipeTransition": [
+    {
+      "name": "from",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Outgoing content. It sets the size of the transition box."
+    },
+    {
+      "name": "to",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Incoming content, stretched over `from` and revealed by the wipe."
+    },
+    {
+      "name": "direction",
+      "type": "\"left\" | \"right\" | \"up\" | \"down\"",
+      "required": false,
+      "default": "\"right\"",
+      "description": "Direction the wipe travels. (reveals left to right)."
+    },
+    {
+      "name": "shape",
+      "type": "\"linear\" | \"circle\"",
+      "required": false,
+      "default": "\"linear\"",
+      "description": "Straight edge or an expanding circle."
+    },
+    {
+      "name": "edge",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw an accent line along the moving edge (linear only)."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of the wipe."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root."
+    }
+  ],
+  "SplitCompare": [
+    {
+      "name": "before",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Content on the left of the divider. Stretched over `after`."
+    },
+    {
+      "name": "after",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Content on the right of the divider. It sets the size of the box."
+    },
+    {
+      "name": "positions",
+      "type": "number[]",
+      "required": false,
+      "default": "[1, 0.15, 0.5]",
+      "description": "Divider positions the animation passes through (0 = left edge, 1 = right edge), evenly spaced in time.: all \"before\", sweep to \"after\", settle in the middle."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing between positions."
+    },
+    {
+      "name": "beforeLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"Before\"",
+      "description": "Label of the left side.; empty string hides it."
+    },
+    {
+      "name": "afterLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"After\"",
+      "description": "Label of the right side.; empty string hides it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root."
+    }
+  ],
+  "LogoReveal": [
+    {
+      "name": "logo",
+      "type": "string",
+      "required": false,
+      "description": "Logo image URL. Alternatively pass the mark as children."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Wordmark text revealed letter by letter next to / under the mark."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "required": false,
+      "description": "Line under the wordmark, e.g. a call to action or URL."
+    },
+    {
+      "name": "layout",
+      "type": "\"stacked\" | \"inline\"",
+      "required": false,
+      "default": "\"stacked\"",
+      "description": "Mark above the name (`\"stacked\"`) or beside it (`\"inline\"`)."
+    },
+    {
+      "name": "burst",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw an expanding accent ring behind the mark."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The mark as React content (e.g. an inline SVG). Takes precedence over `logo`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root. Sizes are in em: set the font size here to scale it."
+    }
+  ],
+  "LowerThird": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Person's name."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "description": "Role / title line."
+    },
+    {
+      "name": "align",
+      "type": "\"left\" | \"right\"",
+      "required": false,
+      "default": "\"left\"",
+      "description": "Side of the screen the bar is anchored to."
+    },
+    {
+      "name": "exit",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Slide out again at the end of the animation."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root. Sizes are in em: set the font size here to scale it."
+    }
   ]
 }

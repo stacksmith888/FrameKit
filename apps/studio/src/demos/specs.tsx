@@ -1,3 +1,4 @@
+import { MockCard, MockDashboard, MockFeed } from "./mocks";
 import type { Demo } from "./types";
 
 // Demos are written once against a component set `K` and timing helper `t`, so the very same
@@ -206,6 +207,259 @@ export const demos: Demo[] = [
         {...t(3, 0.1)}
         className="text-[28px]"
       />
+    ),
+  },
+  {
+    slug: "browser-frame",
+    component: "BrowserFrame",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <K.BrowserFrame
+        url="app.acme.com/overview"
+        {...t(1.4, 0.1)}
+        className="w-[960px] text-[18px]"
+      >
+        <MockDashboard />
+      </K.BrowserFrame>
+    ),
+  },
+  {
+    slug: "phone-frame",
+    component: "PhoneFrame",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <div className="flex items-center gap-20">
+        <K.PhoneFrame width={290} {...t(1.4, 0.1)}>
+          <MockFeed />
+        </K.PhoneFrame>
+        <div className="flex w-[480px] flex-col gap-3">
+          <div className="text-[22px] font-semibold text-fk-primary">Mobile app</div>
+          <div className="text-[52px] leading-tight font-bold tracking-tight">
+            Your revenue, in your pocket.
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    slug: "typing-input",
+    component: "TypingInput",
+    durationInFrames: 105,
+    render: ({ K, t }) => (
+      <div className="flex w-[820px] flex-col gap-8">
+        <div className="text-[44px] font-bold tracking-tight">Get early access</div>
+        <K.TypingInput
+          label="Work email"
+          placeholder="you@company.com"
+          text="ada@northwind.io"
+          icon="mail"
+          buttonLabel="Join waitlist"
+          {...t(3, 0.1)}
+          className="text-[30px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "animated-cursor",
+    component: "AnimatedCursor",
+    durationInFrames: 120,
+    render: ({ K, t }) => (
+      <K.BrowserFrame url="app.acme.com/overview" {...t(0.6)} className="w-[960px] text-[18px]">
+        <MockDashboard />
+        <K.AnimatedCursor
+          waypoints={[
+            { x: 58, y: 88 },
+            { x: 12, y: 30, click: true, pause: 0.4 },
+            { x: 90, y: 8.5, click: true },
+          ]}
+          size={34}
+          {...t(3.2, 0.5)}
+        />
+      </K.BrowserFrame>
+    ),
+  },
+  {
+    slug: "toast-pop",
+    component: "ToastPop",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <div className="flex w-[560px] flex-col gap-6 text-[24px]">
+        <K.ToastPop
+          title="Deploy finished"
+          description="framekit.dev is live on production."
+          showTimer
+          {...t(2.4, 0.1)}
+        />
+        <K.ToastPop
+          variant="info"
+          title="3 new signups"
+          description="Northwind, Globex and Initech joined."
+          {...t(2.4, 0.5)}
+        />
+        <K.ToastPop
+          variant="warning"
+          title="Usage at 92%"
+          description="Upgrade to keep rendering this month."
+          {...t(2.4, 0.9)}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "code-typer",
+    component: "CodeTyper",
+    durationInFrames: 150,
+    render: ({ K, t }) => (
+      <K.CodeTyper
+        filename="Launch.tsx"
+        language="tsx"
+        code={`import { BarChart } from "@framekit/kit/remotion";
+
+// Same component, rendered frame by frame.
+export const Launch = () => (
+  <BarChart data={signups} durationInFrames={60} />
+);`}
+        {...t(4.4, 0.1)}
+        className="w-[980px] text-[26px]"
+      />
+    ),
+  },
+  {
+    slug: "stagger-list",
+    component: "StaggerList",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <div className="flex w-[760px] flex-col gap-8">
+        <div className="text-[44px] font-bold tracking-tight">What&apos;s in the box</div>
+        <K.StaggerList
+          marker="check"
+          items={[
+            "24 animated components",
+            "Live on the web, rendered to MP4",
+            "5 theme presets with CSS variables",
+            "4 ready-made video templates",
+          ]}
+          gap="0.7em"
+          {...t(1.8, 0.2)}
+          className="text-[32px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "grid-reveal",
+    component: "GridReveal",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <K.GridReveal
+        columns={4}
+        pattern="diagonal"
+        items={["Charts", "Counters", "Text", "Mockups", "Cursor", "Code", "Layout", "Brand"].map(
+          (l, i) => (
+            <div
+              key={l}
+              className="flex h-[200px] flex-col justify-end rounded-fk border border-fk-border bg-fk-surface p-6"
+            >
+              <span
+                className="mb-auto h-12 w-12 rounded-xl"
+                style={{ background: `var(--fk-chart-${(i % 5) + 1})` }}
+              />
+              <span className="text-[28px] font-semibold">{l}</span>
+            </div>
+          ),
+        )}
+        gap="24px"
+        {...t(1.8, 0.1)}
+        className="w-[1100px]"
+      />
+    ),
+  },
+  {
+    slug: "enter",
+    component: "Enter",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <div className="grid grid-cols-4 gap-6 text-[26px] font-semibold">
+        {(["rise", "zoom", "blur", "slide-left"] as const).map((effect, i) => (
+          <K.Enter key={effect} effect={effect} {...t(0.9, 0.15 + i * 0.25)}>
+            <div className="flex h-[220px] w-[240px] flex-col items-center justify-center gap-3 rounded-fk border border-fk-border bg-fk-surface">
+              <span
+                className="h-14 w-14 rounded-full"
+                style={{ background: `var(--fk-chart-${i + 1})` }}
+              />
+              {effect}
+            </div>
+          </K.Enter>
+        ))}
+      </div>
+    ),
+  },
+  {
+    slug: "wipe-transition",
+    component: "WipeTransition",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <K.WipeTransition
+        from={<MockCard variant="old" />}
+        to={<MockCard variant="new" />}
+        direction="right"
+        {...t(1.4, 0.4)}
+        className="h-[520px] w-[1000px] rounded-fk border border-fk-border"
+      />
+    ),
+  },
+  {
+    slug: "split-compare",
+    component: "SplitCompare",
+    durationInFrames: 120,
+    render: ({ K, t }) => (
+      <K.SplitCompare
+        before={<MockCard variant="old" />}
+        after={<MockCard variant="new" />}
+        {...t(3.6, 0.2)}
+        className="h-[520px] w-[1000px] rounded-fk border border-fk-border text-[22px]"
+      />
+    ),
+  },
+  {
+    slug: "logo-reveal",
+    component: "LogoReveal",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <K.LogoReveal
+        name="FrameKit"
+        tagline="Animate once. Ship everywhere."
+        {...t(2, 0.1)}
+        className="text-[40px]"
+      >
+        <svg viewBox="0 0 48 48" className="h-[3.5em] w-[3.5em]">
+          <rect width="48" height="48" rx="12" fill="var(--fk-primary)" />
+          <path
+            d="M15 34V14h18M15 24h13"
+            stroke="var(--fk-primary-foreground)"
+            strokeWidth="5"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </K.LogoReveal>
+    ),
+  },
+  {
+    slug: "lower-third",
+    component: "LowerThird",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <div className="relative h-full w-full bg-[linear-gradient(135deg,var(--fk-surface),var(--fk-background))]">
+        <K.LowerThird
+          name="Ada Park"
+          role="CTO, Northwind"
+          {...t(1.4, 0.2)}
+          className="absolute bottom-[90px] left-[90px] text-[30px]"
+        />
+      </div>
     ),
   },
 ];

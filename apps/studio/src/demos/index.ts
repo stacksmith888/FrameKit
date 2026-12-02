@@ -4,6 +4,8 @@ export {
   DEMO_STAGE,
   webTiming,
   frameTiming,
+  makeKit,
+  KIT_COMPONENTS,
   type Demo,
   type DemoKit,
   type DemoTiming,

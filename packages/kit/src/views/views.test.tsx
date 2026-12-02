@@ -2,6 +2,13 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { fixtures } from "../test/fixtures.js";
+import { AnimatedCursorView } from "./AnimatedCursorView.js";
+import { BrowserFrameView } from "./BrowserFrameView.js";
+import { CodeTyperView } from "./CodeTyperView.js";
+import { LogoRevealView } from "./LogoRevealView.js";
+import { StaggerListView } from "./StaggerListView.js";
+import { ToastPopView } from "./ToastPopView.js";
+import { TypingInputView } from "./TypingInputView.js";
 import { BarChartView } from "./BarChartView.js";
 import { ComparisonBarsView } from "./ComparisonBarsView.js";
 import { HighlightSweepView } from "./HighlightSweepView.js";
@@ -141,5 +148,53 @@ describe("composed cards", () => {
       <QuoteCardView progress={1} {...fixtures.QuoteCard} renderQuote={(p) => <b>custom {p}</b>} />,
     );
     expect(container.querySelector("blockquote")?.textContent).toBe("custom 1");
+  });
+});
+
+describe("mockups expose their final content", () => {
+  it("TypingInput is an image labelled with the full text, even at progress 0", () => {
+    render(<TypingInputView progress={0} {...fixtures.TypingInput} />);
+    expect(screen.getByRole("img", { name: "Work email: ada@northwind.io" })).toBeTruthy();
+  });
+
+  it("CodeTyper gives screen readers the full code while typing", () => {
+    const { container } = render(<CodeTyperView progress={0.3} {...fixtures.CodeTyper} />);
+    expect(container.querySelector(".sr-only")?.textContent).toBe(fixtures.CodeTyper.code);
+  });
+
+  it("ToastPop is a status message", () => {
+    render(<ToastPopView progress={1} {...fixtures.ToastPop} />);
+    expect(screen.getByRole("status").textContent).toContain("Deploy finished");
+  });
+
+  it("BrowserFrame screenshot keeps its alt text; children win over the screenshot", () => {
+    render(<BrowserFrameView progress={1} {...fixtures.BrowserFrame} />);
+    expect(screen.getByAltText("Acme dashboard")).toBeTruthy();
+    cleanup();
+    const { container } = render(
+      <BrowserFrameView progress={1} {...fixtures.BrowserFrame}>
+        <p>live</p>
+      </BrowserFrameView>,
+    );
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.textContent).toContain("live");
+  });
+
+  it("StaggerList renders a real list; markers are hidden from screen readers", () => {
+    render(<StaggerListView progress={1} {...fixtures.StaggerList} />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getByRole("list").textContent).toBe("FastTypedDeterministic");
+  });
+
+  it("LogoReveal names the logo image", () => {
+    render(<LogoRevealView progress={1} {...fixtures.LogoReveal} />);
+    expect(screen.getByAltText("Acme")).toBeTruthy();
+  });
+
+  it("AnimatedCursor is decorative", () => {
+    const { container } = render(
+      <AnimatedCursorView progress={0.5} {...fixtures.AnimatedCursor} />,
+    );
+    expect(container.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
   });
 });

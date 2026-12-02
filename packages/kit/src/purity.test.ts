@@ -19,7 +19,11 @@ const FORBIDDEN: Array<[RegExp, string]> = [
   [/\bMath\.random\b/, "unseeded randomness (use random(seed) from core/random)"],
   [/\bsetTimeout\b|\bsetInterval\b|\brequestAnimationFrame\b/, "timers"],
   [/\buse(State|Effect|LayoutEffect|Reducer)\b/, "stateful hooks"],
-  [/\banimate-[a-z]|\btransition(-[a-z]+)?\b|@keyframes|animation:/, "CSS animation/transition"],
+  // `transition` as a Tailwind class or CSS property, not inside names like `fk-wipe-transition`.
+  [
+    /\banimate-[a-z]|(?<![-\w])transition(-[a-z]+)?\b|@keyframes|animation:/,
+    "CSS animation/transition",
+  ],
   [/\bwindow\.|\bdocument\./, "DOM globals"],
 ];
 
