@@ -32,9 +32,18 @@ for (const { slug, tier } of COMPONENTS) {
   });
 }
 
-test("web demo runs to its final state", async ({ page }) => {
+test("demos open on their final state and play on request", async ({ page }) => {
   await page.goto("/components/counter");
-  await expect(page.getByTestId("web-demo").locator("[data-fk-value]")).toHaveText("$128,400", {
-    timeout: 10_000,
-  });
+  const value = page.getByTestId("web-demo").locator("[data-fk-value]");
+  // Nothing moves on load: the web demo shows the end value, the video sits paused on its last frame.
+  await expect(value).toHaveText("$128,400");
+  await expect(page.getByTestId("video-demo").locator("[data-fk-value]")).toHaveText("$128,400");
+  await page.waitForTimeout(500);
+  await expect(page.getByTestId("video-demo").locator("[data-fk-value]")).toHaveText("$128,400");
+
+  // Play animates the web demo from the start and it still ends on the final value.
+  await page.getByRole("button", { name: "Play the web demo" }).click();
+  await expect(value).not.toHaveText("$128,400");
+  await expect(value).toHaveText("$128,400", { timeout: 10_000 });
+  await expect(page.getByRole("button", { name: "Replay the web demo" })).toBeVisible();
 });

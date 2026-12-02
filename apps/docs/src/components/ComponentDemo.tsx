@@ -8,9 +8,16 @@ import { useState } from "react";
 import { ThemePicker } from "./ThemePicker";
 import { WebDemo } from "./WebDemo";
 
-/** The same demo live on the web (left) and in the Remotion Player (right). */
+/**
+ * The same demo live on the web (left) and in the Remotion Player (right).
+ *
+ * Both open on the finished state and play only when asked: the web side with its Play button,
+ * the video with the Player's controls. Motion doesn't start without the visitor, and text is
+ * never caught half faded in (which fails contrast checks).
+ */
 export function ComponentDemo({ slug }: { slug: string }) {
   const [theme, setTheme] = useState<ThemePresetName>("dark");
+  // 0: finished state shown; each press of Play/Replay increments it and restarts the animation.
   const [replay, setReplay] = useState(0);
   const demo = demoBySlug[slug];
   if (!demo) return null;
@@ -27,16 +34,17 @@ export function ComponentDemo({ slug }: { slug: string }) {
             <button
               type="button"
               onClick={() => setReplay((n) => n + 1)}
+              aria-label={`${replay === 0 ? "Play" : "Replay"} the web demo`}
               className="rounded-md border border-slate-200 px-2.5 py-1 hover:bg-slate-50"
             >
-              Replay
+              {replay === 0 ? "Play" : "Replay"}
             </button>
           </figcaption>
           <div
             className="overflow-hidden rounded-xl border border-slate-200"
             data-testid="web-demo"
           >
-            <WebDemo key={replay} slug={slug} theme={theme} />
+            <WebDemo key={replay} slug={slug} theme={theme} settled={replay === 0} />
           </div>
         </figure>
         <figure className="m-0 space-y-2">
@@ -56,9 +64,9 @@ export function ComponentDemo({ slug }: { slug: string }) {
               compositionWidth={DEMO_STAGE.width}
               compositionHeight={DEMO_STAGE.height}
               style={{ width: "100%", aspectRatio: "16 / 9" }}
+              initialFrame={demo.durationInFrames - 1}
               controls
               loop
-              autoPlay
               initiallyMuted
               spaceKeyToPlayOrPause={false}
               acknowledgeRemotionLicense
