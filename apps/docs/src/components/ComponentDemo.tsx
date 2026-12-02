@@ -59,6 +59,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
               controls
               loop
               autoPlay
+              initiallyMuted
               acknowledgeRemotionLicense
             />
           </div>

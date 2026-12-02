@@ -1,6 +1,7 @@
 import * as RemotionKit from "@framekit/kit/remotion";
 import * as Views from "@framekit/kit/views";
 import * as WebKit from "@framekit/kit/web";
+import { TEMPLATES } from "@framekit/studio/templates";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
@@ -36,12 +37,20 @@ describe("playground catalog", () => {
     expect(getItem("nope")).toBeUndefined();
   });
 
-  it("uses the kit's own web and Remotion adapters", () => {
+  it("loads the kit's own web and Remotion adapters, one module per component", async () => {
     const web = WebKit as unknown as Record<string, unknown>;
     const remotion = RemotionKit as unknown as Record<string, unknown>;
     for (const c of components) {
-      expect(c.WebComponent, c.name).toBe(web[c.name]);
-      expect(c.RemotionComponent, c.name).toBe(remotion[c.name]);
+      expect(await c.loadWeb(), c.name).toBe(web[c.name]);
+      expect(await c.loadRemotion(), c.name).toBe(remotion[c.name]);
+    }
+  });
+
+  it("loads each template from its own module", async () => {
+    for (const t of templates) {
+      const loaded = await t.load();
+      const studio = TEMPLATES.find((x) => x.id === t.name)!;
+      expect(loaded.component).toBe(studio.component);
     }
   });
 
@@ -66,14 +75,16 @@ describe("playground catalog", () => {
     },
   );
 
-  it("gives templates three sizes and a length that follows the props", () => {
+  it("gives templates three sizes and a length that follows the props", async () => {
     for (const t of templates) {
       expect(t.sizes.map((s) => `${s.width}x${s.height}`)).toEqual([
         "1080x1920",
         "1080x1080",
         "1920x1080",
       ]);
-      expect(t.durationInFrames(t.defaultProps)).toBeGreaterThan(t.fps * 10);
+      const { duration } = await t.load();
+      expect(duration(t.defaultProps)).toBeGreaterThan(t.fps * 10);
+      expect(t.posterSeconds).toBeGreaterThan(0);
     }
   });
 

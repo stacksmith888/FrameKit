@@ -3,9 +3,8 @@
 // Nothing here is new data. It joins what already exists:
 //  - tier, category and title: the docs catalog (src/lib/catalog.ts);
 //  - schema, sample props, UI hints and timing: the kit schemas (@framekit/kit/schemas);
-//  - components: the web and Remotion adapters of the kit;
-//  - templates: the studio template definitions, their sample props and the 3 formats.
-import * as RemotionKit from "@framekit/kit/remotion";
+//  - components and templates: loaded on demand from loaders.ts, one chunk per item, so
+//    importing the catalog pulls in schemas and sample data but no component code.
 import {
   COMPONENT_PROPS,
   type ComponentName,
@@ -13,14 +12,13 @@ import {
   type PropsSpec,
   type Timing,
 } from "@framekit/kit/schemas";
-import * as WebKit from "@framekit/kit/web";
 import { DEMO_STAGE } from "@framekit/studio/demos";
 import { componentDuration, PRESENTATION, type Presentation } from "@framekit/studio/props";
-import { TEMPLATES } from "@framekit/studio/templates";
 import { FORMAT_SIZES, TEMPLATE_META } from "@framekit/studio/templates/meta";
 import type { ComponentType } from "react";
 import type { z } from "zod";
 import { catalog as docsCatalog, type Category, type Tier } from "@/lib/catalog";
+import { REMOTION_LOADERS, TEMPLATE_LOADERS, WEB_LOADERS, type LoadedTemplate } from "./loaders";
 
 export type Props = Record<string, unknown>;
 export type Size = { name: string; width: number; height: number };
@@ -48,8 +46,10 @@ export type ComponentItem = ItemBase &
     spec: PropsSpec;
     meta: MetaMap;
     timing: Timing;
-    WebComponent: ComponentType<Props>;
-    RemotionComponent: ComponentType<Props>;
+    /** The web adapter (`@framekit/kit/web`), loaded on demand. */
+    loadWeb: () => Promise<ComponentType<Props>>;
+    /** The Remotion adapter (`@framekit/kit/remotion`), loaded on demand. */
+    loadRemotion: () => Promise<ComponentType<Props>>;
   };
 
 export type TemplateItem = ItemBase & {
@@ -59,9 +59,10 @@ export type TemplateItem = ItemBase & {
   description: string;
   /** `pnpm render:<script>` */
   script: string;
-  Component: ComponentType<Props>;
-  /** Length in frames for a set of props (templates grow with their content). */
-  durationInFrames: (props: Props) => number;
+  /** Seconds into the video that make a good still (the docs poster frame). */
+  posterSeconds: number;
+  /** The template component and its length for a set of props, loaded on demand. */
+  load: () => Promise<LoadedTemplate>;
 };
 
 export type PlaygroundItem = ComponentItem | TemplateItem;
@@ -73,9 +74,7 @@ const STAGE_SIZE: Size = { name: "Landscape", width: DEMO_STAGE.width, height: D
 const componentItems: ComponentItem[] = docsCatalog.map((entry) => {
   const name = entry.name as ComponentName;
   const spec = COMPONENT_PROPS[name] as unknown as PropsSpec;
-  const web = (WebKit as unknown as Record<string, ComponentType<Props>>)[name];
-  const remotion = (RemotionKit as unknown as Record<string, ComponentType<Props>>)[name];
-  if (!spec || !web || !remotion) throw new Error(`playground: no schema or adapter for ${name}`);
+  if (!spec || !WEB_LOADERS[name]) throw new Error(`playground: no schema or loader for ${name}`);
   return {
     kind: "component",
     id: entry.slug,
@@ -88,8 +87,8 @@ const componentItems: ComponentItem[] = docsCatalog.map((entry) => {
     defaultProps: spec.defaults as Props,
     meta: spec.meta,
     timing: spec.timing,
-    WebComponent: web,
-    RemotionComponent: remotion,
+    loadWeb: WEB_LOADERS[name],
+    loadRemotion: REMOTION_LOADERS[name],
     fps: DEMO_STAGE.fps,
     sizes: [STAGE_SIZE],
     ...PRESENTATION[name],
@@ -97,14 +96,8 @@ const componentItems: ComponentItem[] = docsCatalog.map((entry) => {
 });
 
 const templateItems: TemplateItem[] = TEMPLATE_META.map((meta) => {
-  const template = TEMPLATES.find((t) => t.id === meta.id);
-  if (!template) throw new Error(`playground: no template ${meta.id}`);
-  // Each template is typed by its own props; the playground handles them as plain objects
-  // that have passed the template's schema.
-  const t = template as unknown as {
-    component: ComponentType<Props>;
-    duration: (props: Props) => number;
-  };
+  const load = TEMPLATE_LOADERS[meta.slug];
+  if (!load) throw new Error(`playground: no loader for template ${meta.slug}`);
   return {
     kind: "template",
     id: meta.slug,
@@ -116,8 +109,8 @@ const templateItems: TemplateItem[] = TEMPLATE_META.map((meta) => {
     tier: "pro",
     schema: meta.schema as unknown as z.ZodObject,
     defaultProps: meta.sample as Props,
-    Component: t.component,
-    durationInFrames: (props) => t.duration(props),
+    posterSeconds: meta.posterSeconds,
+    load,
     fps: 30,
     sizes: FORMAT_SIZES.map(({ name, width, height }) => ({ name, width, height })),
   };

@@ -67,6 +67,7 @@ export function CounterDemo() {
               controls
               loop
               autoPlay
+              initiallyMuted
               acknowledgeRemotionLicense
             />
           </div>

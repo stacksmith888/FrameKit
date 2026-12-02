@@ -11,7 +11,11 @@
     "./demos": "./src/demos/index.ts",
     "./templates": "./src/templates/index.tsx",
     "./templates/meta": "./src/templates/meta.ts",
-    "./props": "./src/props/index.ts"
+    "./props": "./src/props/index.ts",
+    "./templates/product-launch": "./src/templates/product-launch/ProductLaunch.tsx",
+    "./templates/stats-recap": "./src/templates/stats-recap/StatsRecap.tsx",
+    "./templates/changelog": "./src/templates/changelog/Changelog.tsx",
+    "./templates/testimonial-reel": "./src/templates/testimonial-reel/TestimonialReel.tsx"
   },
   "scripts": {
     "dev": "remotion studio",

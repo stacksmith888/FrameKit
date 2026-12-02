@@ -10,7 +10,8 @@ export function asset(src: string): string;
 export function asset(src: string | undefined): string | undefined;
 export function asset(src: string | undefined) {
   if (!src) return src;
-  return /^(https?:|data:|\/)/.test(src) ? src : staticFile(src);
+  // URLs (including blob: URLs of local files picked in the docs playground) pass through.
+  return /^(https?:|data:|blob:|\/)/.test(src) ? src : staticFile(src);
 }
 
 /**
