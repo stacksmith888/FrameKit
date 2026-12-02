@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+// Same families the Remotion studio loads with @remotion/google-fonts. The kit's theme font
+// stacks read these variables first, then fall back to the plain family names used in video.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "FrameKit: animated React components for web and video",
+    template: "%s | FrameKit",
+  },
+  description:
+    "One React component, two outputs: animate it live in your Next.js page, or render it to MP4 with Remotion.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-white text-slate-900 antialiased">{children}</body>
+    </html>
+  );
+}

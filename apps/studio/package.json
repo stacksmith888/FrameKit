@@ -1,0 +1,35 @@
+{
+  "name": "@framekit/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./compositions": "./src/compositions/index.ts"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle --out-dir build",
+    "typecheck": "tsc --noEmit",
+    "render:counter": "remotion render CounterShowcase ../../out/counter.mp4",
+    "still:counter": "remotion still CounterShowcase ../../out/counter.png --frame=89"
+  },
+  "dependencies": {
+    "@framekit/kit": "workspace:*",
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/tailwind-v4": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.548",
+    "tailwindcss": "^4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@framekit/kit/framekit.css";
+
+/* The Remotion Player previews render studio compositions; scan their class names too. */
+@source "../../../studio/src";
+
+body {
+  font-family: var(--fk-font-sans);
+}

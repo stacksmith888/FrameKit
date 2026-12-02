@@ -1,0 +1,34 @@
+{
+  "name": "framekit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:kit": "pnpm --filter @framekit/kit build",
+    "typecheck": "pnpm build:kit && pnpm -r typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter @framekit/kit test",
+    "test:visual": "pnpm --filter @framekit/tests test",
+    "test:visual:update": "pnpm --filter @framekit/tests test:update",
+    "dev:docs": "pnpm build:kit && pnpm --parallel --filter @framekit/kit --filter @framekit/docs dev",
+    "dev:studio": "pnpm build:kit && pnpm --parallel --filter @framekit/kit --filter @framekit/studio dev",
+    "render:counter": "pnpm build:kit && pnpm --filter @framekit/studio render:counter",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.4.6",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
