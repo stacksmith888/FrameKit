@@ -175,38 +175,36 @@ absolute path, or a path inside `public/`.
 | Pro      | $149  | all 24 components + the 4 video templates + 5 theme presets |
 | Team     | $349  | everything in Pro, for up to 10 developers                  |
 
-Payments are handled by an external checkout; this repo only links to it. Set the checkout
-links as environment variables for the docs site (buttons fall back to the waitlist when unset):
+Prices, seats and what each tier unlocks live in one file, `apps/docs/src/lib/pricing.ts`.
 
-```sh
-NEXT_PUBLIC_CHECKOUT_URL_PERSONAL=https://...
-NEXT_PUBLIC_CHECKOUT_URL_PRO=https://...
-NEXT_PUBLIC_CHECKOUT_URL_TEAM=https://...
-```
+**Selling** goes through [Polar](https://polar.sh), a merchant of record, so sales tax and VAT
+are handled by the provider. The provider sits behind a `PaymentProvider` interface
+(`apps/docs/src/server/payments/`), so another one can be added. Everything runs against
+Polar's sandbox until `POLAR_SERVER=production`.
 
-**Pro access is a private GitHub repository.** After each purchase, invite the buyer's GitHub
-account to the private FrameKit repo by hand, as a collaborator with read access. The repo
-holds the source of every component and template. Pro registry items are built by
-`pnpm --filter @framekit/docs gen:registry` into `apps/docs/.registry/pro-out/r/`, which is
-git-ignored and never copied to `public/`, so they are not served by the docs site. Buyers can
-install Pro items from a local checkout with a relative path (absolute Windows paths are not
-accepted), e.g. `npx shadcn add ../framekit/apps/docs/.registry/pro-out/r/line-chart.json`, or
-use `packages/kit` directly. Pro items depend on `framekit-base` from the public site
-(`NEXT_PUBLIC_SITE_URL` at build time). The registry build fails if a free item would include Pro code.
+- **Buying:** a buyer pays through a checkout created server-side. A signed webhook then creates
+  their customer, order and license records and emails them a license key.
+- **Using the key:** the key unlocks the private Pro registry (`npx shadcn add @framekit-pro/…`),
+  GitHub access to the Pro repository (Pro and Team tiers) and the `/account` page.
+- **Refunds and chargebacks:** these revoke the key and remove GitHub access.
+
+**Data** is stored in Postgres through Drizzle, with migrations committed in `apps/docs/drizzle/`.
+Development, tests and CI use an embedded Postgres (PGlite) when `DATABASE_URL` is unset, so a
+fresh clone needs no database server.
 
 ## Docs site
 
 `apps/docs` is the marketing and docs site: landing page, `/components/<slug>`,
 `/templates/<slug>` (Player preview, props schema, render commands), `/pricing`, `/license`,
-sitemap, robots and Open Graph images. Environment variables:
+sitemap, robots and Open Graph images, plus the store (checkout, webhooks, private registry,
+`/account`). Every environment variable is listed, with what it does, in
+[`apps/docs/.env.example`](apps/docs/.env.example); copy it to `apps/docs/.env.local` for
+development. Without any of them the site runs locally with an embedded database and emails
+saved to `apps/docs/.dev-emails/`.
 
-| Variable                           | Default                 | Purpose                                                                |
-| ---------------------------------- | ----------------------- | ---------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`             | `http://localhost:3000` | Canonical URLs, sitemap, registry dependency URLs                      |
-| `NEXT_PUBLIC_CHECKOUT_URL_*`       | unset                   | Checkout links (see above)                                             |
-| `WAITLIST_PROVIDER`                | `json`                  | `json` (file) or `webhook`                                             |
-| `WAITLIST_FILE`                    | `data/waitlist.json`    | File for the `json` provider (dev)                                     |
-| `WAITLIST_WEBHOOK_URL` / `_SECRET` | unset                   | POST target for the `webhook` provider (secret sent as a bearer token) |
+The waitlist form ("Get updates") posts to `/api/waitlist`. Providers implement one `add(entry)`
+method in `apps/docs/src/lib/waitlist.ts`; add your own there. On serverless hosts the file
+provider does not persist, so use `webhook` (or a custom provider) in production.
 
 ### Playground
 
@@ -221,10 +219,6 @@ in the address bar (`?s=`, `share.ts`). Each item's code is loaded only when it 
   The events are `playground_open`, `item_select`, `prop_change` (throttled per prop),
   `view_change`, `code_copy`, `share_click` and `unlock_click`. They carry ids and choices,
   never prop values.
-
-The waitlist form posts to `/api/waitlist`. Providers implement one `add(entry)` method in
-`apps/docs/src/lib/waitlist.ts`; add your own there. On serverless hosts the file provider does
-not persist, so use `webhook` (or a custom provider) in production.
 
 ## Development
 

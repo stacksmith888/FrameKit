@@ -1,7 +1,29 @@
-// Pricing tiers. Payments are not processed here: each paid tier links to a hosted checkout
-// (Lemon Squeezy, Stripe Payment Links, Gumroad, ...) configured with an env var.
+// Pricing: the one place prices, seats and what each tier unlocks are defined. The pricing page,
+// checkout, license creation, GitHub access and downloads all read from here. Prices are shown
+// here and charged by the payment provider: keep them in sync with the provider's products.
 
 export type TierId = "free" | "personal" | "pro" | "team";
+export type PaidTierId = Exclude<TierId, "free">;
+export const PAID_TIERS = ["personal", "pro", "team"] as const satisfies readonly PaidTierId[];
+
+/** What a license of each paid tier grants. */
+export type Entitlements = {
+  /** Developers who may use the license (and GitHub seats). */
+  seats: number;
+  /** Pro components through the private registry. */
+  proComponents: boolean;
+  /** Video templates and theme presets: private repository (GitHub) and zip download. */
+  templates: boolean;
+};
+
+export const ENTITLEMENTS: Record<PaidTierId, Entitlements> = {
+  personal: { seats: 1, proComponents: true, templates: false },
+  pro: { seats: 1, proComponents: true, templates: true },
+  team: { seats: 10, proComponents: true, templates: true },
+};
+
+export const isPaidTier = (id: string): id is PaidTierId =>
+  (PAID_TIERS as readonly string[]).includes(id);
 
 export type Tier = {
   id: TierId;
@@ -11,16 +33,6 @@ export type Tier = {
   features: string[];
   highlighted?: boolean;
   cta: { label: string; href: string | null };
-};
-
-/**
- * Hosted checkout links, read at build time. Next inlines NEXT_PUBLIC_* only when referenced
- * literally, so each one is spelled out.
- */
-export const CHECKOUT_URLS: Record<Exclude<TierId, "free">, string | undefined> = {
-  personal: process.env.NEXT_PUBLIC_CHECKOUT_URL_PERSONAL || undefined,
-  pro: process.env.NEXT_PUBLIC_CHECKOUT_URL_PRO || undefined,
-  team: process.env.NEXT_PUBLIC_CHECKOUT_URL_TEAM || undefined,
 };
 
 export const TIERS: Tier[] = [
@@ -48,7 +60,7 @@ export const TIERS: Tier[] = [
       "Unlimited personal and client projects",
       "1 developer",
     ],
-    cta: { label: "Buy Personal", href: CHECKOUT_URLS.personal ?? null },
+    cta: { label: "Buy Personal", href: null },
   },
   {
     id: "pro",
@@ -63,7 +75,7 @@ export const TIERS: Tier[] = [
       "1 developer",
     ],
     highlighted: true,
-    cta: { label: "Buy Pro", href: CHECKOUT_URLS.pro ?? null },
+    cta: { label: "Buy Pro", href: null },
   },
   {
     id: "team",
@@ -71,7 +83,7 @@ export const TIERS: Tier[] = [
     price: 349,
     blurb: "Pro for your whole team.",
     features: ["Everything in Pro", "Up to 10 developers"],
-    cta: { label: "Buy Team", href: CHECKOUT_URLS.team ?? null },
+    cta: { label: "Buy Team", href: null },
   },
 ];
 

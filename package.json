@@ -23,7 +23,8 @@
     "render:stats": "pnpm build:kit && pnpm --filter @framekit/studio render:stats",
     "render:changelog": "pnpm build:kit && pnpm --filter @framekit/studio render:changelog",
     "render:testimonials": "pnpm build:kit && pnpm --filter @framekit/studio render:testimonials",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
+    "test:e2e": "pnpm --filter @framekit/tests test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

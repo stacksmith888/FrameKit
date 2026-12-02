@@ -18,3 +18,7 @@ blob-report/
 apps/docs/.registry/
 apps/docs/public/r/
 apps/docs/public/templates/
+
+# store: local data (embedded database, saved dev emails)
+.data/
+.dev-emails/

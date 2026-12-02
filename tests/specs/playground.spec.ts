@@ -43,6 +43,8 @@ test.describe("playground", () => {
     await page.getByLabel("Theme").selectOption("sunset");
     await page.getByRole("button", { name: "Web", exact: true }).click();
     await expect(page).toHaveURL(/[?&]s=/);
+    // Edits reach the link once committed (after the 150 ms debounce), as they reach the code.
+    await expect(code(page).getByRole("tabpanel")).toContainText("to={777}");
 
     await page.getByRole("button", { name: "Share" }).click();
     await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
