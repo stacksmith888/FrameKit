@@ -11,6 +11,7 @@ import {
 } from "./compositions";
 import { DEMO_STAGE, demos } from "./demos";
 import { loadFrameKitFonts } from "./fonts";
+import { TemplateCompositions } from "./templates";
 
 loadFrameKitFonts();
 
@@ -38,6 +39,7 @@ export function RemotionRoot() {
           />
         ))}
       </Folder>
+      <TemplateCompositions />
     </>
   );
 }

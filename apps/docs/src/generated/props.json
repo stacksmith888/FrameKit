@@ -966,7 +966,7 @@
       "name": "children",
       "type": "ReactNode",
       "required": false,
-      "description": "Page content. Takes precedence over `screenshot`."
+      "description": "Page content, drawn over `screenshot` when both are given (e.g. an AnimatedCursor)."
     },
     {
       "name": "aspectRatio",
@@ -1021,7 +1021,7 @@
       "name": "children",
       "type": "ReactNode",
       "required": false,
-      "description": "Screen content. Takes precedence over `screenshot`."
+      "description": "Screen content, drawn over `screenshot` when both are given (e.g. an AnimatedCursor)."
     },
     {
       "name": "width",

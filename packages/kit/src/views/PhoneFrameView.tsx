@@ -4,7 +4,7 @@ import { deviceFrameState, type PhoneFrameProps } from "../core/device.js";
 import { FkImage } from "./media.js";
 
 export type PhoneFrameViewProps = PhoneFrameProps & {
-  /** Screen content. Takes precedence over `screenshot`. */
+  /** Screen content, drawn over `screenshot` when both are given (e.g. an AnimatedCursor). */
   children?: ReactNode;
   /** Phone width in pixels; everything else scales with it. Default `300`. */
   width?: number;
@@ -63,15 +63,15 @@ export function PhoneFrameView({
           </span>
         </div>
         <div className="relative min-h-0 flex-1" style={{ opacity: s.content.opacity }}>
-          {children ??
-            (p.screenshot ? (
-              <FkImage
-                src={p.screenshot}
-                alt={p.screenshotAlt ?? ""}
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{ objectPosition: `50% ${s.scroll * 100}%` }}
-              />
-            ) : null)}
+          {p.screenshot && (
+            <FkImage
+              src={p.screenshot}
+              alt={p.screenshotAlt ?? ""}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: `50% ${s.scroll * 100}%` }}
+            />
+          )}
+          {children}
         </div>
       </div>
     </div>

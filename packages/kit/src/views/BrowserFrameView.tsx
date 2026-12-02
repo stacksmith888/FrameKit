@@ -4,7 +4,7 @@ import { deviceFrameState, type BrowserFrameProps } from "../core/device.js";
 import { FkImage } from "./media.js";
 
 export type BrowserFrameViewProps = BrowserFrameProps & {
-  /** Page content. Takes precedence over `screenshot`. */
+  /** Page content, drawn over `screenshot` when both are given (e.g. an AnimatedCursor). */
   children?: ReactNode;
   /** Aspect ratio of the page area (CSS), or `"auto"` to size to the children. Default `"16 / 10"`. */
   aspectRatio?: string;
@@ -59,15 +59,15 @@ export function BrowserFrameView({
           opacity: s.content.opacity,
         }}
       >
-        {children ??
-          (p.screenshot ? (
-            <FkImage
-              src={p.screenshot}
-              alt={p.screenshotAlt ?? ""}
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: `50% ${s.scroll * 100}%` }}
-            />
-          ) : null)}
+        {p.screenshot && (
+          <FkImage
+            src={p.screenshot}
+            alt={p.screenshotAlt ?? ""}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: `50% ${s.scroll * 100}%` }}
+          />
+        )}
+        {children}
       </div>
     </div>
   );

@@ -1,0 +1,130 @@
+import { typingInputState } from "@framekit/kit/core";
+import { describe, expect, it } from "vitest";
+import { changelog, productLaunch, statsRecap, testimonialReel } from "./index";
+import { demoChoreography } from "./product-launch/ProductLaunch";
+import { changelogSample, type ChangelogProps } from "./changelog/schema";
+import { testimonialReelSample } from "./testimonial-reel/schema";
+import { TEMPLATE_FPS } from "./shared/format";
+import type { Template } from "./shared/template";
+
+// Allowed length of each template, in seconds, from the product spec.
+const RANGES: Array<[Template<never>, number, number]> = [
+  [productLaunch as unknown as Template<never>, 30, 45],
+  [statsRecap as unknown as Template<never>, 20, 30],
+  [changelog as unknown as Template<never>, 20, 40],
+  [testimonialReel as unknown as Template<never>, 15, 30],
+];
+
+describe.each(RANGES.map(([t, min, max]) => [t.id, t, min, max] as const))(
+  "%s",
+  (_id, t, min, max) => {
+    it("sample props satisfy the schema", () => {
+      expect(t.schema.safeParse(t.sample).success).toBe(true);
+    });
+
+    it(`sample length is within ${min}–${max}s`, () => {
+      const seconds = t.duration(t.sample) / TEMPLATE_FPS;
+      expect(seconds).toBeGreaterThanOrEqual(min);
+      expect(seconds).toBeLessThanOrEqual(max);
+    });
+
+    it("registers vertical, square and landscape compositions", () => {
+      expect(t.compositions.map((c) => [c.id, c.width, c.height])).toEqual([
+        [`${t.id}-Vertical`, 1080, 1920],
+        [`${t.id}-Square`, 1080, 1080],
+        [`${t.id}-Landscape`, 1920, 1080],
+      ]);
+    });
+
+    it("scene ids are unique", () => {
+      const ids = t.scenes(t.sample).map((s) => s.id);
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+  },
+);
+
+describe("length limits hold for the smallest and largest allowed inputs", () => {
+  it("Changelog", () => {
+    const sec = (p: ChangelogProps) => changelog.duration(p) / TEMPLATE_FPS;
+    const small = {
+      ...changelogSample,
+      changes: changelogSample.changes.slice(0, 2),
+      highlights: changelogSample.highlights.slice(0, 1),
+    };
+    const big = {
+      ...changelogSample,
+      changes: Array.from({ length: 7 }, (_, i) => ({
+        type: "new" as const,
+        title: `Change ${i}`,
+      })),
+      highlights: [...changelogSample.highlights, changelogSample.highlights[0]!],
+    };
+    expect(changelog.schema.safeParse(small).success).toBe(true);
+    expect(changelog.schema.safeParse(big).success).toBe(true);
+    expect(sec(small)).toBeGreaterThanOrEqual(19);
+    expect(sec(big)).toBeLessThanOrEqual(40);
+  });
+
+  it("TestimonialReel", () => {
+    const two = {
+      ...testimonialReelSample,
+      testimonials: testimonialReelSample.testimonials.slice(0, 2),
+    };
+    expect(testimonialReel.duration(two) / TEMPLATE_FPS).toBeGreaterThanOrEqual(15);
+  });
+});
+
+describe("schemas reject bad input", () => {
+  it("a highlight phrase must appear in its quote", () => {
+    const bad = structuredClone(testimonialReelSample);
+    bad.testimonials[0]!.highlight = ["not in the quote"];
+    const res = testimonialReel.schema.safeParse(bad);
+    expect(res.success).toBe(false);
+    expect(JSON.stringify(res.error?.issues)).toContain("does not appear in the quote");
+  });
+
+  it("list sizes are bounded", () => {
+    expect(statsRecap.schema.safeParse({ ...statsRecap.sample, kpis: [] }).success).toBe(false);
+    expect(changelog.schema.safeParse({ ...changelogSample, highlights: [] }).success).toBe(false);
+  });
+
+  it("validate() throws a readable error listing the bad fields", () => {
+    expect(() => statsRecap.validate({ ...statsRecap.sample, theme: "neon" })).toThrow(
+      /Invalid StatsRecap props:[\s\S]*theme/,
+    );
+    expect(statsRecap.validate(statsRecap.sample)).toEqual(statsRecap.sample);
+  });
+
+  it("theme must be a preset", () => {
+    expect(productLaunch.schema.safeParse({ ...productLaunch.sample, theme: "neon" }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe("ProductLaunch demo choreography", () => {
+  it.each([
+    ["Ask", 900],
+    ["Generate report", 1100],
+  ])("cursor clicks land on focus and button press (%s, %ipx)", (label, width) => {
+    const c = demoChoreography(label, width);
+    const at = (sec: number) => (sec - c.inputDelay) / c.inputSeconds;
+    const state = (sec: number) =>
+      typingInputState(at(sec), { text: "Which plans grew fastest?", buttonLabel: label });
+    expect(c.inputSeconds).toBeGreaterThan(1.5);
+    expect(c.inputDelay).toBeGreaterThan(0);
+    // Each waypoint stays inside the page.
+    for (const w of c.waypoints) {
+      expect(w.x).toBeGreaterThan(0);
+      expect(w.x).toBeLessThan(100);
+    }
+    // Click 1 (cursor timeline) focuses the empty field; click 2 presses the button once the
+    // text is fully typed.
+    const [click1, click2] = c.clicks as [number, number];
+    expect(state(click1 + 0.1).focus).toBeGreaterThan(0.3);
+    expect(state(click1 + 0.1).typed).toBe("");
+    expect(state(click2 - 0.05).typed).toBe("Which plans grew fastest?");
+    expect(state(click2 + 0.12).button.pressed).toBeGreaterThan(0);
+    expect(c.toastDelay).toBeGreaterThan(click2);
+  });
+});

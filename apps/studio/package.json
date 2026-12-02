@@ -8,14 +8,21 @@
   ],
   "exports": {
     "./compositions": "./src/compositions/index.ts",
-    "./demos": "./src/demos/index.ts"
+    "./demos": "./src/demos/index.ts",
+    "./templates": "./src/templates/index.tsx"
   },
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle --out-dir build",
     "typecheck": "tsc --noEmit",
     "render:counter": "remotion render CounterShowcase ../../out/counter.mp4",
-    "still:counter": "remotion still CounterShowcase ../../out/counter.png --frame=89"
+    "still:counter": "remotion still CounterShowcase ../../out/counter.png --frame=89",
+    "render:launch": "node scripts/render-template.mjs ProductLaunch launch",
+    "render:stats": "node scripts/render-template.mjs StatsRecap stats",
+    "render:changelog": "node scripts/render-template.mjs Changelog changelog",
+    "render:testimonials": "node scripts/render-template.mjs TestimonialReel testimonials",
+    "gen:placeholders": "node scripts/gen-placeholders.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@framekit/kit": "workspace:*",
@@ -31,6 +38,7 @@
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

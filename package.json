@@ -13,12 +13,16 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm --filter @framekit/kit test",
+    "test": "pnpm --filter @framekit/kit --filter @framekit/studio test",
     "test:visual": "pnpm --filter @framekit/tests test",
     "test:visual:update": "pnpm --filter @framekit/tests test:update",
     "dev:docs": "pnpm build:kit && pnpm --parallel --filter @framekit/kit --filter @framekit/docs dev",
     "dev:studio": "pnpm build:kit && pnpm --parallel --filter @framekit/kit --filter @framekit/studio dev",
     "render:counter": "pnpm build:kit && pnpm --filter @framekit/studio render:counter",
+    "render:launch": "pnpm build:kit && pnpm --filter @framekit/studio render:launch",
+    "render:stats": "pnpm build:kit && pnpm --filter @framekit/studio render:stats",
+    "render:changelog": "pnpm build:kit && pnpm --filter @framekit/studio render:changelog",
+    "render:testimonials": "pnpm build:kit && pnpm --filter @framekit/studio render:testimonials",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
   },
   "devDependencies": {

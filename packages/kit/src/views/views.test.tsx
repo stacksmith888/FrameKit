@@ -167,7 +167,7 @@ describe("mockups expose their final content", () => {
     expect(screen.getByRole("status").textContent).toContain("Deploy finished");
   });
 
-  it("BrowserFrame screenshot keeps its alt text; children win over the screenshot", () => {
+  it("BrowserFrame screenshot keeps its alt text; children draw over it", () => {
     render(<BrowserFrameView progress={1} {...fixtures.BrowserFrame} />);
     expect(screen.getByAltText("Acme dashboard")).toBeTruthy();
     cleanup();
@@ -176,8 +176,12 @@ describe("mockups expose their final content", () => {
         <p>live</p>
       </BrowserFrameView>,
     );
-    expect(container.querySelector("img")).toBeNull();
-    expect(container.textContent).toContain("live");
+    const img = container.querySelector("img")!;
+    expect(img).not.toBeNull();
+    // The overlay comes after the screenshot, so it paints on top.
+    expect(img.compareDocumentPosition(container.querySelector("p")!)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
   it("StaggerList renders a real list; markers are hidden from screen readers", () => {

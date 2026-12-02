@@ -5,8 +5,8 @@ Animated React components that run in two modes from the same code and props:
 - **Web**: live in a Next.js/React page, animating on load or when scrolled into view.
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
-> Status: Phase 3. All 24 components are done; video templates, the shadcn registry and the
-> marketing site come in later phases.
+> Status: Phase 4. All 24 components and the 4 video templates are done; the shadcn registry
+> and the marketing site come next.
 
 ## Components
 
@@ -86,6 +86,33 @@ Fonts: themes use Inter and JetBrains Mono. On the web, load them with `next/fon
 variables `--font-inter` and `--font-jetbrains-mono`; in Remotion, load them with
 `@remotion/google-fonts` (see `apps/studio/src/fonts.ts`).
 
+## Video templates (Pro)
+
+Four ready-made videos in `apps/studio/src/templates/`, built only from kit components. Each
+takes one typed props object (a Zod schema, editable in Remotion Studio) and renders in three
+formats at 30 fps: vertical 1080×1920, square 1080×1080 and landscape 1920×1080.
+
+| Template        | Length  | Scenes                                                                            | Render                     |
+| --------------- | ------- | --------------------------------------------------------------------------------- | -------------------------- |
+| ProductLaunch   | 30–45 s | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA | `pnpm render:launch`       |
+| StatsRecap      | 20–30 s | month title → KPI cards → bar chart → line chart → close                          | `pnpm render:stats`        |
+| Changelog       | 20–40 s | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro      | `pnpm render:changelog`    |
+| TestimonialReel | 15–30 s | title → 2–3 quotes with highlighted phrases and a lower third → outro             | `pnpm render:testimonials` |
+
+Each render command writes `out/<name>-vertical.mp4`, `-square.mp4` and `-landscape.mp4`:
+
+```sh
+pnpm render:launch --format=vertical                     # one format only
+pnpm render:stats --props=./my-stats.json                # your own props, checked by the schema
+pnpm render:changelog --frames=0-59                      # a 2-second clip
+FRAMEKIT_RENDER_CONCURRENCY=2 pnpm render:testimonials   # fewer parallel frames (low memory)
+```
+
+The video length follows the props (more changelog entries make a longer changelog). Sample props
+use fake data for "Acme Analytics" and placeholder images in `apps/studio/public/templates/`
+(regenerate with `pnpm --filter @framekit/studio gen:placeholders`). Image props take a URL, an
+absolute path, or a path inside `public/`.
+
 ## Development
 
 Requires Node 22+ and pnpm 11.
@@ -93,7 +120,8 @@ Requires Node 22+ and pnpm 11.
 ```sh
 pnpm install
 pnpm dev:docs          # docs site at http://localhost:3000 (web demo + Remotion Player)
-pnpm dev:studio        # Remotion Studio
+pnpm dev:studio        # Remotion Studio: component demos + the 12 template compositions
+pnpm render:launch     # out/launch-{vertical,square,landscape}.mp4 (see Video templates)
 pnpm render:counter    # renders out/counter.mp4
 # Each component demo is also a Studio composition (folder "Components"), e.g.:
 pnpm --filter @framekit/studio exec remotion render BarChart ../../out/bar-chart.mp4
