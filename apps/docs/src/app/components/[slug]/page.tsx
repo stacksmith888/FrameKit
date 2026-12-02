@@ -5,6 +5,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { ComponentDemo } from "@/components/ComponentDemo";
 import { LockedCode } from "@/components/LockedCode";
 import { PropsTable } from "@/components/PropsTable";
+import { OpenInPlayground } from "@/components/OpenInPlayground";
 import { TierBadge } from "@/components/TierBadge";
 import { catalog, catalogBySlug, snippet } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
@@ -39,9 +40,12 @@ export default async function ComponentPage({ params }: Params) {
           </Link>{" "}
           / {entry.category}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <h1 className="m-0 text-4xl font-bold tracking-tight">{entry.title}</h1>
           <TierBadge tier={entry.tier} />
+          <div className="ml-auto">
+            <OpenInPlayground id={entry.slug} />
+          </div>
         </div>
         <p className="m-0 text-lg text-slate-600">{entry.summary}</p>
       </header>

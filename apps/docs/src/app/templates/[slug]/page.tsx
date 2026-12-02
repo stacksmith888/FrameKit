@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CodeBlock } from "@/components/CodeBlock";
 import { TemplatePlayer } from "@/components/TemplatePlayer";
+import { OpenInPlayground } from "@/components/OpenInPlayground";
 import { TierBadge } from "@/components/TierBadge";
 import { schemaRows } from "@/lib/schemaDoc";
 
@@ -38,9 +39,12 @@ export default async function TemplatePage({ params }: Params) {
             Templates
           </Link>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <h1 className="m-0 text-4xl font-bold tracking-tight">{meta.title}</h1>
           <TierBadge tier="pro" />
+          <div className="ml-auto">
+            <OpenInPlayground id={meta.slug} />
+          </div>
         </div>
         <p className="m-0 text-lg text-slate-600">{meta.description}</p>
       </header>

@@ -7,9 +7,10 @@ import type { ThemePresetName } from "@framekit/kit/theme";
 import { useEffect, useMemo, useReducer } from "react";
 import { getItem, PLAYGROUND_ITEMS, type PlaygroundItem } from "./catalog";
 import { formOf } from "./form";
+import { DEFAULT_VIEW, startingSize, startingTheme, type ShareState, type View } from "./share";
 import { errorsOf, setIn, type Errors, type Path, type Values } from "./values";
 
-export type View = "web" | "video" | "split";
+export type { View };
 export type Speed = 0.5 | 1 | 2;
 export type PageBg = "light" | "dark";
 
@@ -43,13 +44,7 @@ type Action =
   | { type: "replay" }
   | { type: "resetAll" };
 
-const DEFAULT_THEME: ThemePresetName = "dark";
-
-function themeOf(item: PlaygroundItem, current: ThemePresetName): ThemePresetName {
-  // Templates start in the theme they were designed in.
-  const t = item.kind === "template" ? item.defaultProps.theme : undefined;
-  return typeof t === "string" ? (t as ThemePresetName) : current;
-}
+export const DEFAULT_THEME: ThemePresetName = "dark";
 
 function freshFor(item: PlaygroundItem, theme: ThemePresetName) {
   const initial = formOf(item).initial;
@@ -58,16 +53,33 @@ function freshFor(item: PlaygroundItem, theme: ThemePresetName) {
     draft: initial,
     committed: initial,
     errors: new Map<string, string>() as Errors,
-    theme: themeOf(item, theme),
-    size: item.sizes.length - 1,
+    theme: startingTheme(item, theme),
+    size: startingSize(item),
   };
 }
 
-export function initialState(itemId: string): PlaygroundState {
-  const item = getItem(itemId) ?? PLAYGROUND_ITEMS[0]!;
+/** Where the playground starts: an item id (`?item=`) or a restored share link (`?s=`). */
+export type StartAt = string | ShareState;
+
+export function initialState(start: StartAt): PlaygroundState {
+  if (typeof start !== "string") {
+    const item = getItem(start.itemId)!;
+    return {
+      ...freshFor(item, DEFAULT_THEME),
+      draft: start.values,
+      committed: start.values,
+      theme: start.theme,
+      view: start.view,
+      size: start.size,
+      speed: 1,
+      pageBg: "dark",
+      replay: 0,
+    };
+  }
+  const item = getItem(start) ?? PLAYGROUND_ITEMS[0]!;
   return {
     ...freshFor(item, DEFAULT_THEME),
-    view: "split",
+    view: DEFAULT_VIEW,
     speed: 1,
     pageBg: "dark",
     replay: 0,
@@ -117,8 +129,8 @@ function reducer(state: PlaygroundState, action: Action): PlaygroundState {
   }
 }
 
-export function usePlayground(initialItemId: string) {
-  const [state, dispatch] = useReducer(reducer, initialItemId, initialState);
+export function usePlayground(start: StartAt) {
+  const [state, dispatch] = useReducer(reducer, start, initialState);
 
   // Debounced commit of a valid draft.
   useEffect(() => {

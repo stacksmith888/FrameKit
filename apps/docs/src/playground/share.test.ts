@@ -1,0 +1,116 @@
+import { compressToEncodedURIComponent } from "lz-string";
+import { describe, expect, it } from "vitest";
+import { getItem, PLAYGROUND_ITEMS } from "./catalog";
+import { formOf } from "./form";
+import {
+  decodeShare,
+  encodeShare,
+  propsDiff,
+  startingSize,
+  startingTheme,
+  withoutLocalImages,
+  type ShareState,
+} from "./share";
+import type { Values } from "./values";
+
+const fresh = (itemId: string): ShareState => {
+  const item = getItem(itemId)!;
+  return {
+    itemId,
+    values: formOf(item).initial,
+    theme: startingTheme(item, "dark"),
+    view: "split",
+    size: startingSize(item),
+  };
+};
+
+describe("share links", () => {
+  it("are not needed for an item as it starts", () => {
+    for (const item of PLAYGROUND_ITEMS) expect(encodeShare(fresh(item.id), "dark")).toBeNull();
+  });
+
+  it("round-trip edited props, theme, view and size", () => {
+    const start = fresh("bar-chart");
+    const state: ShareState = {
+      ...start,
+      values: { ...start.values, data: [{ label: "Q1", value: 9 }], duration: 3 },
+      theme: "sunset",
+      view: "video",
+    };
+    const s = encodeShare(state, "dark")!;
+    expect(s).toMatch(/^[\w+$-]+$/);
+    expect(decodeShare(s)).toEqual(state);
+  });
+
+  it("round-trip a removed optional prop", () => {
+    const start = fresh("counter");
+    const { prefix: _removed, ...values } = start.values;
+    const decoded = decodeShare(encodeShare({ ...start, values }, "dark"));
+    expect(decoded?.values).toEqual(values);
+    expect(decoded?.values).not.toHaveProperty("prefix");
+  });
+
+  it("round-trip a template's size and nested edits", () => {
+    const start = fresh("changelog");
+    const values = { ...start.values, version: "9.9" };
+    const decoded = decodeShare(encodeShare({ ...start, values, size: 0 }, "dark"));
+    expect(decoded).toEqual({ ...start, values, size: 0 });
+  });
+
+  it("store only the props that changed", () => {
+    expect(propsDiff({ a: 1, b: [1, 2], c: 3 }, { a: 1, b: [1, 2], d: 4 })).toEqual({
+      c: 3,
+      d: null,
+    });
+  });
+
+  it("leave out local images and fall back to the starting image", () => {
+    const start = fresh("logo-reveal");
+    const values = { ...start.values, logo: "blob:http://localhost:3000/abc", wordmark: "Hi" };
+    const s = encodeShare({ ...start, values }, "dark")!;
+    const decoded = decodeShare(s)!;
+    expect(JSON.stringify(decoded)).not.toContain("blob:");
+    expect(decoded.values.logo).toBe(start.values.logo);
+    expect(decoded.values.wordmark).toBe("Hi");
+  });
+
+  it("replace local images inside lists with the first item's image", () => {
+    const initial: Values = { people: [{ avatar: "/a.svg" }] };
+    const now = { people: [{ avatar: "/a.svg" }, { avatar: "blob:x" }] };
+    expect(withoutLocalImages(now, initial)).toEqual({
+      people: [{ avatar: "/a.svg" }, { avatar: "/a.svg" }],
+    });
+  });
+
+  it("reject garbage, unknown items and bad fields", () => {
+    const enc = (x: unknown) => compressToEncodedURIComponent(JSON.stringify(x));
+    const ok = { v: 1, itemId: "counter", props: {}, theme: "dark", view: "web", size: 0 };
+    expect(decodeShare(null)).toBeNull();
+    expect(decodeShare("not-lz")).toBeNull();
+    expect(decodeShare(enc({ ...ok, itemId: "nope" }))).toBeNull();
+    expect(decodeShare(enc({ ...ok, theme: "neon" }))).toBeNull();
+    expect(decodeShare(enc({ ...ok, view: "grid" }))).toBeNull();
+    expect(decodeShare(enc(ok))?.view).toBe("web");
+  });
+
+  it("fall back to the starting props when shared props no longer validate", () => {
+    const enc = compressToEncodedURIComponent(
+      JSON.stringify({
+        v: 1,
+        itemId: "counter",
+        props: { to: "lots" },
+        theme: "dark",
+        view: "split",
+        size: 0,
+      }),
+    );
+    expect(decodeShare(enc)?.values).toEqual(formOf(getItem("counter")!).initial);
+  });
+
+  it("clamp the size to the item's sizes", () => {
+    const enc = compressToEncodedURIComponent(
+      JSON.stringify({ v: 1, itemId: "counter", props: {}, theme: "dark", view: "split", size: 7 }),
+    );
+    expect(decodeShare(enc)?.size).toBe(0);
+  });
+});
