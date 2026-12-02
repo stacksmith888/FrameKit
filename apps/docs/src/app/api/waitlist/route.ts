@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getWaitlistProvider, type WaitlistProvider } from "@/lib/waitlist";
+import { errorMessage, log } from "@/server/log";
 
 const bodySchema = z.object({
   email: z.email().max(254),
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ ok: true, status });
   } catch (error) {
-    console.error("waitlist signup failed:", error);
+    log.error("waitlist signup failed", { error: errorMessage(error) });
     return NextResponse.json(
       { ok: false, error: "Could not save your signup. Please try again later." },
       { status: 500 },

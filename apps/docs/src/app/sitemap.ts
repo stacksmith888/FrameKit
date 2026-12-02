@@ -16,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/pricing", 0.8),
     page("/license", 0.4),
     page("/install-pro", 0.5),
+    page("/terms", 0.2),
+    page("/privacy", 0.2),
+    page("/refunds", 0.2),
     ...catalog.map((c) => page(`/components/${c.slug}`, 0.7)),
     ...TEMPLATE_META.map((m) => page(`/templates/${m.slug}`, 0.7)),
   ];

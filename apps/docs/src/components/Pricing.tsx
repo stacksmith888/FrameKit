@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { REMOTION_LICENSE_NOTE, REMOTION_PRICING_URL, TIERS, type Tier } from "@/lib/pricing";
+import {
+  REMOTION_LICENSE_NOTE,
+  REMOTION_PRICING_URL,
+  TIERS,
+  type PaidTierId,
+  type Tier,
+} from "@/lib/pricing";
+import { CheckoutButton } from "./CheckoutButton";
 
 function TierCta({ tier }: { tier: Tier }) {
   const className = `mt-auto block w-full rounded-lg px-4 py-2.5 text-center text-sm font-semibold transition-colors ${
@@ -18,9 +25,7 @@ function TierCta({ tier }: { tier: Tier }) {
   return (
     <form action="/api/checkout" method="post" className="mt-auto">
       <input type="hidden" name="tier" value={tier.id} />
-      <button type="submit" className={className} data-checkout={tier.id}>
-        {tier.cta.label}
-      </button>
+      <CheckoutButton tier={tier.id as PaidTierId} label={tier.cta.label} className={className} />
     </form>
   );
 }
@@ -94,7 +99,15 @@ export function PricingTable() {
         <Link href="/license" className="underline">
           license
         </Link>{" "}
-        for what each plan allows.
+        for what each plan allows. Buying means you accept the{" "}
+        <Link href="/terms" className="underline">
+          terms
+        </Link>
+        ; you can get a refund within 14 days (
+        <Link href="/refunds" className="underline">
+          refund policy
+        </Link>
+        ).
       </p>
     </div>
   );

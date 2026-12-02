@@ -20,8 +20,8 @@ export default function TemplatesPage() {
         </p>
       </header>
       <div className="grid gap-6 sm:grid-cols-2">
-        {TEMPLATE_META.map((m) => (
-          <TemplateCard key={m.slug} meta={m} />
+        {TEMPLATE_META.map((m, i) => (
+          <TemplateCard key={m.slug} meta={m} headingLevel={2} priority={i < 2} />
         ))}
       </div>
     </main>

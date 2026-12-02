@@ -1,37 +1,20 @@
-// Playground analytics: typed events, no-op by default. Wire a real provider in one place with
-// setAnalyticsSink (e.g. from a consent-aware client component); nothing is sent until then.
-// Events carry ids and choices only, never prop values or images.
-import type { CodeTabId } from "./codegen";
-import type { View } from "./share";
+// Playground analytics helpers. Events and the sink live in lib/analytics.ts (shared with the
+// rest of the site); events carry ids and choices only, never prop values or images.
+import { track, type AnalyticsEvents } from "@/lib/analytics";
 
-export type PlaygroundEvents = {
-  playground_open: { itemId: string; shared: boolean };
-  item_select: { itemId: string; tier: "free" | "pro" };
-  /** Throttled per prop: at most one event per prop every PROP_CHANGE_THROTTLE_MS. */
-  prop_change: { itemId: string; prop: string };
-  view_change: { itemId: string; view: View };
-  code_copy: { itemId: string; tab: CodeTabId };
-  share_click: { itemId: string; localImages: boolean };
-  unlock_click: { itemId: string };
-};
-export type PlaygroundEvent = keyof PlaygroundEvents;
-export type AnalyticsSink = <E extends PlaygroundEvent>(
-  event: E,
-  data: PlaygroundEvents[E],
-) => void;
+export { setAnalyticsSink, track, type AnalyticsSink } from "@/lib/analytics";
+export type PlaygroundEvents = Pick<
+  AnalyticsEvents,
+  | "playground_open"
+  | "item_select"
+  | "prop_change"
+  | "view_change"
+  | "code_copy"
+  | "share_click"
+  | "unlock_click"
+>;
 
 export const PROP_CHANGE_THROTTLE_MS = 2000;
-
-let sink: AnalyticsSink | null = null;
-
-/** Sends events to `next` (null turns analytics off again). */
-export function setAnalyticsSink(next: AnalyticsSink | null): void {
-  sink = next;
-}
-
-export function track<E extends PlaygroundEvent>(event: E, data: PlaygroundEvents[E]): void {
-  sink?.(event, data);
-}
 
 /**
  * A leading-edge throttle keyed by string: `allow(key)` is true at most once per `ms` for the

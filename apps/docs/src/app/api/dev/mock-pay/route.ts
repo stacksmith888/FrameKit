@@ -5,7 +5,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { PAID_TIERS } from "@/lib/pricing";
 import { forbiddenCrossSite, isSameOrigin, seeOther } from "@/server/http";
-import { mockPaymentsAllowed } from "@/server/payments";
+import { mockRequestAllowed } from "@/server/payments";
 import { deliverMockEvent } from "@/server/payments/mock-deliver";
 
 const formSchema = z.object({
@@ -15,7 +15,7 @@ const formSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  if (!mockPaymentsAllowed()) return new Response("Not found", { status: 404 });
+  if (!mockRequestAllowed(request.nextUrl)) return new Response("Not found", { status: 404 });
   if (!isSameOrigin(request)) return forbiddenCrossSite();
   const form = formSchema.safeParse(Object.fromEntries(await request.formData()));
   if (!form.success) return Response.json({ error: "invalid_input" }, { status: 400 });

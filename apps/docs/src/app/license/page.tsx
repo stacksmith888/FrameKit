@@ -1,3 +1,4 @@
+// TODO: review before launch (draft license summary; see LAUNCH_CHECKLIST.md).
 import type { Metadata } from "next";
 import { LicenseBox } from "@/components/Pricing";
 
@@ -20,6 +21,13 @@ function Item({ title, children }: { title: string; children: React.ReactNode })
 export default function LicensePage() {
   return (
     <main className="mx-auto max-w-3xl space-y-10 px-6 py-12">
+      {/* TODO: review before launch. Remove this notice once the text is approved. */}
+      <p
+        role="note"
+        className="m-0 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950"
+      >
+        Draft. TODO: review before launch.
+      </p>
       <header className="space-y-3">
         <h1 className="m-0 text-4xl font-bold tracking-tight">License</h1>
         <p className="m-0 text-lg text-slate-600">

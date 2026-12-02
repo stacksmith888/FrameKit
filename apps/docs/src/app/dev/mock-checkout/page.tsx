@@ -2,9 +2,10 @@
 // when PAYMENT_PROVIDER=mock and ALLOW_MOCK_PAYMENTS=1; it never charges anything.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { isPaidTier, TIERS } from "@/lib/pricing";
-import { mockPaymentsAllowed } from "@/server/payments";
+import { mockRequestAllowed } from "@/server/payments";
 
 export const metadata: Metadata = {
   title: "Mock checkout",
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 
 export default async function MockCheckoutPage(props: PageProps<"/dev/mock-checkout">) {
   await connection();
-  if (!mockPaymentsAllowed()) notFound();
+  const host = (await headers()).get("host");
+  if (!host || !URL.canParse(`http://${host}`) || !mockRequestAllowed(new URL(`http://${host}`))) {
+    notFound();
+  }
   const query = await props.searchParams;
   const tierId = typeof query.tier === "string" ? query.tier : "";
   const checkout = typeof query.checkout === "string" ? query.checkout : "";

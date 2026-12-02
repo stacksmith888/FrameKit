@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackOnMount } from "@/components/Analytics";
 import { CheckoutNotice } from "@/components/CheckoutNotice";
 import { FaqList } from "@/components/FaqList";
 import { PricingTable } from "@/components/Pricing";
@@ -22,6 +23,7 @@ const LICENSE_SUMMARY = [
 export default function PricingPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-16 px-6 py-12">
+      <TrackOnMount event="pricing_view" />
       <header className="max-w-2xl space-y-3">
         <h1 className="m-0 text-4xl font-bold tracking-tight">Pricing</h1>
         <p className="m-0 text-lg text-slate-600">
@@ -29,7 +31,10 @@ export default function PricingPage() {
           team. Discount codes can be entered at checkout.
         </p>
       </header>
-      <section id="plans" className="scroll-mt-20 space-y-4" aria-label="Plans">
+      <section id="plans" className="scroll-mt-20 space-y-4" aria-labelledby="plans-heading">
+        <h2 id="plans-heading" className="sr-only">
+          Plans
+        </h2>
         <CheckoutNotice />
         <PricingTable />
       </section>

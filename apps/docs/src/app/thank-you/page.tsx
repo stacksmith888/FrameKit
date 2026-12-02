@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackOnMount } from "@/components/Analytics";
 
 export const metadata: Metadata = {
   title: "Thank you",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-10 px-6 py-16">
+      <TrackOnMount event="checkout_success" />
       <header className="space-y-3">
         <h1 className="m-0 text-4xl font-bold tracking-tight">Thank you!</h1>
         <p className="m-0 text-lg text-slate-600">

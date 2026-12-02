@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
+// Security headers for every response. No CSP script policy (Next.js inlines its bootstrap
+// scripts); framing is refused, which is what clickjacking protection needs.
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+];
+
 const config: NextConfig = {
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   // The studio package ships TypeScript source (its compositions power the Player previews).
   transpilePackages: ["@framekit/studio"],
   // Embedded Postgres (development, tests) loads WebAssembly and data files at run time.

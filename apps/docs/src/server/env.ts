@@ -86,6 +86,21 @@ export function need<K extends Key>(feature: string, keys: readonly K[], e = env
 const DEV_PLACEHOLDER = "dev-only-not-secret-change-me";
 
 /** A secret that must be set in production and falls back to a placeholder elsewhere. */
+/**
+ * Test mode (mock payments, placeholder secrets) needs ALLOW_MOCK_PAYMENTS=1 and, in a production
+ * build, a localhost site URL: a real deployment can never hand out licenses for free, even if
+ * the variable is set by mistake.
+ */
+export function testModeAllowed(e = env()): boolean {
+  if (e.ALLOW_MOCK_PAYMENTS !== "1") return false;
+  if (e.NODE_ENV !== "production") return true;
+  try {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(e.NEXT_PUBLIC_SITE_URL).hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function secret(name: "LICENSE_KEY_PEPPER" | "SESSION_SECRET", e = env()): string {
   const value = e[name];
   if (value) {
@@ -94,7 +109,7 @@ export function secret(name: "LICENSE_KEY_PEPPER" | "SESSION_SECRET", e = env())
     }
     return value;
   }
-  if (e.NODE_ENV === "production" && !e.ALLOW_MOCK_PAYMENTS) {
+  if (e.NODE_ENV === "production" && !testModeAllowed(e)) {
     throw new Error(`${name} is required in production (see apps/docs/.env.example)`);
   }
   return `${DEV_PLACEHOLDER}:${name}`;

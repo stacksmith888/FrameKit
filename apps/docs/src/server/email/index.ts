@@ -38,8 +38,8 @@ export function consoleSender(dir: string): EmailSender {
         file,
         JSON.stringify({ ...email, sentAt: new Date().toISOString() }, null, 2),
       );
-      // The subject and recipient only: bodies can hold keys and sign-in links.
-      console.info(`[email:${email.tag}] to ${email.to}: ${email.subject} (saved to ${file})`);
+      // The tag and file only: addresses and bodies (keys, sign-in links) stay in the file.
+      console.info(`[email:${email.tag}] saved to ${file}`);
     },
   };
 }

@@ -28,7 +28,8 @@
     "render:changelog": "node scripts/render-template.mjs Changelog changelog",
     "render:testimonials": "node scripts/render-template.mjs TestimonialReel testimonials",
     "gen:placeholders": "node scripts/gen-placeholders.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "render:posters": "node scripts/render-posters.mjs"
   },
   "dependencies": {
     "@framekit/kit": "workspace:*",

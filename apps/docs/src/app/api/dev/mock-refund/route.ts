@@ -6,7 +6,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/server/db";
 import { customers, orders } from "@/server/db/schema";
-import { mockPaymentsAllowed } from "@/server/payments";
+import { mockRequestAllowed } from "@/server/payments";
 import { deliverMockEvent } from "@/server/payments/mock-deliver";
 
 const bodySchema = z.object({
@@ -16,7 +16,7 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  if (!mockPaymentsAllowed()) return new Response("Not found", { status: 404 });
+  if (!mockRequestAllowed(request.nextUrl)) return new Response("Not found", { status: 404 });
   const body = bodySchema.safeParse(await request.json().catch(() => null));
   if (!body.success || (!body.data.providerOrderId && !body.data.email)) {
     return Response.json({ error: "invalid_input" }, { status: 400 });

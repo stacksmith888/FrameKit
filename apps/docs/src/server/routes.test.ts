@@ -227,3 +227,27 @@ describe("error messages", () => {
     expect(errorMessage("x".repeat(1000))).toHaveLength(500);
   });
 });
+
+describe("test mode in production builds", () => {
+  it("is only possible on localhost", async () => {
+    const { env, testModeAllowed } = await import("./env");
+    const { mockRequestAllowed } = await import("./payments");
+    const prod = (site: string) =>
+      env({
+        NODE_ENV: "production",
+        ALLOW_MOCK_PAYMENTS: "1",
+        PAYMENT_PROVIDER: "mock",
+        NEXT_PUBLIC_SITE_URL: site,
+      });
+    expect(testModeAllowed(prod("http://localhost:3917"))).toBe(true);
+    expect(testModeAllowed(prod("https://framekit.dev"))).toBe(false);
+    expect(testModeAllowed(env({ NODE_ENV: "development" }))).toBe(false);
+    expect(
+      mockRequestAllowed(new URL("http://localhost:3917/x"), prod("http://localhost:3917")),
+    ).toBe(true);
+    // Site URL missing at run time (defaults to localhost), but the request is for the real site.
+    expect(
+      mockRequestAllowed(new URL("https://framekit.dev/x"), prod("http://localhost:3000")),
+    ).toBe(false);
+  });
+});

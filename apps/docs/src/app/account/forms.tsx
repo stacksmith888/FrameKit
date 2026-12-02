@@ -1,7 +1,8 @@
 "use client";
 // Account forms that show a result in place (useActionState). They work without JavaScript too:
 // the action runs and the page re-renders.
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import {
   addSeatAction,
   regenerateKeyAction,
@@ -119,6 +120,9 @@ export function RegenerateKey({ licenseId, csrf }: { licenseId: string; csrf: st
 
 export function AddSeat({ licenseId, csrf }: { licenseId: string; csrf: string }) {
   const [result, action, pending] = useActionState(addSeatAction, IDLE);
+  useEffect(() => {
+    if (result.status === "ok") track("account_github_linked", {});
+  }, [result]);
   const id = `seat-${licenseId}`;
   return (
     <form action={action} className="flex max-w-md flex-col gap-2">

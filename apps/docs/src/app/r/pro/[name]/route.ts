@@ -3,7 +3,8 @@
 //     "headers": { "Authorization": "Bearer ${FRAMEKIT_LICENSE_KEY}" } } }
 // 401 missing or invalid key, 403 revoked, 404 unknown item, 429 rate limited. The shadcn CLI
 // prints the JSON `message`. Free items stay public under /r/<name>.json.
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
+import { trackServerEvent } from "@/server/analytics";
 import { log } from "@/server/log";
 import { readProRegistryItem } from "@/server/pro-files";
 import { clientIp, LIMITS, rateLimit, tooManyRequests } from "@/server/rate-limit";
@@ -33,6 +34,15 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/r/pro/[name]
   const item = await readProRegistryItem(name);
   if (!item) return notFound(origin, name);
   log.info("pro registry item served", { licenseId: check.license.id });
+  if (name !== "registry" && process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN) {
+    after(() =>
+      trackServerEvent(
+        "registry_install",
+        { component: name, tier: "pro" },
+        `${origin}/r/pro/${name}.json`,
+      ),
+    );
+  }
   return new Response(item, {
     headers: { ...PRIVATE, "content-type": "application/json; charset=utf-8" },
   });

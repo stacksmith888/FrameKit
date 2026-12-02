@@ -1,6 +1,19 @@
 import Link from "next/link";
 import { REMOTION_PRICING_URL } from "@/lib/pricing";
 
+const FOOTER_LINKS = [
+  { href: "/components", label: "Components" },
+  { href: "/templates", label: "Templates" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/install-pro", label: "Install Pro" },
+  { href: "/account", label: "Account" },
+  { href: "/r/registry.json", label: "Registry" },
+  { href: "/license", label: "License" },
+  { href: "/terms", label: "Terms" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/refunds", label: "Refunds" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-slate-200">
@@ -16,22 +29,18 @@ export function SiteFooter() {
           </a>
           .
         </p>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/components" className="hover:text-slate-900">
-            Components
-          </Link>
-          <Link href="/templates" className="hover:text-slate-900">
-            Templates
-          </Link>
-          <Link href="/pricing" className="hover:text-slate-900">
-            Pricing
-          </Link>
-          <Link href="/license" className="hover:text-slate-900">
-            License
-          </Link>
-          <a href="/r/registry.json" className="hover:text-slate-900">
-            Registry
-          </a>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-3">
+          {FOOTER_LINKS.map((l) =>
+            l.href.endsWith(".json") ? (
+              <a key={l.href} href={l.href} className="hover:text-slate-900">
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.href} href={l.href} className="hover:text-slate-900">
+                {l.label}
+              </Link>
+            ),
+          )}
         </nav>
       </div>
     </footer>

@@ -58,9 +58,14 @@ for (const slug of TEMPLATES) {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(`/templates/${slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(
-      page.getByTestId("template-player").locator("[data-fk-theme]").first(),
-    ).toBeVisible({ timeout: 15_000 });
+    // First paint is the static poster; the Player loads on play.
+    const preview = page.getByTestId("template-player");
+    await expect(preview).toHaveAttribute("data-live", "false");
+    const poster = preview.locator("img");
+    await expect(poster).toHaveAttribute("src", `/posters/${slug}-landscape.jpg`);
+    expect(await poster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await page.getByRole("button", { name: /^Play the / }).click();
+    await expect(preview.locator("[data-fk-theme]").first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId("schema-table").locator("tbody tr").first()).toBeVisible();
     await expect(page.getByText("pnpm render:", { exact: false }).first()).toBeVisible();
 

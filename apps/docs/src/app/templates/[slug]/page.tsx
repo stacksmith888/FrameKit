@@ -1,10 +1,11 @@
 import { FORMAT_SIZES, TEMPLATE_META } from "@framekit/studio/templates/meta";
+import type { ThemePresetName } from "@framekit/kit/web";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CodeBlock } from "@/components/CodeBlock";
-import { TemplatePlayer } from "@/components/TemplatePlayer";
 import { OpenInPlayground } from "@/components/OpenInPlayground";
+import { TemplatePreview } from "@/components/TemplatePreview";
 import { TierBadge } from "@/components/TierBadge";
 import { schemaRows } from "@/lib/schemaDoc";
 
@@ -49,7 +50,14 @@ export default async function TemplatePage({ params }: Params) {
         <p className="m-0 text-lg text-slate-600">{meta.description}</p>
       </header>
 
-      <TemplatePlayer id={meta.id} />
+      <TemplatePreview
+        id={meta.id}
+        slug={meta.slug}
+        title={meta.title}
+        defaultTheme={(meta.sample as { theme: ThemePresetName }).theme}
+        posterSeconds={meta.posterSeconds}
+        seconds={meta.seconds}
+      />
 
       <div className="grid gap-10 lg:grid-cols-2">
         <section className="space-y-3">
