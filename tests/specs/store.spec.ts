@@ -42,8 +42,24 @@ test("buying Pro: checkout redirect, thank-you page and license email", async ({
 
   const [welcome] = await emailsTo(email, "welcome");
   expect(welcome!.subject).toBe("Your FrameKit Pro license key");
-  expect(welcome!.text).toMatch(/fk_live_[0-9A-Za-z]{42}/);
   expect(welcome!.text).toContain("npx shadcn@latest add @framekit-pro/kpi-card");
+  const key = /fk_live_[0-9A-Za-z]{42}/.exec(welcome!.text)![0];
+
+  // The key unlocks the Pro registry and the templates download...
+  const auth = { authorization: `Bearer ${key}` };
+  const item = await page.request.get("/r/pro/kpi-card.json", { headers: auth });
+  expect(item.status()).toBe(200);
+  expect((await item.json()).name).toBe("kpi-card");
+  const zip = await page.request.get("/api/downloads/templates", { headers: auth });
+  expect(zip.status()).toBe(200);
+  expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
+
+  // ...until the order is refunded: one webhook revokes it.
+  const refund = await page.request.post("/api/dev/mock-refund", { data: { email } });
+  expect(refund.status()).toBe(200);
+  expect((await page.request.get("/r/pro/kpi-card.json", { headers: auth })).status()).toBe(403);
+  const [notice] = await emailsTo(email, "revoked");
+  expect(notice!.subject).toBe("Your FrameKit license was deactivated");
 });
 
 test("a failed checkout returns to pricing with a message", async ({ page }) => {

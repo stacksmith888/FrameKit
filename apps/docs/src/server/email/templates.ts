@@ -1,6 +1,7 @@
 // Transactional email content. Plain HTML that renders in every client, with a text version.
 // Everything interpolated is escaped.
 import { ENTITLEMENTS, TIERS, type PaidTierId } from "@/lib/pricing";
+import { proSetup } from "@/lib/pro-setup";
 import type { Email } from "./index";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -21,16 +22,6 @@ const code = (text: string) =>
 const link = (href: string, label: string) =>
   `<a href="${esc(href)}" style="color:#4f46e5">${esc(label)}</a>`;
 
-export function registrySetup(site: string) {
-  const componentsJson = `"registries": {
-  "@framekit-pro": {
-    "url": "${site}/r/pro/{name}.json",
-    "headers": { "Authorization": "Bearer \${FRAMEKIT_LICENSE_KEY}" }
-  }
-}`;
-  return { componentsJson, command: "npx shadcn@latest add @framekit-pro/kpi-card" };
-}
-
 export function welcomeEmail(input: {
   to: string;
   key: string;
@@ -41,7 +32,7 @@ export function welcomeEmail(input: {
 }): Email {
   const tierName = TIERS.find((t) => t.id === input.tier)!.name;
   const { seats, templates } = ENTITLEMENTS[input.tier];
-  const setup = registrySetup(input.site);
+  const setup = proSetup(input.site);
   const account = `${input.site}/account`;
   const html = layout(
     `Your FrameKit ${tierName} license`,
@@ -58,6 +49,9 @@ export function welcomeEmail(input: {
       code(setup.componentsJson),
       p("Then install any Pro component:"),
       code(setup.command),
+      p(
+        `Full setup guide, CI and troubleshooting: ${link(`${input.site}/install-pro`, `${input.site}/install-pro`)}`,
+      ),
       templates
         ? p(
             `<strong>Templates and source on GitHub</strong>: add your GitHub username on your ${link(account, "account page")} and you will get read access to the private FrameKit repository${seats > 1 ? ` (up to ${seats} people)` : ""}. A zip download is there too.`,
@@ -80,6 +74,7 @@ export function welcomeEmail(input: {
     "2. Add to components.json:",
     setup.componentsJson,
     `3. ${setup.command}`,
+    `Setup guide: ${input.site}/install-pro`,
     "",
     ...(templates
       ? [

@@ -5,6 +5,7 @@ import "server-only";
 //   pglite://<dir>                  embedded Postgres on disk (development, e2e)
 // Unset outside production means pglite://.data/pglite. Embedded databases are migrated on
 // first use; real Postgres is migrated by `pnpm db:migrate` as a deploy step.
+import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { env } from "../env";
@@ -29,8 +30,14 @@ export async function openDb(url: string, migrationsFolder = MIGRATIONS): Promis
     const { PGlite } = await import("@electric-sql/pglite");
     const { drizzle } = await import("drizzle-orm/pglite");
     const { migrate } = await import("drizzle-orm/pglite/migrator");
-    const client =
-      target === "memory" ? new PGlite() : new PGlite(resolve(/*turbopackIgnore: true*/ target));
+    let client;
+    if (target === "memory") client = new PGlite();
+    else {
+      // PGlite does not create missing parent folders.
+      const dir = resolve(/*turbopackIgnore: true*/ target);
+      await mkdir(dir, { recursive: true });
+      client = new PGlite(dir);
+    }
     const db = drizzle({ client, schema });
     await migrate(db, { migrationsFolder });
     return db as unknown as Db;

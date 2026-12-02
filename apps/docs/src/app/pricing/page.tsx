@@ -58,7 +58,11 @@ export default function PricingPage() {
           <li>Pay through our merchant of record, Polar, which handles tax and receipts.</li>
           <li>
             Your license key arrives by email within a minute. Add it to your environment and
-            install Pro components with the shadcn CLI.
+            install Pro components with the shadcn CLI, as the{" "}
+            <Link href="/install-pro" className="underline">
+              setup guide
+            </Link>{" "}
+            shows.
           </li>
           <li>
             On Pro and Team, add your GitHub username on your account page to get the private
