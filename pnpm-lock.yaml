@@ -132,6 +132,9 @@ importers:
       '@framekit/kit':
         specifier: workspace:*
         version: link:../../packages/kit
+      '@remotion/bundler':
+        specifier: 4.0.548
+        version: 4.0.548(@swc/helpers@0.5.23)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@remotion/cli':
         specifier: 4.0.548
         version: 4.0.548(@swc/helpers@0.5.23)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)

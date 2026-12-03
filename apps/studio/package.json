@@ -7,6 +7,7 @@
     "*.css"
   ],
   "exports": {
+    "./automation/versions": "./src/automation/versions.ts",
     "./compositions": "./src/compositions/index.ts",
     "./compositions/defaults": "./src/compositions/defaults.ts",
     "./demos": "./src/demos/index.ts",
@@ -22,7 +23,8 @@
   },
   "scripts": {
     "dev": "remotion studio",
-    "build": "remotion bundle --out-dir build",
+    "build": "remotion bundle --out-dir build && node scripts/build-automation.mjs",
+    "build:automation": "node scripts/build-automation.mjs",
     "typecheck": "tsc --noEmit",
     "render:counter": "remotion render CounterShowcase ../../out/counter.mp4",
     "still:counter": "remotion still CounterShowcase ../../out/counter.png --frame=89",
@@ -36,6 +38,7 @@
   },
   "dependencies": {
     "@framekit/kit": "workspace:*",
+    "@remotion/bundler": "4.0.548",
     "@remotion/cli": "4.0.548",
     "@remotion/google-fonts": "4.0.548",
     "@remotion/tailwind-v4": "4.0.548",

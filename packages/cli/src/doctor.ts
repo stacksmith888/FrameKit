@@ -4,6 +4,8 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
+import { cachedBundle } from "./bundle/download.js";
+import { BUNDLE_VERSIONS } from "./bundle/versions.js";
 import { loadConfig } from "./config/load.js";
 import { apiUrl, checkLicense, LicenseError, LICENSE_KEY } from "./license.js";
 import { ensureCachedBrowser, findCachedBrowser } from "./render/browser.js";
@@ -88,14 +90,26 @@ async function checkBrowser(o: DoctorOptions, env: NodeJS.ProcessEnv): Promise<C
   return { name: "Browser", status: "ok", detail: executable };
 }
 
-function checkBundle(bundleDir: string | undefined): Check {
+function checkBundle(bundleDir: string | undefined, env: NodeJS.ProcessEnv): Check {
   if (!bundleDir) {
-    return {
-      name: "Template bundle",
-      status: "warn",
-      detail: "none set",
-      fix: "Pass --bundle <dir> or set FRAMEKIT_BUNDLE_DIR to a template bundle folder.",
-    };
+    const cached = Object.entries(BUNDLE_VERSIONS)
+      .map(([slug, version]) => `${slug}@${version}`)
+      .filter((id) => cachedBundle(id, env));
+    if (cached.length > 0) {
+      return { name: "Templates", status: "ok", detail: `cached: ${cached.join(", ")}` };
+    }
+    return apiUrl(env)
+      ? {
+          name: "Templates",
+          status: "ok",
+          detail: "not cached yet (downloaded with your license key on the first render)",
+        }
+      : {
+          name: "Templates",
+          status: "warn",
+          detail: "FRAMEKIT_API_URL is not set, so templates cannot be downloaded",
+          fix: "Set FRAMEKIT_API_URL, or pass --bundle <dir> with a template bundle folder.",
+        };
   }
   return existsSync(path.join(bundleDir, "index.html"))
     ? { name: "Template bundle", status: "ok", detail: bundleDir }
@@ -210,7 +224,7 @@ export async function doctor(o: DoctorOptions): Promise<{ checks: Check[]; ok: b
   const checks = [
     checkNode(),
     await checkBrowser(o, env),
-    checkBundle(o.bundleDir),
+    checkBundle(o.bundleDir, env),
     await checkKey(env, o.fetch),
     await checkConfig(o),
     ...checkTokens(env),

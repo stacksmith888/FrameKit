@@ -16,6 +16,7 @@ export default tseslint.config(
       "**/dist/**",
       "**/.next/**",
       "**/build/**",
+      "**/build-automation/**",
       "**/out/**",
       "**/coverage/**",
       "**/test-results/**",

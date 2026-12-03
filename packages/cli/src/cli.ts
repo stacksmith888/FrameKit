@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { BundleError } from "./bundle/download.js";
 import { renderChangelog } from "./commands/changelog.js";
 import { THEMES, type ThemeName } from "./changelog/template-schema.js";
 import { SIZES, type BrandConfigInput, type SizeName } from "./config/schema.js";
@@ -21,7 +22,8 @@ render changelog
                          a whole CHANGELOG.md works)
   --date <YYYY-MM-DD>    Release date for --notes-file (default: from the notes, else today)
   --out <dir>            Output folder (default: framekit-out)
-  --bundle <dir>         Template bundle folder (default: $FRAMEKIT_BUNDLE_DIR)
+  --bundle <dir>         Use this template bundle folder instead of downloading the
+                         template with $FRAMEKIT_LICENSE_KEY (default: $FRAMEKIT_BUNDLE_DIR)
   --props-only           Write props.json only, no video
   --concurrency <n>      Frames rendered in parallel (default: CPU count, at most 8)
 
@@ -40,8 +42,11 @@ doctor
   config and the tokens, and says how to fix what is missing.
   --fix                  Download the browser if it is missing
 
-Environment: FRAMEKIT_LICENSE_KEY, FRAMEKIT_BUNDLE_DIR, FRAMEKIT_CACHE_DIR,
-GITHUB_TOKEN. See the README.
+Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped (FrameKit unreachable and no
+cached template).
+
+Environment: FRAMEKIT_LICENSE_KEY, FRAMEKIT_API_URL, FRAMEKIT_BUNDLE_DIR,
+FRAMEKIT_CACHE_DIR, GITHUB_TOKEN. See the README.
 `;
 
 function version(): string {
@@ -59,6 +64,9 @@ const num = (v: string | undefined, flag: string): number | undefined => {
 };
 
 class UsageError extends Error {}
+
+/** Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped because FrameKit was unreachable. */
+export const EXIT_SKIPPED = 3;
 
 function brandOverrides(
   v: Record<string, string | boolean | undefined>,
@@ -85,10 +93,15 @@ export async function main(
     log = createLogger(),
     env = process.env,
     cwd = process.cwd(),
+    fetch: doFetch,
+    sleep,
   }: {
     log?: Logger;
     env?: NodeJS.ProcessEnv;
     cwd?: string;
+    /** Tests: network and waits between retries. */
+    fetch?: typeof fetch;
+    sleep?: (ms: number) => Promise<void>;
   } = {},
 ): Promise<number> {
   try {
@@ -151,6 +164,8 @@ export async function main(
         log,
         env,
         propsOnly: Boolean(values["props-only"]),
+        ...(doFetch ? { fetch: doFetch } : {}),
+        ...(sleep ? { sleep } : {}),
         overrides: brandOverrides(values),
         ...(values.repo ? { repo: values.repo } : {}),
         ...(values["notes-file"] ? { notesFile: values["notes-file"] } : {}),
@@ -178,6 +193,11 @@ export async function main(
     }
     throw new UsageError(`Unknown command: ${positionals.join(" ")}`);
   } catch (err) {
+    // FrameKit's outage: report it, and let the caller tell a skip from a failure.
+    if (err instanceof BundleError && err.code === "unavailable") {
+      log.warn(`Skipped: ${err.message} The video was not rendered.`);
+      return EXIT_SKIPPED;
+    }
     if (
       err instanceof UsageError ||
       (err as { code?: string }).code?.startsWith("ERR_PARSE_ARGS")

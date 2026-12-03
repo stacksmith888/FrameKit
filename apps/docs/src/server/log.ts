@@ -11,6 +11,8 @@ export type LogFields = {
   tier?: string;
   status?: number;
   attempt?: number;
+  /** A template bundle id, e.g. changelog@1.0.0. */
+  bundle?: string;
   /** An error message, already free of secrets (see errorMessage). */
   error?: string;
 };

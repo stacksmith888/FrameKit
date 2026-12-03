@@ -3,6 +3,7 @@ dist/
 .next/
 out/
 build/
+build-automation/
 coverage/
 *.tsbuildinfo
 next-env.d.ts

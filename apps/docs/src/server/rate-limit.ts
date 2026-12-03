@@ -13,6 +13,8 @@ export const LIMITS = {
   checkout: { max: 10, windowSeconds: 60 },
   registryIp: { max: 120, windowSeconds: 60 },
   registryKey: { max: 300, windowSeconds: 60 },
+  // Template bundles (a few MB each): CLI runs, which cache them and mostly get 304s.
+  bundleKey: { max: 120, windowSeconds: 60 * 60 },
   signIn: { max: 5, windowSeconds: 15 * 60 },
   account: { max: 60, windowSeconds: 60 },
 } satisfies Record<string, Limit>;

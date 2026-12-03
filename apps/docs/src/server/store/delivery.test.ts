@@ -7,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as downloadRoute } from "@/app/api/downloads/templates/route";
+import { GET as bundleRoute } from "@/app/api/pro/bundles/[file]/route";
 import { GET as licenseRoute } from "@/app/api/license/route";
 import { POST as webhookRoute } from "@/app/api/webhooks/payments/route";
 import { GET as registryRoute } from "@/app/r/pro/[name]/route";
@@ -43,6 +44,8 @@ const fakeGitHub: GitHubAccess = {
   },
 };
 
+const BUNDLE = Buffer.from("tgz-fake");
+const BUNDLE_SHA = "a".repeat(64);
 const KPI_ITEM = JSON.stringify({ name: "kpi-card", type: "registry:component", files: [] });
 
 beforeAll(async () => {
@@ -55,6 +58,12 @@ beforeAll(async () => {
   await mkdir(join(pro, "downloads"), { recursive: true });
   await writeFile(join(pro, "r", "kpi-card.json"), KPI_ITEM);
   await writeFile(join(pro, "downloads", "framekit-templates.zip"), "PK-fake");
+  await mkdir(join(pro, "bundles"), { recursive: true });
+  await writeFile(join(pro, "bundles", "changelog@1.0.0.tgz"), BUNDLE);
+  await writeFile(
+    join(pro, "bundles", "manifest.json"),
+    JSON.stringify({ "changelog@1.0.0": { sha256: BUNDLE_SHA, bytes: BUNDLE.length } }),
+  );
   setProFilesDirForTests(pro);
   vi.spyOn(console, "info").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -194,6 +203,63 @@ describe("license lookup and downloads", () => {
     expect(refused.status).toBe(403);
     expect(((await refused.json()) as { error: string }).error).toBe("not_in_plan");
     expect((await downloadRoute(req("/api/downloads/templates"))).status).toBe(401);
+  });
+});
+
+describe("template bundles", () => {
+  const bundle = (file: string, key?: string, headers: Record<string, string> = {}) => {
+    const r = req(`/api/pro/bundles/${file}`, key);
+    for (const [k, v] of Object.entries(headers)) r.headers.set(k, v);
+    return bundleRoute(r, { params: Promise.resolve({ file }) });
+  };
+
+  it("serves a bundle with its checksum to plans that include templates", async () => {
+    const { key } = await buy("pro");
+    const res = await bundle("changelog@1.0.0.tgz", key);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-framekit-sha256")).toBe(BUNDLE_SHA);
+    expect(res.headers.get("etag")).toBe(`"${BUNDLE_SHA}"`);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(Buffer.from(await res.arrayBuffer())).toEqual(BUNDLE);
+  });
+
+  it("answers 304 for the cached copy, after checking the key", async () => {
+    const { key } = await buy("team");
+    const cached = { "if-none-match": `"${BUNDLE_SHA}"` };
+    const res = await bundle("changelog@1.0.0.tgz", key, cached);
+    expect(res.status).toBe(304);
+    expect(await res.text()).toBe("");
+    expect((await bundle("changelog@1.0.0.tgz", undefined, cached)).status).toBe(401);
+    const stale = await bundle("changelog@1.0.0.tgz", key, { "if-none-match": '"old"' });
+    expect(stale.status).toBe(200);
+  });
+
+  it("refuses missing keys, plans without templates and refunded licenses", async () => {
+    expect((await bundle("changelog@1.0.0.tgz")).status).toBe(401);
+    const personal = await buy("personal");
+    const refused = await bundle("changelog@1.0.0.tgz", personal.key);
+    expect(refused.status).toBe(403);
+    expect(((await refused.json()) as { error: string }).error).toBe("not_in_plan");
+
+    const { event, key } = await buy("pro");
+    await webhook({ ...event, type: "order.refunded" });
+    const revoked = await bundle("changelog@1.0.0.tgz", key);
+    expect(revoked.status).toBe(403);
+    const body = (await revoked.json()) as { error: string; message: string };
+    expect(body.error).toBe("license_revoked");
+    expect(body.message).not.toContain(key);
+  });
+
+  it("explains unknown and outdated bundles", async () => {
+    const { key } = await buy("pro");
+    const old = await bundle("changelog@0.9.0.tgz", key);
+    expect(old.status).toBe(404);
+    expect(((await old.json()) as { message: string }).message).toMatch(
+      /no longer available \(now: changelog@1\.0\.0\)\. Update @framekit\/cli/,
+    );
+    for (const file of ["nope@1.0.0.tgz", "../manifest.json", "changelog@1.0.0.tgz.map"]) {
+      expect((await bundle(file, key)).status).toBe(404);
+    }
   });
 });
 

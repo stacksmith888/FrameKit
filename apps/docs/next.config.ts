@@ -24,6 +24,7 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     "/r/pro/[name]": ["./.registry/pro-out/r/**/*"],
     "/api/downloads/templates": ["./.registry/pro-out/downloads/**/*"],
+    "/api/pro/bundles/[file]": ["./.registry/pro-out/bundles/**/*"],
     // Embedded databases (pglite://) migrate on first use.
     "/*": ["./drizzle/**/*"],
   },

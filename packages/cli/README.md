@@ -18,17 +18,39 @@ Output, in `framekit-out/` (or `--out`):
 | `props.json`                      | The video's props (the Changelog template's schema), to review or edit           |
 | `props-square.json`               | Only when the square video lists fewer changes (it fits about five)              |
 
-The video templates are part of FrameKit Pro. They are not in this package: the CLI renders a
-template bundle you point it at with `--bundle <dir>` or `FRAMEKIT_BUNDLE_DIR`.
+## Templates
+
+The video templates are part of FrameKit Pro (plans that include the templates) and are not in
+this package. The CLI downloads the one it needs with your license key
+(`GET <FRAMEKIT_API_URL>/api/pro/bundles/changelog@1.0.0.tgz`), checks it against the SHA-256 the
+server sends, unpacks it into the cache (`FRAMEKIT_CACHE_DIR`, default your user cache folder)
+and reuses it: later runs only ask whether the cached copy is still current, which also checks
+the key again. `--bundle <dir>` (or `FRAMEKIT_BUNDLE_DIR`) renders a local bundle folder instead.
+
+When something goes wrong:
+
+| Problem                                       | What the CLI does                                                                                                                          | Exit code         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| No key, malformed key, unknown key            | Fails and says how to fix the key                                                                                                          | 1                 |
+| Revoked key, or a plan without templates      | Fails with FrameKit's message (even with a cached copy)                                                                                    | 1                 |
+| This CLI's template version no longer offered | Fails: update `@framekit/cli`                                                                                                              | 1                 |
+| FrameKit unreachable, 5xx or 429              | Retries 3 times (1, 2, 4 s, or as Retry-After says), then uses the cached copy with a warning; without one, skips the video with a warning | 0, or 3 (skipped) |
+| Download does not match its checksum          | Retries; never unpacks it; then the cached copy, or fails                                                                                  | 0 or 1            |
+
+Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped. In GitHub Actions, warnings and
+errors are annotations.
 
 ## Privacy
 
 Your release notes, metrics, logo and videos never leave the machine the CLI runs on. The CLI
-sends nothing to FrameKit except your license key, to check it. It has no analytics or telemetry.
+sends nothing to FrameKit except your license key, to check it and download the template. It has
+no analytics or telemetry.
 
 Other network requests, all made only when needed:
 
 - GitHub's API, to read the release (with your `GITHUB_TOKEN` if set);
+- Google Fonts, from the browser while rendering, to load the Inter and JetBrains Mono fonts
+  the templates use (font files only, nothing about your release);
 - Google's Chrome download host, once, to fetch Chrome Headless Shell (about 100 MB) into the
   cache;
 - if you set `REMOTION_LICENSE_KEY`, Remotion records a usage event per render against your
@@ -93,8 +115,9 @@ override the file. Unknown fields are errors, so typos do not pass silently.
 ## Environment
 
 See `.env.example` for every variable. In short: `FRAMEKIT_LICENSE_KEY` (your key),
-`FRAMEKIT_BUNDLE_DIR` (template bundle), `GITHUB_TOKEN` (private repositories, higher rate
-limits), `FRAMEKIT_CACHE_DIR` (browser cache), `FRAMEKIT_RENDER_CONCURRENCY`.
+`FRAMEKIT_API_URL` (FrameKit's address), `GITHUB_TOKEN` (private repositories, higher rate
+limits), `FRAMEKIT_CACHE_DIR` (browser and template cache), `FRAMEKIT_BUNDLE_DIR` (a local
+template bundle), `FRAMEKIT_RENDER_CONCURRENCY`.
 
 ## Speed
 
@@ -115,10 +138,13 @@ License (https://remotion.dev/pricing). Rendering in CI counts as using Remotion
 pnpm --filter @framekit/cli build
 pnpm --filter @framekit/cli test
 pnpm --filter @framekit/cli gen:schema        # after changing src/config/schema.ts
-pnpm --filter @framekit/studio build          # a template bundle in apps/studio/build
+pnpm --filter @framekit/studio build:automation   # apps/studio/build-automation/<slug>
 node packages/cli/dist/bin.js render changelog --release v2.4.0 \
-  --notes-file packages/cli/test/fixtures/github-generated.md --bundle apps/studio/build
+  --notes-file packages/cli/test/fixtures/github-generated.md --bundle apps/studio/build-automation/changelog
 ```
 
-`src/changelog/template-schema.ts` mirrors the Changelog template's schema (the template is Pro
-source and never ships in this package); a test fails if the two drift.
+`src/changelog/template-schema.ts` mirrors the Changelog template's schema and
+`src/bundle/versions.ts` the studio's bundle versions (the templates are Pro source and never
+ship in this package); tests fail if they drift. Change a template's props: bump its version in
+both, so released CLIs keep getting the version they understand. `src/leak.test.ts` fails if
+anything this package publishes contains template code.
