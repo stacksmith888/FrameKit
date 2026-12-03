@@ -13,6 +13,9 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  // Code only, mostly below the fold: fetched when code is first laid out, so it doesn't compete
+  // with the page's first paint.
+  preload: false,
 });
 
 export const metadata: Metadata = {

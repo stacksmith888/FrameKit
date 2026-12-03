@@ -68,7 +68,7 @@ export default async function TemplatePage({ params }: Params) {
         seconds={meta.seconds}
       />
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="fk-below-fold grid gap-10 lg:grid-cols-2">
         <section className="space-y-3">
           <h2 className="m-0 text-2xl font-semibold">Scenes</h2>
           <ol className="m-0 space-y-1 pl-5 text-slate-700">
@@ -115,7 +115,7 @@ export default async function TemplatePage({ params }: Params) {
         </section>
       </div>
 
-      <section className="space-y-4">
+      <section className="fk-below-fold space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Render</h2>
         <p className="m-0 text-slate-600">
           <a href={TEMPLATES_ZIP} className="font-semibold text-indigo-600" download>
@@ -153,7 +153,7 @@ export default async function TemplatePage({ params }: Params) {
         )}
       </section>
 
-      <section className="space-y-4">
+      <section className="fk-below-fold space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Props</h2>
         <p className="m-0 text-slate-600">
           One object, validated with Zod before rendering. Images take a URL, an absolute path, or a

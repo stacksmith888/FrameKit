@@ -15,3 +15,14 @@ body {
 .fk-pack-filter:has(#pack-core:checked) [data-pack-group]:not(:has([data-pack="core"])) {
   display: none;
 }
+
+/*
+ * Below-the-fold blocks: the browser skips their layout and paint until they come near the
+ * viewport. The first layout of a page is then a fraction of the work, so the first paint is not
+ * held up behind it (and behind the framework scripts that arrive meanwhile). `auto` remembers
+ * each block's real size once it has been rendered, so the scrollbar settles.
+ */
+.fk-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

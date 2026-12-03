@@ -18,7 +18,7 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-slate-200">
+    <footer className="fk-below-fold mt-24 border-t border-slate-200">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-slate-500 md:flex-row md:justify-between">
         <p className="m-0 max-w-md">
           FrameKit: animated React components for your site and your videos. Video rendering uses{" "}

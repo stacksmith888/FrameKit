@@ -52,7 +52,11 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-20 space-y-8" aria-labelledby={`${id ?? title}-title`}>
+    <section
+      id={id}
+      className="fk-below-fold scroll-mt-20 space-y-8"
+      aria-labelledby={`${id ?? title}-title`}
+    >
       <header className="max-w-2xl space-y-2">
         <h2 id={`${id ?? title}-title`} className="m-0 text-3xl font-bold tracking-tight">
           {title}
