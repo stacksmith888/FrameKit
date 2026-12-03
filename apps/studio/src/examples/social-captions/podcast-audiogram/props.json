@@ -1,0 +1,233 @@
+{
+  "theme": "sunset",
+  "accent": "#ea580c",
+  "show": "The Slow Build",
+  "episode": "Episode 12 · Start with ten conversations",
+  "speaker": {
+    "name": "Ines Calloway",
+    "role": "Co-founder, Harbor & Pine (fictional)"
+  },
+  "audio": null,
+  "transcript": [
+    {
+      "text": "The",
+      "startMs": 780,
+      "endMs": 1040
+    },
+    {
+      "text": "best",
+      "startMs": 1092,
+      "endMs": 1391
+    },
+    {
+      "text": "advice",
+      "startMs": 1443,
+      "endMs": 1820
+    },
+    {
+      "text": "we",
+      "startMs": 1872,
+      "endMs": 2093
+    },
+    {
+      "text": "got",
+      "startMs": 2145,
+      "endMs": 2405
+    },
+    {
+      "text": "when",
+      "startMs": 2457,
+      "endMs": 2756
+    },
+    {
+      "text": "we",
+      "startMs": 2808,
+      "endMs": 3029
+    },
+    {
+      "text": "started",
+      "startMs": 3081,
+      "endMs": 3497
+    },
+    {
+      "text": "was",
+      "startMs": 3549,
+      "endMs": 3809
+    },
+    {
+      "text": "simple:",
+      "startMs": 3861,
+      "endMs": 4238
+    },
+    {
+      "text": "talk",
+      "startMs": 4524,
+      "endMs": 4823
+    },
+    {
+      "text": "to",
+      "startMs": 4875,
+      "endMs": 5096
+    },
+    {
+      "text": "ten",
+      "startMs": 5148,
+      "endMs": 5408
+    },
+    {
+      "text": "customers",
+      "startMs": 5460,
+      "endMs": 5954
+    },
+    {
+      "text": "before",
+      "startMs": 6006,
+      "endMs": 6383
+    },
+    {
+      "text": "you",
+      "startMs": 6435,
+      "endMs": 6695
+    },
+    {
+      "text": "write",
+      "startMs": 6747,
+      "endMs": 7085
+    },
+    {
+      "text": "a",
+      "startMs": 7137,
+      "endMs": 7319
+    },
+    {
+      "text": "line",
+      "startMs": 7371,
+      "endMs": 7670
+    },
+    {
+      "text": "of",
+      "startMs": 7722,
+      "endMs": 7943
+    },
+    {
+      "text": "code.",
+      "startMs": 7995,
+      "endMs": 8294
+    },
+    {
+      "text": "We",
+      "startMs": 8762,
+      "endMs": 8983
+    },
+    {
+      "text": "did",
+      "startMs": 9035,
+      "endMs": 9295
+    },
+    {
+      "text": "it",
+      "startMs": 9347,
+      "endMs": 9568
+    },
+    {
+      "text": "in",
+      "startMs": 9620,
+      "endMs": 9841
+    },
+    {
+      "text": "one",
+      "startMs": 9893,
+      "endMs": 10153
+    },
+    {
+      "text": "week.",
+      "startMs": 10205,
+      "endMs": 10504
+    },
+    {
+      "text": "Seven",
+      "startMs": 10972,
+      "endMs": 11310
+    },
+    {
+      "text": "of",
+      "startMs": 11362,
+      "endMs": 11583
+    },
+    {
+      "text": "them",
+      "startMs": 11635,
+      "endMs": 11934
+    },
+    {
+      "text": "asked",
+      "startMs": 11986,
+      "endMs": 12324
+    },
+    {
+      "text": "for",
+      "startMs": 12376,
+      "endMs": 12636
+    },
+    {
+      "text": "the",
+      "startMs": 12688,
+      "endMs": 12948
+    },
+    {
+      "text": "same",
+      "startMs": 13000,
+      "endMs": 13299
+    },
+    {
+      "text": "thing,",
+      "startMs": 13351,
+      "endMs": 13689
+    },
+    {
+      "text": "and",
+      "startMs": 13975,
+      "endMs": 14235
+    },
+    {
+      "text": "it",
+      "startMs": 14287,
+      "endMs": 14508
+    },
+    {
+      "text": "wasn't",
+      "startMs": 14560,
+      "endMs": 14937
+    },
+    {
+      "text": "what",
+      "startMs": 14989,
+      "endMs": 15288
+    },
+    {
+      "text": "we",
+      "startMs": 15340,
+      "endMs": 15561
+    },
+    {
+      "text": "had",
+      "startMs": 15613,
+      "endMs": 15873
+    },
+    {
+      "text": "planned",
+      "startMs": 15925,
+      "endMs": 16341
+    },
+    {
+      "text": "to",
+      "startMs": 16393,
+      "endMs": 16614
+    },
+    {
+      "text": "build.",
+      "startMs": 16666,
+      "endMs": 17004
+    }
+  ]
+}

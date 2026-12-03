@@ -15,6 +15,12 @@ const EXAMPLES: Record<string, string[]> = {
     "ai-assistant-demo",
     "mobile-app-preview",
   ],
+  "social-captions": [
+    "captions-word-by-word",
+    "captions-char-by-char",
+    "tips-listicle",
+    "podcast-audiogram",
+  ],
 };
 const ALL = Object.values(EXAMPLES).flat();
 

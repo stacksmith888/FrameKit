@@ -130,6 +130,7 @@ jobs:
           - motion-graphics
           - data-viz
           - product-demos
+          - social-captions
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -23,6 +23,10 @@ import { usersMapSchema, topCity, totalUsers } from "./data-viz/users-map/schema
 import { forecastFrom, forecastUrl, skyOf } from "./data-viz/live-weather-api/schema";
 import fixture from "./data-viz/live-weather-api/fixture.json";
 import { EXAMPLE_MODULES } from "./index";
+import { typedLength } from "./social-captions/captions-char-by-char/CharCaptions";
+import { wordByWordSchema } from "./social-captions/captions-word-by-word/schema";
+import { envelopeFromTranscript } from "./social-captions/podcast-audiogram/schema";
+import { tipStart, tipsListicleSchema } from "./social-captions/tips-listicle/schema";
 import { matchingNotes, saasLaunchSchema } from "./product-demos/saas-launch/schema";
 import {
   SCENES as TOUR,
@@ -408,5 +412,63 @@ describe("mobile-app-preview", () => {
   it("can't do more habits in a day than there are", () => {
     const week = sample.week.map((d, i) => (i === 0 ? { ...d, done: 9 } : d));
     expect(mobileAppSchema.safeParse({ ...sample, week }).success).toBe(false);
+  });
+});
+
+describe("social captions", () => {
+  const word = wordByWordSchema.parse(EXAMPLE_MODULES["captions-word-by-word"]!.props);
+  const char = EXAMPLE_MODULES["captions-char-by-char"]!.props as typeof word;
+
+  it("word-by-word and typewriter captions share one transcript", () => {
+    expect(char.transcript).toEqual(word.transcript);
+  });
+
+  it("keeps captions emoji-free", () => {
+    const emoji = /\p{Extended_Pictographic}/u;
+    for (const id of [
+      "captions-word-by-word",
+      "captions-char-by-char",
+      "tips-listicle",
+      "podcast-audiogram",
+    ]) {
+      expect(JSON.stringify(EXAMPLE_MODULES[id]!.props), id).not.toMatch(emoji);
+    }
+  });
+
+  it("rejects word times that run backwards", () => {
+    const transcript = [...word.transcript];
+    transcript[3] = { ...transcript[3]!, endMs: transcript[3]!.startMs - 10 };
+    const r = wordByWordSchema.safeParse({ ...word, transcript });
+    expect(r.error!.issues[0]!.message).toContain("ends before it starts");
+  });
+
+  it("types each word's letters across the time it is spoken", () => {
+    const w = { word: "habit", startMs: 1000, endMs: 1500 };
+    expect([999, 1000, 1200, 1499, 2000].map((ms) => typedLength(w, ms))).toEqual([0, 1, 2, 5, 5]);
+  });
+
+  it("times the tips listicle's voice-over inside its sections", () => {
+    const p = tipsListicleSchema.parse(EXAMPLE_MODULES["tips-listicle"]!.props);
+    const firstOf = (word: string) => p.narration.find((w) => w.text === word)!.startMs / 1000;
+    expect(firstOf("One:")).toBeGreaterThanOrEqual(tipStart(0));
+    expect(firstOf("Two:")).toBeGreaterThanOrEqual(tipStart(1));
+    expect(firstOf("Three:")).toBeGreaterThanOrEqual(tipStart(2));
+    const tooLong = {
+      ...p,
+      narration: [...p.narration, { text: "late", startMs: 31_000, endMs: 31_400 }],
+    };
+    expect(tipsListicleSchema.safeParse(tooLong).success).toBe(false);
+  });
+
+  it("draws the stand-in waveform from the transcript: loud in words, quiet between", () => {
+    const words = [
+      { text: "one", startMs: 0, endMs: 400 },
+      { text: "two", startMs: 1400, endMs: 1800 },
+    ];
+    const env = envelopeFromTranscript(words);
+    expect(env).toEqual(envelopeFromTranscript(words));
+    expect(env).toHaveLength(84);
+    expect(env[6]!).toBeGreaterThan(0.3);
+    expect(env[27]!).toBeLessThan(0.1);
   });
 });

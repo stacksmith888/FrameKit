@@ -69,8 +69,9 @@ ship no audio. Third-party material they use:
 
 - `recording.mp4` is rendered by FrameKit from `RecordingSource.tsx` (kit components, sample
   data): original, MIT like the rest of the repository.
-- The narration in the product-demo examples is a sample transcript written for FrameKit; no
-  audio ships.
+- The narration and transcripts in the product-demo and social-captions examples are sample
+  texts written for FrameKit, with sample timings; no audio ships. The podcast in
+  podcast-audiogram, its guest and her company are fictional.
 
 ### Fonts (Google Fonts, loaded at render time with `@remotion/google-fonts`)
 
@@ -79,5 +80,6 @@ Not bundled: Remotion downloads them from Google Fonts when the example renders.
 - Space Grotesk (channel-intro): SIL Open Font License 1.1,
   https://fonts.google.com/specimen/Space+Grotesk
 - Fraunces (kinetic-quote): SIL Open Font License 1.1, https://fonts.google.com/specimen/Fraunces
+- JetBrains Mono (captions-char-by-char, loaded directly): SIL Open Font License 1.1.
 - Inter and JetBrains Mono (all examples, through the kit's theme): SIL Open Font License 1.1,
   https://fonts.google.com/specimen/Inter, https://fonts.google.com/specimen/JetBrains+Mono

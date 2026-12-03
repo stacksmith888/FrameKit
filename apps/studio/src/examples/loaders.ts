@@ -21,4 +21,8 @@ export const EXAMPLE_LOADERS: Record<string, Loader> = {
   "screen-recording-explainer": pick(() => import("./product-demos/screen-recording-explainer")),
   "ai-assistant-demo": pick(() => import("./product-demos/ai-assistant-demo")),
   "mobile-app-preview": pick(() => import("./product-demos/mobile-app-preview")),
+  "captions-word-by-word": pick(() => import("./social-captions/captions-word-by-word")),
+  "captions-char-by-char": pick(() => import("./social-captions/captions-char-by-char")),
+  "tips-listicle": pick(() => import("./social-captions/tips-listicle")),
+  "podcast-audiogram": pick(() => import("./social-captions/podcast-audiogram")),
 };

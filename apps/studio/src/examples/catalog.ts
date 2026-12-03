@@ -309,6 +309,72 @@ export const EXAMPLES: readonly ExampleEntry[] = [
     missingAudio:
       "The voice-over (about 16 s, read in the narration's timing): CC0 or your own recording.",
   },
+  {
+    id: "captions-word-by-word",
+    title: "Word-by-word captions",
+    category: "social-captions",
+    description: "Vertical captions from Whisper-style timestamps, the spoken word in a pill.",
+    sizes: ["vertical"],
+    seconds: 23.4,
+    components: ["Captions", "Enter"],
+    tags: ["captions", "whisper", "tiktok", "reels", "shorts", "subtitles"],
+    seoTitle: "Remotion word-by-word captions example: TikTok-style subtitles from Whisper JSON",
+    posterSeconds: 6,
+    preview: [0, 5],
+    remix: { item: "captions", label: "Remix the Captions" },
+    missingAudio:
+      "The voice-over (about 22 s, read in the transcript's timing): CC0 or your own recording.",
+  },
+  {
+    id: "captions-char-by-char",
+    title: "Typewriter captions",
+    category: "social-captions",
+    description: "The same transcript typed out letter by letter as it's spoken, with a caret.",
+    sizes: ["vertical"],
+    seconds: 23.4,
+    components: ["Enter"],
+    tags: ["captions", "typewriter", "whisper", "vertical", "subtitles"],
+    seoTitle: "Remotion typewriter captions example: character-by-character subtitles",
+    posterSeconds: 6,
+    preview: [0, 5],
+    remix: { item: "captions", label: "Remix the Captions" },
+    missingAudio:
+      "The voice-over (about 22 s, read in the transcript's timing): CC0 or your own recording.",
+  },
+  {
+    id: "tips-listicle",
+    title: "Tips listicle",
+    category: "social-captions",
+    description:
+      "“3 tips for faster React apps” as a vertical clip with a progress bar and captions.",
+    sizes: ["vertical"],
+    seconds: 30,
+    components: ["KineticHeadline", "StaggerList", "Captions", "Enter"],
+    tags: ["listicle", "tips", "react", "vertical", "captions"],
+    seoTitle: "Remotion listicle example: a vertical tips video with captions and progress bar",
+    posterSeconds: 7,
+    preview: [4, 9],
+    remix: { item: "kinetic-headline", label: "Remix the KineticHeadline" },
+    missingAudio:
+      "The voice-over (about 29 s, read in the narration's timing): CC0 or your own recording.",
+  },
+  {
+    id: "podcast-audiogram",
+    title: "Podcast audiogram",
+    category: "social-captions",
+    description: "A podcast clip for feeds: cover, a moving waveform, the speaker and captions.",
+    sizes: ["square", "vertical"],
+    seconds: 18.1,
+    components: ["AudioWaveform", "Captions", "LowerThird", "Enter"],
+    tags: ["podcast", "audiogram", "waveform", "captions"],
+    seoTitle: "Remotion audiogram example: podcast clip with waveform and captions",
+    posterSeconds: 5,
+    preview: [0.5, 5.5],
+    remix: { item: "audiogram", label: "Remix the Audiogram template" },
+    templates: ["audiogram"],
+    missingAudio:
+      "The podcast clip itself (about 17 s, in the transcript's timing): set `audio` to your own recording or a CC0 one.",
+  },
 ];
 
 /** Where an example's data files are served from, under public/. */
