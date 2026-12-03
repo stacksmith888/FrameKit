@@ -21,8 +21,10 @@ import {
 } from "../catalog";
 import { splitTiming } from "../form";
 import { useAccess } from "../access";
-import { hasPreviewWatermark, WATERMARK_TEXT } from "../gating";
+import { hasPreviewWatermark } from "../gating";
 import { loadOnce } from "../load";
+import { frameStyle } from "./frame";
+import { Watermark } from "./Watermark";
 import type { Values } from "../values";
 
 const browserFrame = getInfo("browser-frame") as ComponentInfo;
@@ -34,17 +36,6 @@ type ComponentCompositionProps = {
 };
 
 const loading: RenderLoading = () => <div className="h-full w-full animate-pulse bg-slate-800" />;
-
-/** Frame sizing: fill the width, keep the composition's aspect ratio, cap tall formats. */
-function frameStyle(size: Size) {
-  const tall = size.height > size.width;
-  return {
-    width: "100%",
-    maxWidth: tall ? 360 : size.width === size.height ? 520 : "100%",
-    aspectRatio: `${size.width} / ${size.height}`,
-    margin: "0 auto",
-  } as const;
-}
 
 const FILL = { width: "100%", height: "100%" } as const;
 
@@ -187,20 +178,6 @@ export function TemplatePoster({
   );
 }
 
-/** The Pro preview mark, over the video only; the Player stays usable underneath. */
-function Watermark() {
-  return (
-    <div
-      className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-      data-testid="pg-watermark"
-    >
-      <span className="-rotate-12 rounded-md border border-white/30 bg-slate-950/35 px-4 py-2 text-[clamp(14px,3.2vw,30px)] font-bold tracking-wide whitespace-nowrap text-white/80 shadow-sm backdrop-blur-[1px] select-none">
-        {WATERMARK_TEXT}
-      </span>
-    </div>
-  );
-}
-
 export default function VideoPreview({
   item,
   values,
@@ -208,6 +185,7 @@ export default function VideoPreview({
   speed,
   loop,
   size,
+  pressedPlay,
 }: {
   item: PlaygroundItem;
   values: Values;
@@ -215,12 +193,20 @@ export default function VideoPreview({
   speed: number;
   loop: boolean;
   size: Size;
+  /** The visitor pressed play on this item's still: start at once. */
+  pressedPlay: boolean;
 }) {
   const reduced = usePrefersReducedMotion();
   const watermark = hasPreviewWatermark(item, useAccess());
-  // No autoplay for people who asked for reduced motion (they can press play); no fullscreen
-  // while watermarked, since fullscreen shows the Player element without the overlay.
-  const options: PlayerOptions = { speed, loop, autoPlay: !reduced, allowFullscreen: !watermark };
+  // Plays when the visitor pressed play; later items autoplay too, except for people who asked
+  // for reduced motion (they press play). No fullscreen while watermarked, since fullscreen
+  // shows the Player element without the overlay.
+  const options: PlayerOptions = {
+    speed,
+    loop,
+    autoPlay: pressedPlay || !reduced,
+    allowFullscreen: !watermark,
+  };
   const frame = item.kind === "component" ? item.sizes[0]! : size;
   return (
     <div className="relative" style={frameStyle(frame)}>

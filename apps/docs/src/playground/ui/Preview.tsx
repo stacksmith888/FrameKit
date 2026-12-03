@@ -8,9 +8,21 @@ import dynamic from "next/dynamic";
 import { Suspense, useState, type ReactNode } from "react";
 import { track } from "../analytics";
 import type { PlaygroundItem, Size } from "../catalog";
-import { SPEEDS, type PlaygroundDispatch, type PlaygroundState, type View } from "../state";
-import { useAfterIdle } from "./idle";
+import {
+  DEFAULT_THEME,
+  SPEEDS,
+  type PlaygroundDispatch,
+  type PlaygroundState,
+  type View,
+} from "../state";
+import { useAccess } from "../access";
+import { initialOf } from "../form";
+import { hasPreviewWatermark } from "../gating";
+import { startingTheme } from "../share";
+import { sameValue } from "../values";
+import { frameStyle } from "./frame";
 import { Island } from "./Island";
+import { Watermark } from "./Watermark";
 import { WebPreview } from "./WebPreview";
 
 function Skeleton({ size }: { size: Size }) {
@@ -187,15 +199,43 @@ export function PreviewArea({
   dispatch: PlaygroundDispatch;
 }) {
   const [loop, setLoop] = useState(true);
-  // Both wait until the page has painted and the browser is idle, showing a skeleton of the
-  // final size meanwhile:
-  //   - the Remotion Player (the largest download here), so it doesn't compete with the page's
-  //     own code and first paint on slow connections;
-  //   - a template's still, which renders a whole composition (after the Player).
-  const afterIdle = useAfterIdle();
+  // The Remotion Player (the largest download here) loads when the visitor presses play on the
+  // video panel's still, and then stays for later items. `pressedOn`: the item it was pressed on,
+  // which starts playing at once.
+  const [player, setPlayer] = useState<{ pressedOn: string } | null>(null);
+  const watermark = hasPreviewWatermark(item, useAccess());
   const size = item.sizes[Math.min(state.size, item.sizes.length - 1)]!;
   const showWeb = state.view !== "video";
   const showVideo = state.view !== "web";
+
+  // A template's still: the image rendered for the docs while its props and theme are as they
+  // start, otherwise rendered from the edited props (with Remotion, loaded for that).
+  const templateStill =
+    item.kind === "template" ? (
+      sameValue(state.committed, initialOf(item)) &&
+      state.theme === startingTheme(item, DEFAULT_THEME) ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a fixed-size still, served as is
+        <img
+          src={`/posters/${item.id}-${size.name.toLowerCase()}.jpg`}
+          alt={`${item.title}, ${size.name.toLowerCase()} format, poster frame`}
+          width={size.width}
+          height={size.height}
+          decoding="async"
+          className="block h-auto"
+          style={frameStyle(size)}
+        />
+      ) : (
+        <Suspense fallback={<Skeleton size={size} />}>
+          <TemplatePoster
+            key={item.id}
+            item={item}
+            values={state.committed}
+            theme={state.theme}
+            size={size}
+          />
+        </Suspense>
+      )
+    ) : null;
 
   const web =
     item.kind === "component" ? (
@@ -225,25 +265,47 @@ export function PreviewArea({
       </Panel>
     ) : (
       <Panel title="Web" detail="poster frame" testId="pg-web">
-        {afterIdle ? (
-          <Suspense fallback={<Skeleton size={size} />}>
-            <TemplatePoster
-              key={item.id}
-              item={item}
-              values={state.committed}
-              theme={state.theme}
-              size={size}
-            />
-          </Suspense>
-        ) : (
-          <Skeleton size={size} />
-        )}
+        {templateStill}
         <p className="m-0 text-xs opacity-75">
           Templates are videos. On a web page, use the poster frame or embed the MP4, or use the
           components they are built from.
         </p>
       </Panel>
     );
+
+  // Before play: the video's last frame for components, drawn by the web adapter (the same
+  // presentation and values; the kit's parity tests keep the two adapters alike), so it
+  // follows edits and theme without Remotion; the template still for templates.
+  const frame = item.kind === "component" ? item.sizes[0]! : size;
+  const still = (
+    <div className="relative" style={frameStyle(frame)}>
+      {item.kind === "component" ? (
+        <Island live={live}>
+          <WebPreview
+            key={item.id}
+            item={item}
+            values={state.committed}
+            theme={state.theme}
+            speed={state.speed}
+            settled
+          />
+        </Island>
+      ) : (
+        templateStill
+      )}
+      {watermark && <Watermark />}
+      <button
+        type="button"
+        onClick={() => setPlayer({ pressedOn: item.id })}
+        aria-label="Play the video"
+        className="absolute inset-0 m-auto flex size-14 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg hover:bg-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-1 size-6 fill-current">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+    </div>
+  );
 
   const video = (
     <Panel
@@ -265,7 +327,7 @@ export function PreviewArea({
         </button>
       }
     >
-      {afterIdle ? (
+      {player ? (
         <Suspense fallback={<Skeleton size={size} />}>
           <VideoPreview
             key={item.id}
@@ -275,10 +337,11 @@ export function PreviewArea({
             speed={state.speed}
             loop={loop}
             size={size}
+            pressedPlay={player.pressedOn === item.id}
           />
         </Suspense>
       ) : (
-        <Skeleton size={size} />
+        still
       )}
     </Panel>
   );

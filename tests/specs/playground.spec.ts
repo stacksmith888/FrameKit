@@ -146,8 +146,32 @@ test.describe("playground", () => {
     await expect(code(page).getByRole("tabpanel")).toContainText("npx remotion render");
   });
 
+  test("the Remotion Player loads only when play is pressed", async ({ page }) => {
+    await page.goto("/playground?item=counter");
+    const video = page.getByTestId("pg-video");
+    // Before: the video's last frame, drawn without Remotion.
+    await expect(video).toContainText("$128,400");
+    await page.waitForLoadState("networkidle");
+    await page.mouse.move(5, 5); // the page goes live; the Player still waits
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => "remotion_isPlayer" in window)).toBe(false);
+
+    await video.getByRole("button", { name: "Play the video" }).click();
+    await expect.poll(() => page.evaluate(() => "remotion_isPlayer" in window)).toBe(true);
+    await expect(video.getByRole("button", { name: "Play the video" })).toHaveCount(0);
+  });
+
+  test("templates show their docs still until edited", async ({ page }) => {
+    await page.goto("/playground?item=changelog");
+    const still = page.getByTestId("pg-web").getByRole("img");
+    await expect(still).toHaveAttribute("src", "/posters/changelog-landscape.jpg");
+    await page.getByLabel("Theme").selectOption("sunset");
+    await expect(page.getByTestId("pg-web").locator('img[src^="/posters/"]')).toHaveCount(0);
+  });
+
   test("video autoplay does not move keyboard focus", async ({ page }) => {
     await page.goto("/playground?item=counter");
+    await page.getByTestId("pg-video").getByRole("button", { name: "Play the video" }).click();
     const search = page.getByRole("searchbox", { name: "Search components and templates" });
     await search.focus();
     // The Player starts, loops and restarts within this time.
