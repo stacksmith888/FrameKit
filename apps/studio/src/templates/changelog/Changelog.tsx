@@ -9,11 +9,16 @@ import { type ChangelogHighlight, type ChangelogProps } from "./schema";
 
 type P = ChangelogProps;
 
-const TAG: Record<P["changes"][number]["type"], { label: string; color: string }> = {
+const TAG: Record<
+  Exclude<P["changes"][number]["type"], "more">,
+  { label: string; color: string }
+> = {
   new: { label: "New", color: "var(--fk-primary)" },
   improved: { label: "Improved", color: "var(--fk-accent)" },
   fixed: { label: "Fixed", color: "var(--fk-positive)" },
 };
+
+const PILL = "w-[6.6em] shrink-0 rounded-full py-[0.15em] text-center text-[0.6em]";
 
 function Intro({ p }: { p: P }) {
   const s = R.useSeconds();
@@ -34,22 +39,41 @@ function Intro({ p }: { p: P }) {
   );
 }
 
+/**
+ * The square frame holds about eight rows of change text at full size; longer lists get smaller
+ * text. A row holds about 30 characters there.
+ */
+function squareSize(changes: P["changes"]): string {
+  const rows = changes.reduce(
+    (n, c) => n + Math.ceil(c.title.length / 30) + (c.description ? 1 : 0),
+    0,
+  );
+  return rows <= 8 ? "text-[42px]" : rows <= 10 ? "text-[34px]" : "text-[30px]";
+}
+
 function Changes({ p }: { p: P }) {
   const s = R.useSeconds();
   const format = useFormat();
   const items = p.changes.map((c) => (
     <div key={c.title} className="flex items-baseline gap-[0.6em]">
-      <span
-        className="w-[6.6em] shrink-0 rounded-full py-[0.15em] text-center text-[0.6em] font-bold tracking-wide uppercase"
-        style={{
-          color: TAG[c.type].color,
-          background: `color-mix(in srgb, ${TAG[c.type].color} 14%, transparent)`,
-        }}
-      >
-        {TAG[c.type].label}
-      </span>
+      {c.type === "more" ? (
+        // No tag, but aligned with the tagged lines.
+        <span className={PILL} aria-hidden />
+      ) : (
+        <span
+          className={`${PILL} font-bold tracking-wide uppercase`}
+          style={{
+            color: TAG[c.type].color,
+            background: `color-mix(in srgb, ${TAG[c.type].color} 14%, transparent)`,
+          }}
+        >
+          {TAG[c.type].label}
+        </span>
+      )}
       <span className="flex flex-col">
-        <span className="font-semibold">{c.title}</span>
+        <span className={c.type === "more" ? "font-semibold text-fk-muted" : "font-semibold"}>
+          {c.title}
+        </span>
         {c.description && <span className="text-[0.75em] text-fk-muted">{c.description}</span>}
       </span>
     </div>
@@ -63,7 +87,13 @@ function Changes({ p }: { p: P }) {
         gap="0.8em"
         durationInFrames={s(0.45 * p.changes.length + 0.6)}
         delayInFrames={s(0.9)}
-        className={format === "landscape" ? "text-[40px]" : "text-[42px]"}
+        className={
+          format === "landscape"
+            ? "text-[40px]"
+            : format === "square"
+              ? squareSize(p.changes)
+              : "text-[42px]"
+        }
       />
     </div>
   );

@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { imageSchema, themeSchema } from "../shared/schema";
+import { accentSchema, imageSchema, themeSchema } from "../shared/schema";
 
-export const changeTypes = ["new", "improved", "fixed"] as const;
+/** "more" is a summary line without a tag, e.g. "+ 3 more". */
+export const changeTypes = ["new", "improved", "fixed", "more"] as const;
 
 const highlightSchema = z.discriminatedUnion("kind", [
   z.object({
@@ -22,6 +23,7 @@ const highlightSchema = z.discriminatedUnion("kind", [
 
 export const changelogSchema = z.object({
   theme: themeSchema,
+  accent: accentSchema.optional(),
   product: z.object({
     name: z.string().min(1),
     logo: imageSchema.optional(),

@@ -1,0 +1,448 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`toChangelogProps > conventional matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "Breaking: Rename client.get to client.fetch",
+      "type": "improved",
+    },
+    {
+      "title": "Add pagination to the list endpoints (#301)",
+      "type": "new",
+    },
+    {
+      "title": "New date picker",
+      "type": "new",
+    },
+    {
+      "title": "Cache the schema between requests",
+      "type": "improved",
+    },
+    {
+      "title": "Split the router",
+      "type": "improved",
+    },
+    {
+      "title": "Handle empty responses (#303)",
+      "type": "fixed",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Breaking change in v5.0.0",
+      "kind": "toast",
+      "title": "Rename client.get to client.fetch",
+      "toastDescription": "Rename client.get to client.fetch",
+      "toastTitle": "Breaking change",
+      "variant": "warning",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v5.0.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "5.0.0",
+}
+`;
+
+exports[`toChangelogProps > empty matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "v1.0.1 released",
+      "type": "new",
+    },
+    {
+      "description": "github.com/acme/app/releases/tag/v2.4.0",
+      "title": "Read the full release notes",
+      "type": "more",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Release notes at github.com/acme/app/releases/tag/v2.4.0",
+      "kind": "toast",
+      "title": "v1.0.1 is out",
+      "toastDescription": "Version 1.0.1 is available.",
+      "toastTitle": "Acme",
+      "variant": "success",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v1.0.1",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "1.0.1",
+}
+`;
+
+exports[`toChangelogProps > github-categories matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "Breaking: Drop support for Node 18",
+      "type": "improved",
+    },
+    {
+      "title": "Add team workspaces",
+      "type": "new",
+    },
+    {
+      "title": "Correct totals in the weekly email",
+      "type": "fixed",
+    },
+    {
+      "title": "Rework the settings page",
+      "type": "improved",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Breaking change in v3.0.0, #201 by @alice",
+      "kind": "toast",
+      "title": "Drop support for Node 18",
+      "toastDescription": "Drop support for Node 18",
+      "toastTitle": "Breaking change",
+      "variant": "warning",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v3.0.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "3.0.0",
+}
+`;
+
+exports[`toChangelogProps > github-generated matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "Add dark mode to the dashboard",
+      "type": "new",
+    },
+    {
+      "title": "Support webhooks for alerts",
+      "type": "new",
+    },
+    {
+      "title": "Speed up CSV import",
+      "type": "improved",
+    },
+    {
+      "title": "Update the onboarding copy",
+      "type": "improved",
+    },
+    {
+      "title": "Fix crash when exporting an empty report",
+      "type": "fixed",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "New feature in v2.4.0, #101 by @alice",
+      "kind": "toast",
+      "title": "Add dark mode to the dashboard",
+      "toastDescription": "Add dark mode to the dashboard",
+      "toastTitle": "New feature",
+      "variant": "info",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v2.4.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "2.4.0",
+}
+`;
+
+exports[`toChangelogProps > keep-a-changelog matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "Breaking: Removed the legacy v1 API",
+      "type": "improved",
+    },
+    {
+      "title": "Scheduled exports to S3 (#88)",
+      "type": "new",
+    },
+    {
+      "title": "--dry-run flag for the importer",
+      "type": "new",
+    },
+    {
+      "title": "Faster search on large workspaces",
+      "type": "improved",
+    },
+    {
+      "title": "Time zones in scheduled reports",
+      "type": "fixed",
+    },
+    {
+      "title": "Upgrade the session library to fix CVE-2026-1234",
+      "type": "fixed",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Breaking change in v1.4.0",
+      "kind": "toast",
+      "title": "Removed the legacy v1 API",
+      "toastDescription": "Removed the legacy v1 API",
+      "toastTitle": "Breaking change",
+      "variant": "warning",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v1.4.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "1.4.0",
+}
+`;
+
+exports[`toChangelogProps > long matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "Add an extremely configurable, fully keyboard…",
+      "type": "new",
+    },
+    {
+      "title": "Add exports",
+      "type": "new",
+    },
+    {
+      "title": "Add imports",
+      "type": "new",
+    },
+    {
+      "title": "Add audit log",
+      "type": "new",
+    },
+    {
+      "title": "Add SSO",
+      "type": "new",
+    },
+    {
+      "title": "Add SCIM",
+      "type": "new",
+    },
+    {
+      "description": "See github.com/acme/app/releases/tag/v2.4.0",
+      "title": "+ 3 more",
+      "type": "more",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "New feature in v4.0.0, #1 by @alice",
+      "kind": "toast",
+      "title": "Add an extremely configurable, fully…",
+      "toastDescription": "Add an extremely configurable, fully keyboard-accessible, theme-aware command…",
+      "toastTitle": "New feature",
+      "variant": "info",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v4.0.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "4.0.0",
+}
+`;
+
+exports[`toChangelogProps > non-english matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "ダッシュボードにダークモードを追加しました。すべての画面で自動的に切り替わり、システム設定にも…",
+      "type": "improved",
+    },
+    {
+      "title": "Exportación de informes en PDF con gráficos 📈",
+      "type": "improved",
+    },
+    {
+      "title": "Correction du plantage à l'ouverture d'un…",
+      "type": "improved",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Change in v0.9.0, #12",
+      "kind": "toast",
+      "title": "ダッシュボードにダークモードを追加しました。すべての画面で自動的に切り替わり、…",
+      "toastDescription": "ダッシュボードにダークモードを追加しました。すべての画面で自動的に切り替わり、システム設定にも従います (#12)",
+      "toastTitle": "Change",
+      "variant": "info",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v0.9.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "0.9.0",
+}
+`;
+
+exports[`toChangelogProps > only-links matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "v1.0.1 released",
+      "type": "new",
+    },
+    {
+      "description": "github.com/acme/app/releases/tag/v2.4.0",
+      "title": "Read the full release notes",
+      "type": "more",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Release notes at github.com/acme/app/releases/tag/v2.4.0",
+      "kind": "toast",
+      "title": "v1.0.1 is out",
+      "toastDescription": "Version 1.0.1 is available.",
+      "toastTitle": "Acme",
+      "variant": "success",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v1.0.1",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "1.0.1",
+}
+`;
+
+exports[`toChangelogProps > plain matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "New onboarding checklist",
+      "type": "improved",
+    },
+    {
+      "title": "Better error messages in the CLI",
+      "type": "improved",
+    },
+    {
+      "title": "Smaller install size",
+      "type": "improved",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "Change in v1.1",
+      "kind": "toast",
+      "title": "New onboarding checklist",
+      "toastDescription": "New onboarding checklist",
+      "toastTitle": "Change",
+      "variant": "info",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v1.1",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "1.1",
+}
+`;
+
+exports[`toChangelogProps > release-please matches its snapshot and the template's schema 1`] = `
+{
+  "accent": "#ff5a1f",
+  "changes": [
+    {
+      "title": "Support passkeys (#41)",
+      "type": "new",
+    },
+    {
+      "title": "Retry on 503 (#43)",
+      "type": "new",
+    },
+    {
+      "title": "Keep headers on redirect (#44)",
+      "type": "fixed",
+    },
+  ],
+  "date": "November 30, 2026",
+  "highlights": [
+    {
+      "caption": "New feature in v2.1.0, #41",
+      "kind": "toast",
+      "title": "Support passkeys (#41)",
+      "toastDescription": "Support passkeys (#41)",
+      "toastTitle": "New feature",
+      "variant": "info",
+    },
+  ],
+  "outro": {
+    "headline": "Update to v2.1.0",
+  },
+  "product": {
+    "name": "Acme",
+    "url": "github.com/acme/app/releases/tag/v2.4.0",
+  },
+  "theme": "dark",
+  "version": "2.1.0",
+}
+`;

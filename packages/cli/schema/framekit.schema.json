@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "JSON Schema for editor completion",
+      "type": "string"
+    },
+    "theme": {
+      "default": "light",
+      "description": "Theme preset of the videos",
+      "type": "string",
+      "enum": ["light", "dark", "midnight", "sunset", "mono"]
+    },
+    "logo": {
+      "description": "Logo file, relative to the repository root (SVG, PNG, JPEG or WebP, up to 2 MB)",
+      "type": "string",
+      "minLength": 1
+    },
+    "productName": {
+      "description": "Product name shown in the videos; defaults to the repository name",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "accentColor": {
+      "description": "Brand color (#rrggbb); replaces the theme's primary color",
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "sizes": {
+      "default": ["landscape", "square", "vertical"],
+      "description": "Video sizes to render: landscape 1920x1080, square 1080x1080, vertical 1080x1920",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["landscape", "square", "vertical"]
+      }
+    },
+    "fps": {
+      "default": 30,
+      "description": "Frames per second",
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 60
+    },
+    "maxItems": {
+      "default": 6,
+      "description": "Changes listed before \"+ N more\"",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6
+    },
+    "outro": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "Outro headline",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "url": {
+          "description": "Website or changelog URL shown at the end; defaults to the release page",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "description": "FrameKit Automation brand settings"
+}

@@ -13,7 +13,7 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm --filter @framekit/kit --filter @framekit/studio --filter @framekit/docs test",
+    "test": "pnpm --filter @framekit/kit --filter @framekit/studio --filter @framekit/docs --filter @framekit/cli test",
     "test:visual": "pnpm --filter @framekit/tests test",
     "test:visual:update": "pnpm --filter @framekit/tests test:update",
     "dev:docs": "pnpm build:kit && pnpm --parallel --filter @framekit/kit --filter @framekit/docs dev",

@@ -1,0 +1,96 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { main } from "./cli.js";
+import { changelogPropsSchema } from "./changelog/template-schema.js";
+import type { Logger } from "./log.js";
+
+let root: string;
+let out: string[];
+let errors: string[];
+const log: Logger = {
+  info: (m) => out.push(m),
+  warn: (m) => errors.push(m),
+  error: (m) => errors.push(m),
+  progress: () => {},
+};
+
+beforeEach(() => {
+  root = mkdtempSync(path.join(os.tmpdir(), "framekit-cli-"));
+  out = [];
+  errors = [];
+});
+afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+const fixture = path.resolve(import.meta.dirname, "../test/fixtures/github-generated.md");
+const run = (...args: string[]) => main(args, { log, env: {}, cwd: root });
+
+describe("framekit CLI", () => {
+  it("writes props.json from a notes file, with brand overrides", async () => {
+    writeFileSync(path.join(root, ".framekit.json"), JSON.stringify({ productName: "Acme" }));
+    const code = await run(
+      "render",
+      "changelog",
+      "--release",
+      "v2.4.0",
+      "--notes-file",
+      fixture,
+      "--date",
+      "2026-11-30",
+      "--repo",
+      "acme/app",
+      "--theme",
+      "midnight",
+      "--props-only",
+    );
+    expect(errors).toEqual([]);
+    expect(code).toBe(0);
+    const props = changelogPropsSchema.parse(
+      JSON.parse(readFileSync(path.join(root, "framekit-out", "props.json"), "utf8")),
+    );
+    expect(props).toMatchObject({
+      theme: "midnight",
+      version: "2.4.0",
+      date: "November 30, 2026",
+      product: { name: "Acme", url: "github.com/acme/app/releases/tag/v2.4.0" },
+    });
+  });
+
+  it("asks for a bundle before rendering", async () => {
+    const code = await run("render", "changelog", "--release", "v2.4.0", "--notes-file", fixture);
+    expect(code).toBe(1);
+    expect(errors.join("\n")).toMatch(/--bundle <dir> or set FRAMEKIT_BUNDLE_DIR/);
+  });
+
+  it("reports usage errors with exit code 2", async () => {
+    expect(await run("render", "changelog")).toBe(2);
+    expect(errors.join("\n")).toMatch(/--release <tag> is required/);
+    expect(await run("render", "changelog", "--release", "v1", "--nope")).toBe(2);
+    expect(await run("launch")).toBe(2);
+  });
+
+  it("reports config errors clearly", async () => {
+    const code = await run(
+      "render",
+      "changelog",
+      "--release",
+      "v2.4.0",
+      "--notes-file",
+      fixture,
+      "--accent",
+      "red",
+      "--props-only",
+    );
+    expect(code).toBe(1);
+    expect(errors.join("\n")).toMatch(/hex color/);
+  });
+
+  it("prints help and the version", async () => {
+    expect(await run("--help")).toBe(0);
+    expect(out.join("\n")).toMatch(/framekit render changelog --release <tag>/);
+    out = [];
+    expect(await run("--version")).toBe(0);
+    expect(out[0]).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+});

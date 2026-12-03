@@ -90,7 +90,7 @@ describe("schema → fields", () => {
     expect(f.sections.map((s) => s.title)).toEqual(["General", "Product", "Outro"]);
     expect(f.fields.some((x) => x.key === "theme")).toBe(false);
     const general = f.sections[0]!.fields.map((x) => x.key);
-    expect(general).toEqual(["version", "date", "changes", "highlights"]);
+    expect(general).toEqual(["accent", "version", "date", "changes", "highlights"]);
     const product = f.sections[1]!.fields;
     expect(product.map((x) => x.key)).toEqual(["product.name", "product.logo", "product.url"]);
     expect(product[1]).toMatchObject({ kind: "image", optional: true });

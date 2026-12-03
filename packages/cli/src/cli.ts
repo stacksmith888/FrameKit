@@ -1,0 +1,192 @@
+// Command-line entry: parses arguments and runs a command. Returns the exit code.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { renderChangelog } from "./commands/changelog.js";
+import { THEMES, type ThemeName } from "./changelog/template-schema.js";
+import { SIZES, type BrandConfigInput, type SizeName } from "./config/schema.js";
+import { doctor } from "./doctor.js";
+import { createLogger, type Logger } from "./log.js";
+
+const HELP = `FrameKit Automation: release notes and metrics into on-brand videos.
+
+Usage:
+  framekit render changelog --release <tag> [--repo owner/name] [--notes-file path] [--out dir]
+  framekit doctor [--fix]
+
+render changelog
+  --release <tag>        Release tag (e.g. v2.4.0), or "latest"
+  --repo <owner/name>    Repository (default: $GITHUB_REPOSITORY)
+  --notes-file <path>    Read the notes from a file instead of GitHub (Markdown,
+                         a whole CHANGELOG.md works)
+  --date <YYYY-MM-DD>    Release date for --notes-file (default: from the notes, else today)
+  --out <dir>            Output folder (default: framekit-out)
+  --bundle <dir>         Template bundle folder (default: $FRAMEKIT_BUNDLE_DIR)
+  --props-only           Write props.json only, no video
+  --concurrency <n>      Frames rendered in parallel (default: CPU count, at most 8)
+
+Brand (override .framekit.json):
+  --config <path>        Config file (default: .framekit.json)
+  --theme <name>         ${THEMES.join(" | ")}
+  --accent <#rrggbb>     Brand color
+  --product-name <text>  Product name
+  --logo <path>          Logo file, relative to the repository root
+  --sizes <list>         Comma-separated: ${SIZES.join(",")}
+  --fps <n>              Frames per second (24 to 60)
+  --max-items <n>        Changes listed before "+ N more" (2 to 6)
+
+doctor
+  Checks Node.js, the browser, the template bundle, the license key, the brand
+  config and the tokens, and says how to fix what is missing.
+  --fix                  Download the browser if it is missing
+
+Environment: FRAMEKIT_LICENSE_KEY, FRAMEKIT_BUNDLE_DIR, FRAMEKIT_CACHE_DIR,
+GITHUB_TOKEN. See the README.
+`;
+
+function version(): string {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+    version: string;
+  };
+  return pkg.version;
+}
+
+const num = (v: string | undefined, flag: string): number | undefined => {
+  if (v === undefined) return undefined;
+  const n = Number(v);
+  if (!Number.isFinite(n)) throw new UsageError(`${flag} must be a number.`);
+  return n;
+};
+
+class UsageError extends Error {}
+
+function brandOverrides(
+  v: Record<string, string | boolean | undefined>,
+): Partial<BrandConfigInput> {
+  const s = (k: string) => (typeof v[k] === "string" ? (v[k] as string) : undefined);
+  const sizes = s("sizes")
+    ?.split(",")
+    .map((x) => x.trim())
+    .filter(Boolean) as SizeName[] | undefined;
+  return {
+    ...(s("theme") ? { theme: s("theme") as ThemeName } : {}),
+    ...(s("accent") ? { accentColor: s("accent") } : {}),
+    ...(s("product-name") ? { productName: s("product-name") } : {}),
+    ...(s("logo") ? { logo: s("logo") } : {}),
+    ...(sizes ? { sizes } : {}),
+    ...(s("fps") ? { fps: num(s("fps"), "--fps") } : {}),
+    ...(s("max-items") ? { maxItems: num(s("max-items"), "--max-items") } : {}),
+  };
+}
+
+export async function main(
+  argv: string[],
+  {
+    log = createLogger(),
+    env = process.env,
+    cwd = process.cwd(),
+  }: {
+    log?: Logger;
+    env?: NodeJS.ProcessEnv;
+    cwd?: string;
+  } = {},
+): Promise<number> {
+  try {
+    const { values, positionals } = parseArgs({
+      args: argv,
+      allowPositionals: true,
+      strict: true,
+      options: {
+        help: { type: "boolean", short: "h" },
+        version: { type: "boolean", short: "v" },
+        release: { type: "string" },
+        repo: { type: "string" },
+        "notes-file": { type: "string" },
+        date: { type: "string" },
+        out: { type: "string" },
+        bundle: { type: "string" },
+        "props-only": { type: "boolean" },
+        concurrency: { type: "string" },
+        config: { type: "string" },
+        theme: { type: "string" },
+        accent: { type: "string" },
+        "product-name": { type: "string" },
+        logo: { type: "string" },
+        sizes: { type: "string" },
+        fps: { type: "string" },
+        "max-items": { type: "string" },
+        fix: { type: "boolean" },
+      },
+    });
+    if (values.version) {
+      log.info(version());
+      return 0;
+    }
+    const [command, target] = positionals;
+    if (values.help || !command) {
+      log.info(HELP);
+      return values.help ? 0 : 2;
+    }
+    const bundleDir = values.bundle || env.FRAMEKIT_BUNDLE_DIR || undefined;
+
+    if (command === "doctor") {
+      const { ok } = await doctor({
+        root: cwd,
+        log,
+        env,
+        fix: Boolean(values.fix),
+        ...(values.config ? { configPath: values.config } : {}),
+        ...(bundleDir ? { bundleDir: path.resolve(cwd, bundleDir) } : {}),
+      });
+      return ok ? 0 : 1;
+    }
+
+    if (command === "render" && target === "changelog") {
+      if (!values.release) throw new UsageError("--release <tag> is required.");
+      const outDir = path.resolve(cwd, values.out || "framekit-out");
+      const result = await renderChangelog({
+        root: cwd,
+        release: values.release,
+        outDir,
+        log,
+        env,
+        propsOnly: Boolean(values["props-only"]),
+        overrides: brandOverrides(values),
+        ...(values.repo ? { repo: values.repo } : {}),
+        ...(values["notes-file"] ? { notesFile: values["notes-file"] } : {}),
+        ...(values.date ? { date: values.date } : {}),
+        ...(values.config ? { configPath: values.config } : {}),
+        ...(bundleDir ? { bundleDir: path.resolve(cwd, bundleDir) } : {}),
+        ...(values.concurrency ? { concurrency: num(values.concurrency, "--concurrency") } : {}),
+      });
+      log.info(`\nWrote ${path.relative(cwd, result.propsFile) || result.propsFile}`);
+      for (const r of result.rendered) {
+        log.info(`      ${path.relative(cwd, r.video)}`);
+        log.info(`      ${path.relative(cwd, r.poster)}`);
+      }
+      log.info(`Done in ${result.seconds.toFixed(1)} s.`);
+      return 0;
+    }
+
+    if (command === "render" && target === "stats") {
+      log.error("render stats is not available yet.");
+      return 2;
+    }
+    if (command === "preview") {
+      log.error("preview is not available yet: use --props-only and open props.json.");
+      return 2;
+    }
+    throw new UsageError(`Unknown command: ${positionals.join(" ")}`);
+  } catch (err) {
+    if (
+      err instanceof UsageError ||
+      (err as { code?: string }).code?.startsWith("ERR_PARSE_ARGS")
+    ) {
+      log.error(`${(err as Error).message}\nRun framekit --help for usage.`);
+      return 2;
+    }
+    log.error((err as Error).message);
+    if (env.FRAMEKIT_DEBUG) console.error(err);
+    return 1;
+  }
+}

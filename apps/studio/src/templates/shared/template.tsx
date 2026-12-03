@@ -5,9 +5,11 @@ import { FORMATS, TEMPLATE_FPS, type FormatName } from "./format";
 import { Stage } from "./Stage";
 import { Scenes, scenesDuration, type Scene } from "./timeline";
 
-export { imageSchema, themeSchema } from "./schema";
+export { accentSchema, imageSchema, themeSchema } from "./schema";
 
-export type TemplateDef<P extends { theme: ThemePresetName }> = {
+type Themed = { theme: ThemePresetName; accent?: string };
+
+export type TemplateDef<P extends Themed> = {
   /** Composition id prefix, e.g. "ProductLaunch" → ProductLaunch-Vertical, -Square, -Landscape. */
   id: string;
   title: string;
@@ -20,23 +22,24 @@ export type TemplateDef<P extends { theme: ThemePresetName }> = {
   scenes: (props: P) => Scene[];
 };
 
-export type Template<P extends { theme: ThemePresetName }> = TemplateDef<P> & {
+export type Template<P extends Themed> = TemplateDef<P> & {
   component: ComponentType<P>;
   /** Parses props with the schema; throws a readable error listing every problem. */
   validate: (props: unknown) => P;
-  /** Length in frames at 30 fps for a set of props. */
+  /**
+   * Length in frames at 30 fps for a set of props. Rendered at another frame rate, the scenes
+   * keep their length in seconds (see timeline.tsx).
+   */
   duration: (props: P) => number;
   /** Composition ids, one per format. */
   compositions: Array<{ id: string; format: FormatName; width: number; height: number }>;
 };
 
 /** Turns a template definition into a component plus the data Root needs to register it. */
-export function defineTemplate<P extends { theme: ThemePresetName }>(
-  def: TemplateDef<P>,
-): Template<P> {
+export function defineTemplate<P extends Themed>(def: TemplateDef<P>): Template<P> {
   function TemplateComposition(props: P) {
     return (
-      <Stage theme={props.theme}>
+      <Stage theme={props.theme} accent={props.accent}>
         <Scenes scenes={def.scenes(props)} />
       </Stage>
     );

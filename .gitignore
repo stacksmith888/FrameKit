@@ -22,3 +22,4 @@ apps/docs/public/templates/
 # store: local data (embedded database, saved dev emails)
 .data/
 .dev-emails/
+framekit-out/

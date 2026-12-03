@@ -166,6 +166,18 @@ use fake data for "Acme Analytics" and placeholder images in `apps/studio/public
 (regenerate with `pnpm --filter @framekit/studio gen:placeholders`). Image props take a URL, an
 absolute path, or a path inside `public/`.
 
+## Automation (CLI)
+
+`packages/cli` (`@framekit/cli`, command `framekit`) turns a GitHub release's notes into the
+Changelog video in all three sizes, with your brand from `.framekit.json`, on your own machine or
+CI runner. Release notes never leave it. See `packages/cli/README.md`.
+
+```sh
+pnpm --filter @framekit/studio build && pnpm --filter @framekit/cli build
+node packages/cli/dist/bin.js render changelog --release v2.4.0   --notes-file packages/cli/test/fixtures/github-generated.md --bundle apps/studio/build
+node packages/cli/dist/bin.js doctor
+```
+
 ## Pricing and Pro access
 
 | Tier     | Price | What you get                                                |

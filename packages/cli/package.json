@@ -1,0 +1,53 @@
+{
+  "name": "@framekit/cli",
+  "version": "0.1.0",
+  "description": "Turn GitHub release notes into on-brand changelog videos (FrameKit Automation).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "framekit": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./changelog": {
+      "types": "./dist/changelog/index.d.ts",
+      "default": "./dist/changelog/index.js"
+    },
+    "./github": {
+      "types": "./dist/github/release.d.ts",
+      "default": "./dist/github/release.js"
+    },
+    "./schema.json": "./schema/framekit.schema.json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "gen:schema": "tsx scripts/gen-schema.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@remotion/renderer": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@framekit/kit": "workspace:*",
+    "@framekit/studio": "workspace:*",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

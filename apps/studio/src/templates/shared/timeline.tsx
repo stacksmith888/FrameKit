@@ -1,6 +1,6 @@
 import { ease, segment } from "@framekit/kit/core";
 import type { ReactNode } from "react";
-import { AbsoluteFill, Series, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Series, useCurrentFrame, useVideoConfig } from "remotion";
 import { SAFE, TEMPLATE_FPS, useFormat } from "./format";
 
 /** One scene of a template: how long it lasts and what it shows. */
@@ -31,8 +31,9 @@ function SceneFrame({
   children: ReactNode;
 }) {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const safe = SAFE[useFormat()];
-  const fade = Math.round(FADE_SECONDS * TEMPLATE_FPS);
+  const fade = Math.round(FADE_SECONDS * fps);
   const out = fadeOut ? ease(segment(frame, durationInFrames - fade, durationInFrames - 1)) : 0;
   return (
     <AbsoluteFill
@@ -47,12 +48,21 @@ function SceneFrame({
   );
 }
 
-/** Plays scenes back to back. Inside a scene, frame 0 is the start of that scene. */
-export function Scenes({ scenes, fps = TEMPLATE_FPS }: { scenes: Scene[]; fps?: number }) {
+/**
+ * Plays scenes back to back. Inside a scene, frame 0 is the start of that scene. Scene lengths
+ * are in seconds, at the composition's frame rate (30 fps by default; a render may choose
+ * another). The last scene runs to the end of the composition, so a total rounded at another
+ * frame rate never leaves an empty frame or cuts a scene short.
+ */
+export function Scenes({ scenes }: { scenes: Scene[] }) {
+  const { fps, durationInFrames: total } = useVideoConfig();
+  const lengths = scenes.map((scene) => Math.round(scene.seconds * fps));
+  const beforeLast = lengths.slice(0, -1).reduce((sum, d) => sum + d, 0);
+  if (lengths.length > 0) lengths[lengths.length - 1] = Math.max(1, total - beforeLast);
   return (
     <Series>
       {scenes.map((scene, i) => {
-        const d = Math.round(scene.seconds * fps);
+        const d = lengths[i]!;
         return (
           <Series.Sequence key={scene.id} durationInFrames={d} name={scene.id}>
             <SceneFrame durationInFrames={d} fadeOut={i < scenes.length - 1}>

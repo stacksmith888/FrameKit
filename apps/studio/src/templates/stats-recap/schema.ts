@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { imageSchema, themeSchema } from "../shared/schema";
+import { accentSchema, imageSchema, themeSchema } from "../shared/schema";
 
 const kpiSchema = z.object({
   label: z.string().min(1),
@@ -16,6 +16,7 @@ const kpiSchema = z.object({
 
 export const statsRecapSchema = z.object({
   theme: themeSchema,
+  accent: accentSchema.optional(),
   company: z.object({
     name: z.string().min(1),
     logo: imageSchema.optional(),

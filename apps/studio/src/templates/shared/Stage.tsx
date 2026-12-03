@@ -1,4 +1,5 @@
 import { ThemeProvider, type ThemePresetName } from "@framekit/kit/remotion";
+import { presets } from "@framekit/kit/theme";
 import type { ReactNode } from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -18,13 +19,24 @@ export function asset(src: string | undefined) {
  * Full-frame themed stage with a slowly drifting glow. The drift is a pure function of the
  * frame, so renders are deterministic.
  */
-export function Stage({ theme, children }: { theme: ThemePresetName; children: ReactNode }) {
+export function Stage({
+  theme,
+  accent,
+  children,
+}: {
+  theme: ThemePresetName;
+  /** A brand color replacing the theme's primary color. */
+  accent?: string;
+  children: ReactNode;
+}) {
   const frame = useCurrentFrame();
+  const preset = presets[theme];
+  const resolved = accent ? { ...preset, colors: { ...preset.colors, primary: accent } } : theme;
   const { durationInFrames } = useVideoConfig();
   const t = frame / Math.max(1, durationInFrames - 1);
   return (
     <AbsoluteFill>
-      <ThemeProvider theme={theme} className="relative h-full w-full overflow-hidden">
+      <ThemeProvider theme={resolved} className="relative h-full w-full overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0"
