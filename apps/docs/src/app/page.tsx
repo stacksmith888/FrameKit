@@ -85,6 +85,12 @@ export default function Home() {
               Pricing
             </Link>
           </div>
+          <p className="m-0 text-sm text-slate-600">
+            New: turn every GitHub release into a changelog video.{" "}
+            <Link href="/try" className="font-semibold text-indigo-600">
+              Try it with your repository →
+            </Link>
+          </p>
           <CodeBlock
             lang="bash"
             title={`${free} components are free (MIT)`}

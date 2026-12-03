@@ -8,6 +8,7 @@
 import type { CodeTabId } from "@/playground/codegen";
 import type { View } from "@/playground/share";
 import type { PaidTierId } from "./pricing";
+import type { TryErrorReason, TryExampleId } from "./try";
 
 export type AnalyticsEvents = {
   pageview: Record<string, never>;
@@ -20,6 +21,10 @@ export type AnalyticsEvents = {
   code_copy: { itemId: string; tab: CodeTabId };
   share_click: { itemId: string; localImages: boolean };
   unlock_click: { itemId: string };
+  // /try: `example` names the repository only for the prefilled examples ("custom" otherwise).
+  try_repo_submit: { example: TryExampleId | "custom" };
+  try_repo_success: { example: TryExampleId | "custom"; empty: boolean };
+  try_repo_error: { example: TryExampleId | "custom"; reason: TryErrorReason };
   // Store
   pricing_view: Record<string, never>;
   checkout_start: { tier: PaidTierId };

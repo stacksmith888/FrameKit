@@ -230,6 +230,14 @@ export function Playground({ start }: { start: PlaygroundStart }) {
             <h1 className="m-0 text-2xl font-bold tracking-tight">{item.title}</h1>
             <TierBadge tier={item.tier} />
             <span className="text-sm text-slate-500">{item.category}</span>
+            {item.id === "changelog" && (
+              <a
+                href="/try"
+                className="text-sm font-semibold text-indigo-600 hover:text-indigo-500"
+              >
+                Try it with your repository&apos;s release notes →
+              </a>
+            )}
             <div className="ml-auto">
               <ShareButton
                 url={url}

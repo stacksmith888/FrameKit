@@ -38,6 +38,9 @@ importers:
       '@electric-sql/pglite':
         specifier: ^0.6.1
         version: 0.6.1
+      '@framekit/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@framekit/kit':
         specifier: workspace:*
         version: link:../../packages/kit

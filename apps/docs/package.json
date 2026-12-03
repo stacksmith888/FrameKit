@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
+    "@framekit/cli": "workspace:*",
     "@framekit/kit": "workspace:*",
     "@framekit/studio": "workspace:*",
     "@remotion/player": "4.0.548",

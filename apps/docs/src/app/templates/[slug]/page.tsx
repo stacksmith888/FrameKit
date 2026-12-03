@@ -48,6 +48,14 @@ export default async function TemplatePage({ params }: Params) {
           </div>
         </div>
         <p className="m-0 text-lg text-slate-600">{meta.description}</p>
+        {meta.slug === "changelog" && (
+          <p className="m-0 rounded-lg bg-indigo-50 px-4 py-3 text-indigo-950">
+            Made from your release notes, on every release, by the FrameKit GitHub Action.{" "}
+            <Link href="/try" className="font-semibold text-indigo-700">
+              Try it with your repository →
+            </Link>
+          </p>
+        )}
       </header>
 
       <TemplatePreview

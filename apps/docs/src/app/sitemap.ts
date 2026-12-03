@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/components", 0.9),
     page("/templates", 0.9),
     page("/pricing", 0.8),
+    page("/try", 0.8),
+    page("/automation", 0.7),
     page("/license", 0.4),
     page("/install-pro", 0.5),
     page("/terms", 0.2),
