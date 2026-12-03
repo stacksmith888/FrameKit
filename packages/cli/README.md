@@ -193,4 +193,5 @@ templates built.
 ## License
 
 The CLI's code is MIT. The video templates in `templates/` are FrameKit's, under the FrameKit
-license: free to use for your own and your clients' videos, not to resell as templates.
+license (`templates/LICENSE.md`): free to use for your own and your clients' videos, not to
+resell as templates.

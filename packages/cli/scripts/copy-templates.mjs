@@ -1,9 +1,10 @@
 // Copies the template bundles the CLI renders (apps/studio/build-automation/<slug>/, built by the
-// studio's `build:automation`) into templates/<slug>/, which the package publishes.
+// studio's `build:automation`) into templates/<slug>/, which the package publishes, with the
+// FrameKit license they are under (packages/kit/LICENSE.md) as templates/LICENSE.md.
 //
 //   node scripts/copy-templates.mjs            copy what is built; warn about what is not
 //   node scripts/copy-templates.mjs --require  fail if a template is not built (prepack)
-import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,6 +35,8 @@ for (const slug of slugs) {
   });
   console.log(`copy-templates: templates/${slug}`);
 }
+mkdirSync(out, { recursive: true });
+copyFileSync(resolve(cli, "../kit/LICENSE.md"), join(out, "LICENSE.md"));
 if (missing.length) {
   console.warn(
     `copy-templates: not built yet, so this CLI cannot render them: ${missing.join(", ")} ` +

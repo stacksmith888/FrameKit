@@ -24,7 +24,8 @@ The templates ship inside `@framekit/cli` (`packages/cli/templates/`, copied fro
 1. Bump `packages/cli/package.json`'s version; update its README if behavior changed.
 2. `pnpm check` and `pnpm test:e2e`.
 3. `pnpm build && cd packages/cli && npm pack --dry-run`: check that the file list is `dist/`,
-   `schema/`, `templates/changelog/`, `templates/stats-recap/`, `README.md`, `LICENSE` and
+   `schema/`, `templates/changelog/`, `templates/stats-recap/`, `templates/LICENSE.md`,
+   `README.md`, `LICENSE` and
    `package.json`. `prepack` refuses to pack if a template was not built.
 4. `npm publish --access public` from `packages/cli`, with the npm token.
 

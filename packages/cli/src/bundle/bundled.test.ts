@@ -23,6 +23,10 @@ describe("bundled templates", () => {
     expect(path.basename(TEMPLATES_DIR)).toBe("templates");
     expect(pkg.files).toContain("templates");
     expect(pkg.scripts.prepack).toMatch(/copy-templates\.mjs --require/);
+    // The templates carry the FrameKit license they are under.
+    expect(
+      readFileSync(path.resolve(import.meta.dirname, "../../../kit/LICENSE.md"), "utf8"),
+    ).toMatch(/^# FrameKit License/);
     // The templates are prebuilt bundles: no @framekit packages are needed at run time.
     expect(Object.keys(pkg.dependencies).filter((d) => d.startsWith("@framekit/"))).toEqual([]);
   });
