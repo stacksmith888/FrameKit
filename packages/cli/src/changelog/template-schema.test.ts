@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { changelogPropsSchema, THEMES } from "./template-schema.js";
 import { statsRecapPropsSchema } from "../stats/template-schema.js";
+import { yearInReviewPropsSchema } from "../year/template-schema.js";
 
 // The studio's source is bundler-style TypeScript (no .js import extensions), which this
 // package's NodeNext type check would reject: import it untyped, Vitest resolves it.
@@ -48,5 +49,21 @@ describe("Changelog template schema mirror", () => {
 
   it("accepts the template's sample", () => {
     expect(changelogPropsSchema.parse(changelogSample)).toEqual(changelogSample);
+  });
+});
+
+const YEAR_SCHEMA: string = "@framekit/studio/templates/year-in-review/schema";
+const { yearInReviewSchema, yearInReviewSample } = (await import(YEAR_SCHEMA)) as {
+  yearInReviewSchema: z.ZodType;
+  yearInReviewSample: unknown;
+};
+
+describe("Year in Review template schema mirror", () => {
+  it("has the template's shape", () => {
+    expect(shape(yearInReviewPropsSchema)).toEqual(shape(yearInReviewSchema));
+  });
+
+  it("accepts the template's sample", () => {
+    expect(yearInReviewPropsSchema.parse(yearInReviewSample)).toEqual(yearInReviewSample);
   });
 });

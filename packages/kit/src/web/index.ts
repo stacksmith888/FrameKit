@@ -32,6 +32,9 @@ export { WipeTransition, type WebWipeTransitionProps } from "./WipeTransition.js
 export { SplitCompare, type WebSplitCompareProps } from "./SplitCompare.js";
 export { LogoReveal, type WebLogoRevealProps } from "./LogoReveal.js";
 export { LowerThird, type WebLowerThirdProps } from "./LowerThird.js";
+export { ContributionHeatmap, type WebContributionHeatmapProps } from "./ContributionHeatmap.js";
+export { AreaChart, type WebAreaChartProps } from "./AreaChart.js";
+export { Sparkline, type WebSparklineProps } from "./Sparkline.js";
 
 export type {
   CounterViewProps,
@@ -58,6 +61,9 @@ export type {
   SplitCompareViewProps,
   LogoRevealViewProps,
   LowerThirdViewProps,
+  ContributionHeatmapViewProps,
+  AreaChartViewProps,
+  SparklineViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

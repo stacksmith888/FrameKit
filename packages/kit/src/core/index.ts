@@ -30,3 +30,7 @@ export * from "./gridReveal.js";
 export * from "./wipeTransition.js";
 export * from "./splitCompare.js";
 export * from "./brand.js";
+export * from "./calendar.js";
+export * from "./contributionHeatmap.js";
+export * from "./areaChart.js";
+export * from "./sparkline.js";

@@ -30,7 +30,19 @@ export type Series = {
   prefix?: string;
 };
 
-export type SourceResult = { metrics: Metric[]; series: Series[]; warnings: string[] };
+export type SourceResult = {
+  metrics: Metric[];
+  series: Series[];
+  warnings: string[];
+  /**
+   * Exact totals over the whole window, where adding up the months would be wrong (unique
+   * visitors). Only sources asked for a window longer than the default fill it.
+   */
+  windowTotals?: Partial<Record<MetricId, number>>;
+};
+
+/** Months the charts cover by default (stats videos). */
+export const DEFAULT_WINDOW = 6;
 
 export const METRIC_IDS = [
   "mrr",

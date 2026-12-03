@@ -8,9 +8,23 @@
 // Docs: https://docs.github.com/en/rest/activity/starring, .../search/search, .../releases
 import { getJson, type Http } from "./http.js";
 import { monthsEnding, type Month } from "./month.js";
-import { percentChange, type Metric, type Series, type SourceResult } from "./types.js";
+import {
+  DEFAULT_WINDOW,
+  percentChange,
+  type Metric,
+  type Series,
+  type SourceResult,
+} from "./types.js";
 
-type Options = { repo: string; token?: string; apiUrl?: string; month: Month; http: Http };
+type Options = {
+  repo: string;
+  token?: string;
+  apiUrl?: string;
+  month: Month;
+  /** Months in the charts, ending with `month`. Default 6. */
+  window?: number;
+  http: Http;
+};
 
 type Week = { week: number; total: number; days: number[] };
 type Release = { published_at: string | null; draft: boolean };
@@ -33,7 +47,7 @@ export async function githubStats(o: Options): Promise<SourceResult> {
     ...(o.token ? { Authorization: `Bearer ${o.token}` } : {}),
   };
   const get = <T>(path: string) => getJson<T>("GitHub", `${api}${path}`, { headers }, o.http);
-  const months = monthsEnding(o.month, 6);
+  const months = monthsEnding(o.month, o.window ?? DEFAULT_WINDOW);
   const first = months[0]!;
   const warnings: string[] = [];
   const metrics: Metric[] = [];
@@ -164,4 +178,80 @@ export async function githubStats(o: Options): Promise<SourceResult> {
 function delta(current: number, previous: number): Pick<Metric, "delta"> {
   const d = percentChange(current, previous);
   return d === undefined ? {} : { delta: d };
+}
+
+/** Commits read at most for the year heatmap (100 per request). */
+export const MAX_COMMIT_PAGES = 50;
+
+export type DailyCounts = {
+  /** First day, "YYYY-MM-DD" (UTC). */
+  startDate: string;
+  /** One count per day from startDate to the last day of `to`. */
+  values: number[];
+  /** True when there were more commits than MAX_COMMIT_PAGES pages: later days are low. */
+  truncated: boolean;
+};
+
+type CommitItem = {
+  commit: { author: { date?: string } | null; committer: { date?: string } | null };
+};
+
+/**
+ * Commits per day (UTC) on the default branch, from the first day of `from` to the last of `to`.
+ * GET /repos/{repo}/commits with since/until (ISO 8601), 100 per page, following the Link header's
+ * rel="next". A commit counts on its author date. Merge commits count too. An empty repository
+ * answers 409: no commits. Docs: https://docs.github.com/en/rest/commits/commits#list-commits
+ */
+export async function githubDailyCommits(o: {
+  repo: string;
+  token?: string;
+  apiUrl?: string;
+  from: Month;
+  to: Month;
+  http: Http;
+  maxPages?: number;
+}): Promise<DailyCounts> {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(o.repo)) throw new Error(`"${o.repo}" is not owner/name.`);
+  const api = (o.apiUrl ?? "https://api.github.com").replace(/\/$/, "");
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    ...(o.token ? { Authorization: `Bearer ${o.token}` } : {}),
+  };
+  const days = Math.round((o.to.end - o.from.start) / DAY);
+  const values = Array.from({ length: days }, () => 0);
+  const since = new Date(o.from.start).toISOString().replace(/\.\d{3}Z$/, "Z");
+  const until = new Date(o.to.end).toISOString().replace(/\.\d{3}Z$/, "Z");
+  let url: string | undefined =
+    `${api}/repos/${o.repo}/commits?since=${since}&until=${until}&per_page=100`;
+  let pages = 0;
+  const maxPages = o.maxPages ?? MAX_COMMIT_PAGES;
+  while (url && pages < maxPages) {
+    let page: { data: CommitItem[]; headers: Headers };
+    try {
+      page = await getJson<CommitItem[]>("GitHub", url, { headers }, o.http);
+    } catch (err) {
+      if ((err as { status?: number }).status === 409) break; // empty repository
+      throw err;
+    }
+    pages++;
+    for (const item of page.data) {
+      const date = item.commit.author?.date ?? item.commit.committer?.date;
+      const t = date ? Date.parse(date) : Number.NaN;
+      if (!Number.isFinite(t) || t < o.from.start || t >= o.to.end) continue;
+      values[Math.floor((t - o.from.start) / DAY)]! += 1;
+    }
+    url = nextLink(page.headers.get("link"));
+  }
+  return { startDate: o.from.firstDay, values, truncated: Boolean(url) };
+}
+
+/** The rel="next" URL of a Link header. */
+export function nextLink(link: string | null): string | undefined {
+  if (!link) return undefined;
+  for (const part of link.split(",")) {
+    const m = /<([^>]+)>\s*;\s*rel="next"/.exec(part);
+    if (m) return m[1];
+  }
+  return undefined;
 }

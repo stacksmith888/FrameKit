@@ -1,3 +1,4 @@
+import { sampleDailyCounts } from "@framekit/kit/schemas/contributionHeatmap.schema";
 import { MockCard, MockDashboard, MockFeed } from "./mocks";
 import type { Demo } from "./types";
 
@@ -459,6 +460,110 @@ export const Launch = () => (
           {...t(1.4, 0.2)}
           className="absolute bottom-[90px] left-[90px] text-[30px]"
         />
+      </div>
+    ),
+  },
+  {
+    slug: "contribution-heatmap",
+    component: "ContributionHeatmap",
+    durationInFrames: 105,
+    render: ({ K, t }) => (
+      <K.ContributionHeatmap
+        startDate="2026-01-01"
+        values={sampleDailyCounts()}
+        unit="commits"
+        period="in 2026"
+        {...t(2.6, 0.1)}
+        className="text-[17px]"
+      />
+    ),
+  },
+  {
+    slug: "area-chart",
+    component: "AreaChart",
+    durationInFrames: 100,
+    render: ({ K, t }) => (
+      <div className="flex w-[1040px] flex-col gap-4">
+        <div className="text-[30px] font-semibold">Active workspaces by plan</div>
+        <K.AreaChart
+          labels={[
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ]}
+          series={[
+            {
+              name: "Free",
+              values: [820, 910, 960, 1100, 1180, 1240, 1310, 1390, 1500, 1580, 1660, 1750],
+            },
+            { name: "Pro", values: [210, 240, 290, 330, 380, 450, 500, 570, 640, 700, 790, 860] },
+            { name: "Team", values: [40, 55, 70, 90, 120, 150, 170, 210, 240, 290, 330, 380] },
+          ]}
+          height={470}
+          {...t(2.4, 0.1)}
+          className="text-[22px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "sparkline",
+    component: "Sparkline",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <div className="grid w-[1000px] grid-cols-2 gap-6 text-[26px]">
+        {[
+          {
+            label: "Weekly signups",
+            value: "1,284",
+            values: [31, 34, 33, 38, 41, 39, 45, 48, 47, 53, 58, 64],
+          },
+          {
+            label: "p95 latency",
+            value: "182 ms",
+            values: [260, 248, 251, 230, 236, 214, 205, 199, 201, 190, 186, 182],
+            invert: true,
+          },
+          {
+            label: "Churn",
+            value: "2.1%",
+            values: [2.4, 2.6, 2.5, 2.7, 2.6, 2.9, 3.1, 2.8, 2.9, 3.2, 3.3, 3.4],
+            invert: true,
+          },
+          {
+            label: "Open issues",
+            value: "47",
+            values: [52, 49, 50, 47, 48, 46, 47, 45, 48, 47, 46, 47],
+            invert: true,
+          },
+        ].map((m, i) => (
+          <div
+            key={m.label}
+            className="flex items-center justify-between gap-6 rounded-fk border border-fk-border bg-fk-surface p-[1.1em]"
+          >
+            <div className="flex flex-col gap-1">
+              <div className="text-[0.75em] font-medium text-fk-muted">{m.label}</div>
+              <div className="text-[1.5em] leading-none font-bold tracking-tight">{m.value}</div>
+            </div>
+            <K.Sparkline
+              values={m.values}
+              trendColor
+              invert={m.invert}
+              width="9em"
+              height="3em"
+              {...t(1.4, 0.1 + i * 0.15)}
+            />
+          </div>
+        ))}
       </div>
     ),
   },

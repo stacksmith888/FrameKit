@@ -100,6 +100,18 @@ export const SPEC_LOADERS: Record<ComponentName, () => Promise<PropsSpec>> = {
     import("@framekit/kit/schemas/lowerThird.schema").then(
       (m) => m.lowerThirdProps as unknown as PropsSpec,
     ),
+  ContributionHeatmap: () =>
+    import("@framekit/kit/schemas/contributionHeatmap.schema").then(
+      (m) => m.contributionHeatmapProps as unknown as PropsSpec,
+    ),
+  AreaChart: () =>
+    import("@framekit/kit/schemas/areaChart.schema").then(
+      (m) => m.areaChartProps as unknown as PropsSpec,
+    ),
+  Sparkline: () =>
+    import("@framekit/kit/schemas/sparkline.schema").then(
+      (m) => m.sparklineProps as unknown as PropsSpec,
+    ),
 };
 
 /** A template's schema and sample props, apart from its component. */
@@ -124,5 +136,9 @@ export const TEMPLATE_SCHEMA_LOADERS: Record<string, () => Promise<TemplateSchem
   "testimonial-reel": () =>
     import("@framekit/studio/templates/testimonial-reel/schema").then((m) =>
       asSchema(m.testimonialReelSchema, m.testimonialReelSample),
+    ),
+  "year-in-review": () =>
+    import("@framekit/studio/templates/year-in-review/schema").then((m) =>
+      asSchema(m.yearInReviewSchema, m.yearInReviewSample),
     ),
 };

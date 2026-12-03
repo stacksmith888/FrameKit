@@ -178,6 +178,88 @@
         }
       },
       "additionalProperties": false
+    },
+    "year": {
+      "description": "Year in review video (framekit render year); sources as in stats",
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "description": "The 2 to 4 numbers in the video (totals for the year, or the value at its end for MRR, stars and paying customers)",
+          "minItems": 2,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "mrr",
+              "newCustomers",
+              "churnedCustomers",
+              "activeCustomers",
+              "visitors",
+              "pageviews",
+              "topPage",
+              "starsGained",
+              "stars",
+              "releases",
+              "mergedPrs",
+              "newContributors"
+            ]
+          }
+        },
+        "trend": {
+          "description": "Area chart (default: the first available)",
+          "type": "string",
+          "enum": [
+            "mrr",
+            "newCustomers",
+            "visitors",
+            "pageviews",
+            "starsGained",
+            "stars",
+            "mergedPrs",
+            "releases"
+          ]
+        },
+        "activity": {
+          "description": "Calendar heatmap: GitHub commits per day (default), or none",
+          "type": "string",
+          "enum": ["commits", "none"]
+        },
+        "highlights": {
+          "description": "\"What we shipped\": 2 to 6 short lines (default: no such scene)",
+          "minItems": 2,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "subtitle": {
+          "description": "Line under the title",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "closing": {
+          "type": "object",
+          "properties": {
+            "headline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "subline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

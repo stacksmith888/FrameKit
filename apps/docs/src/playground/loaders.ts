@@ -67,6 +67,14 @@ export const WEB_LOADERS: Record<ComponentName, () => Promise<AnyComponent>> = {
     import("@framekit/kit/web/LogoReveal").then((m) => m.LogoReveal as unknown as AnyComponent),
   LowerThird: () =>
     import("@framekit/kit/web/LowerThird").then((m) => m.LowerThird as unknown as AnyComponent),
+  ContributionHeatmap: () =>
+    import("@framekit/kit/web/ContributionHeatmap").then(
+      (m) => m.ContributionHeatmap as unknown as AnyComponent,
+    ),
+  AreaChart: () =>
+    import("@framekit/kit/web/AreaChart").then((m) => m.AreaChart as unknown as AnyComponent),
+  Sparkline: () =>
+    import("@framekit/kit/web/Sparkline").then((m) => m.Sparkline as unknown as AnyComponent),
 };
 
 /** Remotion adapter of each component. */
@@ -149,6 +157,14 @@ export const REMOTION_LOADERS: Record<ComponentName, () => Promise<AnyComponent>
     import("@framekit/kit/remotion/LowerThird").then(
       (m) => m.LowerThird as unknown as AnyComponent,
     ),
+  ContributionHeatmap: () =>
+    import("@framekit/kit/remotion/ContributionHeatmap").then(
+      (m) => m.ContributionHeatmap as unknown as AnyComponent,
+    ),
+  AreaChart: () =>
+    import("@framekit/kit/remotion/AreaChart").then((m) => m.AreaChart as unknown as AnyComponent),
+  Sparkline: () =>
+    import("@framekit/kit/remotion/Sparkline").then((m) => m.Sparkline as unknown as AnyComponent),
 };
 
 /** A template as the playground uses it: its component and its length for a set of props. */
@@ -169,4 +185,6 @@ export const TEMPLATE_LOADERS: Record<string, () => Promise<LoadedTemplate>> = {
     import("@framekit/studio/templates/changelog").then((m) => asLoaded(m.changelog)),
   "testimonial-reel": () =>
     import("@framekit/studio/templates/testimonial-reel").then((m) => asLoaded(m.testimonialReel)),
+  "year-in-review": () =>
+    import("@framekit/studio/templates/year-in-review").then((m) => asLoaded(m.yearInReview)),
 };

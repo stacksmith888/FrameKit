@@ -1,11 +1,13 @@
 # @framekit/cli
 
-FrameKit Automation: turns a GitHub release's notes into an on-brand changelog video, as MP4s in
-three sizes plus a poster for each, on your own machine or CI runner.
+FrameKit Automation: turns a GitHub release's notes into an on-brand changelog video, and a
+month's or a year's numbers into a stats video, as MP4s in three sizes plus a poster for each, on
+your own machine or CI runner.
 
 ```sh
 framekit render changelog --release v2.4.0 --repo acme/app
 framekit render changelog --release v2.4.0 --notes-file CHANGELOG.md   # no GitHub needed
+framekit render year --year 2026 --repo acme/app                      # a year in review
 framekit doctor                                                       # what is missing, and how to fix it
 ```
 
@@ -20,8 +22,8 @@ Output, in `framekit-out/` (or `--out`):
 
 ## Templates
 
-The video templates (Changelog and Stats Recap) ship inside this package, in `templates/` (one
-Remotion bundle holding both), so nothing is downloaded and no account or key is needed. `--bundle <dir>` (or
+The video templates (Changelog, Stats Recap and Year in Review) ship inside this package, in
+`templates/` (one Remotion bundle holding them all), so nothing is downloaded and no account or key is needed. `--bundle <dir>` (or
 `FRAMEKIT_BUNDLE_DIR`) renders another bundle folder instead, such as one you built from the
 FrameKit studio after changing a template.
 
@@ -120,6 +122,42 @@ its end. Stars come from GitHub's star history (public), merged pull requests fr
 A monthly workflow (cron on the 1st, artifact, optional Slack message with a link) is in
 `examples/monthly-stats.yml`.
 
+## Year in review: `framekit render year`
+
+```sh
+framekit render year                          # this year so far (last year in January)
+framekit render year --year 2026 --sources github,stripe --out year-out
+```
+
+The same sources as `render stats`, read over the year's months (only those that have started,
+for the current year, titled "… so far"), in the Year in Review template: 2 to 4 numbers with a
+sparkline of the months, an area chart of one monthly series, a calendar heatmap of GitHub
+commits per day, optional highlights, and a thank-you. Output: `year-<YYYY>-<size>.mp4`,
+`poster-<size>.png` and `props.json`.
+
+The numbers are the year's totals for counts (new customers, merged pull requests, new stars,
+releases), the value at the year's end for levels (MRR, stars, paying customers), and Plausible's
+own unique-visitor count for the whole year (adding up months would count returning people more
+than once). New contributors and the top page are monthly numbers and are not used. Commits per
+day come from GitHub's commit list (`GET /repos/{repo}/commits` with `since`/`until`, 100 per
+request, at most 5,000 commits; beyond that the video warns that later days are low). Without
+`GITHUB_TOKEN`, GitHub allows 60 requests an hour, enough for a small repository.
+
+```json
+{
+  "year": {
+    "metrics": ["mrr", "newCustomers", "mergedPrs", "stars"],
+    "trend": "mrr",
+    "activity": "commits",
+    "highlights": ["Dashboards you can share", "SSO for every team", "A 3× faster engine"],
+    "closing": { "headline": "Thank you for an incredible year", "subline": "acme.dev" }
+  }
+}
+```
+
+`activity: "none"` leaves the heatmap out. Honest numbers as for stats: a failed source is left
+out with a warning, a listed metric that cannot be measured shows "—".
+
 ## Brand: `.framekit.json`
 
 At the repository root (or `--config <path>`). Every field is optional:
@@ -184,7 +222,8 @@ node packages/cli/dist/bin.js render changelog --release v2.4.0 \
   --notes-file packages/cli/test/fixtures/github-generated.md
 ```
 
-`src/changelog/template-schema.ts` mirrors the Changelog template's schema and
+`src/changelog/template-schema.ts`, `src/stats/template-schema.ts` and
+`src/year/template-schema.ts` mirror the templates' schemas and
 `src/bundle/versions.ts` the studio's bundle versions; tests fail if they drift. Change a
 template's props: bump its version in both. `npm pack` (prepack) refuses to pack without the
 templates built.

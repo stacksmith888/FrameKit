@@ -75,13 +75,19 @@ jobs:
           retention-days: 7
 
   render:
-    name: Render ${{ matrix.template }}
+    name: Render ${{ matrix.template }} (${{ matrix.format }})
     needs: check
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        template: [launch, stats, changelog, testimonials]
+        # The original templates in square; Pack 2 templates in landscape.
+        include:
+          - { template: launch, format: square }
+          - { template: stats, format: square }
+          - { template: changelog, format: square }
+          - { template: testimonials, format: square }
+          - { template: year, format: landscape }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -92,13 +98,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install Remotion's Chrome dependencies
         run: pnpm --filter @framekit/studio exec remotion browser ensure
-      # A 2-second clip (frames 0-59 at 30 fps) of the square format.
-      - run: pnpm render:${{ matrix.template }} --format=square --frames=0-59
-      - run: test -s out/${{ matrix.template }}-square.mp4
+      # A 2-second clip (frames 0-59 at 30 fps).
+      - run: pnpm render:${{ matrix.template }} --format=${{ matrix.format }} --frames=0-59
+      - run: test -s out/${{ matrix.template }}-${{ matrix.format }}.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: render-${{ matrix.template }}
-          path: out/${{ matrix.template }}-square.mp4
+          path: out/${{ matrix.template }}-${{ matrix.format }}.mp4
           retention-days: 3
 
   automation:

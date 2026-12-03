@@ -14,6 +14,9 @@ import { ComparisonBarsView } from "./ComparisonBarsView.js";
 import { HighlightSweepView } from "./HighlightSweepView.js";
 import { KpiCardView } from "./KpiCardView.js";
 import { LineChartView } from "./LineChartView.js";
+import { AreaChartView } from "./AreaChartView.js";
+import { ContributionHeatmapView } from "./ContributionHeatmapView.js";
+import { SparklineView } from "./SparklineView.js";
 import { ImageProvider } from "./media.js";
 import { ProgressRingView } from "./ProgressRingView.js";
 import { QuoteCardView } from "./QuoteCardView.js";
@@ -45,6 +48,21 @@ describe("charts are accessible images", () => {
       () => <ComparisonBarsView progress={0} {...fixtures.ComparisonBars} />,
       /^Comparison chart, Before versus After\. Build time \(s\): 92 to 31/,
     ],
+    [
+      "AreaChart",
+      () => <AreaChartView progress={0} {...fixtures.AreaChart} />,
+      /^Stacked area chart\. Pro: 12, 18, 15, 27; Team: 4, 6, 9, 12\. Total: 16/,
+    ],
+    [
+      "ContributionHeatmap",
+      () => <ContributionHeatmapView progress={0} {...fixtures.ContributionHeatmap} />,
+      /^Calendar heatmap\. 91 commits from 2026-01-01/,
+    ],
+    [
+      "Sparkline",
+      () => <SparklineView progress={0} {...fixtures.Sparkline} />,
+      /^Trend of 7 values from 3 to 16, ending at 16/,
+    ],
   ])("%s has role=img and a final-value aria-label even at progress 0", (_n, el, label) => {
     render(el());
     expect(screen.getAllByRole("img")[0]!.getAttribute("aria-label")).toMatch(label);
@@ -53,6 +71,15 @@ describe("charts are accessible images", () => {
   it("ariaLabel overrides the generated description", () => {
     render(<BarChartView progress={1} {...fixtures.BarChart} ariaLabel="Signups by month" />);
     expect(screen.getByRole("img", { name: "Signups by month" })).toBeTruthy();
+  });
+
+  it("ContributionHeatmap draws one cell per day and month labels", () => {
+    const { container } = render(
+      <ContributionHeatmapView progress={1} {...fixtures.ContributionHeatmap} />,
+    );
+    expect(container.querySelectorAll("[style*='transform']").length).toBe(28);
+    expect(container.textContent).toContain("Jan");
+    expect(container.textContent).toContain("Less");
   });
 
   it("horizontal bar chart renders one row per datum", () => {

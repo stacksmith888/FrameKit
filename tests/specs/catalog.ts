@@ -5,7 +5,7 @@
 export const PAID_PLANS = process.env.NEXT_PUBLIC_PAID_PLANS === "on";
 
 /** Each component with its tier when paid plans are on. */
-const DECLARED: Array<{ slug: string; tier: "free" | "pro" }> = [
+const DECLARED: Array<{ slug: string; tier: "free" | "pro"; pack?: "pack2" }> = [
   { slug: "counter", tier: "free" },
   { slug: "bar-chart", tier: "free" },
   { slug: "line-chart", tier: "pro" },
@@ -30,6 +30,10 @@ const DECLARED: Array<{ slug: string; tier: "free" | "pro" }> = [
   { slug: "split-compare", tier: "pro" },
   { slug: "logo-reveal", tier: "pro" },
   { slug: "lower-third", tier: "pro" },
+  // Pack 2 (free in every plan).
+  { slug: "contribution-heatmap", tier: "free", pack: "pack2" },
+  { slug: "area-chart", tier: "free", pack: "pack2" },
+  { slug: "sparkline", tier: "free", pack: "pack2" },
 ];
 
 /** The tiers of the build under test: without paid plans, every component is free. */

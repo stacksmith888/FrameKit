@@ -6,6 +6,9 @@ import type { EnterViewProps } from "../views/EnterView.js";
 import type { GridRevealViewProps } from "../views/GridRevealView.js";
 import type { LogoRevealViewProps } from "../views/LogoRevealView.js";
 import type { LowerThirdViewProps } from "../views/LowerThirdView.js";
+import type { ContributionHeatmapViewProps } from "../views/ContributionHeatmapView.js";
+import type { AreaChartViewProps } from "../views/AreaChartView.js";
+import type { SparklineViewProps } from "../views/SparklineView.js";
 import type { PhoneFrameViewProps } from "../views/PhoneFrameView.js";
 import type { SplitCompareViewProps } from "../views/SplitCompareView.js";
 import type { StaggerListViewProps } from "../views/StaggerListView.js";
@@ -131,6 +134,20 @@ export const fixtures = {
     tagline: "Ship faster",
   } satisfies LogoRevealViewProps,
   LowerThird: { name: "Ada Park", role: "CTO, Northwind" } satisfies LowerThirdViewProps,
+  ContributionHeatmap: {
+    // Four weeks from Thursday 2026-01-01.
+    startDate: "2026-01-01",
+    values: [3, 0, 0, 0, 5, 8, 2, 1, 0, 12, 4, 0, 0, 0, 6, 9, 3, 7, 1, 0, 0, 2, 4, 6, 8, 10, 0, 0],
+    unit: "commits",
+  } satisfies ContributionHeatmapViewProps,
+  AreaChart: {
+    labels: ["Q1", "Q2", "Q3", "Q4"],
+    series: [
+      { name: "Pro", values: [12, 18, 15, 27] },
+      { name: "Team", values: [4, 6, 9, 12] },
+    ],
+  } satisfies AreaChartViewProps,
+  Sparkline: { values: [3, 5, 4, 8, 12, 11, 16] } satisfies SparklineViewProps,
 };
 
 export type FixtureName = keyof typeof fixtures;

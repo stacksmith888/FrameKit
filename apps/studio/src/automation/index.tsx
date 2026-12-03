@@ -7,11 +7,13 @@ import { loadFrameKitFonts } from "../fonts";
 import { changelog } from "../templates/changelog/Changelog";
 import { statsRecap } from "../templates/stats-recap/StatsRecap";
 import { TemplateFolder } from "../templates/TemplateFolder";
+import { yearInReview } from "../templates/year-in-review/YearInReview";
 
 loadFrameKitFonts();
 registerRoot(() => (
   <>
     <TemplateFolder template={changelog} />
     <TemplateFolder template={statsRecap} />
+    <TemplateFolder template={yearInReview} />
   </>
 ));

@@ -49,6 +49,9 @@ export const PRESENTATION: Record<ComponentName, Presentation> = {
   },
   LogoReveal: { className: "text-[40px]" },
   LowerThird: { className: "absolute bottom-[90px] left-[90px] text-[30px]", frame: "backdrop" },
+  ContributionHeatmap: { className: "text-[17px]" },
+  AreaChart: { className: "w-[1040px] text-[22px]" },
+  Sparkline: { className: "w-[900px] text-[24px]" },
 };
 
 /** The browser frame AnimatedCursor moves over. */

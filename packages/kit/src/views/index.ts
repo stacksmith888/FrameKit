@@ -22,4 +22,10 @@ export { WipeTransitionView, type WipeTransitionViewProps } from "./WipeTransiti
 export { SplitCompareView, type SplitCompareViewProps } from "./SplitCompareView.js";
 export { LogoRevealView, type LogoRevealViewProps } from "./LogoRevealView.js";
 export { LowerThirdView, type LowerThirdViewProps } from "./LowerThirdView.js";
+export {
+  ContributionHeatmapView,
+  type ContributionHeatmapViewProps,
+} from "./ContributionHeatmapView.js";
+export { AreaChartView, type AreaChartViewProps } from "./AreaChartView.js";
+export { SparklineView, type SparklineViewProps } from "./SparklineView.js";
 export { ImageProvider, FkImage, type ImageComponent, type TextTag } from "./media.js";

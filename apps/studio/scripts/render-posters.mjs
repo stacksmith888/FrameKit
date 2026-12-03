@@ -7,7 +7,8 @@
 //   - the home page's CounterShowcase at its last frame, default props:
 //     apps/docs/public/posters/counter-showcase.jpg
 //
-//   pnpm --filter @framekit/studio render:posters
+//   pnpm --filter @framekit/studio render:posters                 # everything
+//   pnpm --filter @framekit/studio render:posters area-chart sparkline   # only these slugs
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -18,13 +19,13 @@ const outDir = resolve(studio, "../docs/public/posters");
 const FPS = 30;
 const FORMATS = ["Vertical", "Square", "Landscape"];
 
-// slug, id and posterSeconds from templates/meta.ts (read as text: no TypeScript loader needed).
-const meta = readFileSync(join(studio, "src/templates/meta.ts"), "utf8");
+// slug, id and posterSeconds from templates/info.ts (read as text: no TypeScript loader needed).
+const meta = readFileSync(join(studio, "src/templates/info.ts"), "utf8");
 const templates = [
   ...meta.matchAll(/slug: "([\w-]+)",\s*posterSeconds: ([\d.]+),\s*id: "(\w+)"/g),
 ].map(([, slug, seconds, id]) => ({ slug, seconds: Number(seconds), id }));
-if (templates.length !== 4) {
-  console.error(`expected 4 templates in meta.ts, found ${templates.length}`);
+if (templates.length !== 5) {
+  console.error(`expected 5 templates in info.ts, found ${templates.length}`);
   process.exit(1);
 }
 
@@ -33,8 +34,8 @@ const specs = readFileSync(join(studio, "src/demos/specs.tsx"), "utf8");
 const demos = [
   ...specs.matchAll(/slug: "([\w-]+)",\s*component: "(\w+)",\s*durationInFrames: (\d+)/g),
 ].map(([, slug, id, frames]) => ({ slug, id, frames: Number(frames) }));
-if (demos.length !== 24) {
-  console.error(`expected 24 demos in specs.tsx, found ${demos.length}`);
+if (demos.length !== 27) {
+  console.error(`expected 27 demos in specs.tsx, found ${demos.length}`);
   process.exit(1);
 }
 
@@ -61,7 +62,10 @@ function remotion(args) {
 const bundleDir = join(studio, "build");
 remotion(["bundle", "--out-dir", bundleDir]);
 mkdirSync(outDir, { recursive: true });
-for (const t of templates) {
+const only = process.argv.slice(2);
+const wanted = (slug) => only.length === 0 || only.includes(slug);
+
+for (const t of templates.filter((t) => wanted(t.slug))) {
   for (const format of FORMATS) {
     const out = join(outDir, `${t.slug}-${format.toLowerCase()}.jpg`);
     remotion([
@@ -77,7 +81,7 @@ for (const t of templates) {
   }
 }
 mkdirSync(join(outDir, "components"), { recursive: true });
-for (const d of demos) {
+for (const d of demos.filter((d) => wanted(d.slug))) {
   remotion([
     "still",
     bundleDir,
@@ -89,14 +93,15 @@ for (const d of demos) {
     "--scale=0.5",
   ]);
 }
-remotion([
-  "still",
-  bundleDir,
-  "CounterShowcase",
-  join(outDir, "counter-showcase.jpg"),
-  `--frame=${showcaseFrames - 1}`,
-  "--image-format=jpeg",
-  "--jpeg-quality=80",
-  "--scale=0.5",
-]);
+if (wanted("counter-showcase"))
+  remotion([
+    "still",
+    bundleDir,
+    "CounterShowcase",
+    join(outDir, "counter-showcase.jpg"),
+    `--frame=${showcaseFrames - 1}`,
+    "--image-format=jpeg",
+    "--jpeg-quality=80",
+    "--scale=0.5",
+  ]);
 console.log(`posters -> ${outDir}`);

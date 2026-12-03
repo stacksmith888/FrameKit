@@ -51,6 +51,21 @@ export const changelogCopy = {
   seoTitle: "Changelog video template for React and Remotion",
 } satisfies TemplateCopy;
 
+export const yearInReviewCopy = {
+  description:
+    "A year-end video for customers and the team: the year's headline numbers with sparklines, a stacked area chart of growth, a calendar heatmap of daily activity, what you shipped, and a thank-you.",
+  seconds: [30, 60],
+  outline: [
+    'TitleCard: "<year> in review"',
+    "2–4 KpiCards, each with a Sparkline of the months",
+    "AreaChart of up to 3 series (optional)",
+    "ContributionHeatmap of daily activity with a counting total (optional; two half-years in vertical and square)",
+    "StaggerList of highlights (optional)",
+    "LogoReveal and thank-you line",
+  ],
+  seoTitle: "Year in review video template for React and Remotion",
+} satisfies TemplateCopy;
+
 export const testimonialReelCopy = {
   description:
     "Two or three customer quotes, each with highlighted key phrases and a lower third with the company and result, bookended by a title and a logo outro.",

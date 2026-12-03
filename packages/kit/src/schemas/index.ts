@@ -24,6 +24,9 @@ import { typewriterProps } from "./typewriter.schema.js";
 import { typingInputProps } from "./typingInput.schema.js";
 import { wipeTransitionProps } from "./wipeTransition.schema.js";
 import { wordRevealProps } from "./wordReveal.schema.js";
+import { contributionHeatmapProps } from "./contributionHeatmap.schema.js";
+import { areaChartProps } from "./areaChart.schema.js";
+import { sparklineProps } from "./sparkline.schema.js";
 
 export * from "./shared.js";
 export * from "./animatedCursor.schema.js";
@@ -50,6 +53,9 @@ export * from "./typewriter.schema.js";
 export * from "./typingInput.schema.js";
 export * from "./wipeTransition.schema.js";
 export * from "./wordReveal.schema.js";
+export * from "./contributionHeatmap.schema.js";
+export * from "./areaChart.schema.js";
+export * from "./sparkline.schema.js";
 
 /** Every component's prop spec, keyed by the exported component name. */
 export const COMPONENT_PROPS = {
@@ -77,6 +83,9 @@ export const COMPONENT_PROPS = {
   SplitCompare: splitCompareProps,
   LogoReveal: logoRevealProps,
   LowerThird: lowerThirdProps,
+  ContributionHeatmap: contributionHeatmapProps,
+  AreaChart: areaChartProps,
+  Sparkline: sparklineProps,
 } as const;
 
 export type ComponentName = keyof typeof COMPONENT_PROPS;

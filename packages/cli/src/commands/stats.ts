@@ -8,14 +8,12 @@ import { loadConfig } from "../config/load.js";
 import type { BrandConfigInput, SizeName } from "../config/schema.js";
 import type { Logger } from "../log.js";
 import { renderTemplate, type RenderedSize } from "../render/render.js";
-import { githubStats } from "../stats/github.js";
 import { defaultHttp, type Http } from "../stats/http.js";
 import { isPartial, parseMonth, previousMonth, type Month } from "../stats/month.js";
-import { plausibleStats } from "../stats/plausible.js";
-import { toStatsProps, type SourceOutcome } from "../stats/props.js";
-import { stripeStats } from "../stats/stripe.js";
+import { toStatsProps } from "../stats/props.js";
+import { collectSources, type SourceStatus } from "../stats/sources.js";
 import type { StatsRecapProps } from "../stats/template-schema.js";
-import { SOURCES, type Metric, type SourceName, type SourceResult } from "../stats/types.js";
+import { SOURCES, type Metric, type SourceName } from "../stats/types.js";
 
 /** Seconds into the Stats Recap video that make a good poster (the KPIs, counted up). */
 export const STATS_POSTER_SECONDS = 7.5;
@@ -45,7 +43,7 @@ export type StatsResult = {
   props: StatsRecapProps;
   propsFile: string;
   kpis: Metric[];
-  sources: Partial<Record<SourceName, "ok" | "failed" | "skipped">>;
+  sources: SourceStatus;
   warnings: string[];
   bundle?: { dir: string; source: "bundled" | "local"; id?: string };
   rendered: RenderedSize[];
@@ -67,77 +65,16 @@ export async function renderStats(o: StatsOptions): Promise<StatsResult> {
     sleep: o.sleep ?? defaultHttp.sleep,
   };
   const repo = o.repo || env.GITHUB_REPOSITORY || undefined;
-  const wanted = o.sources ?? config.stats?.sources ?? [...SOURCES];
-  const siteId = env.PLAUSIBLE_SITE_ID || config.stats?.plausible?.siteId;
-  const token = env.GITHUB_TOKEN || env.GH_TOKEN;
-
-  const jobs: Partial<Record<SourceName, () => Promise<SourceResult>>> = {};
-  const outcomes: Partial<Record<SourceName, SourceOutcome>> = {};
-  const skip = (s: SourceName, why: string) => (outcomes[s] = { skipped: why });
-  if (wanted.includes("github")) {
-    if (repo) {
-      jobs.github = () =>
-        githubStats({
-          repo,
-          month,
-          http,
-          ...(token ? { token } : {}),
-          ...(env.GITHUB_API_URL ? { apiUrl: env.GITHUB_API_URL } : {}),
-        });
-    } else skip("github", "no repository (pass --repo owner/name)");
-  }
-  if (wanted.includes("stripe")) {
-    const key = env.STRIPE_RESTRICTED_KEY;
-    if (key) {
-      jobs.stripe = () =>
-        stripeStats({
-          key,
-          month,
-          http,
-          ...(config.stats?.currency ? { currency: config.stats.currency } : {}),
-        });
-    } else skip("stripe", "STRIPE_RESTRICTED_KEY is not set");
-  }
-  if (wanted.includes("plausible")) {
-    const key = env.PLAUSIBLE_API_KEY;
-    const baseUrl = env.PLAUSIBLE_BASE_URL || config.stats?.plausible?.baseUrl;
-    if (key && siteId) {
-      jobs.plausible = () =>
-        plausibleStats({ key, siteId, month, http, ...(baseUrl ? { baseUrl } : {}) });
-    } else {
-      skip("plausible", key ? "no site id (PLAUSIBLE_SITE_ID)" : "PLAUSIBLE_API_KEY is not set");
-    }
-  }
-  if (Object.keys(jobs).length === 0) {
-    throw new Error(
-      `No stats source is set up: ${Object.entries(outcomes)
-        .map(([s, why]) => `${s}: ${"skipped" in why! ? why.skipped : ""}`)
-        .join("; ")}.`,
-    );
-  }
-
-  o.log.info(`Reading ${month.long} from ${Object.keys(jobs).join(", ")}…`);
-  const names = Object.keys(jobs) as SourceName[];
-  const settled = await Promise.allSettled(names.map((n) => jobs[n]!()));
-  const sources: StatsResult["sources"] = {};
-  settled.forEach((r, i) => {
-    const name = names[i]!;
-    if (r.status === "fulfilled") {
-      outcomes[name] = r.value;
-      sources[name] = "ok";
-    } else {
-      const message = (r.reason as Error).message;
-      outcomes[name] = { error: message };
-      sources[name] = "failed";
-      o.log.warn(`${name} failed, its numbers are left out: ${message}`);
-    }
+  const { outcomes, sources } = await collectSources({
+    month,
+    wanted: o.sources ?? config.stats?.sources ?? [...SOURCES],
+    ...(repo ? { repo } : {}),
+    config,
+    env,
+    http,
+    log: o.log,
+    label: month.long,
   });
-  for (const [name, why] of Object.entries(outcomes)) {
-    if ("skipped" in why) {
-      sources[name as SourceName] = "skipped";
-      o.log.info(`${name} skipped: ${why.skipped}.`);
-    }
-  }
 
   const partial = isPartial(month, now);
   const mapped = toStatsProps(outcomes, {

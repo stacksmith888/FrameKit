@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
+import { COMPONENTS } from "./catalog";
 
 const docs = resolve(import.meta.dirname, "../../apps/docs");
 const PAID_PLANS = process.env.NEXT_PUBLIC_PAID_PLANS === "on";
@@ -111,7 +112,7 @@ test.describe("without paid plans", () => {
     };
     const names = index.items.map((i) => i.name);
     expect(names).toContain("kpi-card");
-    expect(names).toHaveLength(25); // 24 components and framekit-base
+    expect(names).toHaveLength(COMPONENTS.length + 1); // every component and framekit-base
     const item = (await (await request.get("/r/kpi-card.json")).json()) as Item;
     expect(item.files.some((f) => f.target.endsWith("web/KpiCard.tsx"))).toBe(true);
     expect(existsSync(proDir) ? readItems(proDir) : []).toEqual([]);

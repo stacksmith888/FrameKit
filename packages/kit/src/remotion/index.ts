@@ -28,6 +28,12 @@ export { WipeTransition, type RemotionWipeTransitionProps } from "./WipeTransiti
 export { SplitCompare, type RemotionSplitCompareProps } from "./SplitCompare.js";
 export { LogoReveal, type RemotionLogoRevealProps } from "./LogoReveal.js";
 export { LowerThird, type RemotionLowerThirdProps } from "./LowerThird.js";
+export {
+  ContributionHeatmap,
+  type RemotionContributionHeatmapProps,
+} from "./ContributionHeatmap.js";
+export { AreaChart, type RemotionAreaChartProps } from "./AreaChart.js";
+export { Sparkline, type RemotionSparklineProps } from "./Sparkline.js";
 export { secondsToFrames, msToFrames, framesToMs, frameProgress } from "../core/timing.js";
 
 export type {
@@ -55,6 +61,9 @@ export type {
   SplitCompareViewProps,
   LogoRevealViewProps,
   LowerThirdViewProps,
+  ContributionHeatmapViewProps,
+  AreaChartViewProps,
+  SparklineViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

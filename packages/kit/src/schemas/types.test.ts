@@ -16,6 +16,11 @@ describe("schema output fits the component props", () => {
     expectTypeOf<Out<typeof S.progressRingProps>>().toExtend<V.ProgressRingViewProps>();
     expectTypeOf<Out<typeof S.kpiCardProps>>().toExtend<V.KpiCardViewProps>();
     expectTypeOf<Out<typeof S.comparisonBarsProps>>().toExtend<V.ComparisonBarsViewProps>();
+    expectTypeOf<
+      Out<typeof S.contributionHeatmapProps>
+    >().toExtend<V.ContributionHeatmapViewProps>();
+    expectTypeOf<Out<typeof S.areaChartProps>>().toExtend<V.AreaChartViewProps>();
+    expectTypeOf<Out<typeof S.sparklineProps>>().toExtend<V.SparklineViewProps>();
   });
 
   it("text", () => {

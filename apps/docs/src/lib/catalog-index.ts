@@ -4,6 +4,8 @@
 import { PAID_PLANS } from "./plans";
 
 export type Tier = "free" | "pro";
+/** Which release a component came in: the original 24, or Pack 2 (all free). */
+export type Pack = "core" | "pack2";
 export type Category =
   "Data & charts" | "Text & titles" | "Product UI mockups" | "Layout & transitions" | "Brand";
 
@@ -17,7 +19,13 @@ export type CatalogIndexEntry = {
   category: Category;
   /** "free", or "pro" when paid plans are on and the component is in the paid tier. */
   tier: Tier;
+  pack: Pack;
 };
+
+export const PACKS: Array<{ id: Pack; label: string }> = [
+  { id: "core", label: "Core" },
+  { id: "pack2", label: "Pack 2" },
+];
 
 export const CATEGORIES: Category[] = [
   "Data & charts",
@@ -28,7 +36,7 @@ export const CATEGORIES: Category[] = [
 ];
 
 /** Each component with the tier it has when paid plans are on (lib/plans.ts). */
-const declared: CatalogIndexEntry[] = [
+const declared: Array<Omit<CatalogIndexEntry, "pack"> & { pack?: Pack }> = [
   {
     slug: "counter",
     name: "Counter",
@@ -197,12 +205,39 @@ const declared: CatalogIndexEntry[] = [
     category: "Brand",
     tier: "pro",
   },
+  // Pack 2: free in every plan.
+  {
+    slug: "contribution-heatmap",
+    name: "ContributionHeatmap",
+    title: "ContributionHeatmap",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "area-chart",
+    name: "AreaChart",
+    title: "AreaChart",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "sparkline",
+    name: "Sparkline",
+    title: "Sparkline",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
 ];
 
 /** Without paid plans, every component is free. */
-export const catalogIndex: CatalogIndexEntry[] = PAID_PLANS
-  ? declared
-  : declared.map((e) => ({ ...e, tier: "free" }));
+export const catalogIndex: CatalogIndexEntry[] = declared.map((e) => ({
+  ...e,
+  pack: e.pack ?? "core",
+  tier: PAID_PLANS ? e.tier : "free",
+}));
 
 /** How many components are in the paid tier when paid plans are on (tests). */
 export const DECLARED_PRO = declared.filter((e) => e.tier === "pro").length;

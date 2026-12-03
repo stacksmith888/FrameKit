@@ -6,8 +6,8 @@ Animated React components that run in two modes from the same code and props:
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
 It is aimed at SaaS and data content: animated charts, counters, text effects, product UI
-mockups, transitions and brand pieces. All 24 components, the 4 video templates and the
-automation tools (CLI and GitHub Action) are free (see [License note](#license-note)).
+mockups, transitions and brand pieces. All 27 components (24 core plus [Pack 2](#pack-2)), the
+5 video templates and the automation tools (CLI and GitHub Action) are free (see [License note](#license-note)).
 
 ## Install
 
@@ -20,8 +20,8 @@ the source into your project. Run `npx shadcn init` first if the project has no 
 npx shadcn add https://<your-framekit-domain>/r/counter.json
 ```
 
-Free items: `counter`, `bar-chart`, `word-reveal`, `typewriter`, `browser-frame`,
-`stagger-list` (list: `/r/registry.json`). Each pulls in `framekit-base` (core math, theme,
+Every component is an item, named by its slug (`counter`, `area-chart`, …; list:
+`/r/registry.json`). Each pulls in `framekit-base` (core math, theme,
 hooks, `framekit.css`) once; files that are already there and identical are skipped. Files go to
 `components/framekit/`. Then add the theme to your global CSS after Tailwind v4:
 
@@ -84,6 +84,17 @@ Using the Remotion half requires your own Remotion license (see [License note](#
 | Brand                | LogoReveal                  |
 |                      | LowerThird                  |
 
+### Pack 2
+
+Pack 2 adds components and templates for year-end, data, audio and product videos, built the
+same way and free like the rest. The docs site's gallery and playground have a Pack 2 filter.
+
+| Category      | Component           | What it does                                                          |
+| ------------- | ------------------- | --------------------------------------------------------------------- |
+| Data & charts | ContributionHeatmap | Calendar heatmap of daily counts that fills in while the total counts |
+|               | AreaChart           | Stacked or overlapping areas rising from the baseline                 |
+|               | Sparkline           | Small trend line without axes, for cards and tables                   |
+
 Components compose: put an `AnimatedCursor` inside a `BrowserFrame`, wrap anything in `Enter`,
 or pass any React content as `StaggerList` / `GridReveal` items.
 
@@ -141,16 +152,17 @@ variables `--font-inter` and `--font-jetbrains-mono`; in Remotion, load them wit
 
 ## Video templates
 
-Four ready-made videos in `apps/studio/src/templates/`, built only from kit components. Each
+Five ready-made videos in `apps/studio/src/templates/`, built only from kit components. Each
 takes one typed props object (a Zod schema, editable in Remotion Studio) and renders in three
 formats at 30 fps: vertical 1080×1920, square 1080×1080 and landscape 1920×1080.
 
-| Template        | Length  | Scenes                                                                            | Render                     |
-| --------------- | ------- | --------------------------------------------------------------------------------- | -------------------------- |
-| ProductLaunch   | 30–45 s | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA | `pnpm render:launch`       |
-| StatsRecap      | 20–30 s | month title → KPI cards → bar chart → line chart → close                          | `pnpm render:stats`        |
-| Changelog       | 20–40 s | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro      | `pnpm render:changelog`    |
-| TestimonialReel | 15–30 s | title → 2–3 quotes with highlighted phrases and a lower third → outro             | `pnpm render:testimonials` |
+| Template        | Length  | Scenes                                                                                         | Render                     |
+| --------------- | ------- | ---------------------------------------------------------------------------------------------- | -------------------------- |
+| ProductLaunch   | 30–45 s | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA              | `pnpm render:launch`       |
+| StatsRecap      | 20–30 s | month title → KPI cards → bar chart → line chart → close                                       | `pnpm render:stats`        |
+| Changelog       | 20–40 s | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro                   | `pnpm render:changelog`    |
+| TestimonialReel | 15–30 s | title → 2–3 quotes with highlighted phrases and a lower third → outro                          | `pnpm render:testimonials` |
+| YearInReview    | 30–60 s | year title → KPIs with sparklines → area chart → commit heatmap → highlights → thanks (Pack 2) | `pnpm render:year`         |
 
 Each render command writes `out/<name>-vertical.mp4`, `-square.mp4` and `-landscape.mp4`:
 
@@ -170,7 +182,10 @@ absolute path, or a path inside `public/`.
 
 `packages/cli` (`@framekit/cli`, command `framekit`) turns a GitHub release's notes into the
 Changelog video in all three sizes, with your brand from `.framekit.json`, on your own machine or
-CI runner. Release notes never leave it. See `packages/cli/README.md`.
+CI runner, and a month's or a year's numbers (GitHub, Stripe, Plausible) into the Stats Recap or
+Year in Review video (`framekit render stats`, `framekit render year --year 2026`). No key or
+account is needed, and release notes and metrics never leave the machine. See
+`packages/cli/README.md`.
 
 ```sh
 pnpm --filter @framekit/studio build && pnpm --filter @framekit/cli build
@@ -232,7 +247,7 @@ Requires Node 22+ and pnpm 11.
 ```sh
 pnpm install
 pnpm dev:docs          # docs site at http://localhost:3000 (web demo + Remotion Player)
-pnpm dev:studio        # Remotion Studio: component demos + the 12 template compositions
+pnpm dev:studio        # Remotion Studio: component demos + the 15 template compositions
 pnpm render:launch     # out/launch-{vertical,square,landscape}.mp4 (also render:stats,
                        # render:changelog, render:testimonials; see Video templates)
 pnpm render:counter    # renders out/counter.mp4

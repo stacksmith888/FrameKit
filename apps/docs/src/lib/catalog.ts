@@ -2,7 +2,7 @@
 // pages, keyed by slug. Add a component to both.
 import { catalogIndex, type CatalogIndexEntry } from "./catalog-index";
 
-export { CATEGORIES, type Category, type Tier } from "./catalog-index";
+export { CATEGORIES, PACKS, type Category, type Pack, type Tier } from "./catalog-index";
 
 /** A component's copy for its docs page, cards and snippets. */
 export type CatalogCopy = {
@@ -300,6 +300,39 @@ const copy: Record<string, CatalogCopy> = {
     seoDescription:
       "An animated lower third for React and Remotion: name, role and an accent bar that wipe in over video or slides.",
     usage: `<LowerThird name="Ada Park" role="CTO, Northwind" {TIMING} />`,
+    seconds: 1.4,
+  },
+  "contribution-heatmap": {
+    summary:
+      "A calendar heatmap, one square per day and one column per week, that fills in with a sweep while the total counts up.",
+    seoTitle: "Animated Calendar Heatmap React Component | Remotion contribution graph",
+    seoDescription:
+      "An animated calendar / contribution heatmap for React: daily counts, theme-colored levels, month labels and a counting total. Renders to MP4 with Remotion.",
+    setup: `// One count per day from startDate, e.g. commits per day.
+const values = [3, 0, 0, 5, 8, 2, 1, 0, 12, 4 /* … */];`,
+    usage: `<ContributionHeatmap startDate="2026-01-01" values={values} unit="commits" period="in 2026" {TIMING} />`,
+    seconds: 2.2,
+  },
+  "area-chart": {
+    summary:
+      "Stacked or overlapping areas that rise from the baseline (or draw on left to right), with a total label at the end.",
+    seoTitle: "Animated Area Chart React Component | Remotion stacked area chart",
+    seoDescription:
+      "An animated stacked area chart for React with smooth curves, gradient fills and a legend. The same component renders to video with Remotion.",
+    setup: `const series = [
+  { name: "Free", values: [820, 960, 1180, 1390, 1580, 1750] },
+  { name: "Pro", values: [210, 290, 380, 570, 700, 860] },
+];`,
+    usage: `<AreaChart labels={["Jan", "Mar", "May", "Jul", "Sep", "Nov"]} series={series} {TIMING} />`,
+    seconds: 2,
+  },
+  sparkline: {
+    summary:
+      "A small trend line without axes for tables and stat cards, colored by its trend, with an end dot and optional min/max marks.",
+    seoTitle: "Animated Sparkline React Component | Remotion sparkline",
+    seoDescription:
+      "An animated sparkline for React: a tiny draw-on trend line that colors itself by direction. Works in dashboards and in Remotion videos.",
+    usage: `<Sparkline values={[31, 34, 33, 38, 41, 45, 48, 53, 58, 64]} trendColor {TIMING} />`,
     seconds: 1.4,
   },
 };

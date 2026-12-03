@@ -1,6 +1,7 @@
 import { typingInputState } from "@framekit/kit/core";
 import { describe, expect, it } from "vitest";
-import { changelog, productLaunch, statsRecap, testimonialReel } from "./index";
+import { changelog, productLaunch, statsRecap, testimonialReel, yearInReview } from "./index";
+import { yearInReviewSample } from "./year-in-review/schema";
 import { demoChoreography } from "./product-launch/ProductLaunch";
 import { changelogSample, type ChangelogProps } from "./changelog/schema";
 import { testimonialReelSample } from "./testimonial-reel/schema";
@@ -13,6 +14,7 @@ const RANGES: Array<[Template<never>, number, number]> = [
   [statsRecap as unknown as Template<never>, 20, 30],
   [changelog as unknown as Template<never>, 20, 40],
   [testimonialReel as unknown as Template<never>, 15, 30],
+  [yearInReview as unknown as Template<never>, 30, 60],
 ];
 
 describe.each(RANGES.map(([t, min, max]) => [t.id, t, min, max] as const))(
@@ -126,5 +128,19 @@ describe("ProductLaunch demo choreography", () => {
     expect(state(click2 - 0.05).typed).toBe("Which plans grew fastest?");
     expect(state(click2 + 0.12).button.pressed).toBeGreaterThan(0);
     expect(c.toastDelay).toBeGreaterThan(click2);
+  });
+});
+
+describe("YearInReview", () => {
+  it("leaves out the optional scenes without their data", () => {
+    const full = yearInReview.duration(yearInReviewSample);
+    const bare = yearInReview.duration({
+      ...yearInReviewSample,
+      growth: undefined,
+      activity: undefined,
+      highlights: undefined,
+    });
+    expect(bare).toBeLessThan(full);
+    expect(yearInReview.schema.safeParse({ ...yearInReviewSample, kpis: [] }).success).toBe(false);
   });
 });

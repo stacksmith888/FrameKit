@@ -4,7 +4,7 @@
 // Docs: https://plausible.io/docs/stats-api
 import { getJson, type Http } from "./http.js";
 import { monthsEnding, type Month } from "./month.js";
-import { percentChange, type Metric, type SourceResult } from "./types.js";
+import { DEFAULT_WINDOW, percentChange, type Metric, type SourceResult } from "./types.js";
 
 type QueryResult = { results: { metrics: number[]; dimensions: string[] }[] };
 
@@ -13,6 +13,8 @@ export async function plausibleStats(o: {
   siteId: string;
   baseUrl?: string;
   month: Month;
+  /** Months in the charts, ending with `month`. Default 6; longer windows also get exact totals. */
+  window?: number;
   http: Http;
 }): Promise<SourceResult> {
   const base = (o.baseUrl || "https://plausible.io").replace(/\/$/, "");
@@ -30,7 +32,8 @@ export async function plausibleStats(o: {
       )
     ).data.results;
 
-  const months = monthsEnding(o.month, 6);
+  const window = o.window ?? DEFAULT_WINDOW;
+  const months = monthsEnding(o.month, window);
   const range = (from: Month, to: Month) => [from.firstDay, to.lastDay];
 
   const byMonth = await query({
@@ -84,7 +87,18 @@ export async function plausibleStats(o: {
       suffix: " visitors",
     });
   }
+  // Unique visitors over the whole window: summing the months would count returning people
+  // once per month.
+  let windowTotals: { visitors: number; pageviews: number } | undefined;
+  if (window !== DEFAULT_WINDOW) {
+    const [all] = await query({
+      metrics: ["visitors", "pageviews"],
+      date_range: range(months[0]!, o.month),
+    });
+    windowTotals = { visitors: all?.metrics[0] ?? 0, pageviews: all?.metrics[1] ?? 0 };
+  }
   return {
+    ...(windowTotals ? { windowTotals } : {}),
     metrics,
     series: [
       { id: "visitors", title: "Website visitors by month", labels, values: visitors },

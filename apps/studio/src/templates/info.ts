@@ -13,6 +13,8 @@ export type TemplateInfo = {
   script: string;
   /** A representative moment, in seconds, used for thumbnails. */
   posterSeconds: number;
+  /** The release it came in: the original four, or Pack 2. */
+  pack?: "core" | "pack2";
 };
 
 export const productLaunchInfo = {
@@ -47,11 +49,21 @@ export const testimonialReelInfo = {
   script: "testimonials",
 } satisfies TemplateInfo;
 
+export const yearInReviewInfo = {
+  slug: "year-in-review",
+  posterSeconds: 22,
+  id: "YearInReview",
+  title: "Year in review",
+  script: "year",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
 export const TEMPLATE_INFO = [
   productLaunchInfo,
   statsRecapInfo,
   changelogInfo,
   testimonialReelInfo,
+  yearInReviewInfo,
 ] as const satisfies readonly TemplateInfo[];
 
 export const FORMAT_SIZES = [

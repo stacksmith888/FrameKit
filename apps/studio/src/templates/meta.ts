@@ -7,6 +7,7 @@ import {
   statsRecapInfo,
   changelogInfo,
   testimonialReelInfo,
+  yearInReviewInfo,
   type TemplateInfo,
 } from "./info";
 import {
@@ -14,12 +15,14 @@ import {
   productLaunchCopy,
   statsRecapCopy,
   testimonialReelCopy,
+  yearInReviewCopy,
   type TemplateCopy,
 } from "./copy";
 import { changelogSample, changelogSchema } from "./changelog/schema";
 import { productLaunchSample, productLaunchSchema } from "./product-launch/schema";
 import { statsRecapSample, statsRecapSchema } from "./stats-recap/schema";
 import { testimonialReelSample, testimonialReelSchema } from "./testimonial-reel/schema";
+import { yearInReviewSample, yearInReviewSchema } from "./year-in-review/schema";
 
 export type TemplateMeta<S extends z.ZodType = z.ZodType> = TemplateInfo &
   TemplateCopy & {
@@ -59,11 +62,19 @@ export const testimonialReelMeta = meta({
   sample: testimonialReelSample,
 });
 
+export const yearInReviewMeta = meta({
+  ...yearInReviewInfo,
+  ...yearInReviewCopy,
+  schema: yearInReviewSchema,
+  sample: yearInReviewSample,
+});
+
 export const TEMPLATE_META = [
   productLaunchMeta,
   statsRecapMeta,
   changelogMeta,
   testimonialReelMeta,
+  yearInReviewMeta,
 ] as const satisfies readonly TemplateMeta[];
 
 export { FORMAT_SIZES, TEMPLATE_INFO, type TemplateInfo } from "./info";

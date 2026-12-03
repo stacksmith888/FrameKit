@@ -1,4 +1,4 @@
-// The playground's items as plain data: the 24 kit components and the 4 video templates, with
+// The playground's items as plain data: every kit component and video template, with
 // their definitions (schema, sample props, UI hints) loaded on demand. No component code, so the
 // server can use this to work out where the page starts (start.ts); catalog.ts adds the code
 // loaders for the browser.

@@ -1550,5 +1550,456 @@
       "required": false,
       "description": "Extra classes for the root. Sizes are in em: set the font size here to scale it."
     }
+  ],
+  "ContributionHeatmap": [
+    {
+      "name": "values",
+      "type": "number[]",
+      "required": true,
+      "description": "One count per day, starting at `startDate`. A year is 365 or 366 values."
+    },
+    {
+      "name": "startDate",
+      "type": "string",
+      "required": true,
+      "description": "Date of the first value, `\"YYYY-MM-DD\"`."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "weekStart",
+      "type": "\"sunday\" | \"monday\"",
+      "required": false,
+      "default": "\"monday\"",
+      "description": "First row of each week column."
+    },
+    {
+      "name": "levels",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "Color steps above zero; a day's step is its count relative to the busiest day."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "the busiest day's",
+      "description": "The count that gets the darkest color. Set it to share one scale between several heatmaps."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color of the busiest days: theme token or CSS color."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "default": "\"contributions\"",
+      "description": "What is counted, after the total: `\"1,204 commits\"`."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": false,
+      "default": "none",
+      "description": "Text after the total, e.g. `\"in 2026\"`."
+    },
+    {
+      "name": "showTotal",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the total above the grid; it counts up as the cells fill."
+    },
+    {
+      "name": "showMonthLabels",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show month names above the grid."
+    },
+    {
+      "name": "showWeekdayLabels",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show every other weekday name beside the grid."
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the less-to-more color legend."
+    },
+    {
+      "name": "lessLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"Less\"",
+      "description": "Legend label before the lightest color."
+    },
+    {
+      "name": "moreLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"More\"",
+      "description": "Legend label after the darkest color."
+    },
+    {
+      "name": "monthNames",
+      "type": "string[]",
+      "required": false,
+      "default": "English abbreviations",
+      "description": "Twelve month names, January first."
+    },
+    {
+      "name": "weekdayNames",
+      "type": "string[]",
+      "required": false,
+      "default": "English abbreviations",
+      "description": "Seven weekday names, Sunday first."
+    },
+    {
+      "name": "sweep",
+      "type": "\"diagonal\" | \"columns\"",
+      "required": false,
+      "default": "\"diagonal\"",
+      "description": "Order the cells appear in: `\"diagonal\"` sweeps from the top-left corner, `\"columns\"` one week after another."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutBack\"",
+      "description": "Easing of each cell's pop-in."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale the labels."
+    }
+  ],
+  "AreaChart": [
+    {
+      "name": "series",
+      "type": "AreaSeries[]",
+      "required": true,
+      "description": "One or more areas, bottom first when stacked."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": false,
+      "description": "X-axis labels, one per point."
+    },
+    {
+      "name": "stacked",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Stack the series on top of each other (the top edge is the total). Off: areas overlap."
+    },
+    {
+      "name": "reveal",
+      "type": "\"rise\" | \"draw\"",
+      "required": false,
+      "default": "\"rise\"",
+      "description": "`\"rise\"` grows the areas up from the baseline; `\"draw\"` reveals them left to right."
+    },
+    {
+      "name": "curve",
+      "type": "\"smooth\" | \"linear\"",
+      "required": false,
+      "default": "\"smooth\"",
+      "description": "`\"smooth\"` never overshoots the data; `\"linear\"` draws straight segments."
+    },
+    {
+      "name": "showLine",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw a line along the top edge of each area."
+    },
+    {
+      "name": "showGrid",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show y-axis gridlines and tick labels."
+    },
+    {
+      "name": "showEndValue",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Label the last point: the total when stacked, each series otherwise."
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a legend (only drawn with 2+ series)."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "default": "auto (includes zero)",
+      "description": "Fixed bottom of the y-axis."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "auto",
+      "description": "Fixed top of the y-axis."
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "default": "2.5",
+      "description": "Edge line thickness in pixels."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of the reveal."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "required": false,
+      "default": "240",
+      "description": "Chart height, any CSS length or pixels."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale all labels."
+    }
+  ],
+  "Sparkline": [
+    {
+      "name": "values",
+      "type": "number[]",
+      "required": true,
+      "description": "The values, left to right (at least 2)."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Line color: theme token or CSS color."
+    },
+    {
+      "name": "trendColor",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Color the line by its trend instead: positive when the last value is above the first, negative when below."
+    },
+    {
+      "name": "invert",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "With `trendColor`, a decrease is good (e.g. latency)."
+    },
+    {
+      "name": "showArea",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Fill a soft gradient under the line."
+    },
+    {
+      "name": "showEndDot",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Mark the last point with a dot."
+    },
+    {
+      "name": "showMinMax",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Mark the lowest and highest points with small dots."
+    },
+    {
+      "name": "includeZero",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Include zero in the vertical range. Off: the line uses the full height."
+    },
+    {
+      "name": "curve",
+      "type": "\"smooth\" | \"linear\"",
+      "required": false,
+      "default": "\"smooth\"",
+      "description": "`\"smooth\"` or `\"linear\"`."
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "default": "2",
+      "description": "Line thickness in pixels."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of the draw-on."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "required": false,
+      "default": "\"8em\"",
+      "description": "Width, any CSS length or pixels."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "required": false,
+      "default": "\"2.5em\"",
+      "description": "Height, any CSS length or pixels."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
   ]
 }

@@ -23,6 +23,9 @@ import type {
   TypingInputViewProps,
   WipeTransitionViewProps,
   WordRevealViewProps,
+  ContributionHeatmapViewProps,
+  AreaChartViewProps,
+  SparklineViewProps,
 } from "@framekit/kit/views";
 import type { ComponentType, ReactNode } from "react";
 
@@ -62,6 +65,9 @@ export type DemoKit = {
   SplitCompare: C<SplitCompareViewProps>;
   LogoReveal: C<LogoRevealViewProps>;
   LowerThird: C<LowerThirdViewProps>;
+  ContributionHeatmap: C<ContributionHeatmapViewProps>;
+  AreaChart: C<AreaChartViewProps>;
+  Sparkline: C<SparklineViewProps>;
 };
 
 /** Every component name in the kit, in catalog order. */
@@ -90,6 +96,9 @@ export const KIT_COMPONENTS = [
   "SplitCompare",
   "LogoReveal",
   "LowerThird",
+  "ContributionHeatmap",
+  "AreaChart",
+  "Sparkline",
 ] as const satisfies readonly (keyof DemoKit)[];
 
 /** Builds a demo kit by picking each component from a module (or mapping it). */

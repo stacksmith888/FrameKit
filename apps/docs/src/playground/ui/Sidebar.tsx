@@ -5,6 +5,11 @@ import { useId, useMemo, useState } from "react";
 import { TierBadge } from "@/components/TierBadge";
 import { ITEM_INFOS, loadItem, PLAYGROUND_CATEGORIES } from "../catalog";
 
+const COUNTS = {
+  components: ITEM_INFOS.filter((i) => i.kind === "component").length,
+  templates: ITEM_INFOS.filter((i) => i.kind === "template").length,
+};
+
 const prefetch = (id: string) => void loadItem(id).catch(() => {});
 
 export function Sidebar({
@@ -39,7 +44,7 @@ export function Sidebar({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search 24 components, 4 templates"
+          placeholder={`Search ${COUNTS.components} components, ${COUNTS.templates} templates`}
           className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-200"
         />
       </div>

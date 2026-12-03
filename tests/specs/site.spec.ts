@@ -1,7 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { COMPONENTS, PAID_PLANS } from "./catalog";
 
-const TEMPLATES = ["product-launch", "stats-recap", "changelog", "testimonial-reel"];
+const TEMPLATES = [
+  "product-launch",
+  "stats-recap",
+  "changelog",
+  "testimonial-reel",
+  "year-in-review",
+];
 const REMOTION_NOTE =
   "Using the Remotion half requires your own Remotion license: free for individuals and companies up to 3 people; larger companies need a Remotion Company License";
 

@@ -53,6 +53,39 @@ const statsSchema = z
   })
   .strict();
 
+const yearSchema = z
+  .object({
+    metrics: z
+      .array(z.enum(METRIC_IDS))
+      .min(2)
+      .max(4)
+      .refine(unique, "List each metric once")
+      .optional()
+      .describe(
+        "The 2 to 4 numbers in the video (totals for the year, or the value at its end for MRR, stars and paying customers)",
+      ),
+    trend: z.enum(SERIES_IDS).optional().describe("Area chart (default: the first available)"),
+    activity: z
+      .enum(["commits", "none"])
+      .optional()
+      .describe("Calendar heatmap: GitHub commits per day (default), or none"),
+    highlights: z
+      .array(z.string().min(1).max(60))
+      .min(2)
+      .max(6)
+      .optional()
+      .describe('"What we shipped": 2 to 6 short lines (default: no such scene)'),
+    subtitle: z.string().min(1).max(80).optional().describe("Line under the title"),
+    closing: z
+      .object({
+        headline: z.string().min(1).max(60).optional(),
+        subline: z.string().min(1).max(80).optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
 export const SIZES = ["landscape", "square", "vertical"] as const;
 export type SizeName = (typeof SIZES)[number];
 
@@ -101,6 +134,9 @@ export const brandConfigSchema = z
       .strict()
       .optional(),
     stats: statsSchema.optional().describe("Monthly stats video (framekit render stats)"),
+    year: yearSchema
+      .optional()
+      .describe("Year in review video (framekit render year); sources as in stats"),
   })
   .strict()
   .describe("FrameKit Automation brand settings");

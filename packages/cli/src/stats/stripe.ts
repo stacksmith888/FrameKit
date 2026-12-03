@@ -19,7 +19,13 @@
 // Docs: https://docs.stripe.com/api/subscriptions/list, .../subscriptions/object
 import { getJson, type Http } from "./http.js";
 import { monthsEnding, type Month } from "./month.js";
-import { percentChange, type Metric, type Series, type SourceResult } from "./types.js";
+import {
+  DEFAULT_WINDOW,
+  percentChange,
+  type Metric,
+  type Series,
+  type SourceResult,
+} from "./types.js";
 
 type Price = {
   currency: string;
@@ -115,10 +121,14 @@ export async function listSubscriptions(key: string, http: Http): Promise<Stripe
 
 export function stripeStatsFrom(
   subs: StripeSubscription[],
-  { month, currency: wanted }: { month: Month; currency?: string },
+  {
+    month,
+    currency: wanted,
+    window = DEFAULT_WINDOW,
+  }: { month: Month; currency?: string; window?: number },
 ): SourceResult {
   const warnings: string[] = [];
-  const months = monthsEnding(month, 6);
+  const months = monthsEnding(month, window);
   const labels = months.map((m) => m.short);
   const customer = (s: StripeSubscription) =>
     typeof s.customer === "string" ? s.customer : s.customer.id;
@@ -216,6 +226,7 @@ const optionalDelta = (d: number | undefined) => (d === undefined ? {} : { delta
 export async function stripeStats(o: {
   key: string;
   month: Month;
+  window?: number;
   currency?: string;
   http: Http;
 }): Promise<SourceResult> {
@@ -225,6 +236,7 @@ export async function stripeStats(o: {
   const subs = await listSubscriptions(o.key, o.http);
   const result = stripeStatsFrom(subs, {
     month: o.month,
+    ...(o.window ? { window: o.window } : {}),
     ...(o.currency ? { currency: o.currency } : {}),
   });
   if (o.key.startsWith("sk_")) {

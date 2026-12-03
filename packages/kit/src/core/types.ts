@@ -25,3 +25,6 @@ export type { GridRevealOptions, GridPattern } from "./gridReveal.js";
 export type { WipeTransitionOptions } from "./wipeTransition.js";
 export type { SplitCompareOptions } from "./splitCompare.js";
 export type { LogoRevealProps, LowerThirdProps } from "./brand.js";
+export type { ContributionHeatmapProps } from "./contributionHeatmap.js";
+export type { AreaChartProps, AreaSeries } from "./areaChart.js";
+export type { SparklineProps } from "./sparkline.js";

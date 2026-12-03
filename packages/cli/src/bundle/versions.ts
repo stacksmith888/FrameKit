@@ -4,6 +4,7 @@
 export const BUNDLE_VERSIONS = {
   changelog: "1.0.0",
   "stats-recap": "1.0.0",
+  "year-in-review": "1.0.0",
 } as const;
 
 export type BundleSlug = keyof typeof BUNDLE_VERSIONS;
