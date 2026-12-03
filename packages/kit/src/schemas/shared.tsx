@@ -85,7 +85,7 @@ export type FieldMeta = {
   label: string;
   group: PropGroup;
   /** Control hint when the schema type alone is not enough. */
-  control?: "textarea" | "image";
+  control?: "textarea" | "image" | "transcript" | "audio" | "regions";
   /** Slider step for numbers (validation uses the schema's own constraints). */
   step?: number;
   /** Slider range for numbers the schema leaves unbounded. */

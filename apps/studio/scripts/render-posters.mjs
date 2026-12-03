@@ -24,8 +24,8 @@ const meta = readFileSync(join(studio, "src/templates/info.ts"), "utf8");
 const templates = [
   ...meta.matchAll(/slug: "([\w-]+)",\s*posterSeconds: ([\d.]+),\s*id: "(\w+)"/g),
 ].map(([, slug, seconds, id]) => ({ slug, seconds: Number(seconds), id }));
-if (templates.length !== 6) {
-  console.error(`expected 6 templates in info.ts, found ${templates.length}`);
+if (templates.length !== 8) {
+  console.error(`expected 8 templates in info.ts, found ${templates.length}`);
   process.exit(1);
 }
 
@@ -34,8 +34,8 @@ const specs = readFileSync(join(studio, "src/demos/specs.tsx"), "utf8");
 const demos = [
   ...specs.matchAll(/slug: "([\w-]+)",\s*component: "(\w+)",\s*durationInFrames: (\d+)/g),
 ].map(([, slug, id, frames]) => ({ slug, id, frames: Number(frames) }));
-if (demos.length !== 31) {
-  console.error(`expected 31 demos in specs.tsx, found ${demos.length}`);
+if (demos.length !== 35) {
+  console.error(`expected 35 demos in specs.tsx, found ${demos.length}`);
   process.exit(1);
 }
 

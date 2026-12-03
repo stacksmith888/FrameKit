@@ -67,6 +67,24 @@ export const milestoneCelebrationInfo = {
   pack: "pack2",
 } satisfies TemplateInfo;
 
+export const audiogramInfo = {
+  slug: "audiogram",
+  posterSeconds: 5.2,
+  id: "Audiogram",
+  title: "Audiogram",
+  script: "audiogram",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
+export const speakerAnnouncementInfo = {
+  slug: "speaker-announcement",
+  posterSeconds: 6.2,
+  id: "SpeakerAnnouncement",
+  title: "Speaker announcement",
+  script: "speaker",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
 export const TEMPLATE_INFO = [
   productLaunchInfo,
   statsRecapInfo,
@@ -74,6 +92,8 @@ export const TEMPLATE_INFO = [
   testimonialReelInfo,
   yearInReviewInfo,
   milestoneCelebrationInfo,
+  audiogramInfo,
+  speakerAnnouncementInfo,
 ] as const satisfies readonly TemplateInfo[];
 
 export const FORMAT_SIZES = [

@@ -32,3 +32,7 @@ export type { RaceBarChartProps, RaceSeries } from "./raceBarChart.js";
 export type { FunnelChartProps, FunnelStage } from "./funnelChart.js";
 export type { LeaderboardProps, LeaderboardEntry } from "./leaderboard.js";
 export type { MapPinsProps, MapPin } from "./mapPins.js";
+export type { CaptionsProps, CaptionWord, CaptionPage } from "./captions.js";
+export type { KineticHeadlineProps, KineticWord } from "./kineticHeadline.js";
+export type { TickerMarqueeProps, TickerItem } from "./tickerMarquee.js";
+export type { AudioWaveformProps } from "./audioWaveform.js";

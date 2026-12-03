@@ -16,7 +16,18 @@ import type {
   ObjectField,
   TextField,
   UnionField,
+  TranscriptField,
+  AudioSamplesField,
+  AudioFileField,
 } from "../fields";
+import {
+  formatSeconds,
+  loudnessFromChannels,
+  parseTranscriptJson,
+  retimeText,
+  transcriptToText,
+  type TimedWord,
+} from "../media";
 import {
   emptyValue,
   fieldPath,
@@ -734,6 +745,254 @@ function UnionControl({ field, path, ...ctx }: ControlProps<UnionField>) {
 
 const humanizeKey = (k: string) => k.charAt(0).toUpperCase() + k.slice(1);
 
+const TEXTAREA = `${INPUT} min-h-24 resize-y font-mono text-xs leading-relaxed`;
+
+/** Timed words: edit the text (re-timed at a speaking rate) or paste Whisper-style JSON. */
+function TranscriptControl({ field, path, ...ctx }: ControlProps<TranscriptField>) {
+  const id = domId("pg", path);
+  const value = getIn(ctx.values, path);
+  const words = Array.isArray(value) ? (value as TimedWord[]) : [];
+  const [mode, setMode] = useState<"text" | "json">("text");
+  const [wpm, setWpm] = useState(160);
+  const [text, setText] = useState(() => transcriptToText(words));
+  const [json, setJson] = useState("");
+  const [localError, setLocalError] = useState<string>();
+  // Follow outside changes (Reset, share links) unless they came from this textarea.
+  const key = transcriptToText(words);
+  const [seen, setSeen] = useState(key);
+  if (seen !== key) {
+    setSeen(key);
+    if (text.trim().split(/\s+/).join(" ") !== key) setText(key);
+  }
+  const error = localError ?? ctx.errors.get(pathKey(path)) ?? firstChildError(ctx.errors, path);
+  const end = words.reduce((m, w) => Math.max(m, w.endMs ?? 0), 0);
+  const help =
+    mode === "text"
+      ? "Editing the text re-times every word at the speaking rate. For real timings, paste JSON."
+      : "An array of { word, startMs, endMs } or Whisper's { text, startMs, endMs }.";
+  return (
+    <Shell id={id} label={field.label} help={help} error={error} path={path} ctx={ctx}>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+          <span>
+            {words.length} words · {formatSeconds(end)}
+          </span>
+          <span role="group" aria-label="Edit as" className="flex gap-1">
+            {(["text", "json"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                className={`${SMALL_BUTTON} aria-pressed:border-indigo-400 aria-pressed:bg-indigo-50 aria-pressed:text-indigo-700`}
+                onClick={() => {
+                  setMode(m);
+                  setLocalError(undefined);
+                  if (m === "json") setJson(JSON.stringify(words, null, 1));
+                }}
+              >
+                {m === "text" ? "Text" : "Paste JSON"}
+              </button>
+            ))}
+          </span>
+        </div>
+        {mode === "text" ? (
+          <>
+            <textarea
+              id={id}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                const next = retimeText(e.target.value, wpm);
+                if (!next.length) return setLocalError("Type at least one word.");
+                setLocalError(undefined);
+                ctx.onChange(path, next);
+              }}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={describedBy(id, help, error)}
+              className={TEXTAREA}
+            />
+            <label className="flex items-center gap-2 text-xs text-slate-600">
+              Speaking rate
+              <input
+                type="number"
+                min={60}
+                max={300}
+                step={10}
+                value={wpm}
+                onChange={(e) => {
+                  const n = Number(e.target.value);
+                  if (!Number.isFinite(n)) return;
+                  setWpm(n);
+                  const next = retimeText(text, n);
+                  if (next.length) ctx.onChange(path, next);
+                }}
+                className={`${INPUT} w-20`}
+              />
+              words per minute
+            </label>
+          </>
+        ) : (
+          <>
+            <textarea
+              id={id}
+              value={json}
+              onChange={(e) => setJson(e.target.value)}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={describedBy(id, help, error)}
+              className={TEXTAREA}
+              spellCheck={false}
+            />
+            <button
+              type="button"
+              className={SMALL_BUTTON}
+              onClick={() => {
+                const parsed = parseTranscriptJson(json);
+                if (typeof parsed === "string") return setLocalError(parsed);
+                setLocalError(undefined);
+                setText(transcriptToText(parsed));
+                ctx.onChange(path, parsed);
+              }}
+            >
+              Apply JSON
+            </button>
+          </>
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+/** Decodes an audio file in the browser (Web Audio). Nothing is uploaded. */
+async function decodeAudio(file: File): Promise<{ channels: Float32Array[]; sampleRate: number }> {
+  const ctx = new AudioContext();
+  try {
+    const buffer = await ctx.decodeAudioData(await file.arrayBuffer());
+    const channels = Array.from({ length: buffer.numberOfChannels }, (_, i) =>
+      buffer.getChannelData(i),
+    );
+    return { channels, sampleRate: buffer.sampleRate };
+  } finally {
+    void ctx.close();
+  }
+}
+
+/** Samples per second the audio editor computes (the component's default). */
+const AUDIO_RATE = 30;
+
+/** Loudness samples from an audio file the visitor picks; decoded locally. */
+function AudioSamplesControl({ field, path, ...ctx }: ControlProps<AudioSamplesField>) {
+  const id = domId("pg", path);
+  const value = getIn(ctx.values, path);
+  const samples = Array.isArray(value) ? (value as number[]) : [];
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<string>();
+  const [localError, setLocalError] = useState<string>();
+  const error = localError ?? ctx.errors.get(pathKey(path));
+  const help = field.help ?? "Pick an audio file: it is read in your browser, not uploaded.";
+  const rateValue = getIn(ctx.values, [...path.slice(0, -1), "samplesPerSecond"]);
+  const rate = typeof rateValue === "number" ? rateValue : AUDIO_RATE;
+  return (
+    <Shell id={id} label={field.label} help={help} error={error} path={path} ctx={ctx}>
+      <div className="flex items-center gap-2">
+        <span className="min-w-0 flex-1 truncate text-xs text-slate-600" aria-live="polite">
+          {status ?? `${samples.length} samples · ${formatSeconds((samples.length / rate) * 1000)}`}
+        </span>
+        <button
+          id={id}
+          type="button"
+          className={`${SMALL_BUTTON} flex-none py-1.5`}
+          onClick={() => fileRef.current?.click()}
+          aria-describedby={describedBy(id, help, error)}
+        >
+          Audio file…
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="audio/*"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="hidden"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (!file) return;
+            setLocalError(undefined);
+            setStatus(`Reading ${file.name}…`);
+            try {
+              const { channels, sampleRate } = await decodeAudio(file);
+              const next = loudnessFromChannels(channels, sampleRate, AUDIO_RATE);
+              if (next.length > 20000) throw new Error("too long");
+              ctx.onChange([...path.slice(0, -1), "samplesPerSecond"], AUDIO_RATE);
+              ctx.onChange(path, next);
+              setStatus(`${file.name} · ${formatSeconds((next.length / AUDIO_RATE) * 1000)}`);
+            } catch {
+              setStatus(undefined);
+              setLocalError("Could not read this audio file (or it is longer than 11 minutes).");
+            }
+          }}
+        />
+      </div>
+    </Shell>
+  );
+}
+
+/** An audio file prop: a URL or path, or a local file played from a blob URL (this tab only). */
+function AudioFileControl({ field, path, ...ctx }: ControlProps<AudioFileField>) {
+  const id = domId("pg", path);
+  const error = ctx.errors.get(pathKey(path));
+  const value = getIn(ctx.values, path);
+  const str = typeof value === "string" ? value : "";
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [name, setName] = useState<string>();
+  const isLocal = str.startsWith("blob:");
+  return (
+    <Shell id={id} label={field.label} help={field.help} error={error} path={path} ctx={ctx}>
+      <div className="flex items-center gap-2">
+        <input
+          id={id}
+          type="text"
+          inputMode="url"
+          value={isLocal ? "" : str}
+          placeholder={
+            isLocal ? `${name ?? "Local file"} (this tab only)` : "https://… or /audio/…"
+          }
+          onChange={(e) =>
+            ctx.onChange(path, e.target.value === "" && field.optional ? undefined : e.target.value)
+          }
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(id, field.help, error)}
+          className={INPUT}
+          spellCheck={false}
+        />
+        <button
+          type="button"
+          className={`${SMALL_BUTTON} flex-none py-1.5`}
+          onClick={() => fileRef.current?.click()}
+        >
+          File…
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="audio/*"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (isLocal) URL.revokeObjectURL(str);
+            setName(file.name);
+            ctx.onChange(path, URL.createObjectURL(file));
+            e.target.value = "";
+          }}
+        />
+      </div>
+    </Shell>
+  );
+}
+
 /** Renders the control for any field. */
 export function FieldControl({ field, path, ...ctx }: ControlProps<Field>) {
   switch (field.kind) {
@@ -757,6 +1016,12 @@ export function FieldControl({ field, path, ...ctx }: ControlProps<Field>) {
       return <ObjectControl field={field} path={path} {...ctx} />;
     case "union":
       return <UnionControl field={field} path={path} {...ctx} />;
+    case "transcript":
+      return <TranscriptControl field={field} path={path} {...ctx} />;
+    case "audioSamples":
+      return <AudioSamplesControl field={field} path={path} {...ctx} />;
+    case "audioFile":
+      return <AudioFileControl field={field} path={path} {...ctx} />;
     case "json":
       return <JsonControl field={field} path={path} {...ctx} />;
   }

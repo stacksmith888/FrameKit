@@ -128,6 +128,22 @@ export const SPEC_LOADERS: Record<ComponentName, () => Promise<PropsSpec>> = {
     import("@framekit/kit/schemas/mapPins.schema").then(
       (m) => m.mapPinsProps as unknown as PropsSpec,
     ),
+  Captions: () =>
+    import("@framekit/kit/schemas/captions.schema").then(
+      (m) => m.captionsProps as unknown as PropsSpec,
+    ),
+  KineticHeadline: () =>
+    import("@framekit/kit/schemas/kineticHeadline.schema").then(
+      (m) => m.kineticHeadlineProps as unknown as PropsSpec,
+    ),
+  TickerMarquee: () =>
+    import("@framekit/kit/schemas/tickerMarquee.schema").then(
+      (m) => m.tickerMarqueeProps as unknown as PropsSpec,
+    ),
+  AudioWaveform: () =>
+    import("@framekit/kit/schemas/audioWaveform.schema").then(
+      (m) => m.audioWaveformProps as unknown as PropsSpec,
+    ),
 };
 
 /** A template's schema and sample props, apart from its component. */
@@ -160,5 +176,13 @@ export const TEMPLATE_SCHEMA_LOADERS: Record<string, () => Promise<TemplateSchem
   "milestone-celebration": () =>
     import("@framekit/studio/templates/milestone-celebration/schema").then((m) =>
       asSchema(m.milestoneCelebrationSchema, m.milestoneCelebrationSample),
+    ),
+  audiogram: () =>
+    import("@framekit/studio/templates/audiogram/schema").then((m) =>
+      asSchema(m.audiogramSchema, m.audiogramSample),
+    ),
+  "speaker-announcement": () =>
+    import("@framekit/studio/templates/speaker-announcement/schema").then((m) =>
+      asSchema(m.speakerAnnouncementSchema, m.speakerAnnouncementSample),
     ),
 };

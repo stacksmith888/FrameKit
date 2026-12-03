@@ -1,9 +1,14 @@
 import { typingInputState } from "@framekit/kit/core";
 import { describe, expect, it } from "vitest";
+import { audiogramSample } from "./audiogram/schema";
+import { clipSeconds } from "./audiogram/Audiogram";
+import { envelopeFromTranscript } from "./audiogram/envelope";
 import {
+  audiogram,
   changelog,
   milestoneCelebration,
   productLaunch,
+  speakerAnnouncement,
   statsRecap,
   testimonialReel,
   yearInReview,
@@ -25,6 +30,8 @@ const RANGES: Array<[Template<never>, number, number]> = [
   [testimonialReel as unknown as Template<never>, 15, 30],
   [yearInReview as unknown as Template<never>, 30, 60],
   [milestoneCelebration as unknown as Template<never>, 12, 25],
+  [audiogram as unknown as Template<never>, 8, 60],
+  [speakerAnnouncement as unknown as Template<never>, 15, 20],
 ];
 
 describe.each(RANGES.map(([t, min, max]) => [t.id, t, min, max] as const))(
@@ -179,5 +186,28 @@ describe("MilestoneCelebration", () => {
     expect(confettiAt(p, 0.4, 3).dy).toBeLessThan(0);
     expect(confettiAt(p, 3, 3).dy).toBeGreaterThan(confettiAt(p, 0.4, 3).dy);
     expect(confettiAt(p, 3, 3).opacity).toBe(0);
+  });
+});
+
+describe("Audiogram", () => {
+  it("the clip lasts as long as the transcript, so captions and audio stay in step", () => {
+    const last = audiogramSample.transcript.at(-1)!.endMs;
+    expect(clipSeconds(audiogramSample) * 1000).toBeGreaterThan(last);
+    expect(audiogram.scenes(audiogramSample)[0]!.id).toBe("clip");
+  });
+
+  it("without audio, the waveform follows the transcript: loud in words, quiet between", () => {
+    const words = [
+      { word: "hello", startMs: 0, endMs: 500 },
+      { word: "world", startMs: 2000, endMs: 2500 },
+    ];
+    const env = envelopeFromTranscript(words, 10);
+    expect(env).toEqual(envelopeFromTranscript(words, 10));
+    expect(Math.max(...env.slice(0, 5))).toBeGreaterThan(0.3);
+    expect(env.slice(6, 19).every((v) => v === 0)).toBe(true);
+  });
+
+  it("rejects an empty transcript", () => {
+    expect(audiogram.schema.safeParse({ ...audiogramSample, transcript: [] }).success).toBe(false);
   });
 });

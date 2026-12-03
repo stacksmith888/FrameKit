@@ -32,4 +32,8 @@ export { RaceBarChartView, type RaceBarChartViewProps } from "./RaceBarChartView
 export { FunnelChartView, type FunnelChartViewProps } from "./FunnelChartView.js";
 export { LeaderboardView, type LeaderboardViewProps } from "./LeaderboardView.js";
 export { MapPinsView, type MapPinsViewProps } from "./MapPinsView.js";
+export { CaptionsView, type CaptionsViewProps } from "./CaptionsView.js";
+export { KineticHeadlineView, type KineticHeadlineViewProps } from "./KineticHeadlineView.js";
+export { TickerMarqueeView, type TickerMarqueeViewProps } from "./TickerMarqueeView.js";
+export { AudioWaveformView, type AudioWaveformViewProps } from "./AudioWaveformView.js";
 export { ImageProvider, FkImage, type ImageComponent, type TextTag } from "./media.js";

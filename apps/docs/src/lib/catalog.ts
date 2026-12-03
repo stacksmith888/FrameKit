@@ -395,6 +395,52 @@ const values = [3, 0, 0, 5, 8, 2, 1, 0, 12, 4 /* … */];`,
     usage: `<MapPins pins={pins} routes={[{ from: 0, to: 1 }]} {TIMING} />`,
     seconds: 2.8,
   },
+  captions: {
+    summary:
+      "Word-by-word captions from a timed transcript: lines break between words, pages turn on silence, and the word being spoken is highlighted.",
+    seoTitle: "Animated Captions React Component | Remotion word-by-word subtitles",
+    seoDescription:
+      "Word-by-word animated captions for React and Remotion from Whisper-style word timestamps: the active word highlighted, lines that never split a word, pages that turn on silence.",
+    setup: `// Word timestamps, e.g. from Whisper (toCaptionWords() converts { text, startMs, endMs }).
+const words = [
+  { word: "We", startMs: 120, endMs: 260 },
+  { word: "rebuilt", startMs: 260, endMs: 620 },
+  { word: "the", startMs: 620, endMs: 720 },
+  { word: "editor.", startMs: 720, endMs: 1120 },
+];`,
+    usage: `<Captions words={words} activeStyle="pill" />`,
+    seconds: 6,
+  },
+  "kinetic-headline": {
+    summary:
+      "A headline with weight: words slam, rise from a mask or slide in one by one, and the words that matter light up with an underline.",
+    seoTitle: "Kinetic Typography React Component | Remotion kinetic headline",
+    seoDescription:
+      "Kinetic typography for React and Remotion: headline words that slam, rise or slide in one by one, with emphasized words in color and an underline that draws in.",
+    usage: `<KineticHeadline text={"Ship videos\\nas fast as code"} emphasis={["fast"]} effect="slam" {TIMING} />`,
+    seconds: 1.8,
+  },
+  "ticker-marquee": {
+    summary:
+      "A ticker strip that scrolls items past in a seamless loop: the last frame matches the first, so it can repeat for as long as the video runs.",
+    seoTitle: "Ticker Marquee React Component | Remotion news ticker loop",
+    seoDescription:
+      "A seamless looping ticker marquee for React and Remotion: items with values and up/down changes scroll past under a fixed LIVE tag, with no measuring and no timers.",
+    usage: `<TickerMarquee label="Live" items={[{ text: "Signups", value: "1,284", change: 12.4 }]} loops={2} {TIMING} />`,
+    seconds: 8,
+  },
+  "audio-waveform": {
+    summary:
+      "Bars that follow an audio track's loudness: live around the current moment for audiograms, or the whole track with the played part in color.",
+    seoTitle: "Audio Waveform React Component | Remotion audiogram visualizer",
+    seoDescription:
+      "An audio waveform for React and Remotion: in Remotion it reads your audio file with @remotion/media-utils; on the web it draws a precomputed loudness array. Live or whole-track modes.",
+    setup: `// Remotion: <AudioWaveform src={staticFile("episode.mp3")} /> computes the samples itself.
+// Web: precompute loudness 0..1 per 1/30 s once (e.g. with the Web Audio API) and pass it in.
+const samples = [0, 0.4, 0.9, 0.6, 0.2 /* … */];`,
+    usage: `<AudioWaveform samples={samples} samplesPerSecond={30} />`,
+    seconds: 8,
+  },
 };
 
 export const catalog: CatalogEntry[] = catalogIndex.map((entry) => {

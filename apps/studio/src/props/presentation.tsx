@@ -56,6 +56,10 @@ export const PRESENTATION: Record<ComponentName, Presentation> = {
   FunnelChart: { className: "w-[960px] text-[26px]" },
   Leaderboard: { className: "w-[760px] text-[28px]" },
   MapPins: { className: "w-[1160px] text-[18px]" },
+  Captions: { className: "w-[1040px] text-[56px]" },
+  KineticHeadline: { className: "text-[96px] text-center" },
+  TickerMarquee: { className: "w-[1100px] text-[30px]" },
+  AudioWaveform: { className: "w-[900px] text-[40px]" },
 };
 
 /** The browser frame AnimatedCursor moves over. */

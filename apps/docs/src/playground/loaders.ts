@@ -83,6 +83,20 @@ export const WEB_LOADERS: Record<ComponentName, () => Promise<AnyComponent>> = {
     import("@framekit/kit/web/Leaderboard").then((m) => m.Leaderboard as unknown as AnyComponent),
   MapPins: () =>
     import("@framekit/kit/web/MapPins").then((m) => m.MapPins as unknown as AnyComponent),
+  Captions: () =>
+    import("@framekit/kit/web/Captions").then((m) => m.Captions as unknown as AnyComponent),
+  KineticHeadline: () =>
+    import("@framekit/kit/web/KineticHeadline").then(
+      (m) => m.KineticHeadline as unknown as AnyComponent,
+    ),
+  TickerMarquee: () =>
+    import("@framekit/kit/web/TickerMarquee").then(
+      (m) => m.TickerMarquee as unknown as AnyComponent,
+    ),
+  AudioWaveform: () =>
+    import("@framekit/kit/web/AudioWaveform").then(
+      (m) => m.AudioWaveform as unknown as AnyComponent,
+    ),
 };
 
 /** Remotion adapter of each component. */
@@ -187,6 +201,20 @@ export const REMOTION_LOADERS: Record<ComponentName, () => Promise<AnyComponent>
     ),
   MapPins: () =>
     import("@framekit/kit/remotion/MapPins").then((m) => m.MapPins as unknown as AnyComponent),
+  Captions: () =>
+    import("@framekit/kit/remotion/Captions").then((m) => m.Captions as unknown as AnyComponent),
+  KineticHeadline: () =>
+    import("@framekit/kit/remotion/KineticHeadline").then(
+      (m) => m.KineticHeadline as unknown as AnyComponent,
+    ),
+  TickerMarquee: () =>
+    import("@framekit/kit/remotion/TickerMarquee").then(
+      (m) => m.TickerMarquee as unknown as AnyComponent,
+    ),
+  AudioWaveform: () =>
+    import("@framekit/kit/remotion/AudioWaveform").then(
+      (m) => m.AudioWaveform as unknown as AnyComponent,
+    ),
 };
 
 /** A template as the playground uses it: its component and its length for a set of props. */
@@ -212,5 +240,11 @@ export const TEMPLATE_LOADERS: Record<string, () => Promise<LoadedTemplate>> = {
   "milestone-celebration": () =>
     import("@framekit/studio/templates/milestone-celebration").then((m) =>
       asLoaded(m.milestoneCelebration),
+    ),
+  audiogram: () =>
+    import("@framekit/studio/templates/audiogram").then((m) => asLoaded(m.audiogram)),
+  "speaker-announcement": () =>
+    import("@framekit/studio/templates/speaker-announcement").then((m) =>
+      asLoaded(m.speakerAnnouncement),
     ),
 };

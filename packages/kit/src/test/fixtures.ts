@@ -30,6 +30,10 @@ import type { RaceBarChartViewProps } from "../views/RaceBarChartView.js";
 import type { FunnelChartViewProps } from "../views/FunnelChartView.js";
 import type { LeaderboardViewProps } from "../views/LeaderboardView.js";
 import type { MapPinsViewProps } from "../views/MapPinsView.js";
+import type { CaptionsViewProps } from "../views/CaptionsView.js";
+import type { KineticHeadlineViewProps } from "../views/KineticHeadlineView.js";
+import type { TickerMarqueeViewProps } from "../views/TickerMarqueeView.js";
+import type { AudioWaveformViewProps } from "../views/AudioWaveformView.js";
 
 export const fixtures = {
   Counter: { from: 0, to: 12840, prefix: "$" } satisfies CounterViewProps,
@@ -184,6 +188,29 @@ export const fixtures = {
     ],
     routes: [{ from: 0, to: 1 }],
   } satisfies MapPinsViewProps,
+  Captions: {
+    words: [
+      { word: "We", startMs: 0, endMs: 200 },
+      { word: "rebuilt", startMs: 200, endMs: 600 },
+      { word: "the", startMs: 600, endMs: 700 },
+      { word: "editor", startMs: 700, endMs: 1200 },
+    ],
+  } satisfies CaptionsViewProps,
+  KineticHeadline: {
+    text: "Ship videos\nas fast as code",
+    emphasis: ["fast"],
+  } satisfies KineticHeadlineViewProps,
+  TickerMarquee: {
+    label: "Live",
+    items: [
+      { text: "Signups", value: "1,284", change: 12.4 },
+      { text: "Churn", value: "1.8%", change: -0.4 },
+      { text: "New release" },
+    ],
+  } satisfies TickerMarqueeViewProps,
+  AudioWaveform: {
+    samples: [0, 0.2, 0.8, 0.5, 0.1, 0, 0.6, 0.9, 0.4, 0.2, 0],
+  } satisfies AudioWaveformViewProps,
 };
 
 export type FixtureName = keyof typeof fixtures;

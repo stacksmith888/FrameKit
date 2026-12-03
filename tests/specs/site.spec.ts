@@ -8,6 +8,8 @@ const TEMPLATES = [
   "testimonial-reel",
   "year-in-review",
   "milestone-celebration",
+  "audiogram",
+  "speaker-announcement",
 ];
 const REMOTION_NOTE =
   "Using the Remotion half requires your own Remotion license: free for individuals and companies up to 3 people; larger companies need a Remotion Company License";

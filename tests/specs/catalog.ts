@@ -38,6 +38,10 @@ const DECLARED: Array<{ slug: string; tier: "free" | "pro"; pack?: "pack2" }> = 
   { slug: "funnel-chart", tier: "free", pack: "pack2" },
   { slug: "leaderboard", tier: "free", pack: "pack2" },
   { slug: "map-pins", tier: "free", pack: "pack2" },
+  { slug: "captions", tier: "free", pack: "pack2" },
+  { slug: "kinetic-headline", tier: "free", pack: "pack2" },
+  { slug: "ticker-marquee", tier: "free", pack: "pack2" },
+  { slug: "audio-waveform", tier: "free", pack: "pack2" },
 ];
 
 /** The tiers of the build under test: without paid plans, every component is free. */

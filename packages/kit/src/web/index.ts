@@ -40,6 +40,10 @@ export { RaceBarChart, type WebRaceBarChartProps } from "./RaceBarChart.js";
 export { FunnelChart, type WebFunnelChartProps } from "./FunnelChart.js";
 export { Leaderboard, type WebLeaderboardProps } from "./Leaderboard.js";
 export { MapPins, type WebMapPinsProps } from "./MapPins.js";
+export { Captions, type WebCaptionsProps } from "./Captions.js";
+export { KineticHeadline, type WebKineticHeadlineProps } from "./KineticHeadline.js";
+export { TickerMarquee, type WebTickerMarqueeProps } from "./TickerMarquee.js";
+export { AudioWaveform, type WebAudioWaveformProps } from "./AudioWaveform.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -72,6 +76,10 @@ export type {
   FunnelChartViewProps,
   LeaderboardViewProps,
   MapPinsViewProps,
+  CaptionsViewProps,
+  KineticHeadlineViewProps,
+  TickerMarqueeViewProps,
+  AudioWaveformViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

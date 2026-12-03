@@ -72,11 +72,37 @@ export const milestoneCelebrationCopy = {
   seconds: [12, 25],
   outline: [
     "Counter counting up to the milestone, with a seeded confetti burst as it lands",
-    "WordReveal headline and subline",
+    "KineticHeadline headline with emphasized words, and a subline",
     "MapPins of up to 12 places (optional)",
     "LogoReveal, thank-you line and a second burst",
   ],
   seoTitle: "Milestone celebration video template for React and Remotion",
+} satisfies TemplateCopy;
+
+export const audiogramCopy = {
+  description:
+    "A podcast or interview clip for social feeds: cover art and episode title, a waveform that follows the audio, word-by-word captions from the transcript, and a call to listen to the full episode.",
+  seconds: [8, 60],
+  outline: [
+    "Cover art (or the show's initials), show and episode title",
+    "AudioWaveform computed from the audio file with @remotion/media-utils (or shaped by the transcript)",
+    "Captions from word timestamps, the spoken word highlighted",
+    "KineticHeadline call to listen, with the link",
+  ],
+  seoTitle: "Audiogram video template for React and Remotion",
+} satisfies TemplateCopy;
+
+export const speakerAnnouncementCopy = {
+  description:
+    "Announce a speaker for a meetup, conference, webinar or podcast: a kinetic intro, the speaker with photo, role and talk title over a ticker of topics, when and where, and a sign-up call to action.",
+  seconds: [15, 20],
+  outline: [
+    "KineticHeadline intro with the event name",
+    "Speaker photo, LowerThird with name and role, WordReveal talk title, TickerMarquee of topics",
+    "KineticHeadline and StaggerList of date, time and place",
+    "LogoReveal, KineticHeadline call to action and the sign-up link",
+  ],
+  seoTitle: "Speaker announcement video template for React and Remotion",
 } satisfies TemplateCopy;
 
 export const testimonialReelCopy = {

@@ -89,6 +89,8 @@ jobs:
           - { template: testimonials, format: square }
           - { template: year, format: landscape }
           - { template: milestone, format: landscape }
+          - { template: audiogram, format: landscape }
+          - { template: speaker, format: landscape }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

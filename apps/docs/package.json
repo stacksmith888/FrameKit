@@ -23,6 +23,7 @@
     "@framekit/cli": "workspace:*",
     "@framekit/kit": "workspace:*",
     "@framekit/studio": "workspace:*",
+    "@remotion/media-utils": "4.0.548",
     "@remotion/player": "4.0.548",
     "@remotion/zod-types": "4.0.548",
     "@shikijs/core": "4.6.0",

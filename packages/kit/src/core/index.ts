@@ -39,3 +39,7 @@ export * from "./funnelChart.js";
 export * from "./leaderboard.js";
 export * from "./mapPins.js";
 export * from "./geo.js";
+export * from "./captions.js";
+export * from "./kineticHeadline.js";
+export * from "./tickerMarquee.js";
+export * from "./audioWaveform.js";

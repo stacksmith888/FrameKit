@@ -61,12 +61,13 @@ function Headline({ p }: { p: P }) {
   const format = useFormat();
   return (
     <Center className="gap-10 text-center">
-      <R.WordReveal
-        as="h2"
+      <R.KineticHeadline
         text={p.headline}
+        emphasis={p.emphasis}
+        effect="slam"
         durationInFrames={s(1.4)}
         delayInFrames={s(0.2)}
-        className={`m-0 max-w-[16em] ${format === "landscape" ? "text-[84px]" : "text-[76px]"} leading-[1.08] font-bold tracking-tight text-balance`}
+        className={`max-w-[14em] ${format === "landscape" ? "text-[88px]" : "text-[78px]"} text-balance`}
       />
       {p.subline && (
         <R.Enter effect="rise" durationInFrames={s(0.6)} delayInFrames={s(1.5)}>

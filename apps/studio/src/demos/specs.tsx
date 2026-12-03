@@ -1,3 +1,5 @@
+import { sampleSpeechEnvelope } from "@framekit/kit/schemas/audioWaveform.schema";
+import { SAMPLE_TRANSCRIPT } from "@framekit/kit/schemas/captions.schema";
 import { sampleDailyCounts } from "@framekit/kit/schemas/contributionHeatmap.schema";
 import { MockCard, MockDashboard, MockFeed } from "./mocks";
 import type { Demo } from "./types";
@@ -7,6 +9,7 @@ import type { Demo } from "./types";
 // Sizes are pixels on a 1280×720 stage.
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+const SPEECH = sampleSpeechEnvelope(8);
 
 export const demos: Demo[] = [
   {
@@ -661,6 +664,71 @@ export const Launch = () => (
         {...t(3, 0.1)}
         className="w-[1160px] text-[18px]"
       />
+    ),
+  },
+  {
+    slug: "captions",
+    component: "Captions",
+    durationInFrames: 200,
+    render: ({ K, t }) => (
+      <div className="flex w-[1100px] flex-col items-center gap-8">
+        <div className="text-[22px] font-semibold tracking-[0.12em] text-fk-muted uppercase">
+          Release notes · v4.0
+        </div>
+        <K.Captions words={SAMPLE_TRANSCRIPT} {...t(6, 0)} className="text-[60px]" />
+      </div>
+    ),
+  },
+  {
+    slug: "kinetic-headline",
+    component: "KineticHeadline",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <K.KineticHeadline
+        text={"Ship videos\nas fast as code"}
+        emphasis={["fast"]}
+        {...t(1.8, 0.2)}
+        className="text-center text-[112px]"
+      />
+    ),
+  },
+  {
+    slug: "ticker-marquee",
+    component: "TickerMarquee",
+    durationInFrames: 240,
+    render: ({ K, t }) => (
+      <div className="w-[1180px]">
+        <K.TickerMarquee
+          label="Live"
+          items={[
+            { text: "Signups today", value: "1,284", change: 12.4 },
+            { text: "Active teams", value: "8,930", change: 3.1 },
+            { text: "Churn", value: "1.8%", change: -0.4 },
+            { text: "p95 latency", value: "182 ms", change: -6.2 },
+            { text: "MRR", value: "$128.4k", change: 4.7 },
+          ]}
+          {...t(8, 0)}
+          className="text-[30px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "audio-waveform",
+    component: "AudioWaveform",
+    durationInFrames: 240,
+    render: ({ K, t }) => (
+      <div className="flex w-[1000px] flex-col items-center gap-14">
+        <K.AudioWaveform samples={SPEECH} bars={56} {...t(8, 0)} height="220px" />
+        <K.AudioWaveform
+          samples={SPEECH}
+          mode="track"
+          bars={90}
+          shape="bars"
+          {...t(8, 0)}
+          height="70px"
+        />
+      </div>
     ),
   },
 ];

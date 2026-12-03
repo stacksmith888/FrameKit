@@ -89,15 +89,19 @@ Using the Remotion half requires your own Remotion license (see [License note](#
 Pack 2 adds components and templates for year-end, data, audio and product videos, built the
 same way and free like the rest. The docs site's gallery and playground have a Pack 2 filter.
 
-| Category      | Component           | What it does                                                                      |
-| ------------- | ------------------- | --------------------------------------------------------------------------------- |
-| Data & charts | ContributionHeatmap | Calendar heatmap of daily counts that fills in while the total counts             |
-|               | AreaChart           | Stacked or overlapping areas rising from the baseline                             |
-|               | Sparkline           | Small trend line without axes, for cards and tables                               |
-|               | RaceBarChart        | Bars race through the periods, overtaking each other                              |
-|               | FunnelChart         | Stages grow in from the top with the conversion between them                      |
-|               | Leaderboard         | Ranked rows with counting values, movement arrows and a highlight                 |
-|               | MapPins             | Pins drop onto a world or regional map, with optional routes (Natural Earth data) |
+| Category      | Component           | What it does                                                                           |
+| ------------- | ------------------- | -------------------------------------------------------------------------------------- |
+| Data & charts | ContributionHeatmap | Calendar heatmap of daily counts that fills in while the total counts                  |
+|               | AreaChart           | Stacked or overlapping areas rising from the baseline                                  |
+|               | Sparkline           | Small trend line without axes, for cards and tables                                    |
+|               | RaceBarChart        | Bars race through the periods, overtaking each other                                   |
+|               | FunnelChart         | Stages grow in from the top with the conversion between them                           |
+|               | Leaderboard         | Ranked rows with counting values, movement arrows and a highlight                      |
+|               | MapPins             | Pins drop onto a world or regional map, with optional routes (Natural Earth data)      |
+|               | Captions            | Word-by-word captions from a timed transcript, the spoken word highlighted             |
+|               | KineticHeadline     | A headline whose words land one by one, emphasized words in color with an underline    |
+|               | TickerMarquee       | A strip of items scrolling past in a seamless loop, with a fixed tag                   |
+|               | AudioWaveform       | Bars that follow an audio track's loudness, live or as the whole track with a playhead |
 
 Components compose: put an `AnimatedCursor` inside a `BrowserFrame`, wrap anything in `Enter`,
 or pass any React content as `StaggerList` / `GridReveal` items.
@@ -160,14 +164,16 @@ Five ready-made videos in `apps/studio/src/templates/`, built only from kit comp
 takes one typed props object (a Zod schema, editable in Remotion Studio) and renders in three
 formats at 30 fps: vertical 1080×1920, square 1080×1080 and landscape 1920×1080.
 
-| Template             | Length  | Scenes                                                                                         | Render                     |
-| -------------------- | ------- | ---------------------------------------------------------------------------------------------- | -------------------------- |
-| ProductLaunch        | 30–45 s | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA              | `pnpm render:launch`       |
-| StatsRecap           | 20–30 s | month title → KPI cards → bar chart → line chart → close                                       | `pnpm render:stats`        |
-| Changelog            | 20–40 s | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro                   | `pnpm render:changelog`    |
-| TestimonialReel      | 15–30 s | title → 2–3 quotes with highlighted phrases and a lower third → outro                          | `pnpm render:testimonials` |
-| YearInReview         | 30–60 s | year title → KPIs with sparklines → area chart → commit heatmap → highlights → thanks (Pack 2) | `pnpm render:year`         |
-| MilestoneCelebration | 12–25 s | count-up with confetti → headline → map of places (optional) → thanks (Pack 2)                 | `pnpm render:milestone`    |
+| Template             | Length  | Scenes                                                                                                        | Render                     |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| ProductLaunch        | 30–45 s | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA                             | `pnpm render:launch`       |
+| StatsRecap           | 20–30 s | month title → KPI cards → bar chart → line chart → close                                                      | `pnpm render:stats`        |
+| Changelog            | 20–40 s | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro                                  | `pnpm render:changelog`    |
+| TestimonialReel      | 15–30 s | title → 2–3 quotes with highlighted phrases and a lower third → outro                                         | `pnpm render:testimonials` |
+| YearInReview         | 30–60 s | year title → KPIs with sparklines → area chart → commit heatmap → highlights → thanks (Pack 2)                | `pnpm render:year`         |
+| MilestoneCelebration | 12–25 s | count-up with confetti → headline → map of places (optional) → thanks (Pack 2)                                | `pnpm render:milestone`    |
+| Audiogram            | 8–60 s  | podcast clip: cover, waveform from the audio, word-by-word captions → listen CTA (Pack 2)                     | `pnpm render:audiogram`    |
+| SpeakerAnnouncement  | 15–20 s | kinetic intro → speaker photo, lower third, talk title, topics ticker → date and place → sign-up CTA (Pack 2) | `pnpm render:speaker`      |
 
 Each render command writes `out/<name>-vertical.mp4`, `-square.mp4` and `-landscape.mp4`:
 

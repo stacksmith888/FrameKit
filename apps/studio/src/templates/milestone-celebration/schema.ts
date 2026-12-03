@@ -17,6 +17,7 @@ export const milestoneCelebrationSchema = z.object({
     eyebrow: z.string().optional().describe('Small line above the number, e.g. "We just passed"'),
   }),
   headline: z.string().min(1).describe("The message after the number"),
+  emphasis: z.array(z.string().min(1)).max(6).optional().describe("Headline words to color"),
   subline: z.string().optional(),
   map: z
     .object({
@@ -54,6 +55,7 @@ export const milestoneCelebrationSample: MilestoneCelebrationProps = {
     eyebrow: "We just passed",
   },
   headline: "Ten thousand teams now ship with Acme.",
+  emphasis: ["Ten", "thousand"],
   subline: "From a two-person side project to customers in 64 countries.",
   map: {
     title: "Where our customers are",

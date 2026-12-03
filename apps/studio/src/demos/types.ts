@@ -30,6 +30,10 @@ import type {
   FunnelChartViewProps,
   LeaderboardViewProps,
   MapPinsViewProps,
+  CaptionsViewProps,
+  KineticHeadlineViewProps,
+  TickerMarqueeViewProps,
+  AudioWaveformViewProps,
 } from "@framekit/kit/views";
 import type { ComponentType, ReactNode } from "react";
 
@@ -76,6 +80,10 @@ export type DemoKit = {
   FunnelChart: C<FunnelChartViewProps>;
   Leaderboard: C<LeaderboardViewProps>;
   MapPins: C<MapPinsViewProps>;
+  Captions: C<CaptionsViewProps>;
+  KineticHeadline: C<KineticHeadlineViewProps>;
+  TickerMarquee: C<TickerMarqueeViewProps>;
+  AudioWaveform: C<AudioWaveformViewProps>;
 };
 
 /** Every component name in the kit, in catalog order. */
@@ -111,6 +119,10 @@ export const KIT_COMPONENTS = [
   "FunnelChart",
   "Leaderboard",
   "MapPins",
+  "Captions",
+  "KineticHeadline",
+  "TickerMarquee",
+  "AudioWaveform",
 ] as const satisfies readonly (keyof DemoKit)[];
 
 /** Builds a demo kit by picking each component from a module (or mapping it). */

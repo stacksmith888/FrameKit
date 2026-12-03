@@ -40,6 +40,15 @@ export { RaceBarChart, type RemotionRaceBarChartProps } from "./RaceBarChart.js"
 export { FunnelChart, type RemotionFunnelChartProps } from "./FunnelChart.js";
 export { Leaderboard, type RemotionLeaderboardProps } from "./Leaderboard.js";
 export { MapPins, type RemotionMapPinsProps } from "./MapPins.js";
+export { Captions, type RemotionCaptionsProps } from "./Captions.js";
+export { KineticHeadline, type RemotionKineticHeadlineProps } from "./KineticHeadline.js";
+export { TickerMarquee, type RemotionTickerMarqueeProps } from "./TickerMarquee.js";
+export {
+  AUDIO_SAMPLES_PER_SECOND,
+  AudioWaveform,
+  samplesFromAudioData,
+  type RemotionAudioWaveformProps,
+} from "./AudioWaveform.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -72,6 +81,10 @@ export type {
   FunnelChartViewProps,
   LeaderboardViewProps,
   MapPinsViewProps,
+  CaptionsViewProps,
+  KineticHeadlineViewProps,
+  TickerMarqueeViewProps,
+  AudioWaveformViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

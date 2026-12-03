@@ -46,6 +46,9 @@ afterEach(() => {
 
 const names = Object.keys(fixtures) as FixtureName[];
 
+/** Seamless loops: their first and last frames are the same picture by design. */
+const LOOPS = new Set<string>(["TickerMarquee"]);
+
 it("has a fixture for every exported View", () => {
   const viewNames = Object.keys(views)
     .filter((k) => k.endsWith("View"))
@@ -93,7 +96,8 @@ describe.each(names)("%s", (name) => {
     const Rem = remotion[name]!;
     const { container } = render(<Rem {...props} />);
     expect(html(container)).toBe(start);
-    expect(start).not.toBe(expected());
+    if (LOOPS.has(name)) expect(start).toBe(expected());
+    else expect(start).not.toBe(expected());
   });
 
   it("accepts className", () => {

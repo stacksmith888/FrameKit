@@ -65,6 +65,7 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
+    "@remotion/media-utils": "^4.0.0",
     "@remotion/zod-types": "^4.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -72,6 +73,9 @@
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
+    "@remotion/media-utils": {
+      "optional": true
+    },
     "@remotion/zod-types": {
       "optional": true
     },
@@ -83,6 +87,7 @@
     }
   },
   "devDependencies": {
+    "@remotion/media-utils": "4.0.548",
     "@remotion/zod-types": "4.0.548",
     "@testing-library/react": "^16.3.0",
     "@types/geojson": "^7946.0.16",

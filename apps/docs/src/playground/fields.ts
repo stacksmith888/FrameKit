@@ -70,6 +70,12 @@ export type UnionField = Common & {
   discriminator: string;
   variants: Array<{ value: string; fields: Field[] }>;
 };
+/** Timed words `{ word, startMs, endMs }[]`: edited as text with timing, or pasted JSON. */
+export type TranscriptField = Common & { kind: "transcript" };
+/** Loudness samples computed from an audio file the visitor picks (decoded locally). */
+export type AudioSamplesField = Common & { kind: "audioSamples" };
+/** An audio file: a URL, a path in public/, or a local file (blob URL, this tab only). */
+export type AudioFileField = Common & { kind: "audioFile" };
 /** Anything the generator does not understand is edited as JSON. */
 export type JsonField = Common & { kind: "json" };
 
@@ -84,6 +90,9 @@ export type Field =
   | ListField
   | ObjectField
   | UnionField
+  | TranscriptField
+  | AudioSamplesField
+  | AudioFileField
   | JsonField;
 
 export type Section = { title: string; fields: Field[] };
@@ -97,6 +106,7 @@ export function humanize(key: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+const AUDIO_KEY = /^(?:audio|audioSrc|audioFile)$/i;
 const IMAGE_KEY = /(?:^|[a-z])(?:logo|screenshot|avatar|image|photo)$/i;
 
 function isType(s: JsonSchema, type: string) {
@@ -193,6 +203,9 @@ function toField(key: string, s: JsonSchema, optional: boolean, ctx: Ctx, asItem
   }
 
   if (isType(s, "string")) {
+    if (meta.control === "audio" || (!ctx.meta && AUDIO_KEY.test(key))) {
+      return { ...common, kind: "audioFile" };
+    }
     if (meta.control === "image" || (!ctx.meta && IMAGE_KEY.test(key))) {
       return { ...common, kind: "image" };
     }
@@ -207,6 +220,13 @@ function toField(key: string, s: JsonSchema, optional: boolean, ctx: Ctx, asItem
 
   if (isType(s, "array") && s.items) {
     const items = s.items;
+    if (meta.control === "audio" && (isType(items, "number") || isType(items, "integer"))) {
+      return { ...common, kind: "audioSamples" };
+    }
+    const timed = ["word", "startMs", "endMs"].every((k) => items.properties?.[k]);
+    if (meta.control === "transcript" || (!ctx.meta && key === "transcript" && timed)) {
+      return { ...common, kind: "transcript" };
+    }
     if (isType(items, "number") || isType(items, "integer")) {
       return {
         ...common,

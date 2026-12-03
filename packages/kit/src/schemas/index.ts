@@ -31,6 +31,10 @@ import { raceBarChartProps } from "./raceBarChart.schema.js";
 import { funnelChartProps } from "./funnelChart.schema.js";
 import { leaderboardProps } from "./leaderboard.schema.js";
 import { mapPinsProps } from "./mapPins.schema.js";
+import { captionsProps } from "./captions.schema.js";
+import { kineticHeadlineProps } from "./kineticHeadline.schema.js";
+import { tickerMarqueeProps } from "./tickerMarquee.schema.js";
+import { audioWaveformProps } from "./audioWaveform.schema.js";
 
 export * from "./shared.js";
 export * from "./animatedCursor.schema.js";
@@ -64,6 +68,10 @@ export * from "./raceBarChart.schema.js";
 export * from "./funnelChart.schema.js";
 export * from "./leaderboard.schema.js";
 export * from "./mapPins.schema.js";
+export * from "./captions.schema.js";
+export * from "./kineticHeadline.schema.js";
+export * from "./tickerMarquee.schema.js";
+export * from "./audioWaveform.schema.js";
 
 /** Every component's prop spec, keyed by the exported component name. */
 export const COMPONENT_PROPS = {
@@ -98,6 +106,10 @@ export const COMPONENT_PROPS = {
   FunnelChart: funnelChartProps,
   Leaderboard: leaderboardProps,
   MapPins: mapPinsProps,
+  Captions: captionsProps,
+  KineticHeadline: kineticHeadlineProps,
+  TickerMarquee: tickerMarqueeProps,
+  AudioWaveform: audioWaveformProps,
 } as const;
 
 export type ComponentName = keyof typeof COMPONENT_PROPS;

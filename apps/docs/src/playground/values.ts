@@ -53,7 +53,11 @@ export function emptyValue(field: Field): unknown {
     case "boolean":
       return field.schemaDefault ?? false;
     case "numberList":
+    case "transcript":
+    case "audioSamples":
       return [];
+    case "audioFile":
+      return field.schemaDefault ?? "";
     case "list":
       return Array.from({ length: field.minItems ?? 0 }, () => emptyValue(field.item));
     case "object":

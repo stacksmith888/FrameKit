@@ -2332,5 +2332,339 @@
       "required": false,
       "description": "Extra classes for the root element. Set the font size here to scale pins and labels."
     }
+  ],
+  "Captions": [
+    {
+      "name": "words",
+      "type": "CaptionWord[]",
+      "required": true,
+      "description": "The timed words, in order. Times are milliseconds from the start of the clip."
+    },
+    {
+      "name": "maxCharsPerLine",
+      "type": "number",
+      "required": false,
+      "default": "28",
+      "description": "Longest line, in characters. Lines break between words, never inside one."
+    },
+    {
+      "name": "maxLines",
+      "type": "number",
+      "required": false,
+      "default": "2",
+      "description": "Lines shown at once; a new page starts when they are full."
+    },
+    {
+      "name": "pageBreakMs",
+      "type": "number",
+      "required": false,
+      "default": "1200",
+      "description": "A silence this long (ms) also starts a new page."
+    },
+    {
+      "name": "holdMs",
+      "type": "number",
+      "required": false,
+      "default": "700",
+      "description": "How long a page stays after its last word ends, if nothing follows sooner (ms)."
+    },
+    {
+      "name": "activeStyle",
+      "type": "\"pill\" | \"color\" | \"scale\"",
+      "required": false,
+      "default": "\"pill\"",
+      "description": "How the word being spoken stands out."
+    },
+    {
+      "name": "upcoming",
+      "type": "\"show\" | \"dim\" | \"hide\"",
+      "required": false,
+      "default": "\"dim\"",
+      "description": "How the words not spoken yet look: shown, dimmed or hidden until spoken."
+    },
+    {
+      "name": "activeColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color of the active word (its pill with `\"pill\"`)."
+    },
+    {
+      "name": "uppercase",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show the text in capitals."
+    },
+    {
+      "name": "lengthMs",
+      "type": "number",
+      "required": false,
+      "default": "captionsLengthMs(words), the end of the last word plus holdMs",
+      "description": "Length the progress spans, in ms."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "the whole transcript",
+      "description": "Accessible description."
+    },
+    {
+      "name": "boxed",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Put the page on a dark translucent box, for captions over busy video."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here."
+    }
+  ],
+  "KineticHeadline": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The headline. A line break (`\\n`) forces a new line."
+    },
+    {
+      "name": "emphasis",
+      "type": "string[]",
+      "required": false,
+      "description": "Words to emphasize (case and punctuation ignored): colored, with an underline that draws in."
+    },
+    {
+      "name": "effect",
+      "type": "\"slam\" | \"mask\" | \"slide\"",
+      "required": false,
+      "default": "\"slam\"",
+      "description": "How words arrive: `\"slam\"` (scale down from large, landing hard), `\"mask\"` (rise from behind their line) or `\"slide\"` (slide in from the side, lines alternating)."
+    },
+    {
+      "name": "emphasisColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color of emphasized words."
+    },
+    {
+      "name": "exit",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Words leave at the end (the last 18 %), so it can cut to the next scene."
+    },
+    {
+      "name": "overlap",
+      "type": "number",
+      "required": false,
+      "default": "0.55",
+      "description": "How much words overlap, 0 (one after another) to 1 (all at once)."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\" (\"easeOutBack\" for \"slam\")",
+      "description": "Easing of each word."
+    },
+    {
+      "name": "as",
+      "type": "TextTag",
+      "required": false,
+      "default": "\"h2\"",
+      "description": "Element to render."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "the headline text",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size and alignment here."
+    }
+  ],
+  "TickerMarquee": [
+    {
+      "name": "items",
+      "type": "TickerItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "A fixed tag at the start, e.g. `\"LIVE\"` or `\"NEW\"`."
+    },
+    {
+      "name": "direction",
+      "type": "\"left\" | \"right\"",
+      "required": false,
+      "default": "\"left\"",
+      "description": "Scroll direction."
+    },
+    {
+      "name": "loops",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "How many times the item list scrolls fully past over the duration. A whole number loops seamlessly: the last frame matches the first."
+    },
+    {
+      "name": "copies",
+      "type": "number",
+      "required": false,
+      "default": "3",
+      "description": "Copies of the item list in the strip. Use more when the items are short compared with the width, so the strip never runs out."
+    },
+    {
+      "name": "separator",
+      "type": "\"dot\" | \"slash\" | \"bar\" | \"none\"",
+      "required": false,
+      "default": "\"dot\"",
+      "description": "Separator between items."
+    },
+    {
+      "name": "fadeEdges",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Fade the strip out at both edges."
+    },
+    {
+      "name": "fadeIn",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Fade the whole strip in at the start. Off for a loop that starts mid-scroll."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "every item, in order",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here; it takes the full width."
+    }
+  ],
+  "AudioWaveform": [
+    {
+      "name": "samples",
+      "type": "number[]",
+      "required": true,
+      "description": "Loudness of the audio over time, 0..1, evenly spaced at `samplesPerSecond`. Precompute it once (the Remotion component does this from `src`; on the web, see the docs)."
+    },
+    {
+      "name": "samplesPerSecond",
+      "type": "number",
+      "required": false,
+      "default": "30",
+      "description": "Samples per second of audio in `samples`."
+    },
+    {
+      "name": "bars",
+      "type": "number",
+      "required": false,
+      "default": "48",
+      "description": "Number of bars."
+    },
+    {
+      "name": "mode",
+      "type": "\"live\" | \"track\"",
+      "required": false,
+      "default": "\"live\"",
+      "description": "`\"live\"`: the bars show the audio around the current moment and move with it (an audiogram). `\"track\"`: the whole audio, the part played so far in color, with a playhead."
+    },
+    {
+      "name": "shape",
+      "type": "\"bars\" | \"mirror\"",
+      "required": false,
+      "default": "\"mirror\"",
+      "description": "Bars grow from the bottom, or from the middle both ways."
+    },
+    {
+      "name": "windowMs",
+      "type": "number",
+      "required": false,
+      "default": "2400",
+      "description": "How much audio the bars span in `\"live\"` mode, in ms."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Bar color."
+    },
+    {
+      "name": "restColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "the border color",
+      "description": "Color of the part not played yet in `\"track\"` mode."
+    },
+    {
+      "name": "minHeight",
+      "type": "number",
+      "required": false,
+      "default": "0.06",
+      "description": "Shortest bar, as a fraction of the height, so silence still shows a line."
+    },
+    {
+      "name": "lengthMs",
+      "type": "number",
+      "required": false,
+      "default": "the audio length, samples.length / samplesPerSecond",
+      "description": "Length the progress spans, in ms."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"Audio waveform, N seconds\"",
+      "description": "Accessible description."
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "required": false,
+      "default": "\"100%\"",
+      "description": "Width, any CSS length."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "default": "\"4em\"",
+      "description": "Height, any CSS length."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "default": "0.35",
+      "description": "Gap between bars as a fraction of a bar slot."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element."
+    }
   ]
 }

@@ -262,6 +262,38 @@ const declared: Array<Omit<CatalogIndexEntry, "pack"> & { pack?: Pack }> = [
     tier: "free",
     pack: "pack2",
   },
+  {
+    slug: "captions",
+    name: "Captions",
+    title: "Captions",
+    category: "Text & titles",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "kinetic-headline",
+    name: "KineticHeadline",
+    title: "KineticHeadline",
+    category: "Text & titles",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "ticker-marquee",
+    name: "TickerMarquee",
+    title: "TickerMarquee",
+    category: "Text & titles",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "audio-waveform",
+    name: "AudioWaveform",
+    title: "AudioWaveform",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
 ];
 
 /** Without paid plans, every component is free. */
