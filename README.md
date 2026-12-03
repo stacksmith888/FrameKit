@@ -211,6 +211,23 @@ use fake data for "Acme Analytics" and placeholder images in `apps/studio/public
 (regenerate with `pnpm --filter @framekit/studio gen:placeholders`). Image props take a URL, an
 absolute path, or a path inside `public/`.
 
+## Examples gallery
+
+Finished sample videos in `apps/studio/src/examples/<category>/<id>/`, each with `index.tsx` (the
+composition, using the kit through `@framekit/kit/remotion` as your own code would), `schema.ts`
+(Zod), `props.json` (sample data) and a README. They are listed in
+`apps/studio/src/examples/catalog.ts` and shown at `/examples` on the docs site. Brands, people
+and data in them are fictional.
+
+```bash
+pnpm examples:render channel-intro              # out/examples/channel-intro-landscape.mp4
+pnpm examples:render kinetic-quote --all-sizes  # every size it has
+pnpm examples:render --category=motion-graphics --frames=0-59   # 2-second clips, as CI does
+pnpm examples:media                             # re-render the gallery's posters and previews
+```
+
+In Remotion Studio (`pnpm dev:studio`) they are under **Examples / &lt;category&gt;**.
+
 ## Automation (CLI)
 
 `packages/cli` (`@framekit/cli`, command `framekit`) turns a GitHub release's notes into the
@@ -247,7 +264,8 @@ fresh clone needs no database server.
 ## Docs site
 
 `apps/docs` is the marketing and docs site: landing page, `/components/<slug>`,
-`/templates/<slug>` (Player preview, props schema, render commands), `/try`, `/automation`,
+`/templates/<slug>` (Player preview, props schema, render commands), `/examples/<id>` (Player
+preview, full source, render commands), `/try`, `/automation`,
 `/license`, sitemap, robots and Open Graph images, plus the store (switched off; see
 [Paid plans](#paid-plans-switched-off)). Every environment variable is listed, with what it does, in
 [`apps/docs/.env.example`](apps/docs/.env.example); copy it to `apps/docs/.env.local` for

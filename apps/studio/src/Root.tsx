@@ -10,6 +10,7 @@ import {
   demoCompositionSchema,
 } from "./compositions";
 import { DEMO_STAGE, demos } from "./demos";
+import { ExampleCompositions } from "./examples/ExampleCompositions";
 import { loadFrameKitFonts } from "./fonts";
 import { PropsCompositions } from "./props/PropsCompositions";
 import { TemplateCompositions } from "./templates";
@@ -42,6 +43,7 @@ export function RemotionRoot() {
       </Folder>
       <PropsCompositions />
       <TemplateCompositions />
+      <ExampleCompositions />
     </>
   );
 }

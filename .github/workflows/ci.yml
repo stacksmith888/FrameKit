@@ -117,6 +117,35 @@ jobs:
           path: out/${{ matrix.template }}-${{ matrix.format }}.mp4
           retention-days: 3
 
+  examples:
+    name: Render examples (${{ matrix.category }})
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per gallery category (apps/studio/src/examples/catalog.ts); each renders a
+        # 2-second clip of every example in it, in its first size.
+        category:
+          - motion-graphics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Remotion's Chrome dependencies
+        run: pnpm --filter @framekit/studio exec remotion browser ensure
+      - run: pnpm examples:render --category=${{ matrix.category }} --frames=0-59
+      - run: ls -la out/examples && test -n "$(ls out/examples/*.mp4)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: examples-${{ matrix.category }}
+          path: out/examples
+          retention-days: 3
+
   automation:
     name: Automation (CLI renders a 3 s changelog clip)
     needs: check

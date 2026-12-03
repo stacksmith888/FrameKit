@@ -10,6 +10,7 @@ import { PropsTable } from "@/components/PropsTable";
 import { OpenInPlayground } from "@/components/OpenInPlayground";
 import { TierBadge } from "@/components/TierBadge";
 import { catalog, catalogBySlug, snippet } from "@/lib/catalog";
+import { examplesUsing } from "@/lib/examples";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -117,6 +118,24 @@ export default async function ComponentPage({ params }: Params) {
           <h2 className="m-0 text-2xl font-semibold">Props</h2>
           <PropsTable component={entry.name} />
         </section>
+
+        {examplesUsing(entry).length > 0 && (
+          <section className="space-y-3" aria-labelledby="used-in-examples">
+            <h2 id="used-in-examples" className="m-0 text-2xl font-semibold">
+              Used in examples
+            </h2>
+            <ul className="m-0 space-y-1 pl-5">
+              {examplesUsing(entry).map((ex) => (
+                <li key={ex.id}>
+                  <Link href={`/examples/${ex.id}`} className="font-semibold text-indigo-600">
+                    {ex.title}
+                  </Link>
+                  <span className="text-slate-600">: {ex.description}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </Suspense>
     </main>
   );

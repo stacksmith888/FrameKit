@@ -1,0 +1,259 @@
+{
+  "theme": "midnight",
+  "accent": "#fbbf24",
+  "lines": [
+    {
+      "text": "I went to the woods",
+      "emphasis": ["woods"]
+    },
+    {
+      "text": "because I wished to live deliberately,",
+      "emphasis": ["deliberately"]
+    },
+    {
+      "text": "to front only the essential facts of life,",
+      "emphasis": ["essential"]
+    },
+    {
+      "text": "and see if I could not learn what it had to teach,",
+      "emphasis": ["learn"]
+    },
+    {
+      "text": "and not, when I came to die,",
+      "emphasis": ["die"]
+    },
+    {
+      "text": "discover that I had not lived.",
+      "emphasis": ["lived"]
+    }
+  ],
+  "transcript": [
+    {
+      "text": "I",
+      "startMs": 400,
+      "endMs": 560
+    },
+    {
+      "text": " went",
+      "startMs": 590,
+      "endMs": 840
+    },
+    {
+      "text": " to",
+      "startMs": 870,
+      "endMs": 1060
+    },
+    {
+      "text": " the",
+      "startMs": 1090,
+      "endMs": 1310
+    },
+    {
+      "text": " woods",
+      "startMs": 1340,
+      "endMs": 1620
+    },
+    {
+      "text": " because",
+      "startMs": 1980,
+      "endMs": 2320
+    },
+    {
+      "text": " I",
+      "startMs": 2350,
+      "endMs": 2510
+    },
+    {
+      "text": " wished",
+      "startMs": 2540,
+      "endMs": 2850
+    },
+    {
+      "text": " to",
+      "startMs": 2880,
+      "endMs": 3070
+    },
+    {
+      "text": " live",
+      "startMs": 3100,
+      "endMs": 3350
+    },
+    {
+      "text": " deliberately,",
+      "startMs": 3380,
+      "endMs": 3870
+    },
+    {
+      "text": " to",
+      "startMs": 4380,
+      "endMs": 4570
+    },
+    {
+      "text": " front",
+      "startMs": 4600,
+      "endMs": 4880
+    },
+    {
+      "text": " only",
+      "startMs": 4910,
+      "endMs": 5160
+    },
+    {
+      "text": " the",
+      "startMs": 5190,
+      "endMs": 5410
+    },
+    {
+      "text": " essential",
+      "startMs": 5440,
+      "endMs": 5840
+    },
+    {
+      "text": " facts",
+      "startMs": 5870,
+      "endMs": 6150
+    },
+    {
+      "text": " of",
+      "startMs": 6180,
+      "endMs": 6370
+    },
+    {
+      "text": " life,",
+      "startMs": 6400,
+      "endMs": 6650
+    },
+    {
+      "text": " and",
+      "startMs": 7160,
+      "endMs": 7380
+    },
+    {
+      "text": " see",
+      "startMs": 7410,
+      "endMs": 7630
+    },
+    {
+      "text": " if",
+      "startMs": 7660,
+      "endMs": 7850
+    },
+    {
+      "text": " I",
+      "startMs": 7880,
+      "endMs": 8040
+    },
+    {
+      "text": " could",
+      "startMs": 8070,
+      "endMs": 8350
+    },
+    {
+      "text": " not",
+      "startMs": 8380,
+      "endMs": 8600
+    },
+    {
+      "text": " learn",
+      "startMs": 8630,
+      "endMs": 8910
+    },
+    {
+      "text": " what",
+      "startMs": 8940,
+      "endMs": 9190
+    },
+    {
+      "text": " it",
+      "startMs": 9220,
+      "endMs": 9410
+    },
+    {
+      "text": " had",
+      "startMs": 9440,
+      "endMs": 9660
+    },
+    {
+      "text": " to",
+      "startMs": 9690,
+      "endMs": 9880
+    },
+    {
+      "text": " teach,",
+      "startMs": 9910,
+      "endMs": 10190
+    },
+    {
+      "text": " and",
+      "startMs": 10700,
+      "endMs": 10920
+    },
+    {
+      "text": " not,",
+      "startMs": 10950,
+      "endMs": 11170
+    },
+    {
+      "text": " when",
+      "startMs": 11350,
+      "endMs": 11600
+    },
+    {
+      "text": " I",
+      "startMs": 11630,
+      "endMs": 11790
+    },
+    {
+      "text": " came",
+      "startMs": 11820,
+      "endMs": 12070
+    },
+    {
+      "text": " to",
+      "startMs": 12100,
+      "endMs": 12290
+    },
+    {
+      "text": " die,",
+      "startMs": 12320,
+      "endMs": 12540
+    },
+    {
+      "text": " discover",
+      "startMs": 13050,
+      "endMs": 13420
+    },
+    {
+      "text": " that",
+      "startMs": 13450,
+      "endMs": 13700
+    },
+    {
+      "text": " I",
+      "startMs": 13730,
+      "endMs": 13890
+    },
+    {
+      "text": " had",
+      "startMs": 13920,
+      "endMs": 14140
+    },
+    {
+      "text": " not",
+      "startMs": 14170,
+      "endMs": 14390
+    },
+    {
+      "text": " lived.",
+      "startMs": 14420,
+      "endMs": 14700
+    }
+  ],
+  "closing": {
+    "text": "I wished to live deliberately.",
+    "highlight": ["live deliberately"]
+  },
+  "author": "Henry David Thoreau",
+  "source": "Walden (1854)",
+  "closingSeconds": 3.4
+}

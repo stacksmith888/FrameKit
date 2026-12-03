@@ -1,0 +1,16 @@
+// Loads one example's module on demand (the docs site's Player). Keep in step with index.ts:
+// the catalog test checks every example has a loader.
+import type { ExampleModule } from "./types";
+
+type Loader = () => Promise<ExampleModule>;
+const pick =
+  (load: () => Promise<{ example: unknown }>): Loader =>
+  () =>
+    load().then((m) => m.example as ExampleModule);
+
+export const EXAMPLE_LOADERS: Record<string, Loader> = {
+  "channel-intro": pick(() => import("./motion-graphics/channel-intro")),
+  "kinetic-quote": pick(() => import("./motion-graphics/kinetic-quote")),
+  "interview-lower-thirds": pick(() => import("./motion-graphics/interview-lower-thirds")),
+  "event-countdown": pick(() => import("./motion-graphics/event-countdown")),
+};

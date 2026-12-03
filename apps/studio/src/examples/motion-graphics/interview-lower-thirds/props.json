@@ -1,0 +1,29 @@
+{
+  "theme": "dark",
+  "accent": "#f97316",
+  "show": { "name": "Off by One", "episode": "Ep. 42 · Shipping on Fridays" },
+  "speakers": [
+    {
+      "name": "Maya Okafor",
+      "role": "Host, Off by One",
+      "fromSeconds": 0.6,
+      "toSeconds": 5.4,
+      "side": "left"
+    },
+    {
+      "name": "Daniel Reyes",
+      "role": "Staff engineer, Notely",
+      "fromSeconds": 7.2,
+      "toSeconds": 12,
+      "side": "right"
+    },
+    {
+      "name": "Priya Raman",
+      "role": "Head of design, Notely",
+      "fromSeconds": 13.8,
+      "toSeconds": 18.8,
+      "side": "left"
+    }
+  ],
+  "durationSeconds": 20
+}

@@ -36,3 +36,27 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
+
+## Examples gallery (`apps/studio/src/examples`)
+
+Every image, mockup, logo and placeholder in the examples is drawn in code (SVG and CSS) for
+FrameKit, and every brand, product and person in their sample data is fictional. The examples
+ship no audio. Third-party material they use:
+
+### Walden quote (kinetic-quote)
+
+- Text: Henry David Thoreau, _Walden; or, Life in the Woods_ (1854), chapter 2, "Where I Lived,
+  and What I Lived For".
+- License: public domain (published 1854). Cited on screen in the video.
+- The word timings in `kinetic-quote/props.json` are a sample reading pace made for FrameKit,
+  not a recording.
+
+### Fonts (Google Fonts, loaded at render time with `@remotion/google-fonts`)
+
+Not bundled: Remotion downloads them from Google Fonts when the example renders.
+
+- Space Grotesk (channel-intro): SIL Open Font License 1.1,
+  https://fonts.google.com/specimen/Space+Grotesk
+- Fraunces (kinetic-quote): SIL Open Font License 1.1, https://fonts.google.com/specimen/Fraunces
+- Inter and JetBrains Mono (all examples, through the kit's theme): SIL Open Font License 1.1,
+  https://fonts.google.com/specimen/Inter, https://fonts.google.com/specimen/JetBrains+Mono

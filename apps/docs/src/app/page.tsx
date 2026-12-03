@@ -96,6 +96,12 @@ export default function Home() {
             >
               Open the playground
             </Link>
+            <Link
+              href="/examples"
+              className="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold hover:bg-slate-50"
+            >
+              See examples
+            </Link>
           </div>
           <p className="m-0 text-sm text-slate-600">
             New: Pack 2 adds {pack2.components} components and {pack2.templates} templates:

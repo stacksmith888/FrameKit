@@ -1,0 +1,8 @@
+{
+  "theme": "midnight",
+  "accent": "#38bdf8",
+  "headline": "Ship it.\nBreak it.\nFix it.",
+  "emphasis": ["Fix"],
+  "channelName": "Build Log",
+  "tagline": "Dev diaries, every Tuesday"
+}

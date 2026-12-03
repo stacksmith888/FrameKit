@@ -1,0 +1,141 @@
+import { expect, test } from "@playwright/test";
+
+// The examples gallery (apps/studio/src/examples/catalog.ts), by category.
+const EXAMPLES: Record<string, string[]> = {
+  "motion-graphics": [
+    "channel-intro",
+    "kinetic-quote",
+    "interview-lower-thirds",
+    "event-countdown",
+  ],
+};
+const ALL = Object.values(EXAMPLES).flat();
+
+test("the gallery lists every example with its poster, grouped by category", async ({ page }) => {
+  await page.goto("/examples");
+  await expect(page.getByRole("heading", { level: 1, name: "Examples" })).toBeVisible();
+  const cards = page.locator("main a[href^='/examples/']");
+  await expect(cards).toHaveCount(ALL.length);
+  for (const id of ALL) {
+    const poster = page.locator(`a[href="/examples/${id}"] img`);
+    await expect(poster).toHaveAttribute("src", new RegExp(`/examples/posters/${id}-`));
+    expect(await poster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Motion graphics and kinetic typography" }),
+  ).toBeVisible();
+});
+
+test("the category filter shows one category at a time", async ({ page }) => {
+  await page.goto("/examples");
+  const cards = page.locator("main a[href^='/examples/']");
+  for (const [category, ids] of Object.entries(EXAMPLES)) {
+    await page.locator(`label:has(#ex-${category})`).click();
+    await expect(cards.filter({ visible: true })).toHaveCount(ids.length);
+    for (const card of await cards.filter({ visible: true }).all()) {
+      await expect(card).toHaveAttribute("data-ex-category", category);
+    }
+  }
+  await page.locator("label:has(#ex-all)").click();
+  await expect(cards.filter({ visible: true })).toHaveCount(ALL.length);
+});
+
+test("hovering or focusing a card loads its silent preview clip", async ({ page }) => {
+  await page.goto("/examples");
+  const card = page.locator('a[href="/examples/event-countdown"]');
+  const video = card.locator("video");
+  await expect(video).toHaveAttribute("preload", "none");
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+  // Chromium builds without H.264 can't play it, so check the clip is requested.
+  const clip = page.waitForRequest((r) =>
+    r.url().endsWith("/examples/previews/event-countdown.mp4"),
+  );
+  await card.hover();
+  await clip;
+
+  const other = page.locator('a[href="/examples/channel-intro"]');
+  const clip2 = page.waitForRequest((r) =>
+    r.url().endsWith("/examples/previews/channel-intro.mp4"),
+  );
+  await other.focus();
+  await clip2;
+});
+
+test.describe("an example page", () => {
+  test("shows the poster first, then plays in the Remotion Player", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/examples/kinetic-quote");
+    await expect(page.getByRole("heading", { level: 1, name: "Kinetic quote" })).toBeVisible();
+    const player = page.getByTestId("example-player");
+    await expect(player).toHaveAttribute("data-live", "false");
+    await expect(player.locator("img")).toHaveAttribute(
+      "src",
+      "/examples/posters/kinetic-quote-vertical.webp",
+    );
+    // Two sizes: the switcher changes the poster.
+    await page.getByRole("button", { name: /16:9/ }).click();
+    await expect(player.locator("img")).toHaveAttribute(
+      "src",
+      "/examples/posters/kinetic-quote-landscape.webp",
+    );
+    await page.getByRole("button", { name: "Play the Kinetic quote example" }).click();
+    await expect(player.locator("[data-fk-theme]").first()).toBeVisible({ timeout: 15_000 });
+    expect(errors).toEqual([]);
+  });
+
+  test("has the source in tabs, each with a working copy button", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/examples/event-countdown");
+    const tabs = page.getByRole("tablist", { name: "Source files" });
+    await expect(tabs.getByRole("tab")).toHaveText(["index.tsx", "schema.ts", "props.json"]);
+    await expect(tabs.getByRole("tab", { name: "index.tsx" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByRole("tabpanel")).toContainText("@framekit/kit/remotion");
+
+    // Keyboard: the arrow keys move between tabs.
+    await tabs.getByRole("tab", { name: "index.tsx" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.getByRole("tab", { name: "schema.ts" })).toBeFocused();
+    await expect(page.getByRole("tabpanel")).toContainText("z.object");
+
+    await tabs.getByRole("tab", { name: "props.json" }).click();
+    const panel = page.getByRole("tabpanel");
+    await panel.getByRole("button", { name: /^Copy/ }).click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(JSON.parse(copied)).toMatchObject({ brand: "Tidepool 3.0", countFrom: 10 });
+  });
+
+  test("links the components it uses, and offers a remix in the playground", async ({ page }) => {
+    await page.goto("/examples/interview-lower-thirds");
+    await expect(page.getByRole("link", { name: "LowerThird", exact: true })).toHaveAttribute(
+      "href",
+      "/components/lower-third",
+    );
+    await expect(page.getByRole("link", { name: /Remix the LowerThird/ })).toHaveAttribute(
+      "href",
+      "/playground?item=lower-third",
+    );
+    await expect(
+      page.getByText("pnpm examples:render interview-lower-thirds").first(),
+    ).toBeVisible();
+  });
+});
+
+test("the gallery is linked from the nav, the home page and component pages", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Examples" }),
+  ).toHaveAttribute("href", "/examples");
+  await page.getByRole("link", { name: "See examples" }).click();
+  await expect(page).toHaveURL(/\/examples$/);
+
+  await page.goto("/components/kinetic-headline");
+  const used = page.getByRole("region", { name: "Used in examples" });
+  await expect(used.getByRole("link", { name: "Kinetic quote" })).toHaveAttribute(
+    "href",
+    "/examples/kinetic-quote",
+  );
+});

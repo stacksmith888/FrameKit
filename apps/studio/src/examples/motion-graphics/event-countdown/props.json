@@ -1,0 +1,17 @@
+{
+  "theme": "midnight",
+  "accent": "#a78bfa",
+  "brand": "Tidepool 3.0",
+  "headline": "Launch in",
+  "date": "Thursday, March 4 · 17:00 UTC",
+  "countFrom": 10,
+  "finalHeadline": "See you there.",
+  "cta": { "label": "Save your seat", "url": "tidepool.example/live" },
+  "ticker": [
+    "Offline mode",
+    "Shared boards",
+    "Faster sync",
+    "A brand-new editor",
+    "Dark mode, finally"
+  ]
+}
