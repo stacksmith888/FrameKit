@@ -12,7 +12,7 @@ import {
   examplePath,
   getExample,
 } from "./catalog";
-import { parseCsv } from "./data-viz/spreadsheet-kpis/csv";
+import { parseCsv, samplesFromWords, toCaptionWords } from "@framekit/kit/core";
 import { kpisOf, rowsFromCsv } from "./data-viz/spreadsheet-kpis/schema";
 import {
   leaderOf,
@@ -28,7 +28,6 @@ import { batch as cityAdBatch } from "./personalized/city-ad-variants/batch";
 import { batch as yearInReviewBatch } from "./personalized/year-in-review-batch/batch";
 import { typedLength } from "./social-captions/captions-char-by-char/CharCaptions";
 import { wordByWordSchema } from "./social-captions/captions-word-by-word/schema";
-import { envelopeFromTranscript } from "./social-captions/podcast-audiogram/schema";
 import { tipStart, tipsListicleSchema } from "./social-captions/tips-listicle/schema";
 import { matchingNotes, saasLaunchSchema } from "./product-demos/saas-launch/schema";
 import {
@@ -468,8 +467,7 @@ describe("social captions", () => {
       { text: "one", startMs: 0, endMs: 400 },
       { text: "two", startMs: 1400, endMs: 1800 },
     ];
-    const env = envelopeFromTranscript(words);
-    expect(env).toEqual(envelopeFromTranscript(words));
+    const env = samplesFromWords(toCaptionWords(words), 30, 1000);
     expect(env).toHaveLength(84);
     expect(env[6]!).toBeGreaterThan(0.3);
     expect(env[27]!).toBeLessThan(0.1);

@@ -3,42 +3,9 @@
 // fails, and write manifest.json. scripts/batch.mjs plugs in the real renderer.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
+import { parseCsv } from "@framekit/kit/core";
 
-/** Rows of a CSV file as objects keyed by the header row (quoted fields, "" escapes, CRLF). */
-export function parseCsv(text) {
-  const records = [];
-  let field = "";
-  let record = [];
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      record.push(field);
-      field = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      record.push(field);
-      records.push(record);
-      record = [];
-      field = "";
-    } else field += c;
-  }
-  if (field !== "" || record.length > 0) {
-    record.push(field);
-    records.push(record);
-  }
-  const [header, ...body] = records.filter((r) => r.some((f) => f.trim() !== ""));
-  if (!header) return [];
-  const keys = header.map((h) => h.trim());
-  return body.map((r) => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? "").trim()])));
-}
+export { parseCsv };
 
 /** The rows of a .csv or .json (an array of objects) file. */
 export function readRows(file) {

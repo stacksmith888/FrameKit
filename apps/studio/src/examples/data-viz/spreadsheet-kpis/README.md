@@ -22,8 +22,8 @@ Export a CSV with these columns (any order; extra columns are ignored):
 | `churn_pct`                                             | Monthly churn in percent, e.g. `2.4`. |
 
 Every row is checked with the Zod `metricsRowSchema` in `schema.ts`; a bad value stops the render
-with the line and column, e.g. `CSV line 5, signups: Invalid input`. `csv.ts` is a small reader
-for plain exports (quoted fields included).
+with the line and column, e.g. `CSV line 5, signups: Invalid input`. `parseCsv` from
+`@framekit/kit/core` reads plain exports (quoted fields included).
 
 Where the file is read from: the FrameKit studio copies this folder's data files to
 `public/example-data/spreadsheet-kpis/` (`scripts/example-data.mjs`) and the example fetches

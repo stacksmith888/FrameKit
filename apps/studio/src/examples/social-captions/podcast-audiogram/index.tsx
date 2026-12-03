@@ -2,7 +2,7 @@
 // waveform that moves with the audio, the speaker's name and word-by-word captions.
 // 1080×1080 and 1080×1920, 30 fps; the length follows the transcript. No audio ships: set
 // `audio` to your clip (a file in public/ or a URL) and the waveform follows its real loudness.
-import { toCaptionWords } from "@framekit/kit/core";
+import { samplesFromWords, toCaptionWords } from "@framekit/kit/core";
 import { AudioWaveform, Captions, Enter, LowerThird, useSeconds } from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import { Audio } from "@remotion/media";
@@ -11,12 +11,7 @@ import type { CalculateMetadataFunction } from "remotion";
 import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
 import type { ExampleModule } from "../../types";
 import props from "./props.json";
-import {
-  envelopeFromTranscript,
-  podcastAudiogramSchema,
-  secondsFor,
-  type PodcastAudiogramProps,
-} from "./schema";
+import { podcastAudiogramSchema, secondsFor, type PodcastAudiogramProps } from "./schema";
 
 const FPS = 30;
 /** URLs and absolute paths pass through; anything else is a file in public/. */
@@ -75,7 +70,11 @@ export function PodcastAudiogram(p: PodcastAudiogramProps) {
     ...preset,
     colors: { ...preset.colors, primary: p.accent ?? preset.colors.primary },
   };
-  const samples = useMemo(() => envelopeFromTranscript(p.transcript), [p.transcript]);
+  // Without an audio file, a stand-in waveform from the word timings (a second of silence after).
+  const samples = useMemo(
+    () => samplesFromWords(toCaptionWords(p.transcript), 30, 1000),
+    [p.transcript],
+  );
   const wave = p.audio ? { src: asset(p.audio) } : { samples, samplesPerSecond: 30 };
   return (
     <ThemeProvider

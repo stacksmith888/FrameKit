@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fixtures } from "../test/fixtures.js";
 import { logoRevealState, lowerThirdState } from "./brand.js";
 import { codeTyperState } from "./codeTyper.js";
-import { animatedCursorState, cursorTimeline } from "./cursor.js";
+import { animatedCursorState, cursorClickTimes, cursorTimeline } from "./cursor.js";
 import { deviceFrameState } from "./device.js";
 import { enterState, entrance, entranceStyle, type EnterEffect } from "./enter.js";
 import { tokenize } from "./highlight.js";
@@ -126,6 +126,34 @@ describe("animatedCursorState", () => {
     }
     expect(rippled).toBe(true);
     expect(animatedCursorState(1, p).ripples).toEqual([]);
+  });
+
+  it("says when each click happens, in seconds, so other animations can follow it", () => {
+    const waypoints = [
+      { x: 0, y: 0 },
+      { x: 50, y: 0, click: true, pause: 1 },
+      { x: 100, y: 0, click: true },
+    ];
+    const times = cursorClickTimes(waypoints, 4, 2);
+    expect(times).toHaveLength(2);
+    // At each click time the cursor has just arrived at the click's waypoint.
+    for (const [k, t] of times.entries()) {
+      const s = animatedCursorState((t - 2) / 4, { waypoints });
+      expect(s.x).toBeCloseTo(waypoints[k + 1]!.x, 6);
+      expect(s.scale).toBe(1);
+      expect(animatedCursorState((t - 2) / 4 + 0.02, { waypoints }).scale).toBeLessThan(1);
+    }
+    expect(times[0]).toBeGreaterThan(2);
+    expect(times[1]).toBeLessThanOrEqual(6);
+    expect(
+      cursorClickTimes(
+        [
+          { x: 0, y: 0 },
+          { x: 9, y: 9 },
+        ],
+        3,
+      ),
+    ).toEqual([]);
   });
 
   it("handles empty and single waypoints", () => {

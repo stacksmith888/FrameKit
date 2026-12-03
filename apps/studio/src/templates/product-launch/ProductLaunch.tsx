@@ -1,4 +1,4 @@
-import { cursorTimeline, type CursorWaypoint } from "@framekit/kit/core";
+import { cursorClickTimes, type CursorWaypoint } from "@framekit/kit/core";
 import * as R from "@framekit/kit/remotion";
 import { useFormat, type Format } from "../shared/format";
 import { asset, Center } from "../shared/Stage";
@@ -60,9 +60,7 @@ export function demoChoreography(buttonLabel: string, pageWidth: number) {
     { x: buttonX, y: 50, click: true, pause: 0.3 },
     { x: buttonX - 8, y: 70 },
   ];
-  const { events, total } = cursorTimeline(waypoints);
-  const k = CURSOR_SECONDS / total;
-  const clicks = events.filter((e) => e.kind === "click").map((e) => CURSOR_DELAY + e.start * k);
+  const clicks = cursorClickTimes(waypoints, CURSOR_SECONDS, CURSOR_DELAY);
   const [click1 = 0, click2 = 0] = clicks;
   // TypingInput focuses at ~15% of its progress and presses its button at ~91%.
   const inputSeconds = (click2 + 0.12 - (click1 + 0.08)) / (0.91 - 0.15);

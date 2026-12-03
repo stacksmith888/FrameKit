@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fixtures } from "../test/fixtures.js";
 import { funnelChartState } from "./funnelChart.js";
-import { boundsBox, MAP_REGIONS, projectLonLat, WORLD_BOUNDS } from "./geo.js";
+import { boundsAround, boundsBox, MAP_REGIONS, projectLonLat, WORLD_BOUNDS } from "./geo.js";
 import { leaderboardState, rankEntries } from "./leaderboard.js";
 import { mapPinsState } from "./mapPins.js";
 import { raceBarChartState, ranksAt } from "./raceBarChart.js";
@@ -150,6 +150,29 @@ describe("map projection", () => {
       (((b.east - b.west) / 360) * 1000) / (((b.north - b.south) / 180) * 500),
       9,
     );
+  });
+  it("frames a box around a place, for zooming in on it", () => {
+    expect(boundsAround({ lon: 2.35, lat: 48.86 })).toEqual({
+      west: 2.35 - 12,
+      east: 2.35 + 12,
+      north: 48.86 + 8,
+      south: 48.86 - 8,
+    });
+    expect(boundsAround({ lon: 0, lat: 0 }, 10, 4)).toEqual({
+      west: -5,
+      east: 5,
+      north: 2,
+      south: -2,
+    });
+    // Near a pole the box stops at ±85°.
+    expect(boundsAround({ lon: 0, lat: 80 }).north).toBe(85);
+    expect(boundsAround({ lon: 0, lat: -80 }).south).toBe(-85);
+    const s = mapPinsState(1, {
+      pins: [{ label: "Lisbon", lon: -9.14, lat: 38.72 }],
+      region: boundsAround({ lon: -9.14, lat: 38.72 }),
+    });
+    expect(s.pins[0]!.x).toBeCloseTo(0.5, 9);
+    expect(s.pins[0]!.y).toBeCloseTo(0.5, 9);
   });
   it("ships a land outline in the same space", () => {
     expect(WORLD_LAND_PATH.startsWith("M")).toBe(true);

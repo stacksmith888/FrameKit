@@ -59,6 +59,36 @@ export function sampleAt(samples: number[], samplesPerSecond: number, ms: number
   return Number.isFinite(v) ? clamp01(v) : 0;
 }
 
+/**
+ * Stand-in loudness samples from timed words, for when there is a transcript but no audio file:
+ * one bump per syllable (about three letters) while a word is spoken, silence between words.
+ * Deterministic, so every render matches. Pass the result as `samples` (at the same
+ * `samplesPerSecond`).
+ */
+export function samplesFromWords(
+  words: Array<{ word: string; startMs: number; endMs: number }>,
+  samplesPerSecond = 30,
+  /** Silence kept after the last word, in ms. */
+  tailMs = 800,
+): number[] {
+  const end = words.reduce((m, w) => Math.max(m, w.endMs), 0) + tailMs;
+  const out = new Array<number>(Math.max(2, Math.ceil((end / 1000) * samplesPerSecond))).fill(0);
+  words.forEach((w, k) => {
+    const syllables = Math.max(1, Math.round(w.word.replace(/[^\p{L}]/gu, "").length / 3));
+    const from = (w.startMs / 1000) * samplesPerSecond;
+    const to = (w.endMs / 1000) * samplesPerSecond;
+    const span = Math.max(1, to - from);
+    // Loudness varies a little from word to word (deterministically).
+    const peak = 0.55 + 0.45 * (((k * 37) % 10) / 10);
+    for (let i = Math.max(0, Math.floor(from)); i < Math.ceil(to) && i < out.length; i++) {
+      const t = (i - from) / span;
+      const bump = Math.abs(Math.sin(Math.PI * t * syllables));
+      out[i] = Math.max(out[i]!, Math.round(peak * (0.35 + 0.65 * bump) * 1000) / 1000);
+    }
+  });
+  return out;
+}
+
 /** Peak loudness over a span of time (so short sounds are not skipped between bars). */
 function peakOver(samples: number[], rate: number, fromMs: number, toMs: number): number {
   const from = Math.max(0, Math.floor((fromMs / 1000) * rate));

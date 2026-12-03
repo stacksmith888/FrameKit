@@ -2,13 +2,14 @@
 // square ad per city in cities.json: a map pin on the city, the local headline and the
 // (fictional) delivery fee. props.json holds the first city; the batch script renders all ten
 // (pnpm examples:batch city-ad-variants). 1080×1080, 30 fps, 10 seconds.
+import { boundsAround } from "@framekit/kit/core";
 import { Enter, KineticHeadline, MapPins, useSeconds } from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import type { CalculateMetadataFunction } from "remotion";
 import { AbsoluteFill } from "remotion";
 import type { ExampleModule } from "../../types";
 import props from "./props.json";
-import { cityAdSchema, mapBoxAround, SECONDS, type CityAdProps } from "./schema";
+import { cityAdSchema, SECONDS, type CityAdProps } from "./schema";
 
 const FPS = 30;
 
@@ -28,7 +29,7 @@ export function CityAd(p: CityAdProps) {
       <AbsoluteFill className="items-center pt-[40px]">
         <MapPins
           pins={[{ label: c.city, lat: c.lat, lon: c.lng, detail: c.country }]}
-          region={mapBoxAround(c)}
+          region={boundsAround({ lon: c.lng, lat: c.lat })}
           durationInFrames={s(1.4)}
           delayInFrames={s(0.3)}
           className="w-[1000px] text-[34px]"

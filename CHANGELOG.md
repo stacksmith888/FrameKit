@@ -4,6 +4,18 @@ All notable changes to `@framekit/kit` and the FrameKit templates. The format fo
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the kit uses
 [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+Pieces first built for the examples gallery, now in the kit.
+
+### Added
+
+- `cursorClickTimes()`: when each AnimatedCursor click happens, in seconds, to time what it does
+- `samplesFromWords()`: a stand-in AudioWaveform from a transcript's word timings, when there is
+  no audio file
+- `boundsAround()`: a MapPins region centred on one place
+- `parseCsv()`: a small CSV reader (header row, quoted fields) for data-driven videos
+
 ## [0.2.0] - 2026-12-03
 
 Pack 2: 18 components and 8 templates, all free. Nothing in the core set was renamed or removed.

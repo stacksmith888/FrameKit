@@ -29,6 +29,24 @@ export const MAP_REGIONS = {
 
 export type MapRegion = keyof typeof MAP_REGIONS;
 
+/**
+ * A box of `width` × `height` degrees centred on a place, for MapPins' `region`: zoom in on one
+ * city or country. Latitudes are kept within ±85°. The default 24° × 16° shows a country and
+ * its neighbours.
+ */
+export function boundsAround(
+  center: { lon: number; lat: number },
+  width = 24,
+  height = 16,
+): GeoBounds {
+  return {
+    west: center.lon - width / 2,
+    east: center.lon + width / 2,
+    north: Math.min(85, center.lat + height / 2),
+    south: Math.max(-85, center.lat - height / 2),
+  };
+}
+
 /** The map-space rectangle of a box in degrees. */
 export function boundsBox(b: GeoBounds): { x: number; y: number; width: number; height: number } {
   const a = projectLonLat(b.west, b.north);

@@ -29,28 +29,3 @@ export type PodcastAudiogramProps = z.infer<typeof podcastAudiogramSchema>;
 /** The clip runs to the last word plus a second, rounded up to a tenth of a second. */
 export const secondsFor = (p: Pick<PodcastAudiogramProps, "transcript">) =>
   Math.ceil((p.transcript.at(-1)!.endMs + 1000) / 100) / 10;
-
-/**
- * A stand-in loudness curve (0..1, 30 samples a second) from the transcript: speech while a
- * word is spoken, near silence between. Deterministic, so every render matches. Only used when
- * there is no audio file; with one, AudioWaveform reads the real loudness from it.
- */
-export function envelopeFromTranscript(
-  words: PodcastAudiogramProps["transcript"],
-  samplesPerSecond = 30,
-): number[] {
-  const end = words.at(-1)!.endMs + 1000;
-  const count = Math.ceil((end / 1000) * samplesPerSecond);
-  const noise = (i: number) => {
-    const x = Math.sin(i * 12.9898) * 43758.5453;
-    return x - Math.floor(x);
-  };
-  return Array.from({ length: count }, (_, i) => {
-    const ms = (i / samplesPerSecond) * 1000;
-    const w = words.find((x) => ms >= x.startMs && ms <= x.endMs);
-    if (!w) return 0.04 + 0.04 * noise(i);
-    // Louder in the middle of a word, with some texture.
-    const t = (ms - w.startMs) / Math.max(1, w.endMs - w.startMs);
-    return Math.min(1, 0.35 + 0.45 * Math.sin(Math.PI * t) + 0.25 * noise(i));
-  });
-}

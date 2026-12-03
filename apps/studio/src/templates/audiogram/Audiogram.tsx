@@ -1,4 +1,4 @@
-import { captionsLengthMs } from "@framekit/kit/core";
+import { captionsLengthMs, samplesFromWords } from "@framekit/kit/core";
 import * as R from "@framekit/kit/remotion";
 import { Audio } from "@remotion/media";
 import { useMemo } from "react";
@@ -7,7 +7,6 @@ import { useFormat } from "../shared/format";
 import { asset, Center } from "../shared/Stage";
 import { defineTemplate } from "../shared/template";
 import type { Scene } from "../shared/timeline";
-import { envelopeFromTranscript } from "./envelope";
 import type { AudiogramProps } from "./schema";
 
 type P = AudiogramProps;
@@ -60,7 +59,7 @@ function Titles({ p, align }: { p: P; align: "left" | "center" }) {
 function Clip({ p }: { p: P }) {
   const s = R.useSeconds();
   const format = useFormat();
-  const samples = useMemo(() => envelopeFromTranscript(p.transcript), [p.transcript]);
+  const samples = useMemo(() => samplesFromWords(p.transcript), [p.transcript]);
   const wave = p.audio ? { src: asset(p.audio) } : { samples, samplesPerSecond: 30 };
   const captions = (
     <R.Captions

@@ -14,7 +14,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { ExampleModule } from "../../types";
-import { parseCsv } from "./csv";
+import { parseCsv } from "@framekit/kit/core";
 import props from "./props.json";
 import {
   CHART_FROM_SECONDS,

@@ -54,6 +54,23 @@ export function cursorTimeline(waypoints: CursorWaypoint[]) {
   return { events, total: Math.max(t, 1e-6) };
 }
 
+/**
+ * When each click happens, in seconds, for a cursor whose whole path takes `seconds` and starts
+ * `delaySeconds` in (the AnimatedCursor's `durationInFrames` and `delayInFrames`, in seconds). A
+ * click happens when the cursor arrives at a waypoint with `click: true`. Use it to time what the
+ * click does: open a menu, focus a field, start typing.
+ */
+export function cursorClickTimes(
+  waypoints: CursorWaypoint[],
+  seconds: number,
+  delaySeconds = 0,
+): number[] {
+  const { events, total } = cursorTimeline(waypoints);
+  return events
+    .filter((e) => e.kind === "click")
+    .map((e) => delaySeconds + (e.start / total) * seconds);
+}
+
 export type AnimatedCursorState = {
   /** Position in percent of the overlay box. */
   x: number;

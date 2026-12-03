@@ -19,11 +19,3 @@ export const cityAdSchema = z.object({
 export type CityAdProps = z.infer<typeof cityAdSchema>;
 
 export const SECONDS = 10;
-
-/** The map around the city: about 24° wide, 16° tall. */
-export const mapBoxAround = (c: { lat: number; lng: number }) => ({
-  west: c.lng - 12,
-  east: c.lng + 12,
-  north: Math.min(85, c.lat + 8),
-  south: Math.max(-85, c.lat - 8),
-});

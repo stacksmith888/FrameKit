@@ -1,8 +1,7 @@
-import { typingInputState } from "@framekit/kit/core";
+import { samplesFromWords, typingInputState } from "@framekit/kit/core";
 import { describe, expect, it } from "vitest";
 import { audiogramSample } from "./audiogram/schema";
 import { clipSeconds } from "./audiogram/Audiogram";
-import { envelopeFromTranscript } from "./audiogram/envelope";
 import {
   aiProductDemo,
   appPreview,
@@ -214,8 +213,8 @@ describe("Audiogram", () => {
       { word: "hello", startMs: 0, endMs: 500 },
       { word: "world", startMs: 2000, endMs: 2500 },
     ];
-    const env = envelopeFromTranscript(words, 10);
-    expect(env).toEqual(envelopeFromTranscript(words, 10));
+    const env = samplesFromWords(words, 10);
+    expect(env).toEqual(samplesFromWords(words, 10));
     expect(Math.max(...env.slice(0, 5))).toBeGreaterThan(0.3);
     expect(env.slice(6, 19).every((v) => v === 0)).toBe(true);
   });

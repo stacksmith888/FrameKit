@@ -1,17 +1,18 @@
-// A small CSV reader for this example: a header row, comma-separated fields, double quotes
-// around fields that contain commas or quotes ("" for a quote). Enough for a spreadsheet export;
-// use a library such as Papa Parse for anything stranger.
+// A small CSV reader: a header row, comma-separated fields, and double quotes around fields that
+// contain commas, quotes or line breaks ("" for a quote). Enough for a spreadsheet export; use a
+// library such as Papa Parse for other separators or very large files.
 
-/** Rows of a CSV file as objects keyed by the header row. Blank lines are skipped. */
+/** Rows of a CSV file as objects keyed by the header row. Blank lines are skipped and fields are trimmed. */
 export function parseCsv(text: string): Record<string, string>[] {
   const records: string[][] = [];
   let field = "";
   let record: string[] = [];
   let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i]!;
+  const src = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i]!;
     if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
+      if (c === '"' && src[i + 1] === '"') {
         field += '"';
         i++;
       } else if (c === '"') quoted = false;
@@ -21,7 +22,7 @@ export function parseCsv(text: string): Record<string, string>[] {
       record.push(field);
       field = "";
     } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
+      if (c === "\r" && src[i + 1] === "\n") i++;
       record.push(field);
       records.push(record);
       record = [];

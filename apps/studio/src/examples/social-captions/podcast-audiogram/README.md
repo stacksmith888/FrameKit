@@ -11,7 +11,7 @@ pill, and the speaker's name. 1080×1080 and 1080×1920; the length follows the 
 
 No audio ships: there's no suitable public-domain clip of this conversation, so with
 `audio: null` the example is silent and the waveform is drawn from the transcript's timings
-(`envelopeFromTranscript` in `schema.ts`): an illustration, not the real loudness. Set `audio`
+(`samplesFromWords` from `@framekit/kit/core`): an illustration, not the real loudness. Set `audio`
 to your clip, a file in `public/` (e.g. `"clip.mp3"`) or a URL, and it plays with `<Audio>`
 from `@remotion/media` while `AudioWaveform` reads its real loudness. Transcribe the clip (e.g.
 with Whisper) for `transcript`.

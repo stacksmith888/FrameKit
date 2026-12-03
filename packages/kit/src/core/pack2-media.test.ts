@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { samplesFromAudioData } from "../remotion/AudioWaveform.js";
 import { SAMPLE_TRANSCRIPT } from "../schemas/captions.schema.js";
 import { sampleSpeechEnvelope } from "../schemas/audioWaveform.schema.js";
-import { audioLengthMs, audioWaveformState, sampleAt } from "./audioWaveform.js";
+import { audioLengthMs, audioWaveformState, sampleAt, samplesFromWords } from "./audioWaveform.js";
 import {
   captionPages,
   captionsLengthMs,
@@ -274,5 +274,25 @@ describe("samplesFromAudioData", () => {
     expect(samples).toHaveLength(10);
     expect(samples.slice(0, 4).every((v) => v < 0.05)).toBe(true);
     expect(Math.max(...samples)).toBeCloseTo(1);
+  });
+});
+
+describe("samplesFromWords", () => {
+  const words = [
+    { word: "hello", startMs: 0, endMs: 500 },
+    { word: "world", startMs: 2000, endMs: 2500 },
+  ];
+  it("is loud while a word is spoken and silent between words", () => {
+    const s = samplesFromWords(words, 10);
+    expect(s).toEqual(samplesFromWords(words, 10));
+    expect(Math.max(...s.slice(0, 5))).toBeGreaterThan(0.3);
+    expect(s.slice(6, 19).every((v) => v === 0)).toBe(true);
+    expect(s.every((v) => v >= 0 && v <= 1)).toBe(true);
+  });
+  it("covers the last word plus the tail", () => {
+    expect(samplesFromWords(words, 10)).toHaveLength(33);
+    expect(samplesFromWords(words, 10, 2000)).toHaveLength(45);
+    expect(audioLengthMs(samplesFromWords(words, 30, 1000), 30)).toBe(3500);
+    expect(samplesFromWords([], 30).length).toBeGreaterThanOrEqual(2);
   });
 });

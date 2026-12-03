@@ -1,7 +1,7 @@
 // SaaS launch: a launch video for a fictional notes app, Notely. A hook line, then the app in a
 // browser window: the cursor clicks the search, types, opens the result. Then the features and
 // the logo with the call to action. 1920×1080 and 1080×1080, 30 fps, 32.5 seconds.
-import { cursorTimeline, type CursorWaypoint } from "@framekit/kit/core";
+import { cursorClickTimes, type CursorWaypoint } from "@framekit/kit/core";
 import {
   AnimatedCursor,
   BrowserFrame,
@@ -67,19 +67,15 @@ const CURSOR: CursorWaypoint[] = [
 const CURSOR_START = 1.4;
 const CURSOR_SECONDS = 5.6;
 
-/** When each click happens, in seconds from the start of the demo scene. */
-function clickTimes() {
-  const { events, total } = cursorTimeline(CURSOR);
-  return events
-    .filter((e) => e.kind === "click")
-    .map((e) => CURSOR_START + (e.start / total) * CURSOR_SECONDS);
-}
-
 function Demo({ p }: { p: SaasLaunchProps }) {
   const s = useSeconds();
   const frame = useCurrentFrame();
   const square = useSquare();
-  const [clickSearch, clickResult] = clickTimes() as [number, number];
+  // When each click happens, in seconds from the start of the demo scene.
+  const [clickSearch, clickResult] = cursorClickTimes(CURSOR, CURSOR_SECONDS, CURSOR_START) as [
+    number,
+    number,
+  ];
   // TypingInput focuses its field 10–20% into its time and types from 18% to 95%: line the
   // focus up with the first click and finish typing just before the second.
   const typeSeconds = (clickResult - 0.6 - clickSearch) / 0.8;
