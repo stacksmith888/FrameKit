@@ -49,6 +49,10 @@ const DECLARED: Array<{ slug: string; tier: "free" | "pro"; pack?: "pack2" }> = 
   { slug: "social-post-card", tier: "free", pack: "pack2" },
   { slug: "camera-zoom", tier: "free", pack: "pack2" },
   { slug: "spotlight-mask", tier: "free", pack: "pack2" },
+  // From the examples gallery.
+  { slug: "segmented-progress", tier: "free" },
+  { slug: "gradient-backdrop", tier: "free" },
+  { slug: "data-note", tier: "free" },
 ];
 
 /** The tiers of the build under test: without paid plans, every component is free. */

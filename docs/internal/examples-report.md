@@ -67,23 +67,24 @@ code-block background, which scored 97.
   ("Used in examples"). Example pages link back to their components and template.
 - All 81 internal links found on the example pages return 200.
 
-## Kit candidates (example-local pieces worth promoting)
+## Kit candidates: promoted
 
-1. **CharCaptions**: a `mode="char"` option for `Captions`, which types each word as it is
-   spoken. From captions-char-by-char.
-2. **SegmentedProgress**: a story-style progress bar with one segment per scene. From
-   tips-listicle.
-3. **GradientBackdrop**: a slow, drifting radial-gradient background in theme colours. From
-   the captions examples.
-4. **DataNote**: the "Sample data" chip. It appears in several examples; a kit component
-   would keep the label consistent.
-5. **Cursor click times**: a helper that returns when each `cursorTimeline` click lands, so
-   other animations can sync to it. From saas-launch.
-6. **envelopeFromTranscript**: a waveform envelope built from word timings, for audiograms
-   that have no audio. From podcast-audiogram.
-7. **mapBoxAround**: a `MapPins` option that focuses the map on a point with padding. From
-   city-ad-variants.
-8. **parseCsv** and a CSV-to-props loader. From spreadsheet-kpis and the batch script.
+All eight example-local pieces are now in the kit, and the examples use the kit versions:
+
+| Was (example)                         | Now (kit)                                 | Used by                                                                     |
+| ------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------- |
+| CharCaptions (captions-char-by-char)  | `Captions` `mode="char"`, `align="start"` | captions-char-by-char                                                       |
+| SegmentedProgress (tips-listicle)     | `SegmentedProgress` component             | tips-listicle                                                               |
+| GradientBackdrop (captions examples)  | `GradientBackdrop` component              | captions-word-by-word, captions-char-by-char                                |
+| "Sample data" chip (four examples)    | `DataNote` component                      | race-bar-languages, spreadsheet-kpis, users-map, screen-recording-explainer |
+| click times from `cursorTimeline`     | `cursorClickTimes()` in core              | saas-launch, ProductLaunch template                                         |
+| `envelopeFromTranscript` (two copies) | `samplesFromWords()` in core              | podcast-audiogram, Audiogram template                                       |
+| `mapBoxAround`                        | `boundsAround()` in core                  | city-ad-variants                                                            |
+| `parseCsv` (two copies)               | `parseCsv()` in core                      | spreadsheet-kpis, the batch runner                                          |
+
+`samplesFromWords` took the Audiogram template's version (a bump per syllable), so the template's
+output is unchanged; the podcast-audiogram example's waveform changed slightly and its media were
+re-rendered.
 
 ## Missing audio (no CC0 source; these examples are silent)
 

@@ -8,7 +8,7 @@ two trend lines. 1920×1080 and 1080×1920, 20 seconds.
 
 "Brightloom" is a fictional company and the CSV is **sample data**, labeled as such in the video.
 
-**Components:** `KpiCard`, `AreaChart`, `Sparkline`, `Enter`.
+**Components:** `KpiCard`, `AreaChart`, `Sparkline`, `DataNote` (the sample-data label), `Enter`.
 
 ## Use your own spreadsheet
 

@@ -3099,5 +3099,147 @@
       "required": false,
       "description": "Extra classes for the frame. Set its width here; the font size scales the label."
     }
+  ],
+  "SegmentedProgress": [
+    {
+      "name": "segments",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "Number of segments, e.g. one per tip, step or story."
+    },
+    {
+      "name": "weights",
+      "type": "number[]",
+      "required": false,
+      "default": "all the same",
+      "description": "Relative length of each segment, e.g. `[2, 1, 1]`."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "required": false,
+      "default": "8",
+      "description": "Bar height in pixels."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "default": "10",
+      "description": "Space between segments in pixels."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Fill color."
+    },
+    {
+      "name": "trackColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "a faint tint of the foreground",
+      "description": "Color of the unfilled track."
+    },
+    {
+      "name": "rounded",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Round the segment ends."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"linear\"",
+      "description": "Easing of each segment's fill."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"Progress: part 2 of 4",
+      "description": "Accessible description.\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. It fills its container's width; set a width here."
+    }
+  ],
+  "GradientBackdrop": [
+    {
+      "name": "colors",
+      "type": "ColorValue[]",
+      "required": false,
+      "default": "[\"primary\", \"accent\"]",
+      "description": "The soft color fields, one to four: theme tokens or CSS colors."
+    },
+    {
+      "name": "base",
+      "type": "ColorValue",
+      "required": false,
+      "default": "the theme background",
+      "description": "The color under the fields: theme token or CSS color."
+    },
+    {
+      "name": "turns",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "How many full circles the fields drift through over the animation."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Strength of the fields, 0..1 (lower is subtler)."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content shown on top of the backdrop."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element: size and place it here, e.g. `\"absolute inset-0\"` to fill a scene, or `\"relative h-96\"` for a box whose content is positioned."
+    }
+  ],
+  "DataNote": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "default": "\"Sample data\"",
+      "description": "The note, e.g. `\"Sample data\"` or `\"Source: company reports, 2026\"`."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color of the dot."
+    },
+    {
+      "name": "showDot",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the dot before the text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element: set the font size and position here."
+    }
   ]
 }

@@ -3,7 +3,14 @@
 // tip by tip, captions of the voice-over, and a recap. 1080×1920, 30 fps, 30 seconds with three
 // tips. No audio ships.
 import { toCaptionWords } from "@framekit/kit/core";
-import { Captions, Enter, KineticHeadline, StaggerList, useSeconds } from "@framekit/kit/remotion";
+import {
+  Captions,
+  Enter,
+  KineticHeadline,
+  SegmentedProgress,
+  StaggerList,
+  useSeconds,
+} from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import type { CalculateMetadataFunction } from "remotion";
 import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
@@ -21,27 +28,6 @@ import {
 
 const FPS = 30;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-
-/** One segment per tip, filling while that tip is on screen (like stories). */
-function SegmentedProgress({ count }: { count: number }) {
-  const frame = useCurrentFrame();
-  const t = frame / FPS;
-  return (
-    <div className="flex w-full gap-[14px]" aria-hidden="true">
-      {Array.from({ length: count }, (_, i) => {
-        const fill = interpolate(t, [tipStart(i), tipStart(i) + TIP_SECONDS], [0, 1], clamp);
-        return (
-          <div key={i} className="h-[10px] flex-1 overflow-hidden rounded-full bg-white/20">
-            <div
-              className="h-full rounded-full bg-fk-primary"
-              style={{ width: `${fill * 100}%` }}
-            />
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 function Intro({ p }: { p: TipsListicleProps }) {
   const s = useSeconds();
@@ -126,7 +112,14 @@ export function TipsListicle(p: TipsListicleProps) {
     >
       {/* Safe area for Reels, Shorts and TikTok: 250 px top, 420 px bottom, 90 px sides. */}
       <AbsoluteFill className="px-[90px] pt-[250px] pb-[420px]">
-        <SegmentedProgress count={p.tips.length} />
+        {/* One segment per tip, filling while that tip is on screen (like stories). */}
+        <SegmentedProgress
+          segments={p.tips.length}
+          thickness={10}
+          gap={14}
+          delayInFrames={s(tipStart(0))}
+          durationInFrames={s(p.tips.length * TIP_SECONDS)}
+        />
         <div className="relative flex-1">
           <Sequence durationInFrames={s(INTRO_SECONDS)} name="Title">
             <Intro p={p} />

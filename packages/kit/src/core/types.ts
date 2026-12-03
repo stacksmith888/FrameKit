@@ -43,3 +43,6 @@ export type { DashboardMockupProps, DashboardMetric } from "./dashboardMockup.js
 export type { SocialPostCardProps, PostToken } from "./socialPostCard.js";
 export type { CameraZoomProps, FocusRegion, Camera } from "./cameraZoom.js";
 export type { SpotlightMaskProps } from "./spotlightMask.js";
+export type { SegmentedProgressProps } from "./segmentedProgress.js";
+export type { GradientBackdropProps } from "./gradientBackdrop.js";
+export type { DataNoteProps } from "./dataNote.js";

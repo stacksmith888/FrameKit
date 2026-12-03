@@ -1,7 +1,7 @@
 // Users map: where a fictional app's users are, from props.json (city, lat/lng, users). Pins drop
 // city by city, routes arc out from home, a counter adds up the users, and the top city is
 // called out at the end. 1920×1080, 30 fps, 15 seconds.
-import { AnimatedCounter, Enter, MapPins, useSeconds } from "@framekit/kit/remotion";
+import { AnimatedCounter, DataNote, Enter, MapPins, useSeconds } from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import type { CalculateMetadataFunction } from "remotion";
 import { AbsoluteFill } from "remotion";
@@ -52,10 +52,7 @@ export function UsersMap(p: UsersMapProps) {
             </p>
             <h1 className="m-0 text-[64px] leading-none font-semibold tracking-tight">{p.title}</h1>
           </Enter>
-          <div className="flex items-center gap-3 rounded-full border border-fk-border bg-fk-surface px-6 py-2.5 text-[26px] font-medium text-fk-muted">
-            <span className="h-3 w-3 rounded-full bg-fk-primary" aria-hidden="true" />
-            {p.dataNote}
-          </div>
+          <DataNote text={p.dataNote} className="text-[26px]" />
         </div>
 
         <div className="flex items-end justify-between">

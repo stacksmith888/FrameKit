@@ -350,6 +350,27 @@ const declared: Array<Omit<CatalogIndexEntry, "pack"> & { pack?: Pack }> = [
     tier: "free",
     pack: "pack2",
   },
+  {
+    slug: "segmented-progress",
+    name: "SegmentedProgress",
+    title: "SegmentedProgress",
+    category: "Layout & transitions",
+    tier: "free",
+  },
+  {
+    slug: "gradient-backdrop",
+    name: "GradientBackdrop",
+    title: "GradientBackdrop",
+    category: "Layout & transitions",
+    tier: "free",
+  },
+  {
+    slug: "data-note",
+    name: "DataNote",
+    title: "DataNote",
+    category: "Text & titles",
+    tier: "free",
+  },
 ];
 
 /** Without paid plans, every component is free. */

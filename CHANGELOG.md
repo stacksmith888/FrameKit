@@ -15,6 +15,9 @@ Pieces first built for the examples gallery, now in the kit.
   no audio file
 - `boundsAround()`: a MapPins region centred on one place
 - `parseCsv()`: a small CSV reader (header row, quoted fields) for data-driven videos
+- SegmentedProgress: a story-style progress bar, one segment per part
+- GradientBackdrop: soft color fields drifting slowly behind its content
+- DataNote: a small pill that names the data source or says "Sample data"
 - Captions `mode="char"`: each word types itself out while it is spoken, with a caret; and
   `align="start"` for left-aligned captions
 

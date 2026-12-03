@@ -9,8 +9,8 @@ The tips are real React advice: `React.memo` skips re-rendering a component whos
 change, `React.lazy` with `Suspense` loads a component's code the first time it renders, and
 virtualizing a long list renders only the rows on screen.
 
-**Components:** `KineticHeadline` (title and tip titles), `StaggerList` (the recap), `Captions`,
-`Enter`. The progress bar is `SegmentedProgress` in `index.tsx`.
+**Components:** `KineticHeadline` (title and tip titles), `SegmentedProgress` (the progress
+bar), `StaggerList` (the recap), `Captions`, `Enter`.
 
 ## Audio
 

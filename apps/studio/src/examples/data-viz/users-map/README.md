@@ -8,7 +8,8 @@ user count.
 "Ferrylane" is fictional and the user counts are **sample data**, labeled as such in the video.
 The cities are real places with their real coordinates.
 
-**Components:** `MapPins` (map, pins and routes), `AnimatedCounter` (the total), `Enter`.
+**Components:** `MapPins` (map, pins and routes), `AnimatedCounter` (the total), `DataNote`
+(the sample-data label), `Enter`.
 
 ## Change it
 

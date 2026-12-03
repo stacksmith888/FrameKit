@@ -910,6 +910,63 @@ export const Launch = () => (
       </K.SpotlightMask>
     ),
   },
+  {
+    slug: "segmented-progress",
+    component: "SegmentedProgress",
+    durationInFrames: 210,
+    render: ({ K, t }) => (
+      <div className="flex w-[900px] flex-col gap-12">
+        <K.SegmentedProgress segments={5} thickness={10} gap={14} {...t(6, 0.3)} />
+        <div className="flex flex-col gap-3">
+          <div className="text-[28px] font-semibold tracking-[0.12em] text-fk-primary uppercase">
+            Five tips
+          </div>
+          <div className="text-[56px] leading-tight font-bold tracking-tight">
+            Faster code reviews, one tip at a time
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    slug: "gradient-backdrop",
+    component: "GradientBackdrop",
+    durationInFrames: 300,
+    render: ({ K, t }) => (
+      <K.GradientBackdrop
+        colors={["primary", "accent", "chart-3"]}
+        intensity={0.7}
+        {...t(10)}
+        className="flex h-[560px] w-[1000px] flex-col items-center justify-center gap-4 rounded-[28px] border border-fk-border"
+      >
+        <div className="text-[72px] font-bold tracking-tight">Launch week</div>
+        <div className="text-[30px] text-fk-muted">Five days, five new features</div>
+      </K.GradientBackdrop>
+    ),
+  },
+  {
+    slug: "data-note",
+    component: "DataNote",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <div className="flex w-[960px] flex-col gap-6">
+        <div className="flex items-center justify-between gap-6">
+          <div className="text-[30px] font-semibold">New signups by month</div>
+          <K.DataNote
+            text="Sample data · fictional company"
+            {...t(0.6, 0.2)}
+            className="text-[22px]"
+          />
+        </div>
+        <K.BarChart
+          data={months.map((label, i) => ({ label, value: [420, 580, 510, 760, 890, 1140][i]! }))}
+          height={380}
+          {...t(1.4, 0.4)}
+          className="text-[22px]"
+        />
+      </div>
+    ),
+  },
 ];
 
 export const demoBySlug = Object.fromEntries(demos.map((d) => [d.slug, d])) as Record<string, Demo>;

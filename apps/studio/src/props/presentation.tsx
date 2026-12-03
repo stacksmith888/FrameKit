@@ -67,6 +67,9 @@ export const PRESENTATION: Record<ComponentName, Presentation> = {
   SocialPostCard: { className: "w-[640px] text-[26px]" },
   CameraZoom: { className: "w-[1000px]" },
   SpotlightMask: { className: "w-[1000px] text-[22px]" },
+  SegmentedProgress: { className: "w-[900px]" },
+  GradientBackdrop: { className: "h-[560px] w-[1000px] rounded-[28px] border border-fk-border" },
+  DataNote: { className: "text-[30px]" },
 };
 
 /** The browser frame AnimatedCursor moves over. */

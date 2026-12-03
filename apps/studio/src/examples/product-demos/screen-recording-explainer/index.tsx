@@ -4,8 +4,9 @@
 // 1920×1080, 30 fps, 30 seconds. The voice-over itself isn't included (no audio ships).
 import { toCaptionWords } from "@framekit/kit/core";
 import {
-  Captions,
   CameraZoom,
+  Captions,
+  DataNote,
   Enter,
   KineticHeadline,
   SpotlightMask,
@@ -118,10 +119,7 @@ export function ScreenRecordingExplainer(p: ScreenRecordingProps) {
           </AbsoluteFill>
         </Series.Sequence>
       </Series>
-      <div className="absolute top-[24px] right-[40px] flex items-center gap-3 rounded-full border border-fk-border bg-fk-surface px-5 py-2 text-[24px] font-medium text-fk-muted">
-        <span className="h-3 w-3 rounded-full bg-fk-primary" aria-hidden="true" />
-        {p.dataNote}
-      </div>
+      <DataNote text={p.dataNote} className="absolute top-[24px] right-[40px] text-[24px]" />
       {/* Captions of the voice-over; its word times are from the start of the video. */}
       <Sequence durationInFrames={captionsUntil * FPS} name="Captions">
         <AbsoluteFill className="items-center justify-end pb-[44px]">

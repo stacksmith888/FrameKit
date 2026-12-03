@@ -9,7 +9,7 @@ says so in a label that stays on screen the whole time (`dataNote`). Replace the
 figures and a source before you publish anything that looks like a fact.
 
 **Components:** `RaceBarChart` (the race), `KineticHeadline` (the leader), `AnimatedCounter`
-(its share), `Enter` (the title).
+(its share), `DataNote` (the sample-data label), `Enter` (the title).
 
 ## Change it
 

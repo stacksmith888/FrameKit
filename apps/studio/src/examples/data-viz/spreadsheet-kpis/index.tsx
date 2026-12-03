@@ -2,7 +2,7 @@
 // file is fetched and parsed in calculateMetadata, before rendering starts; the video shows the
 // last month's KPIs, then revenue by plan over the year with two trend lines.
 // 1920×1080 and 1080×1920, 30 fps, 20 seconds.
-import { AreaChart, Enter, KpiCard, Sparkline, useSeconds } from "@framekit/kit/remotion";
+import { AreaChart, DataNote, Enter, KpiCard, Sparkline, useSeconds } from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import type { CalculateMetadataFunction } from "remotion";
 import {
@@ -236,14 +236,10 @@ export function SpreadsheetKpis(p: SpreadsheetKpisProps) {
           </Sequence>
         </div>
       </AbsoluteFill>
-      <div
-        className={`absolute flex items-center gap-3 rounded-full border border-fk-border bg-fk-surface px-6 py-2.5 text-[26px] font-medium text-fk-muted ${
-          vertical ? "top-[160px] left-[90px]" : "top-[90px] right-[110px]"
-        }`}
-      >
-        <span className="h-3 w-3 rounded-full bg-fk-primary" aria-hidden="true" />
-        {p.dataNote}
-      </div>
+      <DataNote
+        text={p.dataNote}
+        className={`absolute text-[26px] ${vertical ? "top-[160px] left-[90px]" : "top-[90px] right-[110px]"}`}
+      />
     </ThemeProvider>
   );
 }

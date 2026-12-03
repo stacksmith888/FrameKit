@@ -52,3 +52,6 @@ export * from "./socialPostCard.js";
 export * from "./cameraZoom.js";
 export * from "./spotlightMask.js";
 export * from "./csv.js";
+export * from "./segmentedProgress.js";
+export * from "./gradientBackdrop.js";
+export * from "./dataNote.js";

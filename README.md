@@ -6,7 +6,7 @@ Animated React components that run in two modes from the same code and props:
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
 It is aimed at SaaS and data content: animated charts, counters, text effects, product UI
-mockups, transitions and brand pieces. All 42 components (24 core plus 18 in [Pack 2](#pack-2)),
+mockups, transitions and brand pieces. All 45 components (24 core, 18 in [Pack 2](#pack-2) and 3 [from the examples](#from-the-examples)),
 the 12 video templates and the automation tools (CLI and GitHub Action) are free (see
 [License note](#license-note)).
 
@@ -112,6 +112,18 @@ Pack 2 filter. See [CHANGELOG.md](CHANGELOG.md).
 |               | SocialPostCard      | A generic social post: text reveals, counts tick up, the like pops (no platform branding) |
 |               | CameraZoom          | Zooms and pans over its content from region to region, never past the edges               |
 |               | SpotlightMask       | Dims everything but one area and moves the light from spot to spot with captions          |
+
+### From the examples
+
+Three components first built for the [examples gallery](#examples-gallery), now in the kit, plus
+Captions' `mode="char"` (typewriter captions) and the core helpers `cursorClickTimes`,
+`samplesFromWords`, `boundsAround` and `parseCsv`.
+
+| Category             | Component         | What it does                                                             |
+| -------------------- | ----------------- | ------------------------------------------------------------------------ |
+| Layout & transitions | SegmentedProgress | A story-style progress bar: one segment per part, filling while it plays |
+|                      | GradientBackdrop  | Soft color fields drifting in slow circles behind its content            |
+| Text & titles        | DataNote          | A small pill that names the data source or says "Sample data"            |
 
 Components compose: put an `AnimatedCursor` inside a `BrowserFrame`, wrap anything in `Enter`,
 or pass any React content as `StaggerList` / `GridReveal` items.

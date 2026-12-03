@@ -41,6 +41,9 @@ import type { DashboardMockupViewProps } from "../views/DashboardMockupView.js";
 import type { SocialPostCardViewProps } from "../views/SocialPostCardView.js";
 import type { CameraZoomViewProps } from "../views/CameraZoomView.js";
 import type { SpotlightMaskViewProps } from "../views/SpotlightMaskView.js";
+import type { SegmentedProgressViewProps } from "../views/SegmentedProgressView.js";
+import type { GradientBackdropViewProps } from "../views/GradientBackdropView.js";
+import type { DataNoteViewProps } from "../views/DataNoteView.js";
 
 export const fixtures = {
   Counter: { from: 0, to: 12840, prefix: "$" } satisfies CounterViewProps,
@@ -266,6 +269,15 @@ export const fixtures = {
       { x: 0.5, y: 0.6, width: 0.4, height: 0.3 },
     ],
   } satisfies SpotlightMaskViewProps,
+  SegmentedProgress: { segments: 5, thickness: 10, gap: 14 } satisfies SegmentedProgressViewProps,
+  GradientBackdrop: {
+    colors: ["primary", "accent", "#7c3aed"],
+    intensity: 0.7,
+    // Half a turn, so the first frame differs from the last.
+    turns: 0.5,
+    className: "h-[240px] w-[400px]",
+  } satisfies GradientBackdropViewProps,
+  DataNote: { text: "Sample data · fictional company" } satisfies DataNoteViewProps,
 };
 
 export type FixtureName = keyof typeof fixtures;

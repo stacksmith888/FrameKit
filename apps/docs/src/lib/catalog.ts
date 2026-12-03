@@ -512,6 +512,35 @@ const samples = [0, 0.4, 0.9, 0.6, 0.2 /* … */];`,
 </SpotlightMask>`,
     seconds: 4.5,
   },
+  "segmented-progress": {
+    summary:
+      "A story-style progress bar: one segment per tip, step or chapter, each filling while its part plays.",
+    seoTitle: "Segmented Progress Bar React Component | Remotion story progress",
+    seoDescription:
+      "An Instagram-stories-style segmented progress bar for React and Remotion: segments fill one after another, equal or weighted. For listicles, tutorials and step-by-step videos.",
+    usage: `<SegmentedProgress segments={5} {TIMING} className="w-full" />`,
+    seconds: 6,
+  },
+  "gradient-backdrop": {
+    summary:
+      "A background of soft color fields drifting in slow circles, in theme colors or your own, with your content on top.",
+    seoTitle: "Animated Gradient Background React Component | Remotion mesh gradient",
+    seoDescription:
+      "An animated gradient background for React and Remotion: soft color fields drift slowly behind your titles and captions. Theme colors or any CSS color, seamless loops.",
+    usage: `<GradientBackdrop colors={["primary", "accent"]} {TIMING} className="rounded-xl p-16">
+  <h2 className="text-5xl font-bold">Launch week</h2>
+</GradientBackdrop>`,
+    seconds: 10,
+  },
+  "data-note": {
+    summary:
+      "A small pill that says where the numbers come from, or that they are sample data, so a chart never passes made-up figures off as real.",
+    seoTitle: "Data Source Label React Component | Remotion sample data badge",
+    seoDescription:
+      "A small animated label for charts and dashboards in React and Remotion: a data source or a clear 'Sample data' note that fades in beside your numbers.",
+    usage: `<DataNote text="Sample data · fictional company" {TIMING} />`,
+    seconds: 0.6,
+  },
 };
 
 export const catalog: CatalogEntry[] = catalogIndex.map((entry) => {

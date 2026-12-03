@@ -24,6 +24,9 @@ import { QuoteCardView } from "./QuoteCardView.js";
 import { TitleCardView } from "./TitleCardView.js";
 import { TypewriterView } from "./TypewriterView.js";
 import { WordRevealView } from "./WordRevealView.js";
+import { DataNoteView } from "./DataNoteView.js";
+import { GradientBackdropView } from "./GradientBackdropView.js";
+import { SegmentedProgressView } from "./SegmentedProgressView.js";
 
 afterEach(cleanup);
 
@@ -242,5 +245,32 @@ describe("mockups expose their final content", () => {
       <AnimatedCursorView progress={0.5} {...fixtures.AnimatedCursor} />,
     );
     expect(container.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("segments, backdrop and data note", () => {
+  it("SegmentedProgress is an image that says which part is playing", () => {
+    render(<SegmentedProgressView progress={0.5} {...fixtures.SegmentedProgress} />);
+    const bar = screen.getByRole("img");
+    expect(bar.getAttribute("aria-label")).toBe("Progress: part 3 of 5.");
+    expect(bar.children).toHaveLength(5);
+    const fill = (i: number) => (bar.children[i]!.firstElementChild as HTMLElement).style.width;
+    expect([fill(0), fill(1), fill(2), fill(4)]).toEqual(["100%", "100%", "50%", "0%"]);
+  });
+
+  it("GradientBackdrop is its own background, with the content on top", () => {
+    const { container } = render(
+      <GradientBackdropView progress={0.25} {...fixtures.GradientBackdrop}>
+        <h2>Launch day</h2>
+      </GradientBackdropView>,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.style.background).toContain("radial-gradient");
+    expect(screen.getByRole("heading", { name: "Launch day" }).parentElement).toBe(root);
+  });
+
+  it("DataNote is a readable note even before it fades in", () => {
+    render(<DataNoteView progress={0} {...fixtures.DataNote} />);
+    expect(screen.getByRole("note").textContent).toBe("Sample data · fictional company");
   });
 });

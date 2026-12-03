@@ -43,4 +43,7 @@ export { DashboardMockupView, type DashboardMockupViewProps } from "./DashboardM
 export { SocialPostCardView, type SocialPostCardViewProps } from "./SocialPostCardView.js";
 export { CameraZoomView, type CameraZoomViewProps } from "./CameraZoomView.js";
 export { SpotlightMaskView, type SpotlightMaskViewProps } from "./SpotlightMaskView.js";
+export { SegmentedProgressView, type SegmentedProgressViewProps } from "./SegmentedProgressView.js";
+export { GradientBackdropView, type GradientBackdropViewProps } from "./GradientBackdropView.js";
+export { DataNoteView, type DataNoteViewProps } from "./DataNoteView.js";
 export { ImageProvider, FkImage, type ImageComponent, type TextTag } from "./media.js";

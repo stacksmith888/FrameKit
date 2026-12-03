@@ -3,37 +3,15 @@
 // gradient. 1080×1920, 30 fps; the length follows the transcript. No audio ships: add yours
 // with <Audio> and keep the word times from its transcript.
 import { toCaptionWords } from "@framekit/kit/core";
-import { Captions, Enter, useSeconds } from "@framekit/kit/remotion";
+import { Captions, Enter, GradientBackdrop, useSeconds } from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import type { CalculateMetadataFunction } from "remotion";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill } from "remotion";
 import type { ExampleModule } from "../../types";
 import props from "./props.json";
 import { secondsFor, wordByWordSchema, type WordByWordProps } from "./schema";
 
 const FPS = 30;
-
-/** Three soft color fields drifting slowly; one full cycle every 12 seconds. */
-function GradientBackdrop({ colors }: { colors: readonly [string, string, string] }) {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const a = ((frame / fps) * Math.PI * 2) / 12;
-  const at = (phase: number, rx: number, ry: number) =>
-    `${50 + Math.cos(a + phase) * rx}% ${50 + Math.sin(a + phase) * ry}%`;
-  return (
-    <AbsoluteFill
-      aria-hidden="true"
-      style={{
-        background: [
-          `radial-gradient(60% 45% at ${at(0, 30, 25)}, ${colors[0]}, transparent 70%)`,
-          `radial-gradient(55% 40% at ${at(2.1, 28, 30)}, ${colors[1]}, transparent 70%)`,
-          `radial-gradient(60% 45% at ${at(4.2, 25, 28)}, ${colors[2]}, transparent 70%)`,
-          "#0b0b14",
-        ].join(", "),
-      }}
-    />
-  );
-}
 
 export function WordByWordCaptions(p: WordByWordProps) {
   const s = useSeconds();
@@ -43,7 +21,13 @@ export function WordByWordCaptions(p: WordByWordProps) {
   };
   return (
     <ThemeProvider theme={theme} className="relative h-full w-full overflow-hidden">
-      <GradientBackdrop colors={p.gradient} />
+      {/* Three soft color fields drifting slowly: one full circle every 12 seconds. */}
+      <GradientBackdrop
+        colors={[...p.gradient]}
+        base="#0b0b14"
+        turns={secondsFor(p) / 12}
+        className="absolute inset-0"
+      />
       {/* Safe area for Reels, Shorts and TikTok: 250 px top, 420 px bottom, 90 px sides. */}
       <AbsoluteFill className="items-center px-[90px] pt-[250px] pb-[420px]">
         <Enter

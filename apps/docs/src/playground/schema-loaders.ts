@@ -172,6 +172,18 @@ export const SPEC_LOADERS: Record<ComponentName, () => Promise<PropsSpec>> = {
     import("@framekit/kit/schemas/spotlightMask.schema").then(
       (m) => m.spotlightMaskProps as unknown as PropsSpec,
     ),
+  SegmentedProgress: () =>
+    import("@framekit/kit/schemas/segmentedProgress.schema").then(
+      (m) => m.segmentedProgressProps as unknown as PropsSpec,
+    ),
+  GradientBackdrop: () =>
+    import("@framekit/kit/schemas/gradientBackdrop.schema").then(
+      (m) => m.gradientBackdropProps as unknown as PropsSpec,
+    ),
+  DataNote: () =>
+    import("@framekit/kit/schemas/dataNote.schema").then(
+      (m) => m.dataNoteProps as unknown as PropsSpec,
+    ),
 };
 
 /** A template's schema and sample props, apart from its component. */

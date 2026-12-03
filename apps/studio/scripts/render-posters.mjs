@@ -34,8 +34,8 @@ const specs = readFileSync(join(studio, "src/demos/specs.tsx"), "utf8");
 const demos = [
   ...specs.matchAll(/slug: "([\w-]+)",\s*component: "(\w+)",\s*durationInFrames: (\d+)/g),
 ].map(([, slug, id, frames]) => ({ slug, id, frames: Number(frames) }));
-if (demos.length !== 42) {
-  console.error(`expected 42 demos in specs.tsx, found ${demos.length}`);
+if (demos.length !== 45) {
+  console.error(`expected 45 demos in specs.tsx, found ${demos.length}`);
   process.exit(1);
 }
 

@@ -3,6 +3,7 @@
 // leader. 1920×1080, 30 fps; the length follows the number of periods.
 import {
   AnimatedCounter,
+  DataNote,
   Enter,
   KineticHeadline,
   RaceBarChart,
@@ -26,15 +27,6 @@ import {
 const FPS = 30;
 
 /** Always visible: invented numbers are labeled as such. */
-function DataNote({ text }: { text: string }) {
-  return (
-    <div className="absolute top-[72px] right-[96px] flex items-center gap-3 rounded-full border border-fk-border bg-fk-surface px-6 py-2.5 text-[26px] font-medium text-fk-muted">
-      <span className="h-3 w-3 rounded-full bg-fk-accent" aria-hidden="true" />
-      {text}
-    </div>
-  );
-}
-
 function Race({ p }: { p: RaceBarLanguagesProps }) {
   const s = useSeconds();
   // The chart's own progress holds 6% at each end; stretch it so the periods step at
@@ -119,7 +111,11 @@ export function RaceBarLanguages(p: RaceBarLanguagesProps) {
       <Sequence from={outroFrom} name="Leader">
         <Closing p={p} />
       </Sequence>
-      <DataNote text={p.dataNote} />
+      <DataNote
+        text={p.dataNote}
+        color="accent"
+        className="absolute top-[72px] right-[96px] text-[26px]"
+      />
     </ThemeProvider>
   );
 }

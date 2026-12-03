@@ -10,8 +10,8 @@ the shape `@remotion/openai-whisper` and `@remotion/install-whisper-cpp` give yo
 `toCaptions()` output). `toCaptionWords()` from `@framekit/kit/core` turns it into the kit's
 caption words. The text is an original sample monologue, and the screen says so; no emoji.
 
-**Components:** `Captions` (`activeStyle="pill"`), `Enter`. The background is
-`GradientBackdrop` in `index.tsx`.
+**Components:** `Captions` (`activeStyle="pill"`), `GradientBackdrop` (the background),
+`Enter`.
 
 ## Audio
 

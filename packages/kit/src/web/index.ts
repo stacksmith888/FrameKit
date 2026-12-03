@@ -51,6 +51,9 @@ export { DashboardMockup, type WebDashboardMockupProps } from "./DashboardMockup
 export { SocialPostCard, type WebSocialPostCardProps } from "./SocialPostCard.js";
 export { CameraZoom, type WebCameraZoomProps } from "./CameraZoom.js";
 export { SpotlightMask, type WebSpotlightMaskProps } from "./SpotlightMask.js";
+export { SegmentedProgress, type WebSegmentedProgressProps } from "./SegmentedProgress.js";
+export { GradientBackdrop, type WebGradientBackdropProps } from "./GradientBackdrop.js";
+export { DataNote, type WebDataNoteProps } from "./DataNote.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -94,6 +97,9 @@ export type {
   SocialPostCardViewProps,
   CameraZoomViewProps,
   SpotlightMaskViewProps,
+  SegmentedProgressViewProps,
+  GradientBackdropViewProps,
+  DataNoteViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

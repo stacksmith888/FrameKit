@@ -10,8 +10,8 @@ Tallyhouse, built from kit components in `RecordingSource.tsx` and rendered to M
 plays with Remotion's `<OffthreadVideo>`; the held last frame is `<Freeze>` around it. The
 numbers in it are sample data, labeled in the video.
 
-**Components:** `CameraZoom`, `SpotlightMask`, `Captions`, `TitleCard`, `KineticHeadline`,
-`Enter`, plus Remotion's `OffthreadVideo` and `Freeze`.
+**Components:** `CameraZoom`, `SpotlightMask`, `Captions`, `DataNote`, `TitleCard`,
+`KineticHeadline`, `Enter`, plus Remotion's `OffthreadVideo` and `Freeze`.
 
 ## Use your own recording
 

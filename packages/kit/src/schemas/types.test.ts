@@ -69,5 +69,8 @@ describe("schema output fits the component props", () => {
     expectTypeOf<Out<typeof S.socialPostCardProps>>().toExtend<V.SocialPostCardViewProps>();
     expectTypeOf<Out<typeof S.cameraZoomProps>>().toExtend<V.CameraZoomViewProps>();
     expectTypeOf<Out<typeof S.spotlightMaskProps>>().toExtend<V.SpotlightMaskViewProps>();
+    expectTypeOf<Out<typeof S.segmentedProgressProps>>().toExtend<V.SegmentedProgressViewProps>();
+    expectTypeOf<Out<typeof S.gradientBackdropProps>>().toExtend<V.GradientBackdropViewProps>();
+    expectTypeOf<Out<typeof S.dataNoteProps>>().toExtend<V.DataNoteViewProps>();
   });
 });

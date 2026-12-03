@@ -42,6 +42,9 @@ import { dashboardMockupProps } from "./dashboardMockup.schema.js";
 import { socialPostCardProps } from "./socialPostCard.schema.js";
 import { cameraZoomProps } from "./cameraZoom.schema.js";
 import { spotlightMaskProps } from "./spotlightMask.schema.js";
+import { segmentedProgressProps } from "./segmentedProgress.schema.js";
+import { gradientBackdropProps } from "./gradientBackdrop.schema.js";
+import { dataNoteProps } from "./dataNote.schema.js";
 
 export * from "./shared.js";
 export * from "./animatedCursor.schema.js";
@@ -86,6 +89,9 @@ export * from "./dashboardMockup.schema.js";
 export * from "./socialPostCard.schema.js";
 export * from "./cameraZoom.schema.js";
 export * from "./spotlightMask.schema.js";
+export * from "./segmentedProgress.schema.js";
+export * from "./gradientBackdrop.schema.js";
+export * from "./dataNote.schema.js";
 
 /** Every component's prop spec, keyed by the exported component name. */
 export const COMPONENT_PROPS = {
@@ -131,6 +137,9 @@ export const COMPONENT_PROPS = {
   SocialPostCard: socialPostCardProps,
   CameraZoom: cameraZoomProps,
   SpotlightMask: spotlightMaskProps,
+  SegmentedProgress: segmentedProgressProps,
+  GradientBackdrop: gradientBackdropProps,
+  DataNote: dataNoteProps,
 } as const;
 
 export type ComponentName = keyof typeof COMPONENT_PROPS;

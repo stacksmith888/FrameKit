@@ -123,6 +123,16 @@ export const WEB_LOADERS: Record<ComponentName, () => Promise<AnyComponent>> = {
     import("@framekit/kit/web/SpotlightMask").then(
       (m) => m.SpotlightMask as unknown as AnyComponent,
     ),
+  SegmentedProgress: () =>
+    import("@framekit/kit/web/SegmentedProgress").then(
+      (m) => m.SegmentedProgress as unknown as AnyComponent,
+    ),
+  GradientBackdrop: () =>
+    import("@framekit/kit/web/GradientBackdrop").then(
+      (m) => m.GradientBackdrop as unknown as AnyComponent,
+    ),
+  DataNote: () =>
+    import("@framekit/kit/web/DataNote").then((m) => m.DataNote as unknown as AnyComponent),
 };
 
 /** Remotion adapter of each component. */
@@ -269,6 +279,16 @@ export const REMOTION_LOADERS: Record<ComponentName, () => Promise<AnyComponent>
     import("@framekit/kit/remotion/SpotlightMask").then(
       (m) => m.SpotlightMask as unknown as AnyComponent,
     ),
+  SegmentedProgress: () =>
+    import("@framekit/kit/remotion/SegmentedProgress").then(
+      (m) => m.SegmentedProgress as unknown as AnyComponent,
+    ),
+  GradientBackdrop: () =>
+    import("@framekit/kit/remotion/GradientBackdrop").then(
+      (m) => m.GradientBackdrop as unknown as AnyComponent,
+    ),
+  DataNote: () =>
+    import("@framekit/kit/remotion/DataNote").then((m) => m.DataNote as unknown as AnyComponent),
 };
 
 /** A template as the playground uses it: its component and its length for a set of props. */

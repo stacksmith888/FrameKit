@@ -9,8 +9,8 @@ It's the kit's `Captions` with `mode="char"`, so both examples break lines the s
 keep their full width while they type (the untyped letters are invisible), so lines never
 reflow.
 
-**Components:** `Captions` (`mode="char"`, `align="start"`), `Enter`, and `toCaptionWords` from
-`@framekit/kit/core`.
+**Components:** `Captions` (`mode="char"`, `align="start"`), `GradientBackdrop`, `Enter`, and
+`toCaptionWords` from `@framekit/kit/core`.
 Fonts: JetBrains Mono from Google Fonts (`@remotion/google-fonts`).
 
 ## Audio
