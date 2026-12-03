@@ -25,7 +25,7 @@ export function ControlsPanel({
   const form = formOf(item);
   const onChange: Change = (path, value) => {
     trackPropChange(item.id, path);
-    dispatch({ type: "change", path, value });
+    dispatch({ type: "change", path, value, schema: form.schema });
   };
   const errorCount = state.errors.size;
   return (

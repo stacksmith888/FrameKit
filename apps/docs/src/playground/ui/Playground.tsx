@@ -5,11 +5,14 @@
 // for the edits (see share.ts). It is kept current with replaceState, so the back button is not
 // flooded with entries, and the Share button copies it.
 //
-// Each item's definition (schema, sample props) is loaded when the item is opened (loadItem in
-// catalog.ts). The page suspends until the starting item's has arrived: on the server that is
-// part of rendering, in the browser it delays hydration of the playground until the small
-// chunk is in. Picking another item loads its definition first (fetched ahead on hover or focus
-// in the sidebar) and then switches.
+// The page starts from plain data the server worked out (start.ts): the item and its starting
+// values, and the state a share link restores. That is all hydration needs. The item's
+// definition (schema, UI hints, web adapter: catalog.ts, loadItem) is what the controls, the
+// code panel and the live previews run on; it comes with the panels' code once the visitor
+// interacts (the switch waits for it), so zod and the schema are not part of the page's start.
+// On the server, and on a client-side visit (no static HTML to show meanwhile), the page waits
+// for it. Picking another item loads its definition first (fetched ahead on hover or focus in
+// the sidebar) and then switches.
 //
 // Only the toolbar and the preview start with the page. The item list, the header, the controls
 // and the code panel (generated form fields, code generation, dozens of buttons and inputs)
@@ -30,12 +33,13 @@ import {
 import { TierBadge } from "@/components/TierBadge";
 import { useAccess } from "../access";
 import { track } from "../analytics";
-import { DEFAULT_ITEM_ID, getInfo, loadItem } from "../catalog";
-import { encodeShare, parseShare, restoreShare, type SharedLink } from "../share";
+import { getInfo, loadedItem, loadItem, startingItem } from "../catalog";
+import { encodeShare } from "../share";
+import type { PlaygroundStart } from "../start";
 import { DEFAULT_THEME, usePlayground, type PlaygroundDispatch } from "../state";
 import { hasLocalImages } from "../values";
 import { replayPageClicks } from "./early-events";
-import { afterTypingPause, captureIslands, Island } from "./Island";
+import { afterTypingPause, captureIslands, Island, useStartedStatic } from "./Island";
 import { PreviewArea, Toolbar } from "./Preview";
 import { ShareButton } from "./ShareButton";
 
@@ -57,28 +61,33 @@ const INTERACTIONS = [
   "scroll",
 ] as const;
 
-export function Playground() {
+export function Playground({ start }: { start: PlaygroundStart }) {
   const params = useSearchParams();
   const requested = params.get("item");
-  // Read once: later ?s= changes are this page's own replaceState calls.
-  const [start] = useState<{ itemId: string; link: SharedLink | null }>(() => {
-    const link = parseShare(params.get("s"));
-    if (link) return { itemId: link.itemId, link };
-    return { itemId: getInfo(requested) ? requested! : DEFAULT_ITEM_ID, link: null };
-  });
-  const startItem = use(loadItem(start.itemId));
-  const { state, item, dispatch } = usePlayground({
-    item: startItem,
-    shared: start.link && restoreShare(start.link, startItem),
-  });
+  // Read once: later changes come from this page (replaceState) or are followed below.
+  const [startItem] = useState(() => startingItem(start.item)!);
+  const { state, item, dispatch } = usePlayground({ item: startItem, shared: start.shared });
 
-  // List, header, controls and code panel: static server HTML until `live` (see the note at the top). Going
-  // live is a transition, so it renders in slices and the static HTML stays up until the
-  // panels' code has arrived.
+  // List, header, controls and code panel: static server HTML until `live` (see the note at the
+  // top). Going live is a transition, so it renders in slices and the static HTML stays up
+  // until the panels' code and the item's definition have arrived.
   const [live, setLive] = useState(false);
+  const startedStatic = useStartedStatic();
+  // The item with its definition, once the panels need it (a conditional use() is allowed).
+  const loaded =
+    loadedItem(state.itemId) ??
+    (typeof window === "undefined" || !startedStatic || live
+      ? use(loadItem(state.itemId))
+      : undefined);
+  const current = useRef(state.itemId);
+  useEffect(() => {
+    current.current = state.itemId;
+  }, [state.itemId]);
+
   // Taps on the hydrated parts (toolbar, Edit props) from before hydration: done again now.
   useEffect(() => replayPageClicks(), []);
   const goLive = useCallback(() => {
+    void loadItem(current.current).catch(() => {});
     void loadCodePanel();
     void loadControlsPanel();
     void loadSidebar();
@@ -117,10 +126,6 @@ export function Playground() {
   // load can't replace an item picked after it.
   // Picking the item already on screen changes nothing (and doesn't bring the panels to life).
   const latest = useRef<string | null>(null);
-  const current = useRef(state.itemId);
-  useEffect(() => {
-    current.current = state.itemId;
-  }, [state.itemId]);
   const show = useCallback(
     (id: string) => {
       latest.current = id;
@@ -151,14 +156,14 @@ export function Playground() {
   useEffect(() => {
     if (opened.current) return;
     opened.current = true;
-    track("playground_open", { itemId: start.itemId, shared: start.link !== null });
-  }, [start]);
+    track("playground_open", { itemId: startItem.id, shared: start.shared !== null });
+  }, [start, startItem]);
 
   // Follow ?item= when it changes from outside (links within the site). Next also reports this
   // page's own replaceState calls (below), in a transition that can arrive after a later pick
   // and would switch back: the item this page last wrote, or a value the address bar no longer
   // holds, is not followed.
-  const written = useRef(start.itemId);
+  const written = useRef(startItem.id);
   useEffect(() => {
     const inAddressBar = new URLSearchParams(window.location.search).get("item");
     if (!requested || requested === written.current || requested !== inAddressBar) return;
@@ -235,10 +240,8 @@ export function Playground() {
           </header>
         </Island>
         <Toolbar item={item} state={state} dispatch={act} />
-        <PreviewArea item={item} state={state} dispatch={act} live={live} />
-        <Island live={live}>
-          <CodePanel item={item} state={state} />
-        </Island>
+        <PreviewArea item={item} loaded={loaded} state={state} dispatch={act} live={live} />
+        <Island live={live}>{loaded && <CodePanel item={loaded} state={state} />}</Island>
       </main>
       {/* Large screens: the right column. Small screens: a bottom sheet over the page, opened
           from the "Edit props" button, with the preview still visible above it. */}
@@ -256,13 +259,15 @@ export function Playground() {
         }`}
       >
         <Island live={live}>
-          <ControlsPanel
-            item={item}
-            state={state}
-            dispatch={act}
-            onClose={closeSheet}
-            closeRef={doneRef}
-          />
+          {loaded && (
+            <ControlsPanel
+              item={loaded}
+              state={state}
+              dispatch={act}
+              onClose={closeSheet}
+              closeRef={doneRef}
+            />
+          )}
         </Island>
       </aside>
       <button

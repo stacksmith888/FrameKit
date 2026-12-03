@@ -134,7 +134,11 @@ export function afterTypingPause(go: () => void): boolean {
 
 const subscribe = () => () => {};
 
-export function Island({ live, children }: { live: boolean; children: ReactNode }) {
+/**
+ * True if the calling component first rendered while the page hydrated (islands under it then
+ * start as the server's HTML, until live), false after a client-side mount. True on the server.
+ */
+export function useStartedStatic(): boolean {
   // True while hydrating (React uses the server snapshot then), false for a client-side mount.
   const hydrating = useSyncExternalStore(
     subscribe,
@@ -142,7 +146,11 @@ export function Island({ live, children }: { live: boolean; children: ReactNode 
     () => true,
   );
   const [startedStatic] = useState(hydrating);
-  const isStatic = startedStatic && !live && typeof window !== "undefined";
+  return startedStatic;
+}
+
+export function Island({ live, children }: { live: boolean; children: ReactNode }) {
+  const isStatic = useStartedStatic() && !live && typeof window !== "undefined";
 
   const ref = useRef<HTMLDivElement>(null);
   const focused = useRef<Path | null>(null);

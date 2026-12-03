@@ -2,15 +2,9 @@ import { compressToEncodedURIComponent } from "lz-string";
 import { describe, expect, it } from "vitest";
 import { getItem, PLAYGROUND_ITEMS } from "./test-items";
 import { formOf } from "./form";
-import {
-  decodeShare,
-  encodeShare,
-  propsDiff,
-  startingSize,
-  startingTheme,
-  withoutLocalImages,
-  type ShareState,
-} from "./share";
+import { encodeShare, propsDiff, withoutLocalImages, type ShareState } from "./share";
+import { decodeShare } from "./share-decode";
+import { startingSize, startingTheme } from "./starting";
 import type { Values } from "./values";
 
 const fresh = (itemId: string): ShareState => {

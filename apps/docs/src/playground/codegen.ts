@@ -11,7 +11,8 @@ import { BACKDROP_CLASS, CURSOR_FRAME, componentDuration } from "@framekit/studi
 import { SITE_URL } from "@/lib/site";
 import type { ComponentItem, PlaygroundItem, Size, TemplateItem } from "./catalog";
 import type { Field } from "./fields";
-import { formOf, splitTiming } from "./form";
+import { formOf } from "./form";
+import { splitTiming } from "./starting";
 import { hasLocalImages, isLocal, sameValue, type Values } from "./values";
 
 export { hasLocalImages };

@@ -11,7 +11,7 @@ import { webTiming, type AnyTiming, type DemoKit, type DemoTiming } from "@frame
 import { renderProps } from "@framekit/studio/props";
 import { ScaledStage } from "@/components/ScaledStage";
 import type { ComponentItem } from "../catalog";
-import { splitTiming } from "../form";
+import { splitTiming } from "../starting";
 import type { Values } from "../values";
 
 export function WebPreview({

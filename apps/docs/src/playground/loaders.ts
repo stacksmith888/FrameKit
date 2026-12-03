@@ -1,10 +1,12 @@
-// Generated list of per-item dynamic imports. Each component and template is its own chunk, and
-// so is each one's schema, so the playground downloads only the code and the definition of the
-// item being viewed (Pro code included: see the gating notes in gating.ts). Bundlers can only
-// split explicit import() calls, hence the list.
-import type { ComponentName, PropsSpec } from "@framekit/kit/schemas";
+// Generated list of per-item dynamic imports of code: each component's web and Remotion adapters
+// and each template, one chunk each, so the playground downloads only the code of the item being
+// viewed (Pro code included: see the gating notes in gating.ts). Bundlers can only split
+// explicit import() calls, hence the list. The schemas are in schema-loaders.ts.
+//
+// Browser only: the adapters are client modules ("use client"), and a server component that
+// imports this file (even through import()) makes Next ship every one of them with the page.
+import type { ComponentName } from "@framekit/kit/schemas";
 import type { ComponentType } from "react";
-import type { z } from "zod";
 
 type AnyComponent = ComponentType<Record<string, unknown>>;
 
@@ -167,127 +169,4 @@ export const TEMPLATE_LOADERS: Record<string, () => Promise<LoadedTemplate>> = {
     import("@framekit/studio/templates/changelog").then((m) => asLoaded(m.changelog)),
   "testimonial-reel": () =>
     import("@framekit/studio/templates/testimonial-reel").then((m) => asLoaded(m.testimonialReel)),
-};
-
-/** Schema, sample props, UI hints and timing of each component (`@framekit/kit/schemas/*`). */
-export const SPEC_LOADERS: Record<ComponentName, () => Promise<PropsSpec>> = {
-  Counter: () =>
-    import("@framekit/kit/schemas/counter.schema").then(
-      (m) => m.counterProps as unknown as PropsSpec,
-    ),
-  BarChart: () =>
-    import("@framekit/kit/schemas/barChart.schema").then(
-      (m) => m.barChartProps as unknown as PropsSpec,
-    ),
-  LineChart: () =>
-    import("@framekit/kit/schemas/lineChart.schema").then(
-      (m) => m.lineChartProps as unknown as PropsSpec,
-    ),
-  ProgressRing: () =>
-    import("@framekit/kit/schemas/progressRing.schema").then(
-      (m) => m.progressRingProps as unknown as PropsSpec,
-    ),
-  KpiCard: () =>
-    import("@framekit/kit/schemas/kpiCard.schema").then(
-      (m) => m.kpiCardProps as unknown as PropsSpec,
-    ),
-  ComparisonBars: () =>
-    import("@framekit/kit/schemas/comparisonBars.schema").then(
-      (m) => m.comparisonBarsProps as unknown as PropsSpec,
-    ),
-  WordReveal: () =>
-    import("@framekit/kit/schemas/wordReveal.schema").then(
-      (m) => m.wordRevealProps as unknown as PropsSpec,
-    ),
-  Typewriter: () =>
-    import("@framekit/kit/schemas/typewriter.schema").then(
-      (m) => m.typewriterProps as unknown as PropsSpec,
-    ),
-  HighlightSweep: () =>
-    import("@framekit/kit/schemas/highlightSweep.schema").then(
-      (m) => m.highlightSweepProps as unknown as PropsSpec,
-    ),
-  TitleCard: () =>
-    import("@framekit/kit/schemas/titleCard.schema").then(
-      (m) => m.titleCardProps as unknown as PropsSpec,
-    ),
-  QuoteCard: () =>
-    import("@framekit/kit/schemas/quoteCard.schema").then(
-      (m) => m.quoteCardProps as unknown as PropsSpec,
-    ),
-  BrowserFrame: () =>
-    import("@framekit/kit/schemas/browserFrame.schema").then(
-      (m) => m.browserFrameProps as unknown as PropsSpec,
-    ),
-  PhoneFrame: () =>
-    import("@framekit/kit/schemas/phoneFrame.schema").then(
-      (m) => m.phoneFrameProps as unknown as PropsSpec,
-    ),
-  TypingInput: () =>
-    import("@framekit/kit/schemas/typingInput.schema").then(
-      (m) => m.typingInputProps as unknown as PropsSpec,
-    ),
-  AnimatedCursor: () =>
-    import("@framekit/kit/schemas/animatedCursor.schema").then(
-      (m) => m.animatedCursorProps as unknown as PropsSpec,
-    ),
-  ToastPop: () =>
-    import("@framekit/kit/schemas/toastPop.schema").then(
-      (m) => m.toastPopProps as unknown as PropsSpec,
-    ),
-  CodeTyper: () =>
-    import("@framekit/kit/schemas/codeTyper.schema").then(
-      (m) => m.codeTyperProps as unknown as PropsSpec,
-    ),
-  StaggerList: () =>
-    import("@framekit/kit/schemas/staggerList.schema").then(
-      (m) => m.staggerListProps as unknown as PropsSpec,
-    ),
-  GridReveal: () =>
-    import("@framekit/kit/schemas/gridReveal.schema").then(
-      (m) => m.gridRevealProps as unknown as PropsSpec,
-    ),
-  Enter: () =>
-    import("@framekit/kit/schemas/enter.schema").then((m) => m.enterProps as unknown as PropsSpec),
-  WipeTransition: () =>
-    import("@framekit/kit/schemas/wipeTransition.schema").then(
-      (m) => m.wipeTransitionProps as unknown as PropsSpec,
-    ),
-  SplitCompare: () =>
-    import("@framekit/kit/schemas/splitCompare.schema").then(
-      (m) => m.splitCompareProps as unknown as PropsSpec,
-    ),
-  LogoReveal: () =>
-    import("@framekit/kit/schemas/logoReveal.schema").then(
-      (m) => m.logoRevealProps as unknown as PropsSpec,
-    ),
-  LowerThird: () =>
-    import("@framekit/kit/schemas/lowerThird.schema").then(
-      (m) => m.lowerThirdProps as unknown as PropsSpec,
-    ),
-};
-
-/** A template's schema and sample props, apart from its component. */
-export type TemplateSchema = { schema: z.ZodObject; sample: Record<string, unknown> };
-
-const asSchema = (schema: unknown, sample: unknown) => ({ schema, sample }) as TemplateSchema;
-
-/** Each template's schema module, keyed by the template slug. */
-export const TEMPLATE_SCHEMA_LOADERS: Record<string, () => Promise<TemplateSchema>> = {
-  "product-launch": () =>
-    import("@framekit/studio/templates/product-launch/schema").then((m) =>
-      asSchema(m.productLaunchSchema, m.productLaunchSample),
-    ),
-  "stats-recap": () =>
-    import("@framekit/studio/templates/stats-recap/schema").then((m) =>
-      asSchema(m.statsRecapSchema, m.statsRecapSample),
-    ),
-  changelog: () =>
-    import("@framekit/studio/templates/changelog/schema").then((m) =>
-      asSchema(m.changelogSchema, m.changelogSample),
-    ),
-  "testimonial-reel": () =>
-    import("@framekit/studio/templates/testimonial-reel/schema").then((m) =>
-      asSchema(m.testimonialReelSchema, m.testimonialReelSample),
-    ),
 };

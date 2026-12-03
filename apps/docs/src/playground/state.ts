@@ -3,12 +3,15 @@
 // Playground state. Controls edit `draft` immediately (so typing stays smooth); the preview reads
 // `committed`, which follows the draft ~150 ms after the last change, and only while the draft is
 // valid. An invalid draft shows inline errors and leaves the last valid preview on screen.
-// Only loaded items (catalog.ts, loadItem) enter the state: selecting one loads it first.
+// The page starts from plain data (an item's starting values, see start.ts), so this module
+// needs no schema: a change carries the schema it is checked against (the controls have it).
+// Selecting another item loads it first (catalog.ts, loadItem).
 import type { ThemePresetName } from "@framekit/kit/theme";
-import { useEffect, useMemo, useReducer } from "react";
-import { loadedItem, type PlaygroundItem } from "./catalog";
-import { formOf, initialOf } from "./form";
-import { DEFAULT_VIEW, startingSize, startingTheme, type ShareState, type View } from "./share";
+import { useEffect, useReducer } from "react";
+import type { z } from "zod";
+import { loadedItem, type StartingItem } from "./catalog";
+import { DEFAULT_VIEW, type ShareState, type View } from "./share";
+import { initialOf, startingSize, startingTheme } from "./starting";
 import { errorsOf, setIn, type Errors, type Path, type Values } from "./values";
 
 export type { View };
@@ -34,8 +37,8 @@ export type PlaygroundState = {
 };
 
 type Action =
-  | { type: "select"; item: PlaygroundItem }
-  | { type: "change"; path: Path; value: unknown }
+  | { type: "select"; item: StartingItem }
+  | { type: "change"; path: Path; value: unknown; schema: z.ZodType }
   | { type: "commit" }
   | { type: "theme"; theme: ThemePresetName }
   | { type: "view"; view: View }
@@ -43,11 +46,11 @@ type Action =
   | { type: "speed"; speed: Speed }
   | { type: "pageBg"; pageBg: PageBg }
   | { type: "replay" }
-  | { type: "resetAll" };
+  | { type: "resetAll"; item: StartingItem };
 
 export const DEFAULT_THEME: ThemePresetName = "dark";
 
-function freshFor(item: PlaygroundItem, theme: ThemePresetName) {
+function freshFor(item: StartingItem, theme: ThemePresetName) {
   const initial = initialOf(item);
   return {
     itemId: item.id,
@@ -60,7 +63,7 @@ function freshFor(item: PlaygroundItem, theme: ThemePresetName) {
 }
 
 /** Where the playground starts: an item, and the state a share link (`?s=`) restores for it. */
-export type StartAt = { item: PlaygroundItem; shared: ShareState | null };
+export type StartAt = { item: StartingItem; shared: ShareState | null };
 
 export function initialState({ item, shared }: StartAt): PlaygroundState {
   const base = {
@@ -81,13 +84,12 @@ export function initialState({ item, shared }: StartAt): PlaygroundState {
   };
 }
 
-function validate(item: PlaygroundItem, draft: Values): Errors {
-  const res = formOf(item).schema.safeParse(draft);
+function validate(schema: z.ZodType, draft: Values): Errors {
+  const res = schema.safeParse(draft);
   return res.success ? new Map() : errorsOf(res.error.issues);
 }
 
 function reducer(state: PlaygroundState, action: Action): PlaygroundState {
-  const item = loadedItem(state.itemId)!;
   switch (action.type) {
     case "select": {
       const next = action.item;
@@ -96,7 +98,7 @@ function reducer(state: PlaygroundState, action: Action): PlaygroundState {
     }
     case "change": {
       const draft = setIn(state.draft, action.path, action.value);
-      return { ...state, draft, errors: validate(item, draft) };
+      return { ...state, draft, errors: validate(action.schema, draft) };
     }
     case "commit":
       return state.errors.size === 0 && state.committed !== state.draft
@@ -117,7 +119,7 @@ function reducer(state: PlaygroundState, action: Action): PlaygroundState {
     case "resetAll":
       return {
         ...state,
-        ...freshFor(item, DEFAULT_THEME),
+        ...freshFor(action.item, DEFAULT_THEME),
         speed: 1,
         replay: state.replay + 1,
       };
@@ -134,7 +136,8 @@ export function usePlayground(start: StartAt) {
     return () => clearTimeout(timer);
   }, [state.draft, state.committed, state.errors]);
 
-  const item = useMemo(() => loadedItem(state.itemId)!, [state.itemId]);
+  // The item on screen: the starting one, until another is selected (once loaded).
+  const item = loadedItem(state.itemId) ?? start.item;
   return { state, item, dispatch };
 }
 

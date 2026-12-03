@@ -7,7 +7,7 @@ import { presetNames, type ThemePresetName } from "@framekit/kit/theme";
 import dynamic from "next/dynamic";
 import { Suspense, useState, type ReactNode } from "react";
 import { track } from "../analytics";
-import type { PlaygroundItem, Size } from "../catalog";
+import type { PlaygroundItem, Size, StartingItem } from "../catalog";
 import {
   DEFAULT_THEME,
   SPEEDS,
@@ -16,9 +16,8 @@ import {
   type View,
 } from "../state";
 import { useAccess } from "../access";
-import { initialOf } from "../form";
 import { hasPreviewWatermark } from "../gating";
-import { startingTheme } from "../share";
+import { initialOf, startingTheme } from "../starting";
 import { sameValue } from "../values";
 import { frameStyle } from "./frame";
 import { Island } from "./Island";
@@ -66,7 +65,7 @@ export function Toolbar({
   state,
   dispatch,
 }: {
-  item: PlaygroundItem;
+  item: StartingItem;
   state: PlaygroundState;
   dispatch: PlaygroundDispatch;
 }) {
@@ -152,7 +151,7 @@ export function Toolbar({
       <button
         type="button"
         className={`${BUTTON} ml-auto`}
-        onClick={() => dispatch({ type: "resetAll" })}
+        onClick={() => dispatch({ type: "resetAll", item })}
       >
         Reset all
       </button>
@@ -188,11 +187,14 @@ function Panel({
 
 export function PreviewArea({
   item,
+  loaded,
   state,
   dispatch,
   live,
 }: {
-  item: PlaygroundItem;
+  item: StartingItem;
+  /** The item with its web adapter: on the server, and in the browser once live. */
+  loaded: PlaygroundItem | undefined;
   state: PlaygroundState;
   /** False while the page shows the server's HTML of the web preview (see Island.tsx). */
   live: boolean;
@@ -253,14 +255,16 @@ export function PreviewArea({
             on the finished state, like the docs demos, and animates from the first replay
             (Replay, another item, a speed change). Static until the page is live. */}
         <Island live={live}>
-          <WebPreview
-            key={`${item.id}-${state.replay}`}
-            item={item}
-            values={state.committed}
-            theme={state.theme}
-            speed={state.speed}
-            settled={state.replay === 0}
-          />
+          {loaded?.kind === "component" && (
+            <WebPreview
+              key={`${item.id}-${state.replay}`}
+              item={loaded}
+              values={state.committed}
+              theme={state.theme}
+              speed={state.speed}
+              settled={state.replay === 0}
+            />
+          )}
         </Island>
       </Panel>
     ) : (
@@ -281,14 +285,16 @@ export function PreviewArea({
     <div className="relative" style={frameStyle(frame)}>
       {item.kind === "component" ? (
         <Island live={live}>
-          <WebPreview
-            key={item.id}
-            item={item}
-            values={state.committed}
-            theme={state.theme}
-            speed={state.speed}
-            settled
-          />
+          {loaded?.kind === "component" && (
+            <WebPreview
+              key={item.id}
+              item={loaded}
+              values={state.committed}
+              theme={state.theme}
+              speed={state.speed}
+              settled
+            />
+          )}
         </Island>
       ) : (
         templateStill

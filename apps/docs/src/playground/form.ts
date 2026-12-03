@@ -2,10 +2,11 @@
 // Components edit their props plus timing (seconds); templates edit their props, with `theme`
 // driven by the toolbar instead of a control.
 import type { MetaMap } from "@framekit/kit/schemas";
-import { timingSchema, type Timing } from "@framekit/kit/schemas/timing";
+import { timingSchema } from "@framekit/kit/schemas/timing";
 import type { z } from "zod";
-import type { PlaygroundItem, Props } from "./catalog";
+import type { DefinedData, Props } from "./items";
 import { fieldsOf, sectionsOf, type Field, type Section } from "./fields";
+import { initialOf } from "./starting";
 
 export type Form = {
   schema: z.ZodObject;
@@ -23,17 +24,9 @@ const TIMING_META: MetaMap = {
 /** Template props the toolbar owns. */
 export const TOOLBAR_KEYS = ["theme"] as const;
 
-/**
- * The values a fresh (or reset) form starts from: formOf(item).initial without building the
- * form's fields (which the page skips until the controls are live, see ui/Island.tsx).
- */
-export function initialOf(item: PlaygroundItem): Props {
-  return item.kind === "component" ? { ...item.defaultProps, ...item.timing } : item.defaultProps;
-}
-
 const cache = new Map<string, Form>();
 
-export function formOf(item: PlaygroundItem): Form {
+export function formOf(item: DefinedData): Form {
   const hit = cache.get(item.id);
   if (hit) return hit;
   let form: Form;
@@ -58,10 +51,4 @@ export function formOf(item: PlaygroundItem): Form {
   }
   cache.set(item.id, form);
   return form;
-}
-
-/** Splits validated component values into the component's props and its timing. */
-export function splitTiming(values: Props): { props: Props; timing: Timing } {
-  const { duration, delay, ...props } = values;
-  return { props, timing: { duration: Number(duration), delay: Number(delay) } };
 }

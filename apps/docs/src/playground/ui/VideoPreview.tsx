@@ -13,13 +13,14 @@ import { use, useMemo, type ComponentType } from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import {
   getInfo,
+  loadItem,
+  type ComponentDefinition,
   type ComponentInfo,
-  type ComponentItem,
-  type PlaygroundItem,
   type Size,
-  type TemplateItem,
+  type StartingItem,
+  type TemplateStart,
 } from "../catalog";
-import { splitTiming } from "../form";
+import { splitTiming } from "../starting";
 import { useAccess } from "../access";
 import { hasPreviewWatermark } from "../gating";
 import { loadOnce } from "../load";
@@ -48,7 +49,7 @@ function ComponentVideo({
   theme,
   options,
 }: {
-  item: ComponentItem;
+  item: ComponentDefinition;
   values: Values;
   theme: ThemePresetName;
   options: PlayerOptions;
@@ -110,6 +111,20 @@ function ComponentVideo({
   );
 }
 
+/** A component's video, once its definition (the props spec) is in. */
+function LoadedComponentVideo({
+  item,
+  ...rest
+}: {
+  item: StartingItem;
+  values: Values;
+  theme: ThemePresetName;
+  options: PlayerOptions;
+}) {
+  const loaded = use(loadItem(item.id)) as ComponentDefinition;
+  return <ComponentVideo item={loaded} {...rest} />;
+}
+
 function TemplateVideo({
   item,
   values,
@@ -117,7 +132,7 @@ function TemplateVideo({
   size,
   options,
 }: {
-  item: TemplateItem;
+  item: TemplateStart;
   values: Values;
   theme: ThemePresetName;
   size: Size;
@@ -156,7 +171,7 @@ export function TemplatePoster({
   theme,
   size,
 }: {
-  item: TemplateItem;
+  item: TemplateStart;
   values: Values;
   theme: ThemePresetName;
   size: Size;
@@ -187,7 +202,7 @@ export default function VideoPreview({
   size,
   pressedPlay,
 }: {
-  item: PlaygroundItem;
+  item: StartingItem;
   values: Values;
   theme: ThemePresetName;
   speed: number;
@@ -211,7 +226,7 @@ export default function VideoPreview({
   return (
     <div className="relative" style={frameStyle(frame)}>
       {item.kind === "component" ? (
-        <ComponentVideo item={item} values={values} theme={theme} options={options} />
+        <LoadedComponentVideo item={item} values={values} theme={theme} options={options} />
       ) : (
         <TemplateVideo item={item} values={values} theme={theme} size={size} options={options} />
       )}
