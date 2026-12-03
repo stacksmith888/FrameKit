@@ -34,6 +34,10 @@ const DECLARED: Array<{ slug: string; tier: "free" | "pro"; pack?: "pack2" }> = 
   { slug: "contribution-heatmap", tier: "free", pack: "pack2" },
   { slug: "area-chart", tier: "free", pack: "pack2" },
   { slug: "sparkline", tier: "free", pack: "pack2" },
+  { slug: "race-bar-chart", tier: "free", pack: "pack2" },
+  { slug: "funnel-chart", tier: "free", pack: "pack2" },
+  { slug: "leaderboard", tier: "free", pack: "pack2" },
+  { slug: "map-pins", tier: "free", pack: "pack2" },
 ];
 
 /** The tiers of the build under test: without paid plans, every component is free. */

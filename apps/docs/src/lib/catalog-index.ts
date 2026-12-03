@@ -230,6 +230,38 @@ const declared: Array<Omit<CatalogIndexEntry, "pack"> & { pack?: Pack }> = [
     tier: "free",
     pack: "pack2",
   },
+  {
+    slug: "race-bar-chart",
+    name: "RaceBarChart",
+    title: "RaceBarChart",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "funnel-chart",
+    name: "FunnelChart",
+    title: "FunnelChart",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "leaderboard",
+    name: "Leaderboard",
+    title: "Leaderboard",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
+  {
+    slug: "map-pins",
+    name: "MapPins",
+    title: "MapPins",
+    category: "Data & charts",
+    tier: "free",
+    pack: "pack2",
+  },
 ];
 
 /** Without paid plans, every component is free. */

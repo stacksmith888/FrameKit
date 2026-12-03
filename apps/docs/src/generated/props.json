@@ -2001,5 +2001,336 @@
       "required": false,
       "description": "Extra classes for the root element."
     }
+  ],
+  "RaceBarChart": [
+    {
+      "name": "periods",
+      "type": "string[]",
+      "required": true,
+      "description": "Period names, e.g. years. Shown large while the race runs."
+    },
+    {
+      "name": "series",
+      "type": "RaceSeries[]",
+      "required": true,
+      "description": "The competitors."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "top",
+      "type": "number",
+      "required": false,
+      "default": "8",
+      "description": "Bars shown at once (the top N)."
+    },
+    {
+      "name": "showPeriod",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the current period in the corner."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of rank swaps within each period."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the final period",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale the chart."
+    }
+  ],
+  "FunnelChart": [
+    {
+      "name": "stages",
+      "type": "FunnelStage[]",
+      "required": true,
+      "description": "The stages, widest first."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color of every stage, unless `multicolor`."
+    },
+    {
+      "name": "multicolor",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Give each stage the next theme chart color."
+    },
+    {
+      "name": "showConversion",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the conversion from each stage to the next."
+    },
+    {
+      "name": "conversionBase",
+      "type": "\"previous\" | \"first\"",
+      "required": false,
+      "default": "\"previous\"",
+      "description": "Conversion relative to the previous stage, or to the first."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of each stage's growth."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale the chart."
+    }
+  ],
+  "Leaderboard": [
+    {
+      "name": "entries",
+      "type": "LeaderboardEntry[]",
+      "required": true,
+      "description": "The entries; sorted by value, highest first (or lowest with `ascending`)."
+    },
+    {
+      "name": "format",
+      "type": "(n: number) => string",
+      "required": false,
+      "description": "Custom formatter for displayed numbers. Overrides `decimals`, `prefix`, `suffix` and `locale`."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Decimal places in the default formatter."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed before numbers, e.g. `\"$\"`."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Text placed after numbers, e.g. `\"%\"`."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "\"en-US\"",
+      "description": "Locale for digit grouping, pinned so web and video match."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": false,
+      "default": "all",
+      "description": "Rows shown."
+    },
+    {
+      "name": "ascending",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Lowest value wins (e.g. a time)."
+    },
+    {
+      "name": "highlight",
+      "type": "string",
+      "required": false,
+      "description": "Name of an entry to highlight (e.g. \"You\")."
+    },
+    {
+      "name": "showBars",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw a bar behind each row, proportional to its value."
+    },
+    {
+      "name": "color",
+      "type": "ColorValue",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Bar and highlight color: theme token or CSS color."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutCubic\"",
+      "description": "Easing of the rows' entrance and count."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "generated from the data",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale the board."
+    }
+  ],
+  "MapPins": [
+    {
+      "name": "pins",
+      "type": "MapPin[]",
+      "required": true,
+      "description": "The places, in the order they appear."
+    },
+    {
+      "name": "region",
+      "type": "MapRegion | GeoBounds",
+      "required": false,
+      "default": "\"world\"",
+      "description": "The area shown: a named region or a box in degrees."
+    },
+    {
+      "name": "routes",
+      "type": "Array<{ from: number; to: number }>",
+      "required": false,
+      "description": "Curved lines between pins, by pin number from 0 (`{ from: 0, to: 3 }` links the first and the fourth pin). They draw after the pins appear."
+    },
+    {
+      "name": "multicolor",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Give each pin the next theme chart color."
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the pin labels."
+    },
+    {
+      "name": "landColor",
+      "type": "ColorValue",
+      "required": false,
+      "default": "a faint tint of the foreground",
+      "description": "Land color: theme token or CSS color."
+    },
+    {
+      "name": "order",
+      "type": "\"listed\" | \"west-east\"",
+      "required": false,
+      "default": "\"listed\"",
+      "description": "Order the pins appear in: as listed, or west to east."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeOutBack\"",
+      "description": "Easing of each pin's pop."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "lists the places",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the font size here to scale pins and labels."
+    }
   ]
 }

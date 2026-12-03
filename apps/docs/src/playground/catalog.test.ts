@@ -27,7 +27,7 @@ const kitComponents = Object.keys(Views)
 
 describe("playground catalog", () => {
   it("lists every exported kit component exactly once, plus the templates", () => {
-    expect(kitComponents).toHaveLength(27);
+    expect(kitComponents).toHaveLength(31);
     expect(components.map((c) => c.name).sort()).toEqual([...kitComponents].sort());
     expect(templates.map((t) => t.id)).toEqual([
       "product-launch",
@@ -35,6 +35,7 @@ describe("playground catalog", () => {
       "changelog",
       "testimonial-reel",
       "year-in-review",
+      "milestone-celebration",
     ]);
     const ids = PLAYGROUND_ITEMS.map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -75,7 +76,7 @@ describe("playground catalog", () => {
 
   it("makes every item free without paid plans (18 components are Pro when they are on)", () => {
     expect(PLAYGROUND_ITEMS.every((i) => i.tier === "free")).toBe(true);
-    expect(PLAYGROUND_ITEMS).toHaveLength(32);
+    expect(PLAYGROUND_ITEMS).toHaveLength(37);
     expect(DECLARED_PRO).toBe(18);
   });
 

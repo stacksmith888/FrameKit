@@ -27,6 +27,10 @@ import { wordRevealProps } from "./wordReveal.schema.js";
 import { contributionHeatmapProps } from "./contributionHeatmap.schema.js";
 import { areaChartProps } from "./areaChart.schema.js";
 import { sparklineProps } from "./sparkline.schema.js";
+import { raceBarChartProps } from "./raceBarChart.schema.js";
+import { funnelChartProps } from "./funnelChart.schema.js";
+import { leaderboardProps } from "./leaderboard.schema.js";
+import { mapPinsProps } from "./mapPins.schema.js";
 
 export * from "./shared.js";
 export * from "./animatedCursor.schema.js";
@@ -56,6 +60,10 @@ export * from "./wordReveal.schema.js";
 export * from "./contributionHeatmap.schema.js";
 export * from "./areaChart.schema.js";
 export * from "./sparkline.schema.js";
+export * from "./raceBarChart.schema.js";
+export * from "./funnelChart.schema.js";
+export * from "./leaderboard.schema.js";
+export * from "./mapPins.schema.js";
 
 /** Every component's prop spec, keyed by the exported component name. */
 export const COMPONENT_PROPS = {
@@ -86,6 +94,10 @@ export const COMPONENT_PROPS = {
   ContributionHeatmap: contributionHeatmapProps,
   AreaChart: areaChartProps,
   Sparkline: sparklineProps,
+  RaceBarChart: raceBarChartProps,
+  FunnelChart: funnelChartProps,
+  Leaderboard: leaderboardProps,
+  MapPins: mapPinsProps,
 } as const;
 
 export type ComponentName = keyof typeof COMPONENT_PROPS;

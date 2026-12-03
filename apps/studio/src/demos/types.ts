@@ -26,6 +26,10 @@ import type {
   ContributionHeatmapViewProps,
   AreaChartViewProps,
   SparklineViewProps,
+  RaceBarChartViewProps,
+  FunnelChartViewProps,
+  LeaderboardViewProps,
+  MapPinsViewProps,
 } from "@framekit/kit/views";
 import type { ComponentType, ReactNode } from "react";
 
@@ -68,6 +72,10 @@ export type DemoKit = {
   ContributionHeatmap: C<ContributionHeatmapViewProps>;
   AreaChart: C<AreaChartViewProps>;
   Sparkline: C<SparklineViewProps>;
+  RaceBarChart: C<RaceBarChartViewProps>;
+  FunnelChart: C<FunnelChartViewProps>;
+  Leaderboard: C<LeaderboardViewProps>;
+  MapPins: C<MapPinsViewProps>;
 };
 
 /** Every component name in the kit, in catalog order. */
@@ -99,6 +107,10 @@ export const KIT_COMPONENTS = [
   "ContributionHeatmap",
   "AreaChart",
   "Sparkline",
+  "RaceBarChart",
+  "FunnelChart",
+  "Leaderboard",
+  "MapPins",
 ] as const satisfies readonly (keyof DemoKit)[];
 
 /** Builds a demo kit by picking each component from a module (or mapping it). */

@@ -335,6 +335,66 @@ const values = [3, 0, 0, 5, 8, 2, 1, 0, 12, 4 /* … */];`,
     usage: `<Sparkline values={[31, 34, 33, 38, 41, 45, 48, 53, 58, 64]} trendColor {TIMING} />`,
     seconds: 1.4,
   },
+  "race-bar-chart": {
+    summary:
+      "A bar chart race: the top bars of each period, values counting and bars gliding past each other as the ranking changes.",
+    seoTitle: "Bar Chart Race React Component | Remotion bar chart race",
+    seoDescription:
+      "An animated bar chart race for React and Remotion: ranked bars overtake each other through the years, with counting values and the period shown large.",
+    setup: `const series = [
+  { name: "TypeScript", values: [21, 30, 38, 47] },
+  { name: "Python", values: [41, 47, 49, 54] },
+  { name: "Rust", values: [3, 7, 12, 21] },
+];`,
+    usage: `<RaceBarChart periods={["2020", "2022", "2024", "2026"]} series={series} suffix="%" {TIMING} />`,
+    seconds: 5,
+  },
+  "funnel-chart": {
+    summary:
+      "A conversion funnel: centered stages that grow in from the top, with each stage's count and the conversion from the one before.",
+    seoTitle: "Animated Funnel Chart React Component | Remotion conversion funnel",
+    seoDescription:
+      "An animated conversion funnel for React and Remotion: stage counts that count up and conversion rates between stages, for SaaS growth videos and dashboards.",
+    usage: `<FunnelChart
+  stages={[
+    { label: "Visits", value: 48200 },
+    { label: "Signups", value: 6240 },
+    { label: "Paying", value: 612 },
+  ]}
+  {TIMING}
+/>`,
+    seconds: 2.2,
+  },
+  leaderboard: {
+    summary:
+      "A ranked list: rows slide in from the top while their values count up, with rank movement arrows, value bars and a highlighted entry.",
+    seoTitle: "Animated Leaderboard React Component | Remotion leaderboard",
+    seoDescription:
+      "An animated leaderboard for React and Remotion: ranks, counting scores, up and down movement and a highlighted row, for community and sales videos.",
+    usage: `<Leaderboard
+  entries={[
+    { name: "Ada Park", value: 1284, previousRank: 2 },
+    { name: "Leo Brandt", value: 1190, previousRank: 1 },
+    { name: "Sam Ito", value: 980 },
+  ]}
+  highlight="Ada Park"
+  {TIMING}
+/>`,
+    seconds: 2,
+  },
+  "map-pins": {
+    summary:
+      "Pins that drop onto a world or regional map one after another, each with a single ripple and a label, and optional routes that draw between them.",
+    seoTitle: "Animated Map Pins React Component | Remotion world map",
+    seoDescription:
+      "Animated map pins for React and Remotion: a world map from Natural Earth (public domain), pins by longitude and latitude, labels and drawn routes, with no map service.",
+    setup: `const pins = [
+  { label: "London", lon: -0.13, lat: 51.51, detail: "356 customers" },
+  { label: "Tokyo", lon: 139.69, lat: 35.69, detail: "167 customers" },
+];`,
+    usage: `<MapPins pins={pins} routes={[{ from: 0, to: 1 }]} {TIMING} />`,
+    seconds: 2.8,
+  },
 };
 
 export const catalog: CatalogEntry[] = catalogIndex.map((entry) => {

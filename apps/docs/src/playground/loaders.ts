@@ -75,6 +75,14 @@ export const WEB_LOADERS: Record<ComponentName, () => Promise<AnyComponent>> = {
     import("@framekit/kit/web/AreaChart").then((m) => m.AreaChart as unknown as AnyComponent),
   Sparkline: () =>
     import("@framekit/kit/web/Sparkline").then((m) => m.Sparkline as unknown as AnyComponent),
+  RaceBarChart: () =>
+    import("@framekit/kit/web/RaceBarChart").then((m) => m.RaceBarChart as unknown as AnyComponent),
+  FunnelChart: () =>
+    import("@framekit/kit/web/FunnelChart").then((m) => m.FunnelChart as unknown as AnyComponent),
+  Leaderboard: () =>
+    import("@framekit/kit/web/Leaderboard").then((m) => m.Leaderboard as unknown as AnyComponent),
+  MapPins: () =>
+    import("@framekit/kit/web/MapPins").then((m) => m.MapPins as unknown as AnyComponent),
 };
 
 /** Remotion adapter of each component. */
@@ -165,6 +173,20 @@ export const REMOTION_LOADERS: Record<ComponentName, () => Promise<AnyComponent>
     import("@framekit/kit/remotion/AreaChart").then((m) => m.AreaChart as unknown as AnyComponent),
   Sparkline: () =>
     import("@framekit/kit/remotion/Sparkline").then((m) => m.Sparkline as unknown as AnyComponent),
+  RaceBarChart: () =>
+    import("@framekit/kit/remotion/RaceBarChart").then(
+      (m) => m.RaceBarChart as unknown as AnyComponent,
+    ),
+  FunnelChart: () =>
+    import("@framekit/kit/remotion/FunnelChart").then(
+      (m) => m.FunnelChart as unknown as AnyComponent,
+    ),
+  Leaderboard: () =>
+    import("@framekit/kit/remotion/Leaderboard").then(
+      (m) => m.Leaderboard as unknown as AnyComponent,
+    ),
+  MapPins: () =>
+    import("@framekit/kit/remotion/MapPins").then((m) => m.MapPins as unknown as AnyComponent),
 };
 
 /** A template as the playground uses it: its component and its length for a set of props. */
@@ -187,4 +209,8 @@ export const TEMPLATE_LOADERS: Record<string, () => Promise<LoadedTemplate>> = {
     import("@framekit/studio/templates/testimonial-reel").then((m) => asLoaded(m.testimonialReel)),
   "year-in-review": () =>
     import("@framekit/studio/templates/year-in-review").then((m) => asLoaded(m.yearInReview)),
+  "milestone-celebration": () =>
+    import("@framekit/studio/templates/milestone-celebration").then((m) =>
+      asLoaded(m.milestoneCelebration),
+    ),
 };

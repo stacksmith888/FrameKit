@@ -34,3 +34,8 @@ export * from "./calendar.js";
 export * from "./contributionHeatmap.js";
 export * from "./areaChart.js";
 export * from "./sparkline.js";
+export * from "./raceBarChart.js";
+export * from "./funnelChart.js";
+export * from "./leaderboard.js";
+export * from "./mapPins.js";
+export * from "./geo.js";

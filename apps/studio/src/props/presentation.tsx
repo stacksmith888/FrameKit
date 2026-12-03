@@ -52,6 +52,10 @@ export const PRESENTATION: Record<ComponentName, Presentation> = {
   ContributionHeatmap: { className: "text-[17px]" },
   AreaChart: { className: "w-[1040px] text-[22px]" },
   Sparkline: { className: "w-[900px] text-[24px]" },
+  RaceBarChart: { className: "w-[1040px] text-[24px]" },
+  FunnelChart: { className: "w-[960px] text-[26px]" },
+  Leaderboard: { className: "w-[760px] text-[28px]" },
+  MapPins: { className: "w-[1160px] text-[18px]" },
 };
 
 /** The browser frame AnimatedCursor moves over. */

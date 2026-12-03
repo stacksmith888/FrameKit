@@ -66,6 +66,19 @@ export const yearInReviewCopy = {
   seoTitle: "Year in review video template for React and Remotion",
 } satisfies TemplateCopy;
 
+export const milestoneCelebrationCopy = {
+  description:
+    "Celebrate a number you just passed — customers, users, stars, revenue: a big count-up that lands in a confetti burst, the headline that says what it means, an optional map of where they are, and a thank-you.",
+  seconds: [12, 25],
+  outline: [
+    "Counter counting up to the milestone, with a seeded confetti burst as it lands",
+    "WordReveal headline and subline",
+    "MapPins of up to 12 places (optional)",
+    "LogoReveal, thank-you line and a second burst",
+  ],
+  seoTitle: "Milestone celebration video template for React and Remotion",
+} satisfies TemplateCopy;
+
 export const testimonialReelCopy = {
   description:
     "Two or three customer quotes, each with highlighted key phrases and a lower third with the company and result, bookended by a title and a logo outro.",

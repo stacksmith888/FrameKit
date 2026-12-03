@@ -567,6 +567,102 @@ export const Launch = () => (
       </div>
     ),
   },
+  {
+    slug: "race-bar-chart",
+    component: "RaceBarChart",
+    durationInFrames: 210,
+    render: ({ K, t }) => (
+      <div className="flex w-[1040px] flex-col gap-5">
+        <div className="text-[30px] font-semibold">Share of new projects by language</div>
+        <K.RaceBarChart
+          periods={["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]}
+          series={[
+            { name: "TypeScript", values: [21, 25, 30, 34, 38, 41, 44, 47] },
+            { name: "Python", values: [41, 44, 47, 48, 49, 51, 52, 54] },
+            { name: "Rust", values: [3, 5, 7, 9, 12, 14, 17, 21] },
+            { name: "Go", values: [8, 9, 10, 12, 13, 14, 14, 15] },
+            { name: "Java", values: [41, 40, 37, 34, 31, 30, 29, 28] },
+            { name: "PHP", values: [26, 24, 21, 19, 18, 17, 15, 14] },
+          ]}
+          top={6}
+          suffix="%"
+          {...t(6, 0.2)}
+          className="text-[24px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "funnel-chart",
+    component: "FunnelChart",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <div className="flex w-[960px] flex-col gap-6">
+        <div className="text-[30px] font-semibold">From visit to paying customer</div>
+        <K.FunnelChart
+          stages={[
+            { label: "Site visits", value: 48200 },
+            { label: "Signups", value: 6240 },
+            { label: "Activated", value: 3910 },
+            { label: "Trials", value: 1480 },
+            { label: "Paying", value: 612 },
+          ]}
+          multicolor
+          {...t(2.2, 0.1)}
+          className="text-[26px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "leaderboard",
+    component: "Leaderboard",
+    durationInFrames: 75,
+    render: ({ K, t }) => (
+      <div className="flex w-[760px] flex-col gap-6">
+        <div className="text-[30px] font-semibold">Top contributors this month</div>
+        <K.Leaderboard
+          entries={[
+            { name: "Ada Park", detail: "Berlin", value: 1284, previousRank: 2 },
+            { name: "Leo Brandt", detail: "Lisbon", value: 1190, previousRank: 1 },
+            { name: "Mira Osei", detail: "Accra", value: 1045, previousRank: 5 },
+            { name: "Sam Ito", detail: "Osaka", value: 980, previousRank: 3 },
+            { name: "Noor Haddad", detail: "Amman", value: 902, previousRank: 4 },
+          ]}
+          highlight="Mira Osei"
+          suffix=" pts"
+          {...t(2, 0.1)}
+          className="text-[26px]"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "map-pins",
+    component: "MapPins",
+    durationInFrames: 120,
+    render: ({ K, t }) => (
+      <K.MapPins
+        pins={[
+          { label: "San Francisco", lon: -122.42, lat: 37.77, detail: "HQ" },
+          { label: "New York", lon: -74.01, lat: 40.71, detail: "412 customers" },
+          { label: "São Paulo", lon: -46.63, lat: -23.55, detail: "128 customers" },
+          { label: "London", lon: -0.13, lat: 51.51, detail: "356 customers" },
+          { label: "Lagos", lon: 3.38, lat: 6.52, detail: "74 customers" },
+          { label: "Bangalore", lon: 77.59, lat: 12.97, detail: "203 customers" },
+          { label: "Tokyo", lon: 139.69, lat: 35.69, detail: "167 customers" },
+          { label: "Sydney", lon: 151.21, lat: -33.87, detail: "98 customers" },
+        ]}
+        routes={[
+          { from: 0, to: 1 },
+          { from: 0, to: 3 },
+          { from: 0, to: 6 },
+        ]}
+        {...t(3, 0.1)}
+        className="w-[1160px] text-[18px]"
+      />
+    ),
+  },
 ];
 
 export const demoBySlug = Object.fromEntries(demos.map((d) => [d.slug, d])) as Record<string, Demo>;

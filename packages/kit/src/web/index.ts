@@ -36,6 +36,10 @@ export { ContributionHeatmap, type WebContributionHeatmapProps } from "./Contrib
 export { AreaChart, type WebAreaChartProps } from "./AreaChart.js";
 export { Sparkline, type WebSparklineProps } from "./Sparkline.js";
 
+export { RaceBarChart, type WebRaceBarChartProps } from "./RaceBarChart.js";
+export { FunnelChart, type WebFunnelChartProps } from "./FunnelChart.js";
+export { Leaderboard, type WebLeaderboardProps } from "./Leaderboard.js";
+export { MapPins, type WebMapPinsProps } from "./MapPins.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -64,6 +68,10 @@ export type {
   ContributionHeatmapViewProps,
   AreaChartViewProps,
   SparklineViewProps,
+  RaceBarChartViewProps,
+  FunnelChartViewProps,
+  LeaderboardViewProps,
+  MapPinsViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

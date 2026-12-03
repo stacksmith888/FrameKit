@@ -28,4 +28,8 @@ export {
 } from "./ContributionHeatmapView.js";
 export { AreaChartView, type AreaChartViewProps } from "./AreaChartView.js";
 export { SparklineView, type SparklineViewProps } from "./SparklineView.js";
+export { RaceBarChartView, type RaceBarChartViewProps } from "./RaceBarChartView.js";
+export { FunnelChartView, type FunnelChartViewProps } from "./FunnelChartView.js";
+export { LeaderboardView, type LeaderboardViewProps } from "./LeaderboardView.js";
+export { MapPinsView, type MapPinsViewProps } from "./MapPinsView.js";
 export { ImageProvider, FkImage, type ImageComponent, type TextTag } from "./media.js";

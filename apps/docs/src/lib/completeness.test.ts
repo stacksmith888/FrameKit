@@ -82,3 +82,9 @@ describe.each(TEMPLATE_META.map((t) => [t.slug, t] as const))("template %s", (sl
     expect(readme).toContain(t.id);
   });
 });
+
+describe("third-party notices", () => {
+  it("the kit package ships the same THIRD_PARTY_NOTICES.md as the repo root", () => {
+    expect(read("packages/kit/THIRD_PARTY_NOTICES.md")).toBe(read("THIRD_PARTY_NOTICES.md"));
+  });
+});

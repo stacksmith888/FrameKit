@@ -20,7 +20,8 @@
     "./templates/stats-recap": "./src/templates/stats-recap/StatsRecap.tsx",
     "./templates/changelog": "./src/templates/changelog/Changelog.tsx",
     "./templates/testimonial-reel": "./src/templates/testimonial-reel/TestimonialReel.tsx",
-    "./templates/year-in-review": "./src/templates/year-in-review/YearInReview.tsx"
+    "./templates/year-in-review": "./src/templates/year-in-review/YearInReview.tsx",
+    "./templates/milestone-celebration": "./src/templates/milestone-celebration/MilestoneCelebration.tsx"
   },
   "scripts": {
     "dev": "remotion studio",
@@ -34,6 +35,7 @@
     "render:changelog": "node scripts/render-template.mjs Changelog changelog",
     "render:testimonials": "node scripts/render-template.mjs TestimonialReel testimonials",
     "render:year": "node scripts/render-template.mjs YearInReview year",
+    "render:milestone": "node scripts/render-template.mjs MilestoneCelebration milestone",
     "gen:placeholders": "node scripts/gen-placeholders.mjs",
     "test": "vitest run",
     "render:posters": "node scripts/render-posters.mjs"

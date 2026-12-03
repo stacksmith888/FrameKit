@@ -36,6 +36,10 @@ export { AreaChart, type RemotionAreaChartProps } from "./AreaChart.js";
 export { Sparkline, type RemotionSparklineProps } from "./Sparkline.js";
 export { secondsToFrames, msToFrames, framesToMs, frameProgress } from "../core/timing.js";
 
+export { RaceBarChart, type RemotionRaceBarChartProps } from "./RaceBarChart.js";
+export { FunnelChart, type RemotionFunnelChartProps } from "./FunnelChart.js";
+export { Leaderboard, type RemotionLeaderboardProps } from "./Leaderboard.js";
+export { MapPins, type RemotionMapPinsProps } from "./MapPins.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -64,6 +68,10 @@ export type {
   ContributionHeatmapViewProps,
   AreaChartViewProps,
   SparklineViewProps,
+  RaceBarChartViewProps,
+  FunnelChartViewProps,
+  LeaderboardViewProps,
+  MapPinsViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

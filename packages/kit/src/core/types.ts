@@ -28,3 +28,7 @@ export type { LogoRevealProps, LowerThirdProps } from "./brand.js";
 export type { ContributionHeatmapProps } from "./contributionHeatmap.js";
 export type { AreaChartProps, AreaSeries } from "./areaChart.js";
 export type { SparklineProps } from "./sparkline.js";
+export type { RaceBarChartProps, RaceSeries } from "./raceBarChart.js";
+export type { FunnelChartProps, FunnelStage } from "./funnelChart.js";
+export type { LeaderboardProps, LeaderboardEntry } from "./leaderboard.js";
+export type { MapPinsProps, MapPin } from "./mapPins.js";

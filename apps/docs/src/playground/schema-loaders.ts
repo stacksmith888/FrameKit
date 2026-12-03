@@ -112,6 +112,22 @@ export const SPEC_LOADERS: Record<ComponentName, () => Promise<PropsSpec>> = {
     import("@framekit/kit/schemas/sparkline.schema").then(
       (m) => m.sparklineProps as unknown as PropsSpec,
     ),
+  RaceBarChart: () =>
+    import("@framekit/kit/schemas/raceBarChart.schema").then(
+      (m) => m.raceBarChartProps as unknown as PropsSpec,
+    ),
+  FunnelChart: () =>
+    import("@framekit/kit/schemas/funnelChart.schema").then(
+      (m) => m.funnelChartProps as unknown as PropsSpec,
+    ),
+  Leaderboard: () =>
+    import("@framekit/kit/schemas/leaderboard.schema").then(
+      (m) => m.leaderboardProps as unknown as PropsSpec,
+    ),
+  MapPins: () =>
+    import("@framekit/kit/schemas/mapPins.schema").then(
+      (m) => m.mapPinsProps as unknown as PropsSpec,
+    ),
 };
 
 /** A template's schema and sample props, apart from its component. */
@@ -140,5 +156,9 @@ export const TEMPLATE_SCHEMA_LOADERS: Record<string, () => Promise<TemplateSchem
   "year-in-review": () =>
     import("@framekit/studio/templates/year-in-review/schema").then((m) =>
       asSchema(m.yearInReviewSchema, m.yearInReviewSample),
+    ),
+  "milestone-celebration": () =>
+    import("@framekit/studio/templates/milestone-celebration/schema").then((m) =>
+      asSchema(m.milestoneCelebrationSchema, m.milestoneCelebrationSample),
     ),
 };

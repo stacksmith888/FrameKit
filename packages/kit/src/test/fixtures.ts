@@ -26,6 +26,10 @@ import type { QuoteCardViewProps } from "../views/QuoteCardView.js";
 import type { TitleCardViewProps } from "../views/TitleCardView.js";
 import type { TypewriterViewProps } from "../views/TypewriterView.js";
 import type { WordRevealViewProps } from "../views/WordRevealView.js";
+import type { RaceBarChartViewProps } from "../views/RaceBarChartView.js";
+import type { FunnelChartViewProps } from "../views/FunnelChartView.js";
+import type { LeaderboardViewProps } from "../views/LeaderboardView.js";
+import type { MapPinsViewProps } from "../views/MapPinsView.js";
 
 export const fixtures = {
   Counter: { from: 0, to: 12840, prefix: "$" } satisfies CounterViewProps,
@@ -148,6 +152,38 @@ export const fixtures = {
     ],
   } satisfies AreaChartViewProps,
   Sparkline: { values: [3, 5, 4, 8, 12, 11, 16] } satisfies SparklineViewProps,
+  RaceBarChart: {
+    periods: ["2024", "2025", "2026"],
+    series: [
+      { name: "Rust", values: [5, 9, 14] },
+      { name: "Go", values: [8, 10, 11] },
+      { name: "Zig", values: [1, 2, 6] },
+    ],
+    top: 3,
+  } satisfies RaceBarChartViewProps,
+  FunnelChart: {
+    stages: [
+      { label: "Visits", value: 1000 },
+      { label: "Signups", value: 250 },
+      { label: "Paying", value: 20 },
+    ],
+  } satisfies FunnelChartViewProps,
+  Leaderboard: {
+    entries: [
+      { name: "Leo", value: 1190, previousRank: 1 },
+      { name: "Ada", value: 1284, previousRank: 2, detail: "Berlin" },
+      { name: "Sam", value: 980 },
+    ],
+    highlight: "Ada",
+  } satisfies LeaderboardViewProps,
+  MapPins: {
+    pins: [
+      { label: "London", lon: -0.13, lat: 51.51, detail: "356 customers" },
+      { label: "Tokyo", lon: 139.69, lat: 35.69 },
+      { label: "Sydney", lon: 151.21, lat: -33.87 },
+    ],
+    routes: [{ from: 0, to: 1 }],
+  } satisfies MapPinsViewProps,
 };
 
 export type FixtureName = keyof typeof fixtures;

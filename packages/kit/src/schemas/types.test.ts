@@ -54,5 +54,9 @@ describe("schema output fits the component props", () => {
     >();
     expectTypeOf<Out<typeof S.logoRevealProps>>().toExtend<V.LogoRevealViewProps>();
     expectTypeOf<Out<typeof S.lowerThirdProps>>().toExtend<V.LowerThirdViewProps>();
+    expectTypeOf<Out<typeof S.raceBarChartProps>>().toExtend<V.RaceBarChartViewProps>();
+    expectTypeOf<Out<typeof S.funnelChartProps>>().toExtend<V.FunnelChartViewProps>();
+    expectTypeOf<Out<typeof S.leaderboardProps>>().toExtend<V.LeaderboardViewProps>();
+    expectTypeOf<Out<typeof S.mapPinsProps>>().toExtend<V.MapPinsViewProps>();
   });
 });

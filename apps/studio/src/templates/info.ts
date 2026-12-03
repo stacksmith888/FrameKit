@@ -58,12 +58,22 @@ export const yearInReviewInfo = {
   pack: "pack2",
 } satisfies TemplateInfo;
 
+export const milestoneCelebrationInfo = {
+  slug: "milestone-celebration",
+  posterSeconds: 3.6,
+  id: "MilestoneCelebration",
+  title: "Milestone celebration",
+  script: "milestone",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
 export const TEMPLATE_INFO = [
   productLaunchInfo,
   statsRecapInfo,
   changelogInfo,
   testimonialReelInfo,
   yearInReviewInfo,
+  milestoneCelebrationInfo,
 ] as const satisfies readonly TemplateInfo[];
 
 export const FORMAT_SIZES = [

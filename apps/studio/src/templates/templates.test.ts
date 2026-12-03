@@ -1,6 +1,15 @@
 import { typingInputState } from "@framekit/kit/core";
 import { describe, expect, it } from "vitest";
-import { changelog, productLaunch, statsRecap, testimonialReel, yearInReview } from "./index";
+import {
+  changelog,
+  milestoneCelebration,
+  productLaunch,
+  statsRecap,
+  testimonialReel,
+  yearInReview,
+} from "./index";
+import { confettiAt, confettiPieces } from "./milestone-celebration/confettiPhysics";
+import { milestoneCelebrationSample } from "./milestone-celebration/schema";
 import { yearInReviewSample } from "./year-in-review/schema";
 import { demoChoreography } from "./product-launch/ProductLaunch";
 import { changelogSample, type ChangelogProps } from "./changelog/schema";
@@ -15,6 +24,7 @@ const RANGES: Array<[Template<never>, number, number]> = [
   [changelog as unknown as Template<never>, 20, 40],
   [testimonialReel as unknown as Template<never>, 15, 30],
   [yearInReview as unknown as Template<never>, 30, 60],
+  [milestoneCelebration as unknown as Template<never>, 12, 25],
 ];
 
 describe.each(RANGES.map(([t, min, max]) => [t.id, t, min, max] as const))(
@@ -142,5 +152,32 @@ describe("YearInReview", () => {
     });
     expect(bare).toBeLessThan(full);
     expect(yearInReview.schema.safeParse({ ...yearInReviewSample, kpis: [] }).success).toBe(false);
+  });
+});
+
+describe("MilestoneCelebration", () => {
+  it("leaves out the map scene without pins and stays at least 12 s", () => {
+    const bare = { ...milestoneCelebrationSample, map: undefined, subline: undefined };
+    expect(milestoneCelebration.schema.safeParse(bare).success).toBe(true);
+    expect(milestoneCelebration.scenes(bare).map((s) => s.id)).toEqual([
+      "count",
+      "headline",
+      "thanks",
+    ]);
+    expect(milestoneCelebration.duration(bare) / TEMPLATE_FPS).toBeGreaterThanOrEqual(12);
+  });
+
+  it("confetti is seeded: same seed, same pieces; another seed, another pattern", () => {
+    expect(confettiPieces("a")).toEqual(confettiPieces("a"));
+    expect(confettiPieces("a")[0]).not.toEqual(confettiPieces("b")[0]);
+  });
+
+  it("confetti flies up, falls back and fades out", () => {
+    const p = confettiPieces("a", 1, { x: 0.5, y: 0.5 })[0]!;
+    expect(confettiAt(p, -1, 3).opacity).toBe(0);
+    expect(confettiAt(p, 0, 3).opacity).toBe(1);
+    expect(confettiAt(p, 0.4, 3).dy).toBeLessThan(0);
+    expect(confettiAt(p, 3, 3).dy).toBeGreaterThan(confettiAt(p, 0.4, 3).dy);
+    expect(confettiAt(p, 3, 3).opacity).toBe(0);
   });
 });
