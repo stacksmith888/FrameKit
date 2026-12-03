@@ -18,6 +18,7 @@ import {
   type ComponentInfo,
   type Size,
   type StartingItem,
+  type TemplateInfo,
   type TemplateStart,
 } from "../catalog";
 import { splitTiming } from "../starting";
@@ -138,7 +139,7 @@ function TemplateVideo({
   size: Size;
   options: PlayerOptions;
 }) {
-  const template = use(loadOnce(`template:${item.id}`, item.load));
+  const template = use(loadOnce(`template:${item.id}`, (getInfo(item.id) as TemplateInfo).load));
   const inputProps = useMemo(() => ({ ...values, theme }), [values, theme]);
   const duration = useMemo(() => template.duration(inputProps), [template, inputProps]);
   return (
@@ -176,7 +177,7 @@ export function TemplatePoster({
   theme: ThemePresetName;
   size: Size;
 }) {
-  const template = use(loadOnce(`template:${item.id}`, item.load));
+  const template = use(loadOnce(`template:${item.id}`, (getInfo(item.id) as TemplateInfo).load));
   const inputProps = useMemo(() => ({ ...values, theme }), [values, theme]);
   const duration = template.duration(inputProps);
   return (

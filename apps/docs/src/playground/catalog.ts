@@ -1,19 +1,20 @@
 // The playground's items in the browser: the plain item data (items.ts) plus loaders for their
 // code (loaders.ts).
 //
+// This module itself loads once the visitor interacts or picks another item (through
+// loaded.ts): the page hydrates without it.
+//
 // Levels, so the page loads only what the item on screen needs, when it needs it:
-//  - ItemInfo, here and always loaded: what the list, the header and the loaders need;
-//  - StartingItem: the info plus the item's starting values (sample props, timing). Plain data:
-//    the server sends it with the page (StartData, see start.ts), which hydrates with nothing
-//    more;
+//  - StartingItem: the item's plain data plus its starting values (sample props, timing). The
+//    server sends it with the page (StartData, see start.ts), which hydrates with nothing more;
+//  - ItemInfo, here: every item's data with loaders for its code (the list and the loaders);
 //  - DefinedItem: plus the schema and UI hints (loadDefinition(), one chunk per item, see
 //    schema-loaders.ts). The schemas bring zod and, through the kit's color fields, part of
 //    Remotion: the page loads them once the visitor interacts (or another item is opened);
 //  - PlaygroundItem: plus, for components, the web adapter (loadItem()), so the web preview
-//    renders at once, in the server HTML too, without a Suspense boundary (which React would
-//    stream in after the page's first paint).
+//    renders without suspending on it once its own code is in.
 // Remotion adapters and templates are loaded by the video previews, when play is pressed.
-import type { MetaMap, PropsSpec, Timing } from "@framekit/kit/schemas";
+import type { MetaMap, PropsSpec } from "@framekit/kit/schemas";
 import { componentDuration } from "@framekit/studio/props";
 import type { ComponentType } from "react";
 import type { z } from "zod";
@@ -24,10 +25,11 @@ import {
   type ComponentData,
   type PlaygroundCategory,
   type Props,
-  type StartData,
+  type StartingData,
   type TemplateData,
 } from "./items";
 import { loadOnce } from "./load";
+import { loadedItem, setLoaded } from "./loaded";
 import { REMOTION_LOADERS, TEMPLATE_LOADERS, WEB_LOADERS, type LoadedTemplate } from "./loaders";
 
 export type { PlaygroundCategory, Props, Size, StartData } from "./items";
@@ -47,18 +49,22 @@ export type TemplateInfo = TemplateData & {
 
 export type ItemInfo = ComponentInfo | TemplateInfo;
 
-/** What an item starts from: its info and starting values. */
-export type ComponentStart = ComponentInfo & { defaultProps: Props; timing: Timing };
-export type TemplateStart = TemplateInfo & { defaultProps: Props };
-export type StartingItem = ComponentStart | TemplateStart;
+/**
+ * What an item starts from: its data and starting values. Plain data (no code loaders): the
+ * server sends it with the page (StartData), and the page hydrates with it alone.
+ */
+export type StartingItem = StartingData;
+export type ComponentStart = Extract<StartingItem, { kind: "component" }>;
+export type TemplateStart = Extract<StartingItem, { kind: "template" }>;
 
 /** What loadDefinition() adds: the schema and, for components, the UI hints. */
-export type ComponentDefinition = ComponentStart & {
-  schema: z.ZodObject;
-  spec: PropsSpec;
-  meta: MetaMap;
-};
-export type TemplateItem = TemplateStart & { schema: z.ZodObject };
+export type ComponentDefinition = ComponentInfo &
+  ComponentStart & {
+    schema: z.ZodObject;
+    spec: PropsSpec;
+    meta: MetaMap;
+  };
+export type TemplateItem = TemplateInfo & TemplateStart & { schema: z.ZodObject };
 export type DefinedItem = ComponentDefinition | TemplateItem;
 
 export type ComponentItem = ComponentDefinition & {
@@ -98,8 +104,6 @@ export function getInfo(id: string | null | undefined): ItemInfo | undefined {
   return id ? byId.get(id) : undefined;
 }
 
-const loaded = new Map<string, PlaygroundItem>();
-
 /** A component's web adapter, requested once per page. */
 export const loadWeb = (info: ComponentInfo) => loadOnce(`web:${info.name}`, info.loadWeb);
 
@@ -127,22 +131,10 @@ export function loadItem(id: string): Promise<PlaygroundItem> {
   const info = getInfo(id);
   if (!info) return Promise.reject(new Error(`playground: no item ${id}`));
   return loadOnce(`item:${id}`, async () => {
-    const item = loaded.get(id) ?? (await withDefinition(info));
-    loaded.set(id, item);
+    const item = loadedItem(id) ?? (await withDefinition(info));
+    setLoaded(item);
     return item;
   });
 }
 
-/** The item, if loadItem() has finished for it. */
-export function loadedItem(id: string): PlaygroundItem | undefined {
-  return loaded.get(id);
-}
-
-/** The item `data` describes, or undefined if it names no item. */
-export function startingItem(data: StartData): StartingItem | undefined {
-  const info = getInfo(data.id);
-  if (!info) return undefined;
-  return info.kind === "component"
-    ? { ...info, defaultProps: data.defaultProps, timing: data.timing! }
-    : { ...info, defaultProps: data.defaultProps };
-}
+export { loadedItem };

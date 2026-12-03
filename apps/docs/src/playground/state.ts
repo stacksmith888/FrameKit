@@ -9,7 +9,8 @@
 import type { ThemePresetName } from "@framekit/kit/theme";
 import { useEffect, useReducer } from "react";
 import type { z } from "zod";
-import { loadedItem, type StartingItem } from "./catalog";
+import type { StartingItem } from "./catalog";
+import { loadedItem } from "./loaded";
 import { DEFAULT_VIEW, type ShareState, type View } from "./share";
 import { initialOf, startingSize, startingTheme } from "./starting";
 import { errorsOf, setIn, type Errors, type Path, type Values } from "./values";

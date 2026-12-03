@@ -33,14 +33,14 @@ import {
 import { TierBadge } from "@/components/TierBadge";
 import { useAccess } from "../access";
 import { track } from "../analytics";
-import { getInfo, loadedItem, loadItem, startingItem } from "../catalog";
+import { loadCatalog, loadedItem, loadItem } from "../loaded";
 import { encodeShare } from "../share";
 import type { PlaygroundStart } from "../start";
 import { DEFAULT_THEME, usePlayground, type PlaygroundDispatch } from "../state";
 import { hasLocalImages } from "../values";
 import { replayPageClicks } from "./early-events";
 import { afterTypingPause, captureIslands, Island, useStartedStatic } from "./Island";
-import { PreviewArea, Toolbar } from "./Preview";
+import { loadWebPreview, PreviewArea, Toolbar } from "./Preview";
 import { ShareButton } from "./ShareButton";
 
 const loadCodePanel = () => import("./CodePanel");
@@ -65,7 +65,7 @@ export function Playground({ start }: { start: PlaygroundStart }) {
   const params = useSearchParams();
   const requested = params.get("item");
   // Read once: later changes come from this page (replaceState) or are followed below.
-  const [startItem] = useState(() => startingItem(start.item)!);
+  const [startItem] = useState(() => start.item);
   const { state, item, dispatch } = usePlayground({ item: startItem, shared: start.shared });
 
   // List, header, controls and code panel: static server HTML until `live` (see the note at the
@@ -88,6 +88,7 @@ export function Playground({ start }: { start: PlaygroundStart }) {
   useEffect(() => replayPageClicks(), []);
   const goLive = useCallback(() => {
     void loadItem(current.current).catch(() => {});
+    void loadWebPreview();
     void loadCodePanel();
     void loadControlsPanel();
     void loadSidebar();
@@ -144,8 +145,13 @@ export function Playground({ start }: { start: PlaygroundStart }) {
 
   const select = useCallback(
     (id: string) => {
-      const next = getInfo(id);
-      if (next && id !== state.itemId) track("item_select", { itemId: id, tier: next.tier });
+      if (id !== state.itemId) {
+        // The list is live (it is how items are picked), so the catalog is already loaded.
+        void loadCatalog().then(({ getInfo }) => {
+          const next = getInfo(id);
+          if (next) track("item_select", { itemId: id, tier: next.tier });
+        });
+      }
       show(id);
     },
     [show, state.itemId],
@@ -167,7 +173,9 @@ export function Playground({ start }: { start: PlaygroundStart }) {
   useEffect(() => {
     const inAddressBar = new URLSearchParams(window.location.search).get("item");
     if (!requested || requested === written.current || requested !== inAddressBar) return;
-    if (getInfo(requested)) show(requested);
+    void loadCatalog().then(({ getInfo }) => {
+      if (getInfo(requested)) show(requested);
+    });
   }, [requested, show]);
 
   // Small screens: the props bottom sheet. Opening moves focus into it, closing moves it back.

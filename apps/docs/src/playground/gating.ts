@@ -3,7 +3,7 @@
 // placeholder lines instead) and their video preview is watermarked. Signed-in customers get
 // what their active licenses include (see access.tsx): Pro components, and templates on Pro and
 // Team. The single place these decisions are made.
-import type { ItemInfo } from "./catalog";
+import type { ItemData as ItemInfo } from "./items";
 
 export const UNLOCK_HREF = "/pricing";
 

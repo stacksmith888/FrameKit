@@ -148,11 +148,16 @@ export async function withDefinition(item: ItemData): Promise<DefinedData> {
   return { ...item, schema, defaultProps: sample };
 }
 
-/** An item's starting values as plain data, for the server to send with the page. */
-export type StartData = { id: string; defaultProps: Props; timing?: Timing };
+/**
+ * What the page starts from, as plain data for the server to send with the page: the item's data
+ * and starting values. The browser hydrates with this alone, without the catalog (catalog.ts:
+ * every item and its code loaders), which loads once the visitor interacts.
+ */
+export type StartData = StartingData;
 
 export function startData(item: DefinedData): StartData {
-  return item.kind === "component"
-    ? { id: item.id, defaultProps: item.defaultProps, timing: item.timing }
-    : { id: item.id, defaultProps: item.defaultProps };
+  const data = getData(item.id)!;
+  return data.kind === "component" && item.kind === "component"
+    ? { ...data, defaultProps: item.defaultProps, timing: item.timing }
+    : { ...(data as TemplateData), defaultProps: item.defaultProps };
 }

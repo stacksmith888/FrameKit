@@ -187,20 +187,25 @@ test.describe("playground", () => {
     await expect(video.getByRole("button", { name: "Play the video" })).toHaveCount(0);
   });
 
-  test("the item's schema (and zod) loads only once the visitor interacts", async ({ page }) => {
+  test("the item's schema (and zod) and the catalog load only once the visitor interacts", async ({
+    page,
+  }) => {
     // The page hydrates from the server's plain data (see start.ts); the schema comes with the
-    // controls.
+    // controls, and the catalog (every item and its loaders, catalog.ts) with them.
     const scripts: string[] = [];
     page.on("response", async (res) => {
       if (res.request().resourceType() === "script") scripts.push(await res.text().catch(() => ""));
     });
     const hasZod = () => scripts.some((s) => s.includes("ZodError"));
+    const hasCatalog = () => scripts.some((s) => s.includes("playground: no loader for"));
     await page.goto("/playground?item=bar-chart");
     await page.waitForLoadState("networkidle");
     expect(hasZod()).toBe(false);
+    expect(hasCatalog()).toBe(false);
 
     await page.mouse.move(5, 5);
     await expect.poll(hasZod).toBe(true);
+    expect(hasCatalog()).toBe(true);
     await page.getByRole("spinbutton", { name: "Duration (s)" }).fill("3");
     await expect(code(page).getByRole("tabpanel")).toContainText("durationMs={3000}");
   });

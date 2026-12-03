@@ -5,7 +5,7 @@
 // loads or when switching items.
 import { presetNames, type ThemePresetName } from "@framekit/kit/theme";
 import dynamic from "next/dynamic";
-import { Suspense, useState, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { track } from "../analytics";
 import type { PlaygroundItem, Size, StartingItem } from "../catalog";
 import {
@@ -22,7 +22,6 @@ import { sameValue } from "../values";
 import { frameStyle } from "./frame";
 import { Island } from "./Island";
 import { Watermark } from "./Watermark";
-import { WebPreview } from "./WebPreview";
 
 function Skeleton({ size }: { size: Size }) {
   const tall = size.height > size.width;
@@ -47,6 +46,12 @@ const TemplatePoster = dynamic(() => import("./VideoPreview").then((m) => m.Temp
   ssr: false,
   loading: () => <Skeleton size={{ name: "", width: 16, height: 9 }} />,
 });
+
+// The web preview's code (the component's demo, the theme) is not needed to show the page: the
+// server's HTML of it stays on screen, without React, until the page goes live (see Island.tsx).
+// It loads then (Playground.tsx fetches it ahead); on the server it renders as usual.
+export const loadWebPreview = () => import("./WebPreview");
+const WebPreview = lazy(() => loadWebPreview().then((m) => ({ default: m.WebPreview })));
 
 const GROUP = "flex rounded-lg bg-slate-100 p-0.5";
 const SEG =
@@ -251,9 +256,10 @@ export function PreviewArea({
           </button>
         }
       >
-        {/* No Suspense: the loaded item carries its web adapter (see catalog.ts). It opens
-            on the finished state, like the docs demos, and animates from the first replay
-            (Replay, another item, a speed change). Static until the page is live. */}
+        {/* No Suspense: the loaded item carries its web adapter (see catalog.ts), and the
+            preview's own code loads as the page goes live, in a transition, so the static HTML
+            stays up until it is in. It opens on the finished state, like the docs demos, and
+            animates from the first replay (Replay, another item, a speed change). */}
         <Island live={live}>
           {loaded?.kind === "component" && (
             <WebPreview

@@ -1,6 +1,6 @@
 import { compressToEncodedURIComponent } from "lz-string";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_ITEM_ID, startingItem } from "./catalog";
+import { DEFAULT_ITEM_ID } from "./catalog";
 import { formOf } from "./form";
 import { encodeShare } from "./share";
 import { playgroundStart } from "./start";
@@ -13,13 +13,13 @@ describe("playground start", () => {
     expect(start.shared).toBeNull();
     // Crosses from server to browser as JSON: no schema, no functions.
     expect(JSON.parse(JSON.stringify(start))).toEqual(start);
-    const item = startingItem(start.item)!;
+    const item = start.item;
     expect(item.id).toBe("bar-chart");
     expect(initialOf(item)).toEqual(formOf(getItem("bar-chart")!).initial);
   });
 
   it("covers templates", async () => {
-    const item = startingItem((await playgroundStart({ item: "changelog" })).item)!;
+    const item = (await playgroundStart({ item: "changelog" })).item;
     expect(item.kind).toBe("template");
     expect(initialOf(item)).toEqual(formOf(getItem("changelog")!).initial);
   });
