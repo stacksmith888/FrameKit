@@ -49,6 +49,8 @@ no analytics or telemetry.
 Other network requests, all made only when needed:
 
 - GitHub's API, to read the release (with your `GITHUB_TOKEN` if set);
+- for `render stats`, the sources you set up: GitHub, Stripe (`api.stripe.com`) and Plausible,
+  each with its own key, to read your numbers;
 - Google Fonts, from the browser while rendering, to load the Inter and JetBrains Mono fonts
   the templates use (font files only, nothing about your release);
 - Google's Chrome download host, once, to fetch Chrome Headless Shell (about 100 MB) into the
@@ -77,6 +79,59 @@ In the video, changes are ordered breaking, features, improvements, fixes, other
 shortened at a word boundary to fit. The first breaking change or feature gets its own highlight
 scene. Notes with nothing usable make a plain "vX released" video, pointing to the release page.
 Nothing is invented.
+
+## Stats videos: `framekit render stats`
+
+```sh
+framekit render stats                       # last month, every source that is set up
+framekit render stats --month 2026-11 --sources github,plausible --out stats-out
+```
+
+A month (UTC) of numbers in a Stats Recap video: 2 to 4 headline numbers with their change from
+the month before, a bar chart and a line chart of the last six months. Output as for changelogs:
+`stats-<YYYY-MM>-<size>.mp4`, `poster-<size>.png` and `props.json`. A month that has not ended
+is titled "… so far".
+
+| Source    | Set up with                                                                       | Numbers                                                                            |
+| --------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| GitHub    | `--repo` or `GITHUB_REPOSITORY` (`GITHUB_TOKEN` for new contributors)             | stars gained and total, releases published, pull requests merged, new contributors |
+| Stripe    | `STRIPE_RESTRICTED_KEY` (read access to Subscriptions only)                       | MRR, new, churned and paying customers                                             |
+| Plausible | `PLAUSIBLE_API_KEY` and `PLAUSIBLE_SITE_ID` (`PLAUSIBLE_BASE_URL` if self-hosted) | visitors, pageviews, top page                                                      |
+
+Which numbers: by default the first four that could be measured from `mrr`, `newCustomers`,
+`visitors`, `starsGained`, `mergedPrs`, `activeCustomers`, `pageviews`, `releases`, `stars`,
+`newContributors`, `churnedCustomers`, `topPage`. Choose them in `.framekit.json`:
+
+```json
+{
+  "stats": {
+    "metrics": ["mrr", "newCustomers", "visitors", "starsGained"],
+    "bars": "newCustomers",
+    "trend": "mrr",
+    "currency": "usd",
+    "plausible": { "siteId": "acme.dev" },
+    "closing": { "headline": "Thanks for a great month", "subline": "acme.dev/changelog" }
+  }
+}
+```
+
+Honest numbers: a source that fails (bad key, outage) is left out with a warning and the video
+uses the others; a metric you listed that cannot be measured (its source is not set up, or new
+contributors without a token) shows "—", never 0. With fewer than 2 numbers there is no video.
+
+**How MRR is counted.** Every subscription (`status=all`) is read once and its state at the end
+of each month is rebuilt from its dates: it counts if it had started, had not ended, and was not
+in a free trial. Its monthly amount is the sum of its items' price × quantity, with yearly prices
+divided by 12, weekly × 52 / 12 and daily × 365 / 12 (and by the interval count). Amounts are list
+prices before discounts and taxes; items are the subscription's current ones, so a past plan
+change counts at the new price. Metered and tiered prices have no fixed amount and are left out
+with a warning. One currency is counted (`stats.currency`, else the one with the most MRR); other
+currencies are left out with a warning rather than converted. A customer is new in the month their
+first counted subscription starts, and churned if they had one at the month's start and none at
+its end. Stars come from GitHub's star history (public), merged pull requests from its search API.
+
+A monthly workflow (cron on the 1st, artifact, optional Slack message with a link) is in
+`examples/monthly-stats.yml`.
 
 ## Brand: `.framekit.json`
 

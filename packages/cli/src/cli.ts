@@ -4,6 +4,8 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { BundleError } from "./bundle/download.js";
 import { renderChangelog } from "./commands/changelog.js";
+import { renderStats } from "./commands/stats.js";
+import { SOURCES, type SourceName } from "./stats/types.js";
 import { THEMES, type ThemeName } from "./changelog/template-schema.js";
 import { SIZES, type BrandConfigInput, type SizeName } from "./config/schema.js";
 import { doctor } from "./doctor.js";
@@ -13,6 +15,7 @@ const HELP = `FrameKit Automation: release notes and metrics into on-brand video
 
 Usage:
   framekit render changelog --release <tag> [--repo owner/name] [--notes-file path] [--out dir]
+  framekit render stats [--month YYYY-MM] [--sources github,stripe,plausible] [--out dir]
   framekit doctor [--fix]
 
 render changelog
@@ -28,6 +31,14 @@ render changelog
   --concurrency <n>      Frames rendered in parallel (default: CPU count, at most 8)
   --preview-seconds <n>  Render only the first n seconds of each video (quick checks)
   --json <path>          Also write the result as JSON (for scripts and the GitHub Action)
+
+render stats
+  --month <YYYY-MM>      The month (UTC; default: last month)
+  --sources <list>       Comma-separated: ${SOURCES.join(",")} (default: every one set up)
+  --repo <owner/name>    GitHub repository (default: $GITHUB_REPOSITORY)
+  Sources: GitHub (public numbers; GITHUB_TOKEN for new contributors), Stripe
+  (STRIPE_RESTRICTED_KEY), Plausible (PLAUSIBLE_API_KEY and PLAUSIBLE_SITE_ID).
+  --out, --bundle, --props-only, --concurrency, --preview-seconds and --json as above.
 
 Brand (override .framekit.json):
   --config <path>        Config file (default: .framekit.json)
@@ -48,7 +59,8 @@ Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped (FrameKit unreachable and
 cached template).
 
 Environment: FRAMEKIT_LICENSE_KEY, FRAMEKIT_API_URL, FRAMEKIT_BUNDLE_DIR,
-FRAMEKIT_CACHE_DIR, GITHUB_TOKEN. See the README.
+FRAMEKIT_CACHE_DIR, GITHUB_TOKEN, STRIPE_RESTRICTED_KEY, PLAUSIBLE_API_KEY,
+PLAUSIBLE_SITE_ID, PLAUSIBLE_BASE_URL. See the README.
 `;
 
 function version(): string {
@@ -139,6 +151,8 @@ export async function main(
         fix: { type: "boolean" },
         json: { type: "string" },
         "preview-seconds": { type: "string" },
+        month: { type: "string" },
+        sources: { type: "string" },
       },
     });
     if (values.json) jsonFile = path.resolve(cwd, values.json);
@@ -222,8 +236,67 @@ export async function main(
     }
 
     if (command === "render" && target === "stats") {
-      log.error("render stats is not available yet.");
-      return 2;
+      const sources = values.sources
+        ?.split(",")
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const unknown = sources?.filter((x) => !(SOURCES as readonly string[]).includes(x));
+      if (unknown?.length) {
+        throw new UsageError(
+          `Unknown source(s): ${unknown.join(", ")}. Use ${SOURCES.join(", ")}.`,
+        );
+      }
+      const result = await renderStats({
+        root: cwd,
+        outDir: path.resolve(cwd, values.out || "framekit-out"),
+        log,
+        env,
+        propsOnly: Boolean(values["props-only"]),
+        overrides: brandOverrides(values),
+        ...(doFetch ? { fetch: doFetch } : {}),
+        ...(sleep ? { sleep } : {}),
+        ...(values.month ? { month: values.month } : {}),
+        ...(sources ? { sources: sources as SourceName[] } : {}),
+        ...(values.repo ? { repo: values.repo } : {}),
+        ...(values.config ? { configPath: values.config } : {}),
+        ...(bundleDir ? { bundleDir: path.resolve(cwd, bundleDir) } : {}),
+        ...(values.concurrency ? { concurrency: num(values.concurrency, "--concurrency") } : {}),
+        ...(values["preview-seconds"]
+          ? { previewSeconds: num(values["preview-seconds"], "--preview-seconds") }
+          : {}),
+      });
+      report({
+        status: "rendered",
+        command: "render stats",
+        month: result.month.id,
+        props: result.propsFile,
+        sources: result.sources,
+        kpis: result.kpis.map((k) => ({ id: k.id, label: k.label, value: k.value })),
+        warnings: result.warnings,
+        videos: result.rendered.map((r) => ({
+          size: r.size,
+          video: r.video,
+          poster: r.poster,
+          seconds: Number(r.seconds.toFixed(1)),
+        })),
+        ...(result.bundle
+          ? {
+              bundle: {
+                source: result.bundle.source,
+                ...(result.bundle.id ? { id: result.bundle.id, sha256: result.bundle.sha256 } : {}),
+              },
+            }
+          : {}),
+        seconds: Number(result.seconds.toFixed(1)),
+      });
+      log.info(`
+Wrote ${path.relative(cwd, result.propsFile) || result.propsFile}`);
+      for (const r of result.rendered) {
+        log.info(`      ${path.relative(cwd, r.video)}`);
+        log.info(`      ${path.relative(cwd, r.poster)}`);
+      }
+      log.info(`Done in ${result.seconds.toFixed(1)} s.`);
+      return 0;
     }
     if (command === "preview") {
       log.error("preview is not available yet: use --props-only and open props.json.");

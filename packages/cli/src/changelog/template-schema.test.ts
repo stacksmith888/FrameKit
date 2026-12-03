@@ -4,6 +4,7 @@ import { presetNames } from "@framekit/kit/theme";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { changelogPropsSchema, THEMES } from "./template-schema.js";
+import { statsRecapPropsSchema } from "../stats/template-schema.js";
 
 // The studio's source is bundler-style TypeScript (no .js import extensions), which this
 // package's NodeNext type check would reject: import it untyped, Vitest resolves it.
@@ -19,6 +20,22 @@ function shape(schema: z.ZodType): unknown {
     key === "description" ? undefined : value,
   );
 }
+
+const STATS_SCHEMA: string = "@framekit/studio/templates/stats-recap/schema";
+const { statsRecapSchema, statsRecapSample } = (await import(STATS_SCHEMA)) as {
+  statsRecapSchema: z.ZodType;
+  statsRecapSample: unknown;
+};
+
+describe("Stats Recap template schema mirror", () => {
+  it("has the template's shape", () => {
+    expect(shape(statsRecapPropsSchema)).toEqual(shape(statsRecapSchema));
+  });
+
+  it("accepts the template's sample", () => {
+    expect(statsRecapPropsSchema.parse(statsRecapSample)).toEqual(statsRecapSample);
+  });
+});
 
 describe("Changelog template schema mirror", () => {
   it("has the template's shape", () => {

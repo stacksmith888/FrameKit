@@ -3,7 +3,7 @@ import { accentSchema, imageSchema, themeSchema } from "../shared/schema";
 
 const kpiSchema = z.object({
   label: z.string().min(1),
-  value: z.number(),
+  value: z.number().nullable().describe('null when the metric is unavailable: shown as "—"'),
   prefix: z.string().optional(),
   suffix: z.string().optional(),
   decimals: z.number().int().min(0).max(3).optional(),

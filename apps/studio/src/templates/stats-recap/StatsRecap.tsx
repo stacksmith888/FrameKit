@@ -28,6 +28,14 @@ function Title({ p }: { p: P }) {
   );
 }
 
+/** A metric that could not be measured: a dash, no count-up, delta or sparkline. */
+const UNAVAILABLE = {
+  value: 0,
+  format: () => "—",
+  delta: undefined,
+  sparkline: undefined,
+} as const;
+
 function Kpis({ p }: { p: P }) {
   const s = R.useSeconds();
   const format = useFormat();
@@ -44,6 +52,7 @@ function Kpis({ p }: { p: P }) {
           <R.KpiCard
             key={k.label}
             {...k}
+            {...(k.value === null ? UNAVAILABLE : { value: k.value })}
             durationInFrames={s(2)}
             delayInFrames={s(0.8 + i * 0.3)}
           />

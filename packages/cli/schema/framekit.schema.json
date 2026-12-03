@@ -68,6 +68,116 @@
         }
       },
       "additionalProperties": false
+    },
+    "stats": {
+      "description": "Monthly stats video (framekit render stats)",
+      "type": "object",
+      "properties": {
+        "sources": {
+          "description": "Sources to read (default: every one that is set up)",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["github", "stripe", "plausible"]
+          }
+        },
+        "metrics": {
+          "description": "The 2 to 4 numbers in the video, in order. A listed metric that cannot be measured shows \"—\"",
+          "minItems": 2,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "mrr",
+              "newCustomers",
+              "churnedCustomers",
+              "activeCustomers",
+              "visitors",
+              "pageviews",
+              "topPage",
+              "starsGained",
+              "stars",
+              "releases",
+              "mergedPrs",
+              "newContributors"
+            ]
+          }
+        },
+        "bars": {
+          "description": "Bar chart (default: the first available)",
+          "type": "string",
+          "enum": [
+            "mrr",
+            "newCustomers",
+            "visitors",
+            "pageviews",
+            "starsGained",
+            "stars",
+            "mergedPrs",
+            "releases"
+          ]
+        },
+        "trend": {
+          "description": "Line chart (default: the first available)",
+          "type": "string",
+          "enum": [
+            "mrr",
+            "newCustomers",
+            "visitors",
+            "pageviews",
+            "starsGained",
+            "stars",
+            "mergedPrs",
+            "releases"
+          ]
+        },
+        "currency": {
+          "description": "Stripe: the currency MRR is counted in (default: the one with the most MRR)",
+          "type": "string",
+          "pattern": "^[a-zA-Z]{3}$"
+        },
+        "plausible": {
+          "type": "object",
+          "properties": {
+            "siteId": {
+              "description": "Site domain (or PLAUSIBLE_SITE_ID)",
+              "type": "string",
+              "minLength": 1
+            },
+            "baseUrl": {
+              "description": "Self-hosted Plausible address (or PLAUSIBLE_BASE_URL)",
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        "subtitle": {
+          "description": "Line under the title",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "closing": {
+          "type": "object",
+          "properties": {
+            "headline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "subline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

@@ -3,6 +3,55 @@
 import { z } from "zod";
 import { THEMES } from "../changelog/template-schema.js";
 import { MAX_ITEMS } from "../changelog/props.js";
+import { METRIC_IDS, SERIES_IDS, SOURCES } from "../stats/types.js";
+
+const unique = <T>(list: T[]) => new Set(list).size === list.length;
+
+const statsSchema = z
+  .object({
+    sources: z
+      .array(z.enum(SOURCES))
+      .min(1)
+      .refine(unique, "List each source once")
+      .optional()
+      .describe("Sources to read (default: every one that is set up)"),
+    metrics: z
+      .array(z.enum(METRIC_IDS))
+      .min(2)
+      .max(4)
+      .refine(unique, "List each metric once")
+      .optional()
+      .describe(
+        'The 2 to 4 numbers in the video, in order. A listed metric that cannot be measured shows "—"',
+      ),
+    bars: z.enum(SERIES_IDS).optional().describe("Bar chart (default: the first available)"),
+    trend: z.enum(SERIES_IDS).optional().describe("Line chart (default: the first available)"),
+    currency: z
+      .string()
+      .regex(/^[a-zA-Z]{3}$/, "A currency code like usd")
+      .optional()
+      .describe("Stripe: the currency MRR is counted in (default: the one with the most MRR)"),
+    plausible: z
+      .object({
+        siteId: z.string().min(1).optional().describe("Site domain (or PLAUSIBLE_SITE_ID)"),
+        baseUrl: z
+          .string()
+          .url()
+          .optional()
+          .describe("Self-hosted Plausible address (or PLAUSIBLE_BASE_URL)"),
+      })
+      .strict()
+      .optional(),
+    subtitle: z.string().min(1).max(80).optional().describe("Line under the title"),
+    closing: z
+      .object({
+        headline: z.string().min(1).max(60).optional(),
+        subline: z.string().min(1).max(80).optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
 
 export const SIZES = ["landscape", "square", "vertical"] as const;
 export type SizeName = (typeof SIZES)[number];
@@ -51,6 +100,7 @@ export const brandConfigSchema = z
       })
       .strict()
       .optional(),
+    stats: statsSchema.optional().describe("Monthly stats video (framekit render stats)"),
   })
   .strict()
   .describe("FrameKit Automation brand settings");
