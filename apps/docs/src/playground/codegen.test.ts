@@ -182,9 +182,12 @@ describe("template code", () => {
     expect(code).toContain("width={1920}");
   });
 
-  it("renders with the npm script, the format and the props file", () => {
+  it("renders with the Remotion CLI, the composition for the size and the props file", () => {
     expect(tab(statsRecap, initial, "render", landscape).code).toContain(
-      "pnpm render:stats --format=landscape --props=./stats-recap.json",
+      "npx remotion render StatsRecap-landscape out/stats-landscape.mp4 --props=./stats-recap.json",
+    );
+    expect(tab(statsRecap, initial, "install", landscape).code).toContain(
+      "/downloads/framekit-templates.zip",
     );
   });
 

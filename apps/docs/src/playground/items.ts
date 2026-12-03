@@ -14,6 +14,7 @@ import { PRESENTATION, type Presentation } from "@framekit/studio/props";
 import { FORMAT_SIZES, TEMPLATE_INFO } from "@framekit/studio/templates/info";
 import type { z } from "zod";
 import { catalogIndex as docsCatalog, type Category, type Tier } from "@/lib/catalog-index";
+import { PAID_PLANS } from "@/lib/plans";
 import { SPEC_LOADERS, TEMPLATE_SCHEMA_LOADERS } from "./schema-loaders";
 
 export type Props = Record<string, unknown>;
@@ -41,7 +42,8 @@ export type ComponentData = DataBase &
 
 export type TemplateData = DataBase & {
   kind: "template";
-  tier: "pro";
+  /** Templates are in the paid tier when paid plans are on. */
+  tier: Tier;
   category: "Video templates";
   /** `pnpm render:<script>` */
   script: string;
@@ -99,7 +101,7 @@ const templates: TemplateData[] = TEMPLATE_INFO.map((info) => {
     title: info.title,
     script: info.script,
     category: "Video templates",
-    tier: "pro",
+    tier: PAID_PLANS ? "pro" : "free",
     posterSeconds: info.posterSeconds,
     fps: 30,
     sizes: FORMAT_SIZES.map(({ name, width, height }) => ({ name, width, height })),

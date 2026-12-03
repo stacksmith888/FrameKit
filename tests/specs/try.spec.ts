@@ -1,6 +1,7 @@
 // /try: a repository's latest release → the Changelog video, in the browser. GitHub is mocked:
 // these tests never call the real API.
 import { expect, test, type Page } from "@playwright/test";
+import { PAID_PLANS } from "./catalog";
 
 const NOTES = [
   "## What's Changed",
@@ -57,8 +58,14 @@ test.describe("/try", () => {
 
     await expect(page.getByRole("status")).toContainText("acme/app v2.4.0: 3 changes found.");
     const player = page.getByTestId("try-player");
-    await expect(player.getByTestId("pg-watermark")).toHaveText("FrameKit Pro preview");
     await expect(player.locator("video, canvas, div[style]").first()).toBeVisible();
+    // The preview watermark is there only when paid plans are on.
+    if (PAID_PLANS) {
+      await expect(player.getByTestId("pg-watermark")).toHaveText("FrameKit Pro preview");
+    } else {
+      await expect(player.locator("[data-fk-theme]").first()).toBeVisible();
+      await expect(player.getByTestId("pg-watermark")).toHaveCount(0);
+    }
     expect(asked).toEqual(["acme/app"]);
 
     await page.getByRole("button", { name: "Square" }).click();
@@ -123,12 +130,12 @@ test.describe("/try", () => {
     await expect(page.getByTestId("try-player")).toHaveCount(0);
   });
 
-  test("links to pricing and copies the workflow", async ({ page, context }) => {
+  test("links to the setup and copies the workflow", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/try");
-    await expect(page.getByRole("link", { name: "See pricing" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Set it up" })).toHaveAttribute(
       "href",
-      "/pricing",
+      "/automation",
     );
     await page.getByRole("button", { name: "Copy workflow YAML" }).click();
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();

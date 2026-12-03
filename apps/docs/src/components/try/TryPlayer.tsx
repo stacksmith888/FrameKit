@@ -1,10 +1,12 @@
 "use client";
-// The /try video: the Changelog template in the Remotion Player, under the preview watermark.
+// The /try video: the Changelog template in the Remotion Player (under the preview watermark
+// when paid plans are on).
 // Loaded on demand (TryChangelog imports it lazily), so the page's first paint has no Remotion.
 import type { ThemePresetName } from "@framekit/kit/web";
 import { changelog } from "@framekit/studio/templates/changelog";
 import { Player } from "@remotion/player";
 import { useMemo, type ComponentType } from "react";
+import { PAID_PLANS } from "@/lib/plans";
 import { Watermark } from "@/playground/ui/Watermark";
 
 type Props = Record<string, unknown> & { theme: ThemePresetName };
@@ -38,7 +40,7 @@ export default function TryPlayer({
         spaceKeyToPlayOrPause={false}
         acknowledgeRemotionLicense
       />
-      <Watermark />
+      {PAID_PLANS && <Watermark />}
     </>
   );
 }

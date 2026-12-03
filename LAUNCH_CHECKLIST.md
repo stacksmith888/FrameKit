@@ -1,5 +1,11 @@
 # Launch checklist
 
+**FrameKit is free: the store is switched off** (`NEXT_PUBLIC_PAID_PLANS` unset; see
+`apps/docs/src/lib/plans.ts`). To launch the free site, only these apply: set
+`NEXT_PUBLIC_SITE_URL` for the build, the analytics and waitlist variables if you want them, and
+step 5 (legal review: `/terms`, `/privacy` and `/license`). Everything else below is for turning
+paid plans back on.
+
 Manual steps to take the FrameKit store from sandbox to live. Every variable is described in
 [`apps/docs/.env.example`](apps/docs/.env.example). Do the steps in order and tick them off.
 

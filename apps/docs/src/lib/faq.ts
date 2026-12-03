@@ -11,7 +11,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Do I need a Remotion license?",
-    a: "Remotion is free for individuals and companies of up to 3 people. Larger companies need a Remotion Company License from remotion.dev/pricing. A FrameKit license does not include a Remotion license.",
+    a: "Remotion is free for individuals and companies of up to 3 people. Larger companies need a Remotion Company License from remotion.dev/pricing. FrameKit does not include a Remotion license.",
   },
   {
     q: "Which stack does FrameKit need?",
@@ -19,11 +19,11 @@ export const FAQ: Faq[] = [
   },
   {
     q: "How do I install it?",
-    a: "Free components install with the shadcn CLI, which copies the source into your project, or with npm. After you buy, you get a license key by email: add it to your environment and the shadcn CLI installs Pro components from the private FrameKit registry. Pro and Team also include access to the private GitHub repository and a zip download of the templates.",
+    a: "Every component installs with the shadcn CLI, which copies the source into your project, or with npm. The video templates are a free zip download with the kit's source, and the changelog and stats videos can be made from CI with the FrameKit CLI and GitHub Action.",
   },
   {
-    q: "Can I use FrameKit in client projects?",
-    a: "Yes. Every paid license covers unlimited personal and client projects. The videos and sites you make belong to you or your client. You may not resell or redistribute FrameKit itself as a component kit, template pack or library.",
+    q: "Is it really free? Can I use it in client projects?",
+    a: "Yes, all of it: every component, template and the automation tools, for unlimited personal and client projects, with no account or key. The videos and sites you make belong to you or your client. You may not resell or redistribute FrameKit itself as a component kit, template pack or library.",
   },
   {
     q: "Does it respect reduced motion?",

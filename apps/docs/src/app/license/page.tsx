@@ -35,15 +35,11 @@ export default function LicensePage() {
         </p>
       </header>
 
-      <Item title="Free components">
+      <Item title="Free for everyone">
         <p className="m-0">
-          The six free components (AnimatedCounter, BarChart, WordReveal, Typewriter, BrowserFrame
-          and StaggerList) are MIT licensed. Use, change and share them, including in commercial
-          work, as long as you keep the license notice.
+          Every FrameKit component, video template and automation tool is free. No purchase, account
+          or key is needed.
         </p>
-      </Item>
-
-      <Item title="What a paid license lets you do">
         <ul className="m-0 list-disc space-y-1 pl-5">
           <li>Use FrameKit in unlimited personal projects.</li>
           <li>Use FrameKit in unlimited client projects, including paid work.</li>
@@ -53,6 +49,14 @@ export default function LicensePage() {
             clients.
           </li>
         </ul>
+      </Item>
+
+      <Item title="MIT components">
+        <p className="m-0">
+          Six components (AnimatedCounter, BarChart, WordReveal, Typewriter, BrowserFrame and
+          StaggerList), the CLI and the GitHub Action are MIT licensed: use, change and share them,
+          including in commercial work, as long as you keep the license notice.
+        </p>
       </Item>
 
       <Item title="What you make is yours">
@@ -65,24 +69,16 @@ export default function LicensePage() {
       <Item title="What you can't do">
         <p className="m-0">
           You can&apos;t resell or redistribute FrameKit itself, changed or not, as a component kit,
-          UI library, template pack or similar product, and you can&apos;t publish the paid source
-          code where others can download it. Building a product that competes with FrameKit by
-          repackaging it is not allowed.
-        </p>
-      </Item>
-
-      <Item title="Who is covered">
-        <p className="m-0">
-          Personal and Pro licenses cover one developer. Team covers up to 10 developers at one
-          company. Clients you deliver work to don&apos;t need their own license to use the result.
+          UI library, template pack or similar product. Building a product that competes with
+          FrameKit by repackaging it is not allowed.
         </p>
       </Item>
 
       <Item title="Remotion">
         <LicenseBox />
         <p className="m-0">
-          A FrameKit license does not include a Remotion license. The web components don&apos;t use
-          Remotion at all.
+          FrameKit does not include a Remotion license. The web components don&apos;t use Remotion
+          at all.
         </p>
       </Item>
     </main>

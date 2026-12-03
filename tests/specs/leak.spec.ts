@@ -1,5 +1,7 @@
-// Pro source must never be publicly reachable: not in public/, not in the client bundle, not in
-// prerendered pages. Runs against the production build (`pnpm build` first).
+// With paid plans on (NEXT_PUBLIC_PAID_PLANS=on, see apps/docs src/lib/plans.ts), Pro source
+// must never be publicly reachable: not in public/, not in the client bundle, not in prerendered
+// pages. Without them (the default), everything is free and public: the last tests check that.
+// Runs against the production build (`pnpm build` first).
 //
 // The playground ships minified Pro JavaScript for its live previews (an accepted trade-off), so
 // the markers are things minification removes: TypeScript-only source lines of files that only
@@ -9,6 +11,7 @@ import { join, relative, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 
 const docs = resolve(import.meta.dirname, "../../apps/docs");
+const PAID_PLANS = process.env.NEXT_PUBLIC_PAID_PLANS === "on";
 const proDir = join(docs, ".registry/pro-out/r");
 
 type Item = { name: string; files: { target: string; content: string }[] };
@@ -34,6 +37,7 @@ function markersOf(content: string): string[] {
 }
 
 test.describe("Pro source never ships publicly", () => {
+  test.skip(!PAID_PLANS, "paid plans are off: everything is public");
   test.skip(!existsSync(proDir), "needs the production build (pnpm build)");
 
   const pro = existsSync(proDir) ? readItems(proDir) : [];
@@ -58,6 +62,7 @@ test.describe("Pro source never ships publicly", () => {
   });
 
   test("public/ has no Pro registry items or source", () => {
+    expect(existsSync(join(docs, "public/downloads/framekit-templates.zip"))).toBe(false);
     const names = new Set(readdirSync(join(docs, "public/r")));
     for (const item of pro) expect(names.has(`${item.name}.json`), item.name).toBe(false);
     const freeIndex = readFileSync(join(docs, "public/r/registry.json"), "utf8");
@@ -88,10 +93,47 @@ test.describe("Pro source never ships publicly", () => {
 });
 
 test("Pro registry items are not served without a key", async ({ request }) => {
+  test.skip(!PAID_PLANS, "paid plans are off: everything is public");
   expect((await request.get("/r/kpi-card.json")).status()).toBe(404);
   const locked = await request.get("/r/pro/kpi-card.json");
   expect(locked.status()).toBe(401);
   expect((await locked.json()).message).toContain("FRAMEKIT_LICENSE_KEY");
   expect((await request.get("/r/pro/registry.json")).status()).toBe(401);
   expect((await request.get("/r/counter.json")).status()).toBe(200);
+});
+
+test.describe("without paid plans", () => {
+  test.skip(PAID_PLANS, "paid plans are on");
+
+  test("every component installs from the public registry", async ({ request }) => {
+    const index = (await (await request.get("/r/registry.json")).json()) as {
+      items: { name: string }[];
+    };
+    const names = index.items.map((i) => i.name);
+    expect(names).toContain("kpi-card");
+    expect(names).toHaveLength(25); // 24 components and framekit-base
+    const item = (await (await request.get("/r/kpi-card.json")).json()) as Item;
+    expect(item.files.some((f) => f.target.endsWith("web/KpiCard.tsx"))).toBe(true);
+    expect(existsSync(proDir) ? readItems(proDir) : []).toEqual([]);
+  });
+
+  test("the templates download is public", async ({ request }) => {
+    const res = await request.get("/downloads/framekit-templates.zip");
+    expect(res.status()).toBe(200);
+    const zip = await res.body();
+    expect(zip.subarray(0, 2).toString()).toBe("PK");
+    expect(zip.includes("templates/changelog/schema.ts")).toBe(true);
+  });
+
+  test("the paid pages and endpoints answer 404", async ({ page, request }) => {
+    for (const path of ["/pricing", "/account", "/install-pro", "/thank-you", "/refunds"]) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBe(404);
+    }
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    for (const path of ["/r/pro/kpi-card.json", "/api/license", "/api/account/access"]) {
+      expect((await request.get(path)).status(), path).toBe(404);
+    }
+    expect((await request.post("/api/checkout", { form: { tier: "pro" } })).status()).toBe(404);
+  });
 });

@@ -8,6 +8,7 @@
 import type { ThemePresetName } from "@framekit/kit/theme";
 import { SLOTS } from "@framekit/kit/schemas/slots";
 import { BACKDROP_CLASS, CURSOR_FRAME, componentDuration } from "@framekit/studio/props";
+import { TEMPLATES_ZIP } from "@/lib/plans";
 import { SITE_URL } from "@/lib/site";
 import type { ComponentItem, PlaygroundItem, Size, TemplateItem } from "./catalog";
 import type { Field } from "./fields";
@@ -420,16 +421,17 @@ export function propsJson(item: PlaygroundItem, values: Values, theme: ThemePres
 export function installCode(item: PlaygroundItem): string {
   if (item.kind === "template") {
     return [
-      "# Templates ship in the FrameKit Pro repository.",
-      "pnpm install",
-      "pnpm dev:studio   # preview and edit props in Remotion Studio",
+      "# Download the templates with the kit's source (see the README inside):",
+      `curl -LO ${SITE_URL}${TEMPLATES_ZIP}`,
+      "npm i remotion @remotion/player zod react react-dom",
+      "npx remotion studio   # preview and edit props in Remotion Studio",
       "",
     ].join("\n");
   }
   const kit =
     item.tier === "free"
       ? [`npx shadcn add ${SITE_URL}/r/${item.id}.json`]
-      : ["# Included in FrameKit Pro: install from your private registry or repository."];
+      : ["# Included in FrameKit Pro: install from your private registry."];
   return [
     ...kit,
     "",
@@ -442,9 +444,8 @@ export function installCode(item: PlaygroundItem): string {
 export function renderCode(item: PlaygroundItem, size: Size): string {
   if (item.kind === "template") {
     return [
-      `# Save the Props JSON tab as ${item.id}.json, then in the FrameKit Pro repository:`,
-      `pnpm render:${item.script} --format=${formatOf(size)} --props=./${item.id}.json`,
-      `# → out/${videoFile(item, size)}`,
+      `# Save the Props JSON tab as ${item.id}.json, then in your Remotion project:`,
+      `npx remotion render ${item.name}-${formatOf(size)} out/${videoFile(item, size)} --props=./${item.id}.json`,
       "",
     ].join("\n");
   }

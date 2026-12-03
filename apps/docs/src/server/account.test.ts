@@ -216,8 +216,15 @@ describe("account", () => {
 
 describe("playground gating", () => {
   const free = getItem("counter")!;
-  const proComponent = getItem("kpi-card")!;
-  const template = getItem("product-launch")!;
+  // As they are with paid plans on (without them, every item is free).
+  const proComponent = { ...getItem("kpi-card")!, tier: "pro" } as typeof free;
+  const template = { ...getItem("product-launch")!, tier: "pro" } as typeof free;
+
+  it("unlocks every item without paid plans", () => {
+    for (const id of ["counter", "kpi-card", "product-launch"]) {
+      expect(isCodeLocked(getItem(id)!), id).toBe(false);
+    }
+  });
 
   it("locks Pro items for visitors without a license", () => {
     expect(isCodeLocked(free)).toBe(false);

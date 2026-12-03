@@ -1,6 +1,8 @@
 import { TEMPLATE_META } from "@framekit/studio/templates/meta";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TemplateCard } from "@/components/TemplateCard";
+import { TEMPLATES_ZIP } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Video templates for Remotion: launch, stats recap, changelog, testimonials",
@@ -16,7 +18,15 @@ export default function TemplatesPage() {
         <h1 className="m-0 text-4xl font-bold tracking-tight">Video templates</h1>
         <p className="m-0 text-lg text-slate-600">
           Ready-made SaaS videos built only from FrameKit components. Each takes one typed props
-          object and renders 1080×1920, 1080×1080 and 1920×1080 at 30 fps. Included in Pro and Team.
+          object and renders 1080×1920, 1080×1080 and 1920×1080 at 30 fps. Free, with their source.
+        </p>
+        <p className="m-0 flex flex-wrap gap-x-6 gap-y-2">
+          <a href={TEMPLATES_ZIP} className="font-semibold text-indigo-600" download>
+            Download the templates (zip)
+          </a>
+          <Link href="/automation" className="font-semibold text-indigo-600">
+            Render them from CI →
+          </Link>
         </p>
       </header>
       <div className="grid gap-6 sm:grid-cols-2">

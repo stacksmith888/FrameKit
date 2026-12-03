@@ -1,6 +1,7 @@
 import { TEMPLATE_META } from "@framekit/studio/templates/meta";
 import type { MetadataRoute } from "next";
 import { catalog } from "@/lib/catalog";
+import { isPaidPath, PAID_PLANS } from "@/lib/plans";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,5 +24,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/refunds", 0.2),
     ...catalog.map((c) => page(`/components/${c.slug}`, 0.7)),
     ...TEMPLATE_META.map((m) => page(`/templates/${m.slug}`, 0.7)),
-  ];
+  ].filter((p) => PAID_PLANS || !isPaidPath(new URL(p.url).pathname));
 }

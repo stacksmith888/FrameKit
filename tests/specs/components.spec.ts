@@ -34,7 +34,8 @@ for (const { slug, tier } of COMPONENTS) {
 
     if (tier === "free") {
       await expect(page.getByText(`/r/${slug}.json`)).toBeVisible();
-      await expect(page.getByText(`from "@framekit/kit/remotion"`)).toBeVisible();
+      // The last match is the usage block (CodeTyper's own demo types such an import too).
+      await expect(page.getByText(`from "@framekit/kit/remotion"`).last()).toBeVisible();
     } else {
       await expect(page.locator("main").getByRole("link", { name: "Get Pro" })).toBeVisible();
     }

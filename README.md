@@ -6,14 +6,14 @@ Animated React components that run in two modes from the same code and props:
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
 It is aimed at SaaS and data content: animated charts, counters, text effects, product UI
-mockups, transitions and brand pieces. 6 components are free (MIT); 18 more components and 4
-video templates come with a paid license (see [Pricing](#pricing-and-pro-access)).
+mockups, transitions and brand pieces. All 24 components, the 4 video templates and the
+automation tools (CLI and GitHub Action) are free (see [License note](#license-note)).
 
 ## Install
 
 ### Web only (React / Next.js)
 
-The free components install with the [shadcn CLI](https://ui.shadcn.com/docs/cli), which copies
+Every component installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli), which copies
 the source into your project. Run `npx shadcn init` first if the project has no `components.json`.
 
 ```sh
@@ -57,32 +57,32 @@ Using the Remotion half requires your own Remotion license (see [License note](#
 
 ## Components
 
-| Category             | Component                   | Tier |
-| -------------------- | --------------------------- | ---- |
-| Data & charts        | AnimatedCounter (`Counter`) | Free |
-|                      | BarChart                    | Free |
-|                      | LineChart                   | Pro  |
-|                      | ProgressRing / Donut        | Pro  |
-|                      | KpiCard                     | Pro  |
-|                      | ComparisonBars              | Pro  |
-| Text & titles        | WordReveal                  | Free |
-|                      | Typewriter                  | Free |
-|                      | HighlightSweep              | Pro  |
-|                      | TitleCard                   | Pro  |
-|                      | QuoteCard                   | Pro  |
-| Product UI mockups   | BrowserFrame                | Free |
-|                      | PhoneFrame                  | Pro  |
-|                      | TypingInput                 | Pro  |
-|                      | AnimatedCursor              | Pro  |
-|                      | ToastPop                    | Pro  |
-|                      | CodeTyper                   | Pro  |
-| Layout & transitions | StaggerList                 | Free |
-|                      | GridReveal                  | Pro  |
-|                      | Enter                       | Pro  |
-|                      | WipeTransition              | Pro  |
-|                      | SplitCompare                | Pro  |
-| Brand                | LogoReveal                  | Pro  |
-|                      | LowerThird                  | Pro  |
+| Category             | Component                   |
+| -------------------- | --------------------------- |
+| Data & charts        | AnimatedCounter (`Counter`) |
+|                      | BarChart                    |
+|                      | LineChart                   |
+|                      | ProgressRing / Donut        |
+|                      | KpiCard                     |
+|                      | ComparisonBars              |
+| Text & titles        | WordReveal                  |
+|                      | Typewriter                  |
+|                      | HighlightSweep              |
+|                      | TitleCard                   |
+|                      | QuoteCard                   |
+| Product UI mockups   | BrowserFrame                |
+|                      | PhoneFrame                  |
+|                      | TypingInput                 |
+|                      | AnimatedCursor              |
+|                      | ToastPop                    |
+|                      | CodeTyper                   |
+| Layout & transitions | StaggerList                 |
+|                      | GridReveal                  |
+|                      | Enter                       |
+|                      | WipeTransition              |
+|                      | SplitCompare                |
+| Brand                | LogoReveal                  |
+|                      | LowerThird                  |
 
 Components compose: put an `AnimatedCursor` inside a `BrowserFrame`, wrap anything in `Enter`,
 or pass any React content as `StaggerList` / `GridReveal` items.
@@ -139,7 +139,7 @@ Fonts: themes use Inter and JetBrains Mono. On the web, load them with `next/fon
 variables `--font-inter` and `--font-jetbrains-mono`; in Remotion, load them with
 `@remotion/google-fonts` (see `apps/studio/src/fonts.ts`).
 
-## Video templates (Pro)
+## Video templates
 
 Four ready-made videos in `apps/studio/src/templates/`, built only from kit components. Each
 takes one typed props object (a Zod schema, editable in Remotion Studio) and renders in three
@@ -178,38 +178,30 @@ node packages/cli/dist/bin.js render changelog --release v2.4.0   --notes-file p
 node packages/cli/dist/bin.js doctor
 ```
 
-## Pricing and Pro access
+## Paid plans (switched off)
 
-| Tier     | Price | What you get                                                |
-| -------- | ----- | ----------------------------------------------------------- |
-| Free     | $0    | 6 components, MIT                                           |
-| Personal | $79   | all 24 components                                           |
-| Pro      | $149  | all 24 components + the 4 video templates + 5 theme presets |
-| Team     | $349  | everything in Pro, for up to 10 developers                  |
+Everything is free. The store that sold Pro and Team licenses is still in the code, switched
+off: `NEXT_PUBLIC_PAID_PLANS` (unset by default; see `apps/docs/src/lib/plans.ts`) turns it back
+on. While it is off, every item is free in the registry and the playground, the templates zip is
+public (`/downloads/framekit-templates.zip`), and the paid pages and endpoints (`/pricing`,
+`/account`, checkout, webhooks, license, private registry) answer 404 and are not linked.
 
-Prices, seats and what each tier unlocks live in one file, `apps/docs/src/lib/pricing.ts`.
+With it on: prices, seats and entitlements are in `apps/docs/src/lib/pricing.ts`; selling goes
+through [Polar](https://polar.sh) (merchant of record) behind a `PaymentProvider` interface
+(`apps/docs/src/server/payments/`); a signed webhook creates the license and emails the key,
+which unlocks the private registry, GitHub access and `/account`. The site's copy is written for
+the free site, so review it before turning paid plans back on.
 
-**Selling** goes through [Polar](https://polar.sh), a merchant of record, so sales tax and VAT
-are handled by the provider. The provider sits behind a `PaymentProvider` interface
-(`apps/docs/src/server/payments/`), so another one can be added. Everything runs against
-Polar's sandbox until `POLAR_SERVER=production`.
-
-- **Buying:** a buyer pays through a checkout created server-side. A signed webhook then creates
-  their customer, order and license records and emails them a license key.
-- **Using the key:** the key unlocks the private Pro registry (`npx shadcn add @framekit-pro/…`),
-  GitHub access to the Pro repository (Pro and Team tiers) and the `/account` page.
-- **Refunds and chargebacks:** these revoke the key and remove GitHub access.
-
-**Data** is stored in Postgres through Drizzle, with migrations committed in `apps/docs/drizzle/`.
+**Data** (paid plans only) is stored in Postgres through Drizzle, with migrations committed in `apps/docs/drizzle/`.
 Development, tests and CI use an embedded Postgres (PGlite) when `DATABASE_URL` is unset, so a
 fresh clone needs no database server.
 
 ## Docs site
 
 `apps/docs` is the marketing and docs site: landing page, `/components/<slug>`,
-`/templates/<slug>` (Player preview, props schema, render commands), `/pricing`, `/license`,
-sitemap, robots and Open Graph images, plus the store (checkout, webhooks, private registry,
-`/account`). Every environment variable is listed, with what it does, in
+`/templates/<slug>` (Player preview, props schema, render commands), `/try`, `/automation`,
+`/license`, sitemap, robots and Open Graph images, plus the store (switched off; see
+[Paid plans](#paid-plans-switched-off)). Every environment variable is listed, with what it does, in
 [`apps/docs/.env.example`](apps/docs/.env.example); copy it to `apps/docs/.env.local` for
 development. Without any of them the site runs locally with an embedded database and emails
 saved to `apps/docs/.dev-emails/`.
@@ -225,8 +217,9 @@ web and in the Remotion Player, side by side, with controls generated from the Z
 exports Web / Remotion / props JSON / install / render code (`codegen.ts`) and keeps a share link
 in the address bar (`?s=`, `share.ts`). Each item's code is loaded only when it is selected.
 
-- **Gating** lives in `gating.ts`. Pro items can be previewed and edited, but their code is never
-  generated in the browser, and their video preview carries a "FrameKit Pro preview" watermark.
+- **Gating** lives in `gating.ts`. Only with paid plans on: Pro items can be previewed and
+  edited, but their code is never generated in the browser, and their video preview carries a
+  "FrameKit Pro preview" watermark. With them off (the default), every item is unlocked.
 - **Analytics** in `analytics.ts` are typed and do nothing until you call `setAnalyticsSink()`.
   The events are `playground_open`, `item_select`, `prop_change` (throttled per prop),
   `view_change`, `code_copy`, `share_click` and `unlock_click`. They carry ids and choices,
@@ -262,6 +255,6 @@ to `tests/specs/__snapshots__/`.
 Using the Remotion half requires your own Remotion license: free for individuals and companies up
 to 3 people; larger companies need a Remotion Company License. See https://remotion.dev/pricing.
 
-The free components are MIT. Paid licenses allow unlimited personal and client projects; what you
-make belongs to you; FrameKit itself may not be resold or redistributed as a kit, template pack or
-library. The full text in plain language is at `/license` on the docs site.
+Everything is free to use in unlimited personal and client projects; six components, the CLI and
+the GitHub Action are MIT. What you make belongs to you; FrameKit itself may not be resold or
+redistributed as a kit, template pack or library. The full text in plain language is at `/license` on the docs site.

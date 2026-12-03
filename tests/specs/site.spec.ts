@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { COMPONENTS } from "./catalog";
+import { COMPONENTS, PAID_PLANS } from "./catalog";
 
 const TEMPLATES = ["product-launch", "stats-recap", "changelog", "testimonial-reel"];
 const REMOTION_NOTE =
   "Using the Remotion half requires your own Remotion license: free for individuals and companies up to 3 people; larger companies need a Remotion Company License";
 
 test("pricing lists four tiers and the Remotion license note", async ({ page }) => {
+  test.skip(!PAID_PLANS, "paid plans are off");
   await page.goto("/pricing");
   await expect(page.getByRole("heading", { level: 1, name: "Pricing" })).toBeVisible();
   for (const [name, price] of <const>[
@@ -24,6 +25,7 @@ test("pricing lists four tiers and the Remotion license note", async ({ page }) 
 });
 
 test("paid tiers check out through the server", async ({ page }) => {
+  test.skip(!PAID_PLANS, "paid plans are off");
   await page.goto("/pricing");
   for (const tier of ["personal", "pro", "team"]) {
     const button = page.locator(`[data-checkout="${tier}"]`);
@@ -67,7 +69,11 @@ for (const slug of TEMPLATES) {
     await page.getByRole("button", { name: /^Play the / }).click();
     await expect(preview.locator("[data-fk-theme]").first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId("schema-table").locator("tbody tr").first()).toBeVisible();
-    await expect(page.getByText("pnpm render:", { exact: false }).first()).toBeVisible();
+    await expect(page.getByText("npx remotion render", { exact: false }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Download the templates" })).toHaveAttribute(
+      "href",
+      "/downloads/framekit-templates.zip",
+    );
 
     // Switching format resizes the composition.
     await page.getByRole("button", { name: /^Square/ }).click();
@@ -118,12 +124,17 @@ test.describe("waitlist API", () => {
 test("sitemap and robots", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const path of [
-    "/pricing",
+    ...(PAID_PLANS ? ["/pricing"] : []),
     "/license",
     ...COMPONENTS.map((c) => `/components/${c.slug}`),
     ...TEMPLATES.map((s) => `/templates/${s}`),
   ]) {
     expect(sitemap).toContain(`${path}</loc>`);
+  }
+  if (!PAID_PLANS) {
+    for (const path of ["/pricing", "/install-pro", "/refunds"]) {
+      expect(sitemap).not.toContain(`${path}</loc>`);
+    }
   }
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /test/");
@@ -143,7 +154,7 @@ test("open graph images render", async ({ request }) => {
   }
 });
 
-test("the public registry serves free items only", async ({ request }) => {
+test("the public registry serves the free items, and only those", async ({ request }) => {
   const index = await (await request.get("/r/registry.json")).json();
   const names: string[] = index.items.map((i: { name: string }) => i.name);
   const free = COMPONENTS.filter((c) => c.tier === "free").map((c) => c.slug);

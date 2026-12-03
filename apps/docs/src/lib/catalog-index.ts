@@ -1,6 +1,8 @@
 // The component catalog's index: what lists and the playground need (slug, names, category,
 // tier). The copy for the docs pages (pitch, SEO text, usage) is in catalog.ts, so the
 // playground, which loads this in the browser, doesn't download it.
+import { PAID_PLANS } from "./plans";
+
 export type Tier = "free" | "pro";
 export type Category =
   "Data & charts" | "Text & titles" | "Product UI mockups" | "Layout & transitions" | "Brand";
@@ -13,6 +15,7 @@ export type CatalogIndexEntry = {
   /** Display name. */
   title: string;
   category: Category;
+  /** "free", or "pro" when paid plans are on and the component is in the paid tier. */
   tier: Tier;
 };
 
@@ -24,7 +27,8 @@ export const CATEGORIES: Category[] = [
   "Brand",
 ];
 
-export const catalogIndex: CatalogIndexEntry[] = [
+/** Each component with the tier it has when paid plans are on (lib/plans.ts). */
+const declared: CatalogIndexEntry[] = [
   {
     slug: "counter",
     name: "Counter",
@@ -194,3 +198,11 @@ export const catalogIndex: CatalogIndexEntry[] = [
     tier: "pro",
   },
 ];
+
+/** Without paid plans, every component is free. */
+export const catalogIndex: CatalogIndexEntry[] = PAID_PLANS
+  ? declared
+  : declared.map((e) => ({ ...e, tier: "free" }));
+
+/** How many components are in the paid tier when paid plans are on (tests). */
+export const DECLARED_PRO = declared.filter((e) => e.tier === "pro").length;

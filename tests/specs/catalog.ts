@@ -1,6 +1,11 @@
 // Component slugs and tiers under test. Keep in sync with apps/docs/src/lib/catalog.ts
 // (the components spec fails if the gallery lists a component that is missing here).
-export const COMPONENTS: Array<{ slug: string; tier: "free" | "pro" }> = [
+
+/** The build under test has paid plans (NEXT_PUBLIC_PAID_PLANS=on; apps/docs src/lib/plans.ts). */
+export const PAID_PLANS = process.env.NEXT_PUBLIC_PAID_PLANS === "on";
+
+/** Each component with its tier when paid plans are on. */
+const DECLARED: Array<{ slug: string; tier: "free" | "pro" }> = [
   { slug: "counter", tier: "free" },
   { slug: "bar-chart", tier: "free" },
   { slug: "line-chart", tier: "pro" },
@@ -26,3 +31,8 @@ export const COMPONENTS: Array<{ slug: string; tier: "free" | "pro" }> = [
   { slug: "logo-reveal", tier: "pro" },
   { slug: "lower-third", tier: "pro" },
 ];
+
+/** The tiers of the build under test: without paid plans, every component is free. */
+export const COMPONENTS = PAID_PLANS
+  ? DECLARED
+  : DECLARED.map((c) => ({ ...c, tier: "free" as const }));

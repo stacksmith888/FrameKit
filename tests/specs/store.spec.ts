@@ -2,6 +2,10 @@
 import { expect, test } from "@playwright/test";
 import { emailsTo } from "./store-helpers";
 
+// Paid plans are off unless the build was made with NEXT_PUBLIC_PAID_PLANS=on (apps/docs
+// src/lib/plans.ts); without them, the store this spec covers answers 404.
+test.skip(process.env.NEXT_PUBLIC_PAID_PLANS !== "on", "paid plans are off");
+
 test("buying Pro: checkout redirect, thank-you page and license email", async ({ page }) => {
   const email = `buyer-${Date.now()}@example.com`;
   await page.goto("/pricing");

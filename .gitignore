@@ -27,3 +27,4 @@ framekit-out/
 
 # @framekit/cli: template bundles copied from the studio at build time
 packages/cli/templates/
+apps/docs/public/downloads/

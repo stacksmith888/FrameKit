@@ -15,6 +15,7 @@ import {
   type TemplateItem,
 } from "./catalog";
 import { getItem, PLAYGROUND_ITEMS } from "./test-items";
+import { DECLARED_PRO } from "@/lib/catalog-index";
 
 const components = PLAYGROUND_ITEMS.filter((i): i is ComponentItem => i.kind === "component");
 const templates = PLAYGROUND_ITEMS.filter((i): i is TemplateItem => i.kind === "template");
@@ -71,16 +72,10 @@ describe("playground catalog", () => {
     }
   });
 
-  it("has 6 free components; every other item is Pro", () => {
-    expect(PLAYGROUND_ITEMS.filter((i) => i.tier === "free").map((i) => i.name)).toEqual([
-      "Counter",
-      "BarChart",
-      "WordReveal",
-      "Typewriter",
-      "BrowserFrame",
-      "StaggerList",
-    ]);
-    expect(templates.every((t) => t.tier === "pro")).toBe(true);
+  it("makes every item free without paid plans (18 components are Pro when they are on)", () => {
+    expect(PLAYGROUND_ITEMS.every((i) => i.tier === "free")).toBe(true);
+    expect(PLAYGROUND_ITEMS).toHaveLength(28);
+    expect(DECLARED_PRO).toBe(18);
   });
 
   it.each(PLAYGROUND_ITEMS.map((i) => [i.id, i] as const))(

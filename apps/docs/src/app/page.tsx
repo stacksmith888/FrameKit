@@ -1,4 +1,5 @@
 import { TEMPLATE_META } from "@framekit/studio/templates/meta";
+import { PAID_PLANS } from "@/lib/plans";
 import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CounterDemo } from "@/components/CounterDemo";
@@ -56,7 +57,6 @@ function Section({
 }
 
 export default function Home() {
-  const free = catalog.filter((c) => c.tier === "free").length;
   return (
     <main className="mx-auto max-w-6xl space-y-28 px-6 py-16">
       <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
@@ -79,10 +79,10 @@ export default function Home() {
               Browse {catalog.length} components
             </Link>
             <Link
-              href="/pricing"
+              href="/playground"
               className="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold hover:bg-slate-50"
             >
-              Pricing
+              Open the playground
             </Link>
           </div>
           <p className="m-0 text-sm text-slate-600">
@@ -93,7 +93,7 @@ export default function Home() {
           </p>
           <CodeBlock
             lang="bash"
-            title={`${free} components are free (MIT)`}
+            title={`All ${catalog.length} components and every template are free`}
             code={`npx shadcn add ${SITE_URL}/r/counter.json`}
           />
         </div>
@@ -133,9 +133,11 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="pricing" title="Pricing">
-        <PricingTable />
-      </Section>
+      {PAID_PLANS && (
+        <Section id="pricing" title="Pricing">
+          <PricingTable />
+        </Section>
+      )}
 
       <Section id="faq" title="Questions">
         <FaqList />

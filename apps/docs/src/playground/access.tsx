@@ -3,6 +3,7 @@
 // loads, browsers with the signed-in hint cookie (set at sign-in, not secret) ask
 // /api/account/access once; everyone else keeps NO_ACCESS without a request.
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { PAID_PLANS } from "@/lib/plans";
 import { NO_ACCESS, type Access } from "./gating";
 
 const AccessContext = createContext<Access>(NO_ACCESS);
@@ -14,7 +15,8 @@ const HINT = /(?:^|;\s*)fk_signed_in=1(?:;|$)/;
 export function AccessProvider({ children }: { children: ReactNode }) {
   const [access, setAccess] = useState<Access>(NO_ACCESS);
   useEffect(() => {
-    if (!HINT.test(document.cookie)) return;
+    // Without paid plans every item is free: there is nothing to unlock.
+    if (!PAID_PLANS || !HINT.test(document.cookie)) return;
     const controller = new AbortController();
     fetch("/api/account/access", { signal: controller.signal, cache: "no-store" })
       .then((r) => (r.ok ? (r.json() as Promise<Partial<Access>>) : null))

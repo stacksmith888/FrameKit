@@ -9,8 +9,9 @@
  *   to `./x`, which app bundlers resolve.
  * - Files keep the kit's folder layout under `@components/framekit/` (the user's components
  *   alias from components.json), so relative imports keep working.
- * - Free items are built to public/r (served by the site). Pro items are built to
- *   .registry/pro-out/r, which is never served: Pro customers get them from the private repo.
+ * - Free items are built to public/r (served by the site). Without paid plans (src/lib/plans.ts)
+ *   every item is free. With them, Pro items are built to .registry/pro-out/r, which is never
+ *   public: license holders get them from the private registry (/r/pro/<name>.json).
  *
  * Run: pnpm gen:registry (part of `dev` and `build`). Set NEXT_PUBLIC_SITE_URL for production.
  */

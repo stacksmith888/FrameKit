@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { PAID_PLANS } from "./catalog";
 
 const items = (page: Page) => page.getByRole("navigation", { name: "Playground items" });
 const code = (page: Page) => page.getByTestId("pg-code");
@@ -66,7 +67,18 @@ test.describe("playground", () => {
     await expect(code(restored).getByRole("tabpanel")).toContainText('theme="sunset"');
   });
 
+  test("without paid plans every item's code is shown, unwatermarked", async ({ page }) => {
+    test.skip(PAID_PLANS, "paid plans are on");
+    await page.goto("/playground?item=line-chart");
+    await expect(page.getByRole("heading", { level: 1, name: "LineChart" })).toBeVisible();
+    await expect(code(page).getByRole("tab").first()).toBeVisible();
+    await expect(code(page).getByRole("tabpanel")).toContainText("import { LineChart }");
+    await expect(page.getByTestId("pg-watermark")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Unlock with Pro" })).toHaveCount(0);
+  });
+
   test("Pro items preview and edit freely, but their code is locked", async ({ page }) => {
+    test.skip(!PAID_PLANS, "paid plans are off");
     await page.goto("/playground?item=line-chart");
     await expect(page.getByRole("heading", { level: 1, name: "LineChart" })).toBeVisible();
 

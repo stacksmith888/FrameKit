@@ -7,6 +7,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { OpenInPlayground } from "@/components/OpenInPlayground";
 import { TemplatePreview } from "@/components/TemplatePreview";
 import { TierBadge } from "@/components/TierBadge";
+import { TEMPLATES_ZIP } from "@/lib/plans";
 import { schemaRows } from "@/lib/schemaDoc";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -105,19 +106,39 @@ export default async function TemplatePage({ params }: Params) {
       <section className="space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Render</h2>
         <p className="m-0 text-slate-600">
-          From the FrameKit Pro repository. Each command writes{" "}
-          <code>{`out/${meta.script}-vertical.mp4`}</code>, <code>-square.mp4</code> and{" "}
-          <code>-landscape.mp4</code>.
+          <a href={TEMPLATES_ZIP} className="font-semibold text-indigo-600" download>
+            Download the templates
+          </a>{" "}
+          (free, with the kit&apos;s source) and add them to a Remotion project as the README inside
+          shows. Then render each size with the Remotion CLI:
         </p>
         <CodeBlock
           lang="bash"
           code={[
-            `pnpm render:${meta.script}                          # all three formats`,
-            `pnpm render:${meta.script} --format=vertical        # one format`,
-            `pnpm render:${meta.script} --props=./my-props.json  # your own props`,
-            `pnpm dev:studio                                    # edit props live in Remotion Studio`,
+            ...FORMAT_SIZES.map(
+              (f) =>
+                `npx remotion render ${meta.id}-${f.name} out/${meta.script}-${f.name}.mp4 --props=./my-props.json`,
+            ),
+            "npx remotion studio   # edit props live in Remotion Studio",
           ].join("\n")}
         />
+        {(meta.slug === "changelog" || meta.slug === "stats-recap") && (
+          <p className="m-0 text-slate-600">
+            Or let the FrameKit CLI fill in the props for you, from{" "}
+            {meta.slug === "changelog" ? "a GitHub release" : "a month of your numbers"}, on your
+            machine or in CI:{" "}
+            <code>
+              {meta.slug === "changelog"
+                ? "npx @framekit/cli render changelog --release v2.4.0"
+                : "npx @framekit/cli render stats"}
+            </code>{" "}
+            (
+            <Link href="/automation" className="text-indigo-600 underline">
+              how it works
+            </Link>
+            ).
+          </p>
+        )}
       </section>
 
       <section className="space-y-4">

@@ -1,3 +1,4 @@
+import { isPaidPath, PAID_PLANS } from "@/lib/plans";
 import { IntentLink as Link } from "./IntentLink";
 
 // Every page shows these links on load, so they prefetch on intent (hover, focus, touch) rather
@@ -10,7 +11,7 @@ const NAV = [
   { href: "/templates", label: "Templates" },
   { href: "/pricing", label: "Pricing" },
   { href: "/license", label: "License" },
-];
+].filter((n) => PAID_PLANS || !isPaidPath(n.href));
 
 export function SiteHeader() {
   return (
@@ -30,15 +31,26 @@ export function SiteHeader() {
             </Link>
           ))}
         </div>
-        <Link href="/account" className="shrink-0 text-slate-600 hover:text-slate-900">
-          Account
-        </Link>
-        <Link
-          href="/pricing"
-          className="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-slate-700"
-        >
-          Get Pro
-        </Link>
+        {PAID_PLANS ? (
+          <>
+            <Link href="/account" className="shrink-0 text-slate-600 hover:text-slate-900">
+              Account
+            </Link>
+            <Link
+              href="/pricing"
+              className="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-slate-700"
+            >
+              Get Pro
+            </Link>
+          </>
+        ) : (
+          <Link
+            href="/try"
+            className="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 font-semibold whitespace-nowrap text-white hover:bg-slate-700"
+          >
+            Try it
+          </Link>
+        )}
       </nav>
     </header>
   );

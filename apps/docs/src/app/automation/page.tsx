@@ -11,8 +11,6 @@ export const metadata: Metadata = {
 };
 
 const INPUTS: [string, string, string][] = [
-  ["license-key", "required", "Your FrameKit license key (Pro or Team), from a repository secret"],
-  ["api-url", "", "FrameKit's address, from your license email"],
   ["tag", "the release", "The release to render, for workflow_dispatch"],
   ["sizes", ".framekit.json", "landscape, square, vertical"],
   ["config-path", ".framekit.json", "Brand config: theme, logo, accent color, sizes"],
@@ -33,7 +31,7 @@ export default function AutomationPage() {
     <main className="mx-auto max-w-4xl space-y-12 px-6 py-12">
       <header className="space-y-3">
         <p className="m-0 text-sm font-semibold tracking-wide text-indigo-600 uppercase">
-          FrameKit Automation · Pro and Team
+          FrameKit Automation · Free
         </p>
         <h1 className="m-0 text-4xl font-bold tracking-tight">
           Videos from your releases and numbers
@@ -60,10 +58,10 @@ export default function AutomationPage() {
       <section className="space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Release videos with the GitHub Action</h2>
         <p className="m-0 text-slate-600">
-          Add your license key as the repository secret <code>FRAMEKIT_LICENSE_KEY</code> and this
-          workflow as <code>.github/workflows/release-video.yml</code>. Each published release gets
-          an MP4 and a poster per size, attached to the release, with a job summary showing the
-          posters. The browser, the CLI and the template are cached between runs.
+          Add this workflow as <code>.github/workflows/release-video.yml</code>: no account, key or
+          secret needed. Each published release gets an MP4 and a poster per size, attached to the
+          release, with a job summary showing the posters. The browser and the CLI, which carries
+          the templates, are cached between runs.
         </p>
         <CodeBlock lang="yaml" code={WORKFLOW_YAML} />
         <table className="w-full text-left text-sm">
@@ -85,9 +83,8 @@ export default function AutomationPage() {
           </tbody>
         </table>
         <p className="m-0 text-slate-600">
-          Your release never fails because of FrameKit: a bad key or an outage is a warning, and the
-          job goes on (set <code>fail-on-error: true</code> to change that). If FrameKit cannot be
-          reached, the template cached by an earlier run is used.
+          Your release never fails because of FrameKit: if the video cannot be made, that is a
+          warning and the job goes on (set <code>fail-on-error: true</code> to change that).
         </p>
       </section>
 
@@ -106,8 +103,8 @@ export default function AutomationPage() {
       <section className="space-y-3">
         <h2 className="m-0 text-2xl font-semibold">Privacy</h2>
         <p className="m-0 text-slate-600">
-          Your release notes, metrics, logo and videos never leave your runner or machine. FrameKit
-          receives only your license key, to check it and send the template. The CLI and the Action
+          Your release notes, metrics, logo and videos never leave your runner or machine, and
+          nothing is sent to FrameKit: the templates ship inside the CLI. The CLI and the Action
           have no analytics or telemetry. The renderer loads the Inter and JetBrains Mono fonts from
           Google Fonts.
         </p>
@@ -127,10 +124,10 @@ export default function AutomationPage() {
 
       <p className="m-0">
         <Link
-          href="/pricing"
+          href="/try"
           className="inline-block rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500"
         >
-          See pricing
+          Try it with your repository
         </Link>
       </p>
     </main>

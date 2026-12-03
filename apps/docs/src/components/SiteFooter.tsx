@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isPaidPath, PAID_PLANS } from "@/lib/plans";
 import { REMOTION_PRICING_URL } from "@/lib/pricing";
 
 const FOOTER_LINKS = [
@@ -12,7 +13,7 @@ const FOOTER_LINKS = [
   { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
   { href: "/refunds", label: "Refunds" },
-];
+].filter((l) => PAID_PLANS || !isPaidPath(l.href));
 
 export function SiteFooter() {
   return (

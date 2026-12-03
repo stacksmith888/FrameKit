@@ -1,5 +1,6 @@
 // Phase 5 pages and protections: template posters, legal pages, footer, security headers.
 import { expect, test } from "@playwright/test";
+import { PAID_PLANS } from "./catalog";
 
 test("template preview: poster first, no layout shift, Player on scroll", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 500 });
@@ -32,7 +33,7 @@ test("changing the theme loads the Player in that theme", async ({ page }) => {
 for (const [path, heading] of [
   ["/terms", "Terms"],
   ["/privacy", "Privacy policy"],
-  ["/refunds", "Refund policy"],
+  ...(PAID_PLANS ? ([["/refunds", "Refund policy"]] as const) : []),
   ["/license", "License"],
 ] as const) {
   test(`legal page ${path} is a marked draft linked from the footer`, async ({ page }) => {
@@ -45,12 +46,13 @@ for (const [path, heading] of [
 }
 
 test("refunds within 14 days", async ({ page }) => {
+  test.skip(!PAID_PLANS, "paid plans are off");
   await page.goto("/refunds");
   await expect(page.getByRole("heading", { name: "14-day refunds" })).toBeVisible();
 });
 
 test("security headers on pages and APIs", async ({ request }) => {
-  for (const path of ["/", "/account", "/api/account/access"]) {
+  for (const path of ["/", "/license", PAID_PLANS ? "/api/account/access" : "/api/waitlist"]) {
     const res = await request.get(path);
     const h = res.headers();
     expect(h["x-content-type-options"], path).toBe("nosniff");
@@ -61,6 +63,7 @@ test("security headers on pages and APIs", async ({ request }) => {
 });
 
 test("the sign-in page does not leak its token as a referrer", async ({ page }) => {
+  test.skip(!PAID_PLANS, "paid plans are off");
   await page.goto("/account/verify?token=abcdefghijklmnopqrstuvwxyz");
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
 });
@@ -70,7 +73,7 @@ test("no analytics requests without NEXT_PUBLIC_ANALYTICS_DOMAIN", async ({ page
   page.on("request", (r) => {
     if (r.url().includes("/api/event")) sent.push(r.url());
   });
-  await page.goto("/pricing");
+  await page.goto("/");
   await page.goto("/playground?item=counter");
   await page.waitForLoadState("networkidle");
   expect(sent).toEqual([]);

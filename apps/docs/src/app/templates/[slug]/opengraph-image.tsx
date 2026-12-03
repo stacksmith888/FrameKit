@@ -13,7 +13,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const slug = (await params).slug;
   const meta = TEMPLATE_META.find((m) => m.slug === slug);
   return ogImage({
-    eyebrow: "Video template · Pro",
+    eyebrow: "Video template · Free",
     title: `${meta?.title ?? "Template"} video template`,
     text: meta?.description,
   });

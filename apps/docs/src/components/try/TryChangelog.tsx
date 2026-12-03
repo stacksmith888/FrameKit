@@ -232,14 +232,14 @@ export function TryChangelog() {
         <p className="m-0 text-slate-600">
           The FrameKit GitHub Action renders this video in three sizes, with your logo and colors,
           each time you publish a release, and attaches the MP4s to it. Your release notes stay on
-          your runner. It needs a Pro or Team license.
+          your runner. Free, with no account or key.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link
-            href="/pricing"
+            href="/automation"
             className="rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500"
           >
-            See pricing
+            Set it up
           </Link>
           <button
             type="button"
