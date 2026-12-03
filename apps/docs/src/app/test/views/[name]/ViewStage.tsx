@@ -1,28 +1,8 @@
 "use client";
 
 import { ThemeProvider, type ThemePresetName } from "@framekit/kit/theme";
-import * as V from "@framekit/kit/views";
-import {
-  DEMO_STAGE,
-  demoBySlug,
-  makeKit,
-  type AnyTiming,
-  type DemoKit,
-} from "@framekit/studio/demos";
-import type { ComponentType } from "react";
-
-/** Wraps a View so it ignores timing props and draws a fixed progress. */
-function at<P extends { progress: number }>(View: ComponentType<P>, progress: number) {
-  function Fixed(props: Omit<P, "progress"> & AnyTiming) {
-    const { durationMs: _a, delayMs: _b, durationInFrames: _c, delayInFrames: _d, ...rest } = props;
-    return <View {...(rest as unknown as P)} progress={progress} />;
-  }
-  return Fixed;
-}
-
-function viewKit(p: number): DemoKit {
-  return makeKit((n) => at(V[`${n}View`] as ComponentType<{ progress: number }>, p));
-}
+import { DEMO_STAGE, demoBySlug } from "@framekit/studio/demos";
+import { viewKit } from "@/lib/viewKit";
 
 export function ViewStage({
   slug,

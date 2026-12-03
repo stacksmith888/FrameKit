@@ -1,12 +1,15 @@
 "use client";
 
-import type { ThemePresetName } from "@framekit/kit/web";
-import { lazy, Suspense, useState } from "react";
+import { ThemeProvider, type ThemePresetName } from "@framekit/kit/theme";
+import { DEMO_STAGE } from "@framekit/studio/demos";
+import { lazy, Suspense, useState, type ReactNode } from "react";
+import { ScaledStage } from "./ScaledStage";
 import { ThemePicker } from "./ThemePicker";
-import { WebDemo } from "./WebDemo";
 
 const loadVideo = () => import("./VideoDemoLive");
 const VideoDemoLive = lazy(loadVideo);
+const loadWeb = () => import("./WebDemoLive");
+const WebDemoLive = lazy(loadWeb);
 
 /**
  * The same demo live on the web (left) and in the Remotion Player (right).
@@ -15,12 +18,25 @@ const VideoDemoLive = lazy(loadVideo);
  * the video with its play button. Motion doesn't start without the visitor, and text is never
  * caught half faded in (which fails contrast checks).
  *
+ * The web side first shows `still`: the finished state as server HTML (DemoStill), which the
+ * theme picker restyles through the theme's CSS variables. The web adapters load when the demo
+ * is played (fetched ahead on hover or focus of Play), and only those of the demo's components.
+ *
  * The video side first shows a still of the demo's last frame (rendered by Remotion, see
  * apps/studio render:posters), which looks the same as the paused Player. Remotion, the Player
  * and the compositions load only when wanted: on play, or on a theme change (the still exists
  * in the default theme only). Their code is fetched ahead on hover or focus.
  */
-export function ComponentDemo({ slug, title }: { slug: string; title: string }) {
+export function ComponentDemo({
+  slug,
+  title,
+  still,
+}: {
+  slug: string;
+  title: string;
+  /** The demo's finished state, rendered on the server (DemoStill). */
+  still: ReactNode;
+}) {
   const [theme, setTheme] = useState<ThemePresetName>("dark");
   // 0: finished state shown; each press of Play/Replay increments it and restarts the animation.
   const [replay, setReplay] = useState(0);
@@ -59,6 +75,8 @@ export function ComponentDemo({ slug, title }: { slug: string; title: string }) 
             <button
               type="button"
               onClick={() => setReplay((n) => n + 1)}
+              onPointerEnter={() => void loadWeb()}
+              onFocus={() => void loadWeb()}
               aria-label={`${replay === 0 ? "Play" : "Replay"} the web demo`}
               className="rounded-md border border-slate-200 px-2.5 py-1 hover:bg-slate-50"
             >
@@ -69,7 +87,21 @@ export function ComponentDemo({ slug, title }: { slug: string; title: string }) 
             className="overflow-hidden rounded-xl border border-slate-200"
             data-testid="web-demo"
           >
-            <WebDemo key={replay} slug={slug} theme={theme} settled={replay === 0} />
+            <ScaledStage width={DEMO_STAGE.width} height={DEMO_STAGE.height}>
+              <ThemeProvider
+                theme={theme}
+                className="flex h-full w-full items-center justify-center"
+              >
+                {replay === 0 ? (
+                  still
+                ) : (
+                  // The still stays up while the adapters load.
+                  <Suspense fallback={still}>
+                    <WebDemoLive key={replay} slug={slug} />
+                  </Suspense>
+                )}
+              </ThemeProvider>
+            </ScaledStage>
           </div>
         </figure>
         <figure className="m-0 space-y-2">

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ComponentDemo } from "@/components/ComponentDemo";
+import { DemoStill } from "@/components/DemoStill";
 import { LockedCode } from "@/components/LockedCode";
 import { PropsTable } from "@/components/PropsTable";
 import { OpenInPlayground } from "@/components/OpenInPlayground";
@@ -55,7 +56,11 @@ export default async function ComponentPage({ params }: Params) {
           hydrate the demo and the rest of the page as separate, shorter tasks instead of one
           long one, so the page stays responsive on slow phones. */}
       <Suspense>
-        <ComponentDemo slug={entry.slug} title={entry.title} />
+        <ComponentDemo
+          slug={entry.slug}
+          title={entry.title}
+          still={<DemoStill slug={entry.slug} />}
+        />
       </Suspense>
 
       <Suspense>

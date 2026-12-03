@@ -16,8 +16,13 @@ for (const { slug, tier } of COMPONENTS) {
     await page.goto(`/components/${slug}`);
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    // Live web demo and Remotion Player both render the component.
-    await expect(page.getByTestId("web-demo").locator("[data-fk-theme]")).toBeVisible();
+    // The web demo opens on its finished state (server HTML); Play loads the live adapters.
+    const web = page.getByTestId("web-demo");
+    await expect(web.locator("[data-fk-theme]")).toBeVisible();
+    await page.getByRole("button", { name: "Play the web demo" }).click();
+    await expect(page.getByRole("button", { name: "Replay the web demo" })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await expect(web.locator("[data-fk-theme]")).toBeVisible();
     // The video side opens on a still of the last frame; Play loads the Remotion Player.
     const video = page.getByTestId("video-demo");
     await expect(video.locator("img")).toHaveJSProperty("complete", true);
@@ -36,6 +41,20 @@ for (const { slug, tier } of COMPONENTS) {
     expect(errors).toEqual([]);
   });
 }
+
+test("the web demo's component code loads only when it is played", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("response", async (res) => {
+    if (res.request().resourceType() === "script") scripts.push(await res.text().catch(() => ""));
+  });
+  // Every web adapter's chunk carries the kit's animation hook, which checks this media query.
+  const hasAdapter = () => scripts.some((s) => s.includes("(prefers-reduced-motion: reduce)"));
+  await page.goto("/components/bar-chart");
+  await page.waitForLoadState("networkidle");
+  expect(hasAdapter()).toBe(false);
+  await page.getByRole("button", { name: "Play the web demo" }).click();
+  await expect.poll(hasAdapter).toBe(true);
+});
 
 test("demos open on their final state and play on request", async ({ page }) => {
   await page.goto("/components/counter");
