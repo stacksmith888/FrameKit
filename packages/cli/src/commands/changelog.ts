@@ -34,6 +34,8 @@ export type ChangelogOptions = {
   /** Write props.json and stop. */
   propsOnly?: boolean;
   concurrency?: number;
+  /** Render only the first seconds of each video. */
+  previewSeconds?: number;
   env?: NodeJS.ProcessEnv;
   fetch?: typeof fetch;
   /** Waits between download retries (tests). */
@@ -49,7 +51,16 @@ export type ChangelogResult = {
   propsBySize: Partial<Record<SizeName, ChangelogProps>>;
   propsFile: string;
   /** Where the template came from: a folder given, or the download (see ensureBundle). */
-  bundle?: { dir: string; source: BundleResult["source"] | "local" };
+  bundle?: {
+    dir: string;
+    source: BundleResult["source"] | "local";
+    id?: string;
+    sha256?: string;
+  };
+  /** The release page, when known. */
+  releaseUrl?: string;
+  /** Written when the square video lists fewer changes. */
+  squarePropsFile?: string;
   rendered: RenderedSize[];
   seconds: number;
 };
@@ -114,11 +125,10 @@ export async function renderChangelog(o: ChangelogOptions): Promise<ChangelogRes
   const propsFile = path.join(o.outDir, "props.json");
   await writeFile(propsFile, `${JSON.stringify(props, null, 2)}\n`);
   const square = propsBySize.square;
+  let squarePropsFile: string | undefined;
   if (square && JSON.stringify(square) !== JSON.stringify(props)) {
-    await writeFile(
-      path.join(o.outDir, "props-square.json"),
-      `${JSON.stringify(square, null, 2)}\n`,
-    );
+    squarePropsFile = path.join(o.outDir, "props-square.json");
+    await writeFile(squarePropsFile, `${JSON.stringify(square, null, 2)}\n`);
   }
 
   let rendered: RenderedSize[] = [];
@@ -140,7 +150,7 @@ export async function renderChangelog(o: ChangelogOptions): Promise<ChangelogRes
           ? `Downloaded the ${got.id} template.`
           : `Using the cached ${got.id} template.`,
       );
-      bundle = { dir: got.dir, source: got.source };
+      bundle = { dir: got.dir, source: got.source, id: got.id, sha256: got.sha256 };
     }
     rendered = await renderTemplate({
       bundleDir: bundle.dir,
@@ -153,6 +163,7 @@ export async function renderChangelog(o: ChangelogOptions): Promise<ChangelogRes
       posterSeconds: CHANGELOG_POSTER_SECONDS,
       log: o.log,
       ...(o.concurrency ? { concurrency: o.concurrency } : {}),
+      ...(o.previewSeconds ? { previewSeconds: o.previewSeconds } : {}),
       ...(env.REMOTION_LICENSE_KEY ? { remotionLicenseKey: env.REMOTION_LICENSE_KEY } : {}),
     });
   }
@@ -162,6 +173,8 @@ export async function renderChangelog(o: ChangelogOptions): Promise<ChangelogRes
     propsBySize,
     propsFile,
     ...(bundle ? { bundle } : {}),
+    ...(release.url ? { releaseUrl: release.url } : {}),
+    ...(squarePropsFile ? { squarePropsFile } : {}),
     rendered,
     seconds: (performance.now() - started) / 1000,
   };

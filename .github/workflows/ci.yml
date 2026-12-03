@@ -100,3 +100,33 @@ jobs:
           name: render-${{ matrix.template }}
           path: out/${{ matrix.template }}-square.mp4
           retention-days: 3
+
+  automation:
+    name: Automation (CLI renders a 3 s changelog clip)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:kit
+      - run: pnpm --filter @framekit/studio build:automation
+      - run: pnpm --filter @framekit/cli --filter @framekit/action-changelog build
+      # The template bundle is the local build, so no license key or FrameKit server is needed.
+      - name: Render
+        run: >
+          node packages/cli/dist/bin.js render changelog --release v2.4.0
+          --notes-file packages/cli/test/fixtures/github-generated.md
+          --bundle apps/studio/build-automation/changelog
+          --sizes landscape --preview-seconds 3
+          --out framekit-out --json framekit-out/result.json
+      - run: test -s framekit-out/poster-landscape.png && ls framekit-out/*.mp4 && cat framekit-out/result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: automation-clip
+          path: framekit-out
+          retention-days: 3

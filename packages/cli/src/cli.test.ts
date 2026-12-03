@@ -43,6 +43,8 @@ describe("framekit CLI", () => {
       "--theme",
       "midnight",
       "--props-only",
+      "--json",
+      "out/result.json",
     );
     expect(errors).toEqual([]);
     expect(code).toBe(0);
@@ -54,6 +56,14 @@ describe("framekit CLI", () => {
       version: "2.4.0",
       date: "November 30, 2026",
       product: { name: "Acme", url: "github.com/acme/app/releases/tag/v2.4.0" },
+    });
+    expect(JSON.parse(readFileSync(path.join(root, "out", "result.json"), "utf8"))).toMatchObject({
+      status: "rendered",
+      version: "2.4.0",
+      tag: "v2.4.0",
+      releaseUrl: "https://github.com/acme/app/releases/tag/v2.4.0",
+      props: path.join(root, "framekit-out", "props.json"),
+      videos: [],
     });
   });
 
@@ -71,7 +81,7 @@ describe("framekit CLI", () => {
     };
     let calls = 0;
     const code = await main(
-      ["render", "changelog", "--release", "v2.4.0", "--notes-file", fixture],
+      ["render", "changelog", "--release", "v2.4.0", "--notes-file", fixture, "--json", "r.json"],
       {
         log,
         env,
@@ -86,6 +96,10 @@ describe("framekit CLI", () => {
     expect(code).toBe(3);
     expect(calls).toBe(4);
     expect(errors.join("\n")).toMatch(/^Skipped: FrameKit could not be reached/);
+    expect(JSON.parse(readFileSync(path.join(root, "r.json"), "utf8"))).toMatchObject({
+      status: "skipped",
+      reason: expect.stringMatching(/could not be reached/),
+    });
     // The props are still written, for the record.
     expect(readFileSync(path.join(root, "framekit-out", "props.json"), "utf8")).toContain("2.4.0");
   });

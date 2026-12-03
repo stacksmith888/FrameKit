@@ -38,6 +38,8 @@ export type RenderOptions = {
   /** Seconds into the video for the poster. */
   posterSeconds: number;
   concurrency?: number;
+  /** Render only the first seconds of each video (quick checks, CI). */
+  previewSeconds?: number;
   log: Logger;
   logLevel?: LogLevel;
   /** The buyer's own Remotion license key, if any (see the README's privacy notes). */
@@ -112,6 +114,14 @@ export async function renderTemplate(o: RenderOptions): Promise<RenderedSize[]> 
         puppeteerInstance: browser,
         browserExecutable,
         concurrency,
+        ...(o.previewSeconds
+          ? {
+              frameRange: [
+                0,
+                Math.min(composition.durationInFrames, Math.round(o.previewSeconds * o.fps)) - 1,
+              ] as [number, number],
+            }
+          : {}),
         overwrite: true,
         logLevel,
         ...(o.remotionLicenseKey ? { licenseKey: o.remotionLicenseKey } : {}),

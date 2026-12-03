@@ -1,0 +1,25 @@
+{
+  "name": "@framekit/action-changelog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: turn each release into on-brand changelog videos (FrameKit Automation).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "publish:action": "node scripts/publish.mjs"
+  },
+  "dependencies": {
+    "@actions/artifact": "6.3.1",
+    "@actions/cache": "6.3.0",
+    "@actions/core": "3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

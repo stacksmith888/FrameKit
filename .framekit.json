@@ -1,0 +1,5 @@
+{
+  "$schema": "./packages/cli/schema/framekit.schema.json",
+  "theme": "dark",
+  "productName": "FrameKit"
+}

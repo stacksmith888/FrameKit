@@ -1,0 +1,65 @@
+name: FrameKit Changelog Video
+description: Turn each GitHub release into on-brand changelog videos (MP4 in three sizes, with posters).
+author: FrameKit
+branding:
+  icon: film
+  color: purple
+
+inputs:
+  license-key:
+    description: Your FrameKit license key (Pro or Team). Store it as a repository secret.
+    required: true
+  api-url:
+    description: FrameKit's address, for the license check and the template download.
+    required: false
+    default: ""
+  tag:
+    description: The release tag to render. Defaults to the release that triggered the workflow.
+    required: false
+    default: ""
+  sizes:
+    description: Comma-separated sizes (landscape, square, vertical). Overrides .framekit.json.
+    required: false
+    default: ""
+  config-path:
+    description: Brand config file, relative to the repository root.
+    required: false
+    default: .framekit.json
+  upload-to-release:
+    description: Attach the videos and posters to the release.
+    required: false
+    default: "true"
+  upload-artifact:
+    description: Upload the videos, posters and props.json as a workflow artifact.
+    required: false
+    default: "true"
+  update-release-body:
+    description: Add the landscape poster, linked to the video, to the release notes.
+    required: false
+    default: "false"
+  fail-on-error:
+    description: Fail the job when the video cannot be made. By default, problems are warnings.
+    required: false
+    default: "false"
+  github-token:
+    description: Token to read the release and upload assets (needs contents write to upload).
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  status:
+    description: rendered, skipped (FrameKit was unreachable) or failed.
+  videos:
+    description: JSON array of { size, path, url } for each video (url when uploaded to the release).
+  posters:
+    description: JSON array of { size, path, url } for each poster.
+  props-path:
+    description: Path of props.json (the video's content).
+  release-url:
+    description: The release page.
+  artifact-id:
+    description: ID of the uploaded artifact.
+
+runs:
+  using: node24
+  main: dist/index.mjs

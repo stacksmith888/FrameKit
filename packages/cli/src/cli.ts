@@ -1,5 +1,5 @@
 // Command-line entry: parses arguments and runs a command. Returns the exit code.
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { BundleError } from "./bundle/download.js";
@@ -26,6 +26,8 @@ render changelog
                          template with $FRAMEKIT_LICENSE_KEY (default: $FRAMEKIT_BUNDLE_DIR)
   --props-only           Write props.json only, no video
   --concurrency <n>      Frames rendered in parallel (default: CPU count, at most 8)
+  --preview-seconds <n>  Render only the first n seconds of each video (quick checks)
+  --json <path>          Also write the result as JSON (for scripts and the GitHub Action)
 
 Brand (override .framekit.json):
   --config <path>        Config file (default: .framekit.json)
@@ -104,6 +106,12 @@ export async function main(
     sleep?: (ms: number) => Promise<void>;
   } = {},
 ): Promise<number> {
+  let jsonFile: string | undefined;
+  const report = (result: Record<string, unknown>) => {
+    if (!jsonFile) return;
+    mkdirSync(path.dirname(jsonFile), { recursive: true });
+    writeFileSync(jsonFile, `${JSON.stringify(result, null, 2)}\n`);
+  };
   try {
     const { values, positionals } = parseArgs({
       args: argv,
@@ -129,8 +137,11 @@ export async function main(
         fps: { type: "string" },
         "max-items": { type: "string" },
         fix: { type: "boolean" },
+        json: { type: "string" },
+        "preview-seconds": { type: "string" },
       },
     });
+    if (values.json) jsonFile = path.resolve(cwd, values.json);
     if (values.version) {
       log.info(version());
       return 0;
@@ -173,6 +184,33 @@ export async function main(
         ...(values.config ? { configPath: values.config } : {}),
         ...(bundleDir ? { bundleDir: path.resolve(cwd, bundleDir) } : {}),
         ...(values.concurrency ? { concurrency: num(values.concurrency, "--concurrency") } : {}),
+        ...(values["preview-seconds"]
+          ? { previewSeconds: num(values["preview-seconds"], "--preview-seconds") }
+          : {}),
+      });
+      report({
+        status: "rendered",
+        command: "render changelog",
+        version: result.parsed.version,
+        tag: values.release,
+        ...(result.releaseUrl ? { releaseUrl: result.releaseUrl } : {}),
+        props: result.propsFile,
+        ...(result.squarePropsFile ? { squareProps: result.squarePropsFile } : {}),
+        videos: result.rendered.map((r) => ({
+          size: r.size,
+          video: r.video,
+          poster: r.poster,
+          seconds: Number(r.seconds.toFixed(1)),
+        })),
+        ...(result.bundle
+          ? {
+              bundle: {
+                source: result.bundle.source,
+                ...(result.bundle.id ? { id: result.bundle.id, sha256: result.bundle.sha256 } : {}),
+              },
+            }
+          : {}),
+        seconds: Number(result.seconds.toFixed(1)),
       });
       log.info(`\nWrote ${path.relative(cwd, result.propsFile) || result.propsFile}`);
       for (const r of result.rendered) {
@@ -196,8 +234,10 @@ export async function main(
     // FrameKit's outage: report it, and let the caller tell a skip from a failure.
     if (err instanceof BundleError && err.code === "unavailable") {
       log.warn(`Skipped: ${err.message} The video was not rendered.`);
+      report({ status: "skipped", reason: err.message });
       return EXIT_SKIPPED;
     }
+    report({ status: "failed", error: (err as Error).message });
     if (
       err instanceof UsageError ||
       (err as { code?: string }).code?.startsWith("ERR_PARSE_ARGS")
