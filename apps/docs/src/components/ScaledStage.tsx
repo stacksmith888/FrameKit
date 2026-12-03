@@ -33,6 +33,8 @@ export function ScaledStage({
   return (
     <div
       ref={ref}
+      // For stage-script.ts, which sizes this markup when React doesn't.
+      data-stage-width={width}
       className={`relative w-full overflow-hidden ${className}`}
       style={{ aspectRatio: `${width} / ${height}` }}
     >

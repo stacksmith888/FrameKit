@@ -10,6 +10,7 @@ import { track } from "../analytics";
 import type { PlaygroundItem, Size } from "../catalog";
 import { SPEEDS, type PlaygroundDispatch, type PlaygroundState, type View } from "../state";
 import { useAfterIdle } from "./idle";
+import { Island } from "./Island";
 import { WebPreview } from "./WebPreview";
 
 function Skeleton({ size }: { size: Size }) {
@@ -177,9 +178,12 @@ export function PreviewArea({
   item,
   state,
   dispatch,
+  live,
 }: {
   item: PlaygroundItem;
   state: PlaygroundState;
+  /** False while the page shows the server's HTML of the web preview (see Island.tsx). */
+  live: boolean;
   dispatch: PlaygroundDispatch;
 }) {
   const [loop, setLoop] = useState(true);
@@ -205,14 +209,19 @@ export function PreviewArea({
           </button>
         }
       >
-        {/* No Suspense: the loaded item carries its web adapter (see catalog.ts). */}
-        <WebPreview
-          key={`${item.id}-${state.replay}`}
-          item={item}
-          values={state.committed}
-          theme={state.theme}
-          speed={state.speed}
-        />
+        {/* No Suspense: the loaded item carries its web adapter (see catalog.ts). It opens
+            on the finished state, like the docs demos, and animates from the first replay
+            (Replay, another item, a speed change). Static until the page is live. */}
+        <Island live={live}>
+          <WebPreview
+            key={`${item.id}-${state.replay}`}
+            item={item}
+            values={state.committed}
+            theme={state.theme}
+            speed={state.speed}
+            settled={state.replay === 0}
+          />
+        </Island>
       </Panel>
     ) : (
       <Panel title="Web" detail="poster frame" testId="pg-web">

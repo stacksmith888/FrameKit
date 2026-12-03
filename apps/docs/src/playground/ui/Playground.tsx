@@ -235,7 +235,7 @@ export function Playground() {
           </header>
         </Island>
         <Toolbar item={item} state={state} dispatch={act} />
-        <PreviewArea item={item} state={state} dispatch={act} />
+        <PreviewArea item={item} state={state} dispatch={act} live={live} />
         <Island live={live}>
           <CodePanel item={item} state={state} />
         </Island>

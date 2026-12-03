@@ -3,7 +3,8 @@
 // The web half: the component's web adapter, live, on the same 1280×720 stage as the video.
 // Animations start on load (not on scroll) and restart with the Replay button. The adapters
 // already honor prefers-reduced-motion by showing the final state. The adapter comes with the
-// loaded item (catalog.ts), so this renders at once, without suspending.
+// loaded item (catalog.ts), so this renders at once, without suspending. With `settled`, it shows
+// the finished state instead of animating (on the server too).
 import type { ThemePresetName } from "@framekit/kit/theme";
 import { ThemeProvider } from "@framekit/kit/theme";
 import { webTiming, type AnyTiming, type DemoKit, type DemoTiming } from "@framekit/studio/demos";
@@ -18,16 +19,20 @@ export function WebPreview({
   values,
   theme,
   speed,
+  settled,
 }: {
   item: ComponentItem;
   values: Values;
   theme: ThemePresetName;
   speed: number;
+  settled: boolean;
 }) {
   const K = { BrowserFrame: item.webFrame, [item.name]: item.web } as unknown as DemoKit;
   const { props, timing } = splitTiming(values);
   const t: DemoTiming = (duration, delay = 0) =>
-    ({ ...webTiming(duration / speed, delay / speed), trigger: "load" }) as AnyTiming;
+    (settled
+      ? { durationMs: 0, delayMs: 0, trigger: "load" }
+      : { ...webTiming(duration / speed, delay / speed), trigger: "load" }) as AnyTiming;
 
   return (
     <ScaledStage width={item.sizes[0]!.width} height={item.sizes[0]!.height}>

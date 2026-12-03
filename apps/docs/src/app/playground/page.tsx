@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { AccessProvider } from "@/playground/access";
 import { Playground } from "@/playground/ui/Playground";
+import { STAGE_SCRIPT } from "@/components/stage-script";
 import { EARLY_EVENTS_SCRIPT } from "@/playground/ui/early-events";
 
 export const metadata: Metadata = {
@@ -30,6 +31,8 @@ export default async function PlaygroundPage() {
       <AccessProvider>
         <Playground />
       </AccessProvider>
+      {/* Sizes the static web preview's stage, which waits for React otherwise. */}
+      <script dangerouslySetInnerHTML={{ __html: STAGE_SCRIPT }} />
     </>
   );
 }
