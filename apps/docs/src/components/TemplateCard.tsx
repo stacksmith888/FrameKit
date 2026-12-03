@@ -1,6 +1,11 @@
 import type { TemplateMeta } from "@framekit/studio/templates/meta";
 import Link from "next/link";
+import { NewBadge } from "./NewBadge";
 import { TierBadge } from "./TierBadge";
+
+/** The release a template came in. */
+export const templatePack = (meta: TemplateMeta): "core" | "pack2" =>
+  "pack" in meta && meta.pack === "pack2" ? "pack2" : "core";
 
 /**
  * `headingLevel` keeps the outline in order: h2 under a page title, h3 under a section.
@@ -19,6 +24,7 @@ export function TemplateCard({
   return (
     <Link
       href={`/templates/${meta.slug}`}
+      data-pack={templatePack(meta)}
       className="group block overflow-hidden rounded-xl border border-slate-200 transition-shadow hover:shadow-lg"
     >
       <div className="bg-slate-950">
@@ -41,6 +47,7 @@ export function TemplateCard({
             {meta.title}
           </Heading>
           <TierBadge tier="pro" />
+          {templatePack(meta) === "pack2" && <NewBadge />}
           <span className="text-sm text-slate-500">
             {meta.seconds[0]}–{meta.seconds[1]} s
           </span>

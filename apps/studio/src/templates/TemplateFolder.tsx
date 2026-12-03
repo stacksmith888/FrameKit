@@ -3,7 +3,7 @@ import { Composition, Folder } from "remotion";
 import { TEMPLATE_FPS } from "./shared/format";
 import type { Template } from "./shared/template";
 
-/** Registers one template's three compositions (vertical, square, landscape). */
+/** Registers one template's three compositions (vertical, square, landscape), and its stills. */
 export function TemplateFolder<P extends { theme: ThemePresetName } & Record<string, unknown>>({
   template,
 }: {
@@ -28,6 +28,22 @@ export function TemplateFolder<P extends { theme: ThemePresetName } & Record<str
           height={c.height}
         />
       ))}
+      {template.stills && template.stillsComponent && (
+        <Composition
+          id={`${template.id}-Stills`}
+          component={template.stillsComponent}
+          schema={template.schema}
+          defaultProps={template.sample}
+          calculateMetadata={({ props }) => {
+            template.validate(props);
+            return {};
+          }}
+          durationInFrames={template.stills.count}
+          fps={TEMPLATE_FPS}
+          width={template.stills.width}
+          height={template.stills.height}
+        />
+      )}
     </Folder>
   );
 }

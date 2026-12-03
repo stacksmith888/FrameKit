@@ -149,6 +149,22 @@ export const appPreviewCopy = {
   note: "App stores set their own rules for preview videos: sizes per device, length limits, and whether captions, people or device frames may appear. Check the current store guidelines before uploading; this template is made for social feeds and your own site.",
 } satisfies TemplateCopy;
 
+export const launchDayKitCopy = {
+  description:
+    "Everything for a launch day: a 30-second video (launch headline, product, a camera tour of your screenshot, features, a testimonial, a call to action) and five 1270×760 stills for launch platform galleries, from the same props.",
+  seconds: [28, 34],
+  outline: [
+    "KineticHeadline “Launching today” with the date",
+    "LogoReveal and WordReveal tagline",
+    "BrowserFrame with a CameraZoom tour of your screenshot",
+    "StaggerList of features",
+    "QuoteCard testimonial (optional)",
+    "LogoReveal, KineticHeadline call to action, URL and launch offer",
+    "Stills: cover, product, features, testimonial (or a close-up), call to action",
+  ],
+  seoTitle: "Launch day video and gallery images template for React and Remotion",
+} satisfies TemplateCopy;
+
 export const testimonialReelCopy = {
   description:
     "Two or three customer quotes, each with highlighted key phrases and a lower third with the company and result, bookended by a title and a logo outro.",

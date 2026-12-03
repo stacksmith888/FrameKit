@@ -1,4 +1,5 @@
 import { Folder } from "remotion";
+import { launchDayKit } from "./launch-day-kit/LaunchDayKit";
 import { appPreview } from "./app-preview/AppPreview";
 import { aiProductDemo } from "./ai-product-demo/AIProductDemo";
 import { featureSpotlight } from "./feature-spotlight/FeatureSpotlight";
@@ -13,6 +14,7 @@ import { TemplateFolder } from "./TemplateFolder";
 import { yearInReview } from "./year-in-review/YearInReview";
 
 export {
+  launchDayKit,
   appPreview,
   aiProductDemo,
   featureSpotlight,
@@ -39,6 +41,7 @@ export const TEMPLATES = [
   featureSpotlight,
   aiProductDemo,
   appPreview,
+  launchDayKit,
 ] as const;
 export { FORMATS, TEMPLATE_FPS, type FormatName } from "./shared/format";
 export type { Template } from "./shared/template";
@@ -58,6 +61,7 @@ export function TemplateCompositions() {
       <TemplateFolder template={featureSpotlight} />
       <TemplateFolder template={aiProductDemo} />
       <TemplateFolder template={appPreview} />
+      <TemplateFolder template={launchDayKit} />
     </Folder>
   );
 }

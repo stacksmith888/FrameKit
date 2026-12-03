@@ -103,6 +103,13 @@ export default async function TemplatePage({ params }: Params) {
                   <td className="py-1.5 text-slate-600">{f.use}</td>
                 </tr>
               ))}
+              {"stills" in meta && meta.stills && (
+                <tr className="border-t border-slate-200">
+                  <td className="py-1.5 font-mono">{`${meta.id}-Stills`}</td>
+                  <td className="py-1.5">{`${meta.stills.width}×${meta.stills.height}, ${meta.stills.count} PNGs`}</td>
+                  <td className="py-1.5 text-slate-600">{meta.stills.use}</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </section>

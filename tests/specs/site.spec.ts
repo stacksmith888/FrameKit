@@ -13,6 +13,7 @@ const TEMPLATES = [
   "feature-spotlight",
   "ai-product-demo",
   "app-preview",
+  "launch-day-kit",
 ];
 const REMOTION_NOTE =
   "Using the Remotion half requires your own Remotion license: free for individuals and companies up to 3 people; larger companies need a Remotion Company License";
@@ -179,4 +180,44 @@ test("the public registry serves the free items, and only those", async ({ reque
   for (const c of COMPONENTS.filter((c) => c.tier === "pro")) {
     expect((await request.get(`/r/${c.slug}.json`)).status(), c.slug).toBe(404);
   }
+});
+
+test("what's new lists Pack 2, linked from the header", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "What's new" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Pack 2");
+  await expect(page.locator('main a[href="/components/camera-zoom"]')).toBeVisible();
+  await expect(page.locator('main a[href="/templates/launch-day-kit"]')).toBeVisible();
+  // Only Pack 2 items.
+  await expect(page.locator('main a[href="/components/counter"]')).toHaveCount(0);
+});
+
+test("the Pack 2 filter narrows the component and template galleries", async ({ page }) => {
+  await page.goto("/components");
+  const counter = page.locator('main a[href="/components/counter"]');
+  const zoom = page.locator('main a[href="/components/camera-zoom"]');
+  await expect(counter).toBeVisible();
+  await page.locator("label", { hasText: "Pack 2" }).click();
+  await expect(page.getByRole("radio", { name: /Pack 2/ })).toBeChecked();
+  await expect(counter).toBeHidden();
+  await expect(zoom).toBeVisible();
+  await page.getByRole("radio", { name: /Core/ }).check({ force: true });
+  await expect(counter).toBeVisible();
+  await expect(zoom).toBeHidden();
+
+  await page.goto("/templates");
+  await page.getByRole("radio", { name: /Pack 2/ }).check({ force: true });
+  await expect(page.locator('main a[href="/templates/product-launch"]')).toBeHidden();
+  await expect(page.locator('main a[href="/templates/launch-day-kit"]')).toBeVisible();
+});
+
+test("launch day kit lists its stills; app preview warns about store rules", async ({ page }) => {
+  await page.goto("/templates/launch-day-kit");
+  await expect(page.getByRole("cell", { name: "LaunchDayKit-Stills" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "1270×760, 5 PNGs" })).toBeVisible();
+  await page.goto("/templates/app-preview");
+  await expect(page.getByText("App stores set their own rules")).toBeVisible();
 });

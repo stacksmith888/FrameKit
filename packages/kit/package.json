@@ -1,6 +1,6 @@
 {
   "name": "@framekit/kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Animated React components that run live on the web and render to video with Remotion, from the same code.",
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",

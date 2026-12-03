@@ -15,6 +15,20 @@ async function openCounter(page: Page) {
 }
 
 test.describe("playground", () => {
+  test("the Pack 2 filter shows only the new items", async ({ page }) => {
+    await page.goto("/playground?item=counter");
+    const nav = page.getByRole("navigation", { name: "Playground items" });
+    await expect(nav.getByRole("button", { name: /^AnimatedCounter/ })).toBeVisible();
+    await nav.getByRole("button", { name: "Pack 2" }).click();
+    await expect(nav.getByRole("button", { name: "Pack 2" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(nav.getByRole("button", { name: /^AnimatedCounter/ })).toHaveCount(0);
+    await expect(nav.getByRole("button", { name: /^CameraZoom/ })).toBeVisible();
+    await expect(nav.getByRole("button", { name: /^Launch day kit/ })).toBeVisible();
+  });
+
   test("editing a free component updates the preview, the code and the URL", async ({ page }) => {
     await openCounter(page);
     await page.getByRole("spinbutton", { name: "To" }).fill("4321");

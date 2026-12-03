@@ -1,7 +1,9 @@
 import type { ThemePresetName } from "@framekit/kit/remotion";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
+import { Sequence } from "remotion";
 import { z } from "zod";
 import { FORMATS, TEMPLATE_FPS, type FormatName } from "./format";
+import type { TemplateInfo } from "../info";
 import { Stage } from "./Stage";
 import { Scenes, scenesDuration, type Scene } from "./timeline";
 
@@ -20,10 +22,16 @@ export type TemplateDef<P extends Themed> = {
   sample: P;
   /** The scenes for a set of props. Drives both rendering and the video length. */
   scenes: (props: P) => Scene[];
+  /** Size and count of the still images, from the template info. */
+  stills?: TemplateInfo["stills"];
+  /** One render function per still: still i is frame i of `<id>-Stills`. */
+  stillFrames?: Array<(props: P) => ReactNode>;
 };
 
 export type Template<P extends Themed> = TemplateDef<P> & {
   component: ComponentType<P>;
+  /** Renders still i at frame i, when the template has stills. */
+  stillsComponent?: ComponentType<P>;
   /** Parses props with the schema; throws a readable error listing every problem. */
   validate: (props: unknown) => P;
   /**
@@ -45,9 +53,23 @@ export function defineTemplate<P extends Themed>(def: TemplateDef<P>): Template<
     );
   }
   TemplateComposition.displayName = def.id;
+  const frames = def.stillFrames;
+  function TemplateStills(props: P) {
+    return (
+      <Stage theme={props.theme} accent={props.accent}>
+        {frames?.map((render, i) => (
+          <Sequence key={i} from={i} durationInFrames={1}>
+            {render(props)}
+          </Sequence>
+        ))}
+      </Stage>
+    );
+  }
+  TemplateStills.displayName = `${def.id}Stills`;
   return {
     ...def,
     component: TemplateComposition,
+    ...(frames ? { stillsComponent: TemplateStills } : {}),
     validate: (props) => {
       const res = def.schema.safeParse(props);
       if (!res.success) {

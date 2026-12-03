@@ -6,8 +6,9 @@ Animated React components that run in two modes from the same code and props:
 - **Video**: rendered to MP4 with [Remotion](https://remotion.dev), frame by frame, deterministically.
 
 It is aimed at SaaS and data content: animated charts, counters, text effects, product UI
-mockups, transitions and brand pieces. All 27 components (24 core plus [Pack 2](#pack-2)), the
-5 video templates and the automation tools (CLI and GitHub Action) are free (see [License note](#license-note)).
+mockups, transitions and brand pieces. All 42 components (24 core plus 18 in [Pack 2](#pack-2)),
+the 12 video templates and the automation tools (CLI and GitHub Action) are free (see
+[License note](#license-note)).
 
 ## Install
 
@@ -86,8 +87,10 @@ Using the Remotion half requires your own Remotion license (see [License note](#
 
 ### Pack 2
 
-Pack 2 adds components and templates for year-end, data, audio and product videos, built the
-same way and free like the rest. The docs site's gallery and playground have a Pack 2 filter.
+Pack 2 (kit 0.2.0) adds 18 components and 8 templates for year-end, data, audio and product
+videos, built the same way and free like the rest. Nothing in the core set changed. The docs site
+has a What's new page (`/whats-new`), and its gallery and playground have a
+Pack 2 filter. See [CHANGELOG.md](CHANGELOG.md).
 
 | Category      | Component           | What it does                                                                              |
 | ------------- | ------------------- | ----------------------------------------------------------------------------------------- |
@@ -167,23 +170,24 @@ variables `--font-inter` and `--font-jetbrains-mono`; in Remotion, load them wit
 
 ## Video templates
 
-Five ready-made videos in `apps/studio/src/templates/`, built only from kit components. Each
+Twelve ready-made videos in `apps/studio/src/templates/`, built only from kit components. Each
 takes one typed props object (a Zod schema, editable in Remotion Studio) and renders in three
 formats at 30 fps: vertical 1080×1920, square 1080×1080 and landscape 1920×1080.
 
-| Template             | Length  | Scenes                                                                                                                      | Render                     |
-| -------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| ProductLaunch        | 30–45 s | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA                                           | `pnpm render:launch`       |
-| StatsRecap           | 20–30 s | month title → KPI cards → bar chart → line chart → close                                                                    | `pnpm render:stats`        |
-| Changelog            | 20–40 s | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro                                                | `pnpm render:changelog`    |
-| TestimonialReel      | 15–30 s | title → 2–3 quotes with highlighted phrases and a lower third → outro                                                       | `pnpm render:testimonials` |
-| YearInReview         | 30–60 s | year title → KPIs with sparklines → area chart → commit heatmap → highlights → thanks (Pack 2)                              | `pnpm render:year`         |
-| MilestoneCelebration | 12–25 s | count-up with confetti → headline → map of places (optional) → thanks (Pack 2)                                              | `pnpm render:milestone`    |
-| Audiogram            | 8–60 s  | podcast clip: cover, waveform from the audio, word-by-word captions → listen CTA (Pack 2)                                   | `pnpm render:audiogram`    |
-| SpeakerAnnouncement  | 15–20 s | kinetic intro → speaker photo, lower third, talk title, topics ticker → date and place → sign-up CTA (Pack 2)               | `pnpm render:speaker`      |
-| FeatureSpotlight     | 15–25 s | feature headline → spotlight on each part of the screenshot → camera tour with captions → CTA (Pack 2)                      | `pnpm render:feature`      |
-| AIProductDemo        | 18–30 s | headline → streaming chat → dashboard it built → terminal commands → CTA (Pack 2)                                           | `pnpm render:aidemo`       |
-| AppPreview           | 15–30 s | app icon and tagline → phone screens with captions → notifications → user review → get-the-app CTA; vertical first (Pack 2) | `pnpm render:app`          |
+| Template             | Length           | Scenes                                                                                                                               | Render                     |
+| -------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| ProductLaunch        | 30–45 s          | title → browser demo (typed prompt, cursor clicks, toast) → features → logo + CTA                                                    | `pnpm render:launch`       |
+| StatsRecap           | 20–30 s          | month title → KPI cards → bar chart → line chart → close                                                                             | `pnpm render:stats`        |
+| Changelog            | 20–40 s          | "What's new in vX.Y" → tagged change list → toast / phone highlights → outro                                                         | `pnpm render:changelog`    |
+| TestimonialReel      | 15–30 s          | title → 2–3 quotes with highlighted phrases and a lower third → outro                                                                | `pnpm render:testimonials` |
+| YearInReview         | 30–60 s          | year title → KPIs with sparklines → area chart → commit heatmap → highlights → thanks (Pack 2)                                       | `pnpm render:year`         |
+| MilestoneCelebration | 12–25 s          | count-up with confetti → headline → map of places (optional) → thanks (Pack 2)                                                       | `pnpm render:milestone`    |
+| Audiogram            | 8–60 s           | podcast clip: cover, waveform from the audio, word-by-word captions → listen CTA (Pack 2)                                            | `pnpm render:audiogram`    |
+| SpeakerAnnouncement  | 15–20 s          | kinetic intro → speaker photo, lower third, talk title, topics ticker → date and place → sign-up CTA (Pack 2)                        | `pnpm render:speaker`      |
+| FeatureSpotlight     | 15–25 s          | feature headline → spotlight on each part of the screenshot → camera tour with captions → CTA (Pack 2)                               | `pnpm render:feature`      |
+| AIProductDemo        | 18–30 s          | headline → streaming chat → dashboard it built → terminal commands → CTA (Pack 2)                                                    | `pnpm render:aidemo`       |
+| AppPreview           | 15–30 s          | app icon and tagline → phone screens with captions → notifications → user review → get-the-app CTA; vertical first (Pack 2)          | `pnpm render:app`          |
+| LaunchDayKit         | ~30 s + 5 stills | launch headline → product → camera tour of the screenshot → features → testimonial → CTA, plus five 1270×760 gallery stills (Pack 2) | `pnpm render:launchkit`    |
 
 Each render command writes `out/<name>-vertical.mp4`, `-square.mp4` and `-landscape.mp4`:
 
@@ -192,7 +196,15 @@ pnpm render:launch --format=vertical                     # one format only
 pnpm render:stats --props=./my-stats.json                # your own props, checked by the schema
 pnpm render:changelog --frames=0-59                      # a 2-second clip
 FRAMEKIT_RENDER_CONCURRENCY=2 pnpm render:testimonials   # fewer parallel frames (low memory)
+pnpm render:launchkit --format=none                      # only the five launch stills
 ```
+
+`pnpm render:launchkit` also writes the five 1270×760 stills as `out/launchkit-still-1.png` to
+`-5.png` (the `LaunchDayKit-Stills` composition, one frame per still).
+
+AppPreview is made for social feeds and your own site. App stores set their own rules for preview
+videos (sizes per device, length limits, what may appear on screen); check the current store
+guidelines before uploading one there.
 
 The video length follows the props (more changelog entries make a longer changelog). Sample props
 use fake data for "Acme Analytics" and placeholder images in `apps/studio/public/templates/`

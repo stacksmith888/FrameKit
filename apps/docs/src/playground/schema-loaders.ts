@@ -225,4 +225,8 @@ export const TEMPLATE_SCHEMA_LOADERS: Record<string, () => Promise<TemplateSchem
     import("@framekit/studio/templates/app-preview/schema").then((m) =>
       asSchema(m.appPreviewSchema, m.appPreviewSample),
     ),
+  "launch-day-kit": () =>
+    import("@framekit/studio/templates/launch-day-kit/schema").then((m) =>
+      asSchema(m.launchDayKitSchema, m.launchDayKitSample),
+    ),
 };

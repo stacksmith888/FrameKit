@@ -162,6 +162,73 @@ function phoneScreen() {
   return s + "</svg>\n";
 }
 
+const phoneHead = (
+  title,
+  sub,
+) => `<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1900" viewBox="0 0 780 1900" ${FONT}>
+<rect width="780" height="1900" fill="${C.bg}"/>
+<text x="48" y="110" font-size="56" font-weight="800" fill="${C.text}">${title}</text>
+<text x="48" y="160" font-size="28" fill="${C.muted}">${sub}</text>
+`;
+const phoneCard = (y, h) =>
+  `<rect x="40" y="${y}" width="700" height="${h}" rx="36" fill="${C.panel}" stroke="${C.border}" stroke-width="2"/>\n`;
+
+/** Goals with progress rings (AppPreview). */
+function phoneGoals() {
+  let s = phoneHead("Goals", "This quarter · 3 of 4 on track");
+  const goals = [
+    ["MRR $100k", 0.84, C.primary, "$84.2k so far"],
+    ["2,000 new accounts", 0.62, C.green, "1,240 so far"],
+    ["Churn under 2%", 0.95, C.cyan, "1.8% this month"],
+    ["NPS 50", 0.48, C.amber, "Now 24, needs work"],
+  ];
+  goals.forEach(([name, p, c, sub], i) => {
+    const y = 220 + i * 330;
+    const [cx, cy, r] = [160, y + 150, 78];
+    const L = 2 * Math.PI * r;
+    s += phoneCard(y, 300);
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.border}" stroke-width="22"/>
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${(L * p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
+<text x="${cx}" y="${cy + 13}" font-size="36" font-weight="800" fill="${C.text}" text-anchor="middle">${Math.round(p * 100)}%</text>
+<text x="290" y="${y + 140}" font-size="36" font-weight="700" fill="${C.text}">${name}</text>
+<text x="290" y="${y + 190}" font-size="26" fill="${C.muted}">${sub}</text>
+`;
+  });
+  return s + "</svg>\n";
+}
+
+/** Revenue total, a 30-day area chart and revenue by plan (AppPreview). */
+function phoneRevenue() {
+  let s = phoneHead("Revenue", "Last 30 days");
+  s += phoneCard(220, 620);
+  s += `<text x="80" y="320" font-size="72" font-weight="800" fill="${C.text}">$84,210</text>
+<text x="80" y="372" font-size="28" font-weight="600" fill="${C.green}">+14.2% vs last month</text>
+`;
+  const pts = Array.from({ length: 30 }, (_, i) => [
+    80 + (i * 620) / 29,
+    760 - (150 + 120 * Math.sin(i / 4) * 0.6 + i * 7),
+  ]);
+  const line = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  s += `<polygon points="80,800 ${line} 700,800" fill="${C.primary}" fill-opacity="0.22"/>
+<polyline points="${line}" fill="none" stroke="${C.primary}" stroke-width="6" stroke-linejoin="round"/>
+`;
+  const rows = [
+    ["Team plan", "$41,900", "+22%"],
+    ["Starter", "$23,480", "+9%"],
+    ["Enterprise", "$15,600", "+6%"],
+    ["Add-ons", "$3,230", "+3%"],
+  ];
+  rows.forEach(([n, v, ch], i) => {
+    const y = 880 + i * 200;
+    s += phoneCard(y, 170);
+    s += `<text x="80" y="${y + 75}" font-size="34" font-weight="700" fill="${C.text}">${n}</text>
+<text x="80" y="${y + 120}" font-size="26" fill="${C.green}">${ch}</text>
+<text x="700" y="${y + 100}" font-size="38" font-weight="700" fill="${C.text}" text-anchor="end">${v}</text>
+`;
+  });
+  return s + "</svg>\n";
+}
+
 function avatar(initials, a, b) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" ${FONT}>
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
@@ -199,6 +266,8 @@ const files = {
   "dashboard.svg": dashboard(),
   "dashboard-legacy.svg": legacyDashboard(),
   "phone-insights.svg": phoneScreen(),
+  "phone-goals.svg": phoneGoals(),
+  "phone-revenue.svg": phoneRevenue(),
   "avatar-ada.svg": avatar("AP", "#7c83ff", "#38bdf8"),
   "avatar-marcus.svg": avatar("MO", "#f472b6", "#fbbf24"),
   "avatar-lin.svg": avatar("LW", "#34d399", "#38bdf8"),

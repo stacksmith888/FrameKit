@@ -15,6 +15,8 @@ export type TemplateInfo = {
   posterSeconds: number;
   /** The release it came in: the original four, or Pack 2. */
   pack?: "core" | "pack2";
+  /** Still images the template also renders: the `<id>-Stills` composition, one frame each. */
+  stills?: { width: number; height: number; count: number; use: string };
 };
 
 export const productLaunchInfo = {
@@ -112,6 +114,16 @@ export const appPreviewInfo = {
   pack: "pack2",
 } satisfies TemplateInfo;
 
+export const launchDayKitInfo = {
+  slug: "launch-day-kit",
+  posterSeconds: 8.6,
+  id: "LaunchDayKit",
+  title: "Launch day kit",
+  script: "launchkit",
+  pack: "pack2",
+  stills: { width: 1270, height: 760, count: 5, use: "Launch platform galleries, social cards" },
+} satisfies TemplateInfo;
+
 export const TEMPLATE_INFO = [
   productLaunchInfo,
   statsRecapInfo,
@@ -124,6 +136,7 @@ export const TEMPLATE_INFO = [
   featureSpotlightInfo,
   aiProductDemoInfo,
   appPreviewInfo,
+  launchDayKitInfo,
 ] as const satisfies readonly TemplateInfo[];
 
 export const FORMAT_SIZES = [

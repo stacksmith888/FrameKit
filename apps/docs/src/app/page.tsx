@@ -15,14 +15,22 @@ import { SITE_URL } from "@/lib/site";
 const FEATURED = [
   "counter",
   "bar-chart",
-  "line-chart",
-  "kpi-card",
-  "typewriter",
+  "kinetic-headline",
+  "captions",
+  "chat-conversation",
+  "camera-zoom",
+  "race-bar-chart",
   "browser-frame",
-  "animated-cursor",
-  "code-typer",
   "logo-reveal",
 ];
+
+/** Templates shown on the home page; the rest are one click away. */
+const FEATURED_TEMPLATES = ["product-launch", "launch-day-kit", "ai-product-demo", "stats-recap"];
+
+const pack2 = {
+  components: catalog.filter((c) => c.pack === "pack2").length,
+  templates: TEMPLATE_META.filter((m) => "pack" in m && m.pack === "pack2").length,
+};
 
 const usage = `// Web: animates when scrolled into view
 import { Counter } from "@framekit/kit/web";
@@ -86,7 +94,14 @@ export default function Home() {
             </Link>
           </div>
           <p className="m-0 text-sm text-slate-600">
-            New: turn every GitHub release into a changelog video.{" "}
+            New: Pack 2 adds {pack2.components} components and {pack2.templates} templates:
+            captions, kinetic type, chat and terminal mockups, camera moves.{" "}
+            <Link href="/whats-new" className="font-semibold text-indigo-600">
+              What&apos;s new →
+            </Link>
+          </p>
+          <p className="m-0 text-sm text-slate-600">
+            Turn every GitHub release into a changelog video.{" "}
             <Link href="/try" className="font-semibold text-indigo-600">
               Try it with your repository →
             </Link>
@@ -124,13 +139,18 @@ export default function Home() {
 
       <Section
         title="Video templates"
-        intro="Four ready-made videos built from the kit. Fill in one typed props object and render vertical, square and landscape MP4s."
+        intro={`${TEMPLATE_META.length} ready-made videos built from the kit. Fill in one typed props object and render vertical, square and landscape MP4s.`}
       >
         <div className="grid gap-6 sm:grid-cols-2">
-          {TEMPLATE_META.map((m) => (
-            <TemplateCard key={m.slug} meta={m} />
-          ))}
+          {FEATURED_TEMPLATES.map((slug) => TEMPLATE_META.find((m) => m.slug === slug)!).map(
+            (m) => (
+              <TemplateCard key={m.slug} meta={m} />
+            ),
+          )}
         </div>
+        <Link href="/templates" className="inline-block font-semibold text-indigo-600">
+          See all {TEMPLATE_META.length} templates →
+        </Link>
       </Section>
 
       {PAID_PLANS && (

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="1900" viewBox="0 0 780 1900" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <rect width="780" height="1900" fill="#0b1020"/>
 <text x="48" y="110" font-size="56" font-weight="800" fill="#e6eaf5">Goals</text>
-<text x="48" y="160" font-size="28" fill="#8a94ad">This quarter · 3 of 4 on track</text>
+<text x="48" y="160" font-size="28" fill="#8a94ad">This quarter Â· 3 of 4 on track</text>
 <rect x="40" y="220" width="700" height="300" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
 <circle cx="160" cy="370" r="78" fill="none" stroke="#1f2a44" stroke-width="22"/>
 <circle cx="160" cy="370" r="78" fill="none" stroke="#7c83ff" stroke-width="22" stroke-linecap="round" stroke-dasharray="411.7 490.1" transform="rotate(-90 160 370)"/>

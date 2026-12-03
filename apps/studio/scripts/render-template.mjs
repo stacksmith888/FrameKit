@@ -7,6 +7,10 @@
 //   pnpm render:launch --format=vertical            # just the 1080×1920 version
 //   pnpm render:stats --props=./my-stats.json       # your own props (validated by the schema)
 //   pnpm render:changelog --frames=0-59             # a 2-second clip, e.g. for CI
+//   pnpm render:launchkit --format=none --stills=5  # only the stills: out/launchkit-still-1.png …
+//
+// --stills=N also renders the template's N stills (the <TemplateId>-Stills composition) as PNGs.
+// --format=none skips the videos.
 //
 // The project is bundled once, then each format is rendered from that bundle. Any other
 // flags are passed to `remotion render` unchanged. Set FRAMEKIT_RENDER_CONCURRENCY to limit
@@ -26,8 +30,18 @@ if (!id || !name) {
   process.exit(1);
 }
 const formatArg = rest.find((a) => a.startsWith("--format="));
-const passthrough = rest.filter((a) => a !== formatArg);
-const formats = formatArg ? formatArg.slice("--format=".length).split(",") : Object.keys(FORMATS);
+const stillsArg = rest.find((a) => a.startsWith("--stills="));
+const passthrough = rest.filter((a) => a !== formatArg && a !== stillsArg);
+const stills = stillsArg ? Number(stillsArg.slice("--stills=".length)) : 0;
+if (!Number.isInteger(stills) || stills < 0) {
+  console.error("--stills takes the number of stills, e.g. --stills=5");
+  process.exit(1);
+}
+const formats = !formatArg
+  ? Object.keys(FORMATS)
+  : formatArg === "--format=none"
+    ? []
+    : formatArg.slice("--format=".length).split(",");
 for (const f of formats) {
   if (!(f in FORMATS)) {
     console.error(`unknown format "${f}"; use ${Object.keys(FORMATS).join(", ")}`);
@@ -58,5 +72,12 @@ for (const f of formats) {
     ...(concurrency ? [`--concurrency=${concurrency}`] : []),
     ...passthrough,
   ]);
+  console.log(`\n✓ ${out}`);
+}
+// Stills take the props flags only (frame ranges and codecs are for videos).
+const stillFlags = passthrough.filter((a) => a.startsWith("--props="));
+for (let i = 0; i < stills; i++) {
+  const out = join(outDir, `${name}-still-${i + 1}.png`);
+  remotion(["still", bundleDir, `${id}-Stills`, out, `--frame=${i}`, ...stillFlags]);
   console.log(`\n✓ ${out}`);
 }

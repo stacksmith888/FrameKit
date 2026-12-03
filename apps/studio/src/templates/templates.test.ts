@@ -4,8 +4,12 @@ import { audiogramSample } from "./audiogram/schema";
 import { clipSeconds } from "./audiogram/Audiogram";
 import { envelopeFromTranscript } from "./audiogram/envelope";
 import {
+  aiProductDemo,
+  appPreview,
   audiogram,
   changelog,
+  featureSpotlight,
+  launchDayKit,
   milestoneCelebration,
   productLaunch,
   speakerAnnouncement,
@@ -32,6 +36,10 @@ const RANGES: Array<[Template<never>, number, number]> = [
   [milestoneCelebration as unknown as Template<never>, 12, 25],
   [audiogram as unknown as Template<never>, 8, 60],
   [speakerAnnouncement as unknown as Template<never>, 15, 20],
+  [featureSpotlight as unknown as Template<never>, 15, 25],
+  [aiProductDemo as unknown as Template<never>, 18, 30],
+  [appPreview as unknown as Template<never>, 15, 30],
+  [launchDayKit as unknown as Template<never>, 28, 34],
 ];
 
 describe.each(RANGES.map(([t, min, max]) => [t.id, t, min, max] as const))(
@@ -53,6 +61,11 @@ describe.each(RANGES.map(([t, min, max]) => [t.id, t, min, max] as const))(
         [`${t.id}-Square`, 1080, 1080],
         [`${t.id}-Landscape`, 1920, 1080],
       ]);
+    });
+
+    it("has one render per still, when it has stills", () => {
+      expect(t.stillFrames?.length).toBe(t.stills?.count);
+      expect(!!t.stillsComponent).toBe(!!t.stills);
     });
 
     it("scene ids are unique", () => {
@@ -209,5 +222,22 @@ describe("Audiogram", () => {
 
   it("rejects an empty transcript", () => {
     expect(audiogram.schema.safeParse({ ...audiogramSample, transcript: [] }).success).toBe(false);
+  });
+});
+
+describe("LaunchDayKit", () => {
+  it("renders five 1270×760 stills", () => {
+    expect(launchDayKit.stills).toMatchObject({ width: 1270, height: 760, count: 5 });
+  });
+  it("stays about 30 s without a testimonial and with the most highlights", () => {
+    const p = launchDayKit.sample;
+    const sec = (q: typeof p) => launchDayKit.duration(q) / TEMPLATE_FPS;
+    expect(sec({ ...p, testimonial: undefined })).toBeGreaterThanOrEqual(24);
+    const most = {
+      ...p,
+      highlights: [...p.highlights, p.highlights[0]!],
+      features: [...p.features, "One more"],
+    };
+    expect(sec(most)).toBeLessThanOrEqual(36);
   });
 });

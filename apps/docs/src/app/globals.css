@@ -7,3 +7,11 @@
 body {
   font-family: var(--fk-font-sans);
 }
+
+/* Pack filter (components/PackFilter.tsx): radios hide the other pack's cards, no script. */
+.fk-pack-filter:has(#pack-pack2:checked) [data-pack="core"],
+.fk-pack-filter:has(#pack-core:checked) [data-pack="pack2"],
+.fk-pack-filter:has(#pack-pack2:checked) [data-pack-group]:not(:has([data-pack="pack2"])),
+.fk-pack-filter:has(#pack-core:checked) [data-pack-group]:not(:has([data-pack="core"])) {
+  display: none;
+}

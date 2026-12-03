@@ -5,6 +5,7 @@ import { REMOTION_PRICING_URL } from "@/lib/pricing";
 const FOOTER_LINKS = [
   { href: "/components", label: "Components" },
   { href: "/templates", label: "Templates" },
+  { href: "/whats-new", label: "What's new" },
   { href: "/pricing", label: "Pricing" },
   { href: "/install-pro", label: "Install Pro" },
   { href: "/account", label: "Account" },

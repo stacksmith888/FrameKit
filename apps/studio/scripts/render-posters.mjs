@@ -24,8 +24,8 @@ const meta = readFileSync(join(studio, "src/templates/info.ts"), "utf8");
 const templates = [
   ...meta.matchAll(/slug: "([\w-]+)",\s*posterSeconds: ([\d.]+),\s*id: "(\w+)"/g),
 ].map(([, slug, seconds, id]) => ({ slug, seconds: Number(seconds), id }));
-if (templates.length !== 11) {
-  console.error(`expected 11 templates in info.ts, found ${templates.length}`);
+if (templates.length !== 12) {
+  console.error(`expected 12 templates in info.ts, found ${templates.length}`);
   process.exit(1);
 }
 

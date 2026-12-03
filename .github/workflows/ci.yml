@@ -94,6 +94,7 @@ jobs:
           - { template: feature, format: landscape }
           - { template: aidemo, format: landscape }
           - { template: app, format: landscape }
+          - { template: launchkit, format: landscape }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -107,6 +108,9 @@ jobs:
       # A 2-second clip (frames 0-59 at 30 fps).
       - run: pnpm render:${{ matrix.template }} --format=${{ matrix.format }} --frames=0-59
       - run: test -s out/${{ matrix.template }}-${{ matrix.format }}.mp4
+      # The launch day kit also renders its five 1270×760 stills.
+      - if: matrix.template == 'launchkit'
+        run: for i in 1 2 3 4 5; do test -s out/launchkit-still-$i.png; done
       - uses: actions/upload-artifact@v4
         with:
           name: render-${{ matrix.template }}

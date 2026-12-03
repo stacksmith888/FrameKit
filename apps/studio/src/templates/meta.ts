@@ -14,6 +14,7 @@ import {
   featureSpotlightInfo,
   aiProductDemoInfo,
   appPreviewInfo,
+  launchDayKitInfo,
   type TemplateInfo,
 } from "./info";
 import {
@@ -28,6 +29,7 @@ import {
   featureSpotlightCopy,
   aiProductDemoCopy,
   appPreviewCopy,
+  launchDayKitCopy,
   type TemplateCopy,
 } from "./copy";
 import { changelogSample, changelogSchema } from "./changelog/schema";
@@ -52,6 +54,8 @@ import { featureSpotlightSample, featureSpotlightSchema } from "./feature-spotli
 import { aiProductDemoSample, aiProductDemoSchema } from "./ai-product-demo/schema";
 
 import { appPreviewSample, appPreviewSchema } from "./app-preview/schema";
+
+import { launchDayKitSample, launchDayKitSchema } from "./launch-day-kit/schema";
 
 export type TemplateMeta<S extends z.ZodType = z.ZodType> = TemplateInfo &
   TemplateCopy & {
@@ -140,6 +144,13 @@ export const appPreviewMeta = meta({
   sample: appPreviewSample,
 });
 
+export const launchDayKitMeta = meta({
+  ...launchDayKitInfo,
+  ...launchDayKitCopy,
+  schema: launchDayKitSchema,
+  sample: launchDayKitSample,
+});
+
 export const TEMPLATE_META = [
   productLaunchMeta,
   statsRecapMeta,
@@ -152,6 +163,7 @@ export const TEMPLATE_META = [
   featureSpotlightMeta,
   aiProductDemoMeta,
   appPreviewMeta,
+  launchDayKitMeta,
 ] as const satisfies readonly TemplateMeta[];
 
 export { FORMAT_SIZES, TEMPLATE_INFO, type TemplateInfo } from "./info";

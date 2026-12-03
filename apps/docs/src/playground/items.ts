@@ -11,9 +11,14 @@
 import type { ComponentName, MetaMap, PropsSpec, Timing } from "@framekit/kit/schemas";
 import { DEMO_STAGE } from "@framekit/studio/demos";
 import { PRESENTATION, type Presentation } from "@framekit/studio/props";
-import { FORMAT_SIZES, TEMPLATE_INFO } from "@framekit/studio/templates/info";
+import { FORMAT_SIZES, TEMPLATE_INFO, type TemplateInfo } from "@framekit/studio/templates/info";
 import type { z } from "zod";
-import { catalogIndex as docsCatalog, type Category, type Tier } from "@/lib/catalog-index";
+import {
+  catalogIndex as docsCatalog,
+  type Category,
+  type Pack,
+  type Tier,
+} from "@/lib/catalog-index";
 import { PAID_PLANS } from "@/lib/plans";
 import { SPEC_LOADERS, TEMPLATE_SCHEMA_LOADERS } from "./schema-loaders";
 
@@ -29,6 +34,8 @@ type DataBase = {
   title: string;
   category: PlaygroundCategory;
   tier: Tier;
+  /** The release it came in: the original set, or Pack 2. */
+  pack: Pack;
   fps: number;
   /** Video sizes; the first is the default. Templates offer three. */
   sizes: readonly Size[];
@@ -84,6 +91,7 @@ const components: ComponentData[] = docsCatalog.map((entry) => {
     title: entry.title,
     category: entry.category,
     tier: entry.tier,
+    pack: entry.pack,
     fps: DEMO_STAGE.fps,
     sizes: [STAGE_SIZE],
     ...PRESENTATION[name],
@@ -102,6 +110,7 @@ const templates: TemplateData[] = TEMPLATE_INFO.map((info) => {
     script: info.script,
     category: "Video templates",
     tier: PAID_PLANS ? "pro" : "free",
+    pack: (info as TemplateInfo).pack ?? "core",
     posterSeconds: info.posterSeconds,
     fps: 30,
     sizes: FORMAT_SIZES.map(({ name, width, height }) => ({ name, width, height })),

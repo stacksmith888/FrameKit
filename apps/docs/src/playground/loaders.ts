@@ -309,4 +309,6 @@ export const TEMPLATE_LOADERS: Record<string, () => Promise<LoadedTemplate>> = {
     import("@framekit/studio/templates/ai-product-demo").then((m) => asLoaded(m.aiProductDemo)),
   "app-preview": () =>
     import("@framekit/studio/templates/app-preview").then((m) => asLoaded(m.appPreview)),
+  "launch-day-kit": () =>
+    import("@framekit/studio/templates/launch-day-kit").then((m) => asLoaded(m.launchDayKit)),
 };

@@ -26,7 +26,8 @@
     "./templates/speaker-announcement": "./src/templates/speaker-announcement/SpeakerAnnouncement.tsx",
     "./templates/feature-spotlight": "./src/templates/feature-spotlight/FeatureSpotlight.tsx",
     "./templates/ai-product-demo": "./src/templates/ai-product-demo/AIProductDemo.tsx",
-    "./templates/app-preview": "./src/templates/app-preview/AppPreview.tsx"
+    "./templates/app-preview": "./src/templates/app-preview/AppPreview.tsx",
+    "./templates/launch-day-kit": "./src/templates/launch-day-kit/LaunchDayKit.tsx"
   },
   "scripts": {
     "dev": "remotion studio",
@@ -46,6 +47,7 @@
     "render:feature": "node scripts/render-template.mjs FeatureSpotlight feature",
     "render:aidemo": "node scripts/render-template.mjs AIProductDemo aidemo",
     "render:app": "node scripts/render-template.mjs AppPreview app",
+    "render:launchkit": "node scripts/render-template.mjs LaunchDayKit launchkit --stills=5",
     "gen:placeholders": "node scripts/gen-placeholders.mjs",
     "test": "vitest run",
     "render:posters": "node scripts/render-posters.mjs"

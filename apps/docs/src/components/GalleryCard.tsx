@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CatalogEntry } from "@/lib/catalog";
+import { NewBadge } from "./NewBadge";
 import { TierBadge } from "./TierBadge";
 
 /**
@@ -10,14 +11,19 @@ import { TierBadge } from "./TierBadge";
 export function GalleryCard({
   entry,
   priority = false,
+  headingLevel = 3,
 }: {
   entry: CatalogEntry;
+  /** Keeps the outline in order: h3 under a section, h4 under a subsection. */
+  headingLevel?: 3 | 4;
   /** Load the still eagerly, for cards above the fold. */
   priority?: boolean;
 }) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   return (
     <Link
       href={`/components/${entry.slug}`}
+      data-pack={entry.pack}
       className="group block overflow-hidden rounded-xl border border-slate-200 transition-shadow hover:shadow-lg"
     >
       <div className="bg-slate-950">
@@ -35,8 +41,11 @@ export function GalleryCard({
       </div>
       <div className="space-y-1 p-4">
         <div className="flex items-center gap-2">
-          <h3 className="m-0 text-base font-semibold group-hover:text-indigo-600">{entry.title}</h3>
+          <Heading className="m-0 text-base font-semibold group-hover:text-indigo-600">
+            {entry.title}
+          </Heading>
           <TierBadge tier={entry.tier} />
+          {entry.pack === "pack2" && <NewBadge />}
         </div>
         <p className="m-0 text-sm text-slate-600">{entry.summary}</p>
       </div>
