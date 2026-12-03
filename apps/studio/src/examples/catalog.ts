@@ -336,7 +336,7 @@ export const EXAMPLES: readonly ExampleEntry[] = [
     description: "The same transcript typed out letter by letter as it's spoken, with a caret.",
     sizes: ["vertical"],
     seconds: 23.4,
-    components: ["Enter"],
+    components: ["Captions", "Enter"],
     tags: ["captions", "typewriter", "whisper", "vertical", "subtitles"],
     seoTitle: "Remotion typewriter captions example: character-by-character subtitles",
     posterSeconds: 6,

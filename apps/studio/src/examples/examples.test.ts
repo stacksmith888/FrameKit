@@ -26,7 +26,6 @@ import { readRows } from "../../scripts/batch/core.mjs";
 import { EXAMPLE_MODULES } from "./index";
 import { batch as cityAdBatch } from "./personalized/city-ad-variants/batch";
 import { batch as yearInReviewBatch } from "./personalized/year-in-review-batch/batch";
-import { typedLength } from "./social-captions/captions-char-by-char/CharCaptions";
 import { wordByWordSchema } from "./social-captions/captions-word-by-word/schema";
 import { tipStart, tipsListicleSchema } from "./social-captions/tips-listicle/schema";
 import { matchingNotes, saasLaunchSchema } from "./product-demos/saas-launch/schema";
@@ -442,11 +441,6 @@ describe("social captions", () => {
     transcript[3] = { ...transcript[3]!, endMs: transcript[3]!.startMs - 10 };
     const r = wordByWordSchema.safeParse({ ...word, transcript });
     expect(r.error!.issues[0]!.message).toContain("ends before it starts");
-  });
-
-  it("types each word's letters across the time it is spoken", () => {
-    const w = { word: "habit", startMs: 1000, endMs: 1500 };
-    expect([999, 1000, 1200, 1499, 2000].map((ms) => typedLength(w, ms))).toEqual([0, 1, 2, 5, 5]);
   });
 
   it("times the tips listicle's voice-over inside its sections", () => {

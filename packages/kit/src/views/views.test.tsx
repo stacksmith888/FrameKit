@@ -10,6 +10,7 @@ import { StaggerListView } from "./StaggerListView.js";
 import { ToastPopView } from "./ToastPopView.js";
 import { TypingInputView } from "./TypingInputView.js";
 import { BarChartView } from "./BarChartView.js";
+import { CaptionsView } from "./CaptionsView.js";
 import { ComparisonBarsView } from "./ComparisonBarsView.js";
 import { HighlightSweepView } from "./HighlightSweepView.js";
 import { KpiCardView } from "./KpiCardView.js";
@@ -126,6 +127,20 @@ describe("text components read the full text to screen readers", () => {
     const visible = container.querySelector("[aria-hidden] > span")!.textContent!;
     const rest = container.querySelector(".invisible")!.textContent!;
     expect(visible + rest).toBe(fixtures.Typewriter.text);
+  });
+
+  it("Captions in char mode types a word out with a caret, keeping its space", () => {
+    // "rebuilt" is spoken from 200 to 600 ms of a 1200 + 700 ms clip: at 400 ms it is half typed.
+    const { container } = render(
+      <CaptionsView progress={400 / 1900} mode="char" align="start" {...fixtures.Captions} />,
+    );
+    const root = container.firstElementChild!;
+    expect(root.getAttribute("aria-label")).toBe("We rebuilt the editor");
+    expect(root.className).toContain("items-start");
+    expect(root.textContent).toBe("We rebuilt the editor");
+    const hidden = [...container.querySelectorAll(".invisible")].map((e) => e.textContent);
+    expect(hidden).toEqual(["ilt", "the", "editor"]);
+    expect(container.querySelectorAll(".w-0")).toHaveLength(1);
   });
 
   it("HighlightSweep marks the phrase and keeps the text readable", () => {

@@ -397,7 +397,7 @@ const values = [3, 0, 0, 5, 8, 2, 1, 0, 12, 4 /* … */];`,
   },
   captions: {
     summary:
-      "Word-by-word captions from a timed transcript: lines break between words, pages turn on silence, and the word being spoken is highlighted.",
+      'Word-by-word captions from a timed transcript: lines break between words, pages turn on silence, and the word being spoken is highlighted, or typed out letter by letter with mode="char".',
     seoTitle: "Animated Captions React Component | Remotion word-by-word subtitles",
     seoDescription:
       "Word-by-word animated captions for React and Remotion from Whisper-style word timestamps: the active word highlighted, lines that never split a word, pages that turn on silence.",

@@ -2369,6 +2369,13 @@
       "description": "How long a page stays after its last word ends, if nothing follows sooner (ms)."
     },
     {
+      "name": "mode",
+      "type": "\"word\" | \"char\"",
+      "required": false,
+      "default": "\"word\"",
+      "description": "`\"word\"`: whole words, the one being spoken highlighted. `\"char\"`: each word types itself out letter by letter while it is spoken, with a caret after the last letter typed (a typewriter)."
+    },
+    {
       "name": "activeStyle",
       "type": "\"pill\" | \"color\" | \"scale\"",
       "required": false,
@@ -2416,6 +2423,13 @@
       "required": false,
       "default": "false",
       "description": "Put the page on a dark translucent box, for captions over busy video."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\"",
+      "required": false,
+      "default": "\"center\"",
+      "description": "Lines centered, or aligned to the start (left in left-to-right text)."
     },
     {
       "name": "className",

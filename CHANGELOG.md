@@ -15,6 +15,8 @@ Pieces first built for the examples gallery, now in the kit.
   no audio file
 - `boundsAround()`: a MapPins region centred on one place
 - `parseCsv()`: a small CSV reader (header row, quoted fields) for data-driven videos
+- Captions `mode="char"`: each word types itself out while it is spoken, with a caret; and
+  `align="start"` for left-aligned captions
 
 ## [0.2.0] - 2026-12-03
 

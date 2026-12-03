@@ -86,6 +86,62 @@ describe("captions timing", () => {
   });
 });
 
+describe("captions, char mode", () => {
+  const word = (ms: number, text: string) =>
+    captionsState(at(ms), { words, mode: "char" })
+      .lines.flat()
+      .find((w) => w.text === text)!;
+
+  it("types each word out while it is spoken: none before, one letter at once, all after", () => {
+    // "rebuilt" (7 letters) is spoken from 260 to 620 ms.
+    expect(word(250, "rebuilt").typed).toBe(0);
+    expect(word(260, "rebuilt").typed).toBe(1);
+    expect(word(440, "rebuilt").typed).toBe(4);
+    expect(word(620, "rebuilt").typed).toBe(7);
+    expect(word(1000, "rebuilt").typed).toBe(7);
+  });
+
+  it("keeps the caret after the last word that has started", () => {
+    const at440 = captionsState(at(440), { words, mode: "char" }).lines.flat();
+    expect(at440.filter((w) => w.caret).map((w) => w.text)).toEqual(["rebuilt"]);
+    // In the pause after "scratch," the caret stays on it and blinks.
+    const pause = captionsState(at(2000), { words, mode: "char" });
+    expect(
+      pause.lines
+        .flat()
+        .filter((w) => w.caret)
+        .map((w) => w.text),
+    ).toEqual(["scratch,"]);
+    expect(captionsState(at(1900), { words, mode: "char" }).caretOpacity).toBe(0);
+    expect(captionsState(at(2050), { words, mode: "char" }).caretOpacity).toBe(1);
+    // While a word is being typed the caret is always on.
+    expect(captionsState(at(2700), { words, mode: "char" }).caretOpacity).toBe(1);
+  });
+
+  it("shows upcoming words as space (typed 0), not dimmed", () => {
+    const w = word(300, "editor");
+    expect(w.typed).toBe(0);
+    expect(w.opacity).toBe(1);
+  });
+
+  it("word mode shows every letter and no caret", () => {
+    const s = captionsState(at(300), { words });
+    expect(s.lines.flat().every((w) => w.typed === w.text.length && !w.caret)).toBe(true);
+    expect(s.caretOpacity).toBe(0);
+  });
+
+  it("counts letters of the shown text (uppercase too)", () => {
+    const s = captionsState(at(620), { words, mode: "char", uppercase: true }).lines.flat();
+    expect(s.find((w) => w.text === "REBUILT")!.typed).toBe(7);
+  });
+
+  it("clamps out-of-range progress", () => {
+    const p = { words, mode: "char" as const };
+    expect(captionsState(-1, p)).toEqual(captionsState(0, p));
+    expect(captionsState(2, p)).toEqual(captionsState(1, p));
+  });
+});
+
 describe("captions line breaking", () => {
   const text = (pages: ReturnType<typeof captionPages>, list: CaptionWord[]) =>
     pages.map((p) => p.lines.map((l) => l.map((i) => list[i]!.word).join(" ")));

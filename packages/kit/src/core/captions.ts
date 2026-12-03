@@ -19,6 +19,12 @@ export type CaptionsProps = {
   pageBreakMs?: number;
   /** How long a page stays after its last word ends, if nothing follows sooner (ms). Default `700`. */
   holdMs?: number;
+  /**
+   * `"word"`: whole words, the one being spoken highlighted. `"char"`: each word types itself
+   * out letter by letter while it is spoken, with a caret after the last letter typed (a
+   * typewriter). Default `"word"`.
+   */
+  mode?: "word" | "char";
   /** How the word being spoken stands out. Default `"pill"`. */
   activeStyle?: "pill" | "color" | "scale";
   /** How the words not spoken yet look: shown, dimmed or hidden until spoken. Default `"dim"`. */
@@ -111,6 +117,10 @@ export type CaptionWordState = {
   opacity: number;
   /** 0..1 pop of the active word (scale and pill). */
   pop: number;
+  /** Characters of `text` shown: all of them in `"word"` mode, the typed ones in `"char"` mode. */
+  typed: number;
+  /** The caret follows this word (`"char"` mode only). */
+  caret: boolean;
 };
 
 export type CaptionsState = {
@@ -120,9 +130,18 @@ export type CaptionsState = {
   lines: CaptionWordState[][];
   pageOpacity: number;
   activeColor: string;
+  /** Caret opacity in `"char"` mode: on while typing, blinking twice a second in pauses. */
+  caretOpacity: number;
   /** The whole transcript, for the accessible label. */
   description: string;
 };
+
+/** How many of a word's `length` characters are typed at `time`: none before it is spoken, all after. */
+function typedLength(length: number, w: CaptionWord, time: number): number {
+  if (time < w.startMs) return 0;
+  const t = Math.min(1, (time - w.startMs) / Math.max(1, w.endMs - w.startMs));
+  return Math.min(length, Math.max(1, Math.ceil(t * length)));
+}
 
 /** Pure state of word-by-word captions at a progress through the clip. */
 export function captionsState(progress: number, p: CaptionsProps): CaptionsState {
@@ -141,7 +160,11 @@ export function captionsState(progress: number, p: CaptionsProps): CaptionsState
   const fadeIn = index < 0 ? 0 : clamp01((time - page!.startMs) / FADE_MS + 1);
   const fadeOut = !page ? 0 : isLast ? 1 : clamp01((page.endMs - time) / FADE_MS);
   const upcoming = p.upcoming ?? "dim";
+  const char = p.mode === "char";
   const transform = (s: string) => (p.uppercase ? s.toUpperCase() : s);
+  const onPage = page && visible ? page.lines.flat() : [];
+  // The caret sits after the last word that has started.
+  const caretAt = char ? onPage.filter((i) => time >= words[i]!.startMs).at(-1) : undefined;
 
   const lines =
     page && visible
@@ -155,9 +178,23 @@ export function captionsState(progress: number, p: CaptionsProps): CaptionsState
             const status: CaptionWordState["status"] =
               time < w.startMs ? "upcoming" : time < until ? "active" : "past";
             const opacity =
-              status !== "upcoming" ? 1 : upcoming === "hide" ? 0 : upcoming === "dim" ? 0.45 : 1;
+              char || status !== "upcoming"
+                ? 1
+                : upcoming === "hide"
+                  ? 0
+                  : upcoming === "dim"
+                    ? 0.45
+                    : 1;
             const pop = status === "active" ? clamp01((time - w.startMs) / POP_MS) : 0;
-            return { text: transform(w.word), status, opacity, pop };
+            const text = transform(w.word);
+            return {
+              text,
+              status,
+              opacity,
+              pop,
+              typed: char ? typedLength(text.length, w, time) : text.length,
+              caret: i === caretAt,
+            };
           }),
         )
       : [];
@@ -167,6 +204,12 @@ export function captionsState(progress: number, p: CaptionsProps): CaptionsState
     lines,
     pageOpacity: index < 0 ? 0 : Math.min(fadeIn, fadeOut),
     activeColor: resolveColor(p.activeColor, "primary"),
+    caretOpacity: !char
+      ? 0
+      : onPage.some((i) => time >= words[i]!.startMs && time < words[i]!.endMs) ||
+          Math.floor(time / 500) % 2 === 0
+        ? 1
+        : 0,
     description: words.length ? words.map((w) => w.word).join(" ") : "Captions",
   };
 }

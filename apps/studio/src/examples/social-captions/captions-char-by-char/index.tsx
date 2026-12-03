@@ -2,13 +2,12 @@
 // letter by letter as each word is spoken, typewriter style, with a caret, over a drifting
 // gradient. 1080×1920, 30 fps; the length follows the transcript. No audio ships.
 import { toCaptionWords } from "@framekit/kit/core";
-import { Enter, useSeconds } from "@framekit/kit/remotion";
+import { Captions, Enter, useSeconds } from "@framekit/kit/remotion";
 import { presets, ThemeProvider } from "@framekit/kit/theme";
 import { loadFont } from "@remotion/google-fonts/JetBrainsMono";
 import type { CalculateMetadataFunction } from "remotion";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import type { ExampleModule } from "../../types";
-import { CharCaptions } from "./CharCaptions";
 import props from "./props.json";
 import { charByCharSchema, secondsFor, type CharByCharProps } from "./schema";
 
@@ -54,11 +53,14 @@ export function CharByCharCaptions(p: CharByCharProps) {
           {p.note && <span className="text-[26px] opacity-80">{p.note}</span>}
         </Enter>
         <div className="flex w-full flex-1 items-center" style={{ fontFamily: mono }}>
-          <CharCaptions
+          <Captions
             words={toCaptionWords(p.transcript)}
+            mode="char"
+            activeStyle="color"
+            align="start"
             maxCharsPerLine={18}
             maxLines={4}
-            className="w-full text-left text-[76px] leading-[1.3] text-white"
+            className="w-full text-[76px] text-white"
           />
         </div>
       </AbsoluteFill>
