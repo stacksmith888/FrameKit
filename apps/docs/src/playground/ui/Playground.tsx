@@ -10,19 +10,49 @@
 // part of rendering, in the browser it delays hydration of the playground until the small
 // chunk is in. Picking another item loads its definition first (fetched ahead on hover or focus
 // in the sidebar) and then switches.
+//
+// The controls and the code panel are the heaviest part to start (generated form fields, code
+// generation, many inputs) and are often below the fold on phones. Their server HTML is shown
+// as is, without React, until the visitor interacts with the page or changes something; then
+// they load and take over (see Island.tsx).
 import { useSearchParams } from "next/navigation";
-import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  startTransition,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { TierBadge } from "@/components/TierBadge";
+import { useAccess } from "../access";
 import { track } from "../analytics";
 import { DEFAULT_ITEM_ID, getInfo, loadItem } from "../catalog";
-import { hasLocalImages } from "../codegen";
 import { encodeShare, parseShare, restoreShare, type SharedLink } from "../share";
-import { DEFAULT_THEME, usePlayground } from "../state";
-import { CodePanel } from "./CodePanel";
-import { ControlsPanel } from "./ControlsPanel";
+import { DEFAULT_THEME, usePlayground, type PlaygroundDispatch } from "../state";
+import { hasLocalImages } from "../values";
+import { Island } from "./Island";
 import { PreviewArea, Toolbar } from "./Preview";
 import { ShareButton } from "./ShareButton";
 import { Sidebar } from "./Sidebar";
+
+const loadCodePanel = () => import("./CodePanel");
+const loadControlsPanel = () => import("./ControlsPanel");
+const CodePanel = lazy(() => loadCodePanel().then((m) => ({ default: m.CodePanel })));
+const ControlsPanel = lazy(() => loadControlsPanel().then((m) => ({ default: m.ControlsPanel })));
+
+/** What counts as the visitor starting to use the page. */
+const INTERACTIONS = [
+  "pointerdown",
+  "pointermove",
+  "touchstart",
+  "keydown",
+  "focusin",
+  "wheel",
+  "scroll",
+] as const;
 
 export function Playground() {
   const params = useSearchParams();
@@ -39,21 +69,60 @@ export function Playground() {
     shared: start.link && restoreShare(start.link, startItem),
   });
 
+  // Controls and code panel: static server HTML until `live` (see the note at the top). Going
+  // live is a transition, so it renders in slices and the static HTML stays up until the
+  // panels' code has arrived.
+  const [live, setLive] = useState(false);
+  const goLive = useCallback(() => {
+    void loadCodePanel();
+    void loadControlsPanel();
+    startTransition(() => setLive(true));
+  }, []);
+  useEffect(() => {
+    if (live) return;
+    const options = { capture: true, passive: true } as const;
+    for (const type of INTERACTIONS) window.addEventListener(type, goLive, options);
+    return () => {
+      for (const type of INTERACTIONS) window.removeEventListener(type, goLive, options);
+    };
+  }, [live, goLive]);
+  // The server renders for an anonymous visitor. A signed-in customer's licenses arrive after
+  // load and may unlock code: the code panel has to show that.
+  const access = useAccess();
+  useEffect(() => {
+    if (access.proComponents || access.templates) goLive();
+  }, [access, goLive]);
+  // Every state change brings the panels to life: they show the state.
+  const act = useCallback<PlaygroundDispatch>(
+    (action) => {
+      goLive();
+      dispatch(action);
+    },
+    [dispatch, goLive],
+  );
+
   // Shows item `id` once its definition is loaded. Only the latest request counts, so a slow
   // load can't replace an item picked after it.
+  // Picking the item already on screen changes nothing (and doesn't bring the panels to life).
   const latest = useRef<string | null>(null);
+  const current = useRef(state.itemId);
+  useEffect(() => {
+    current.current = state.itemId;
+  }, [state.itemId]);
   const show = useCallback(
     (id: string) => {
       latest.current = id;
       loadItem(id).then(
         (next) => {
-          if (latest.current === id) dispatch({ type: "select", item: next });
+          if (latest.current === id && next.id !== current.current) {
+            act({ type: "select", item: next });
+          }
         },
         // Nothing to switch to; picking it again retries the request.
         () => {},
       );
     },
-    [dispatch],
+    [act],
   );
 
   const select = useCallback(
@@ -73,9 +142,15 @@ export function Playground() {
     track("playground_open", { itemId: start.itemId, shared: start.link !== null });
   }, [start]);
 
-  // Follow ?item= when it changes from outside (links within the site).
+  // Follow ?item= when it changes from outside (links within the site). Next also reports this
+  // page's own replaceState calls (below), in a transition that can arrive after a later pick
+  // and would switch back: the item this page last wrote, or a value the address bar no longer
+  // holds, is not followed.
+  const written = useRef(start.itemId);
   useEffect(() => {
-    if (requested && getInfo(requested)) show(requested);
+    const inAddressBar = new URLSearchParams(window.location.search).get("item");
+    if (!requested || requested === written.current || requested !== inAddressBar) return;
+    if (getInfo(requested)) show(requested);
   }, [requested, show]);
 
   // Small screens: the props bottom sheet. Opening moves focus into it, closing moves it back.
@@ -94,7 +169,8 @@ export function Playground() {
     document
       .getElementById("pg-preview")
       ?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
-  }, [sheetOpen]);
+    // Once live: the controls (and their Done button) may still be loading when it opens.
+  }, [sheetOpen, live]);
 
   const localImages = hasLocalImages(state.committed);
   const url = useMemo(() => {
@@ -115,10 +191,11 @@ export function Playground() {
   }, [item, state.itemId, state.committed, state.theme, state.view, state.size]);
 
   useEffect(() => {
+    written.current = state.itemId;
     if (url !== window.location.pathname + window.location.search) {
       window.history.replaceState(null, "", url);
     }
-  }, [url]);
+  }, [url, state.itemId]);
 
   return (
     <div className="grid min-h-[calc(100dvh-57px)] grid-cols-1 lg:h-[calc(100dvh-57px)] lg:grid-cols-[240px_minmax(0,1fr)_minmax(320px,380px)]">
@@ -138,9 +215,11 @@ export function Playground() {
             />
           </div>
         </header>
-        <Toolbar item={item} state={state} dispatch={dispatch} />
-        <PreviewArea item={item} state={state} dispatch={dispatch} />
-        <CodePanel item={item} state={state} />
+        <Toolbar item={item} state={state} dispatch={act} />
+        <PreviewArea item={item} state={state} dispatch={act} />
+        <Island live={live}>
+          <CodePanel item={item} state={state} />
+        </Island>
       </main>
       {/* Large screens: the right column. Small screens: a bottom sheet over the page, opened
           from the "Edit props" button, with the preview still visible above it. */}
@@ -157,13 +236,15 @@ export function Playground() {
             : "max-lg:invisible max-lg:translate-y-full max-lg:motion-safe:transition-[transform,visibility]"
         }`}
       >
-        <ControlsPanel
-          item={item}
-          state={state}
-          dispatch={dispatch}
-          onClose={closeSheet}
-          closeRef={doneRef}
-        />
+        <Island live={live}>
+          <ControlsPanel
+            item={item}
+            state={state}
+            dispatch={act}
+            onClose={closeSheet}
+            closeRef={doneRef}
+          />
+        </Island>
       </aside>
       <button
         ref={toggleRef}

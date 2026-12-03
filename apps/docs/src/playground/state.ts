@@ -7,7 +7,7 @@
 import type { ThemePresetName } from "@framekit/kit/theme";
 import { useEffect, useMemo, useReducer } from "react";
 import { loadedItem, type PlaygroundItem } from "./catalog";
-import { formOf } from "./form";
+import { formOf, initialOf } from "./form";
 import { DEFAULT_VIEW, startingSize, startingTheme, type ShareState, type View } from "./share";
 import { errorsOf, setIn, type Errors, type Path, type Values } from "./values";
 
@@ -48,7 +48,7 @@ type Action =
 export const DEFAULT_THEME: ThemePresetName = "dark";
 
 function freshFor(item: PlaygroundItem, theme: ThemePresetName) {
-  const initial = formOf(item).initial;
+  const initial = initialOf(item);
   return {
     itemId: item.id,
     draft: initial,

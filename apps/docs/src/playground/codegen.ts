@@ -12,7 +12,9 @@ import { SITE_URL } from "@/lib/site";
 import type { ComponentItem, PlaygroundItem, Size, TemplateItem } from "./catalog";
 import type { Field } from "./fields";
 import { formOf, splitTiming } from "./form";
-import { sameValue, type Values } from "./values";
+import { hasLocalImages, isLocal, sameValue, type Values } from "./values";
+
+export { hasLocalImages };
 
 export type CodeTabId = "web" | "remotion" | "json" | "install" | "render";
 export type CodeLang = "tsx" | "json" | "bash";
@@ -29,16 +31,6 @@ export const LOCAL_IMAGE_PLACEHOLDER = "/your-image.png";
 
 const WIDTH = 90;
 const IDENT = /^[A-Za-z_$][\w$]*$/;
-
-const isLocal = (v: unknown): v is string => typeof v === "string" && v.startsWith("blob:");
-
-/** True if any string in `value` is a local object URL. */
-export function hasLocalImages(value: unknown): boolean {
-  if (isLocal(value)) return true;
-  if (Array.isArray(value)) return value.some(hasLocalImages);
-  if (value && typeof value === "object") return Object.values(value).some(hasLocalImages);
-  return false;
-}
 
 // ---------------------------------------------------------------------------------------------
 // Values → JavaScript source

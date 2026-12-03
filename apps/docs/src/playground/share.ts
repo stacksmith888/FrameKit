@@ -7,7 +7,7 @@ import { presetNames, type ThemePresetName } from "@framekit/kit/theme";
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from "lz-string";
 import { z } from "zod";
 import { getInfo, loadItem, type ItemInfo, type PlaygroundItem } from "./catalog";
-import { formOf } from "./form";
+import { formOf, initialOf } from "./form";
 import { getIn, sameValue, type Path, type Values } from "./values";
 
 export const VIEWS = ["web", "video", "split"] as const;
@@ -84,7 +84,7 @@ export function encodeShare(
   state: ShareState,
   defaultTheme: ThemePresetName,
 ): string | null {
-  const initial = formOf(item).initial;
+  const initial = initialOf(item);
   const props = propsDiff(withoutLocalImages(state.values, initial) as Values, initial);
   const plain =
     Object.keys(props).length === 0 &&

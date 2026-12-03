@@ -23,6 +23,14 @@ const TIMING_META: MetaMap = {
 /** Template props the toolbar owns. */
 export const TOOLBAR_KEYS = ["theme"] as const;
 
+/**
+ * The values a fresh (or reset) form starts from: formOf(item).initial without building the
+ * form's fields (which the page skips until the controls are live, see ui/Island.tsx).
+ */
+export function initialOf(item: PlaygroundItem): Props {
+  return item.kind === "component" ? { ...item.defaultProps, ...item.timing } : item.defaultProps;
+}
+
 const cache = new Map<string, Form>();
 
 export function formOf(item: PlaygroundItem): Form {
@@ -37,7 +45,7 @@ export function formOf(item: PlaygroundItem): Form {
       schema,
       fields,
       sections: sectionsOf(fields, meta),
-      initial: { ...item.defaultProps, ...item.timing },
+      initial: initialOf(item),
     };
   } else {
     const fields = fieldsOf(item.schema, undefined, [...TOOLBAR_KEYS]);
@@ -45,7 +53,7 @@ export function formOf(item: PlaygroundItem): Form {
       schema: item.schema,
       fields,
       sections: sectionsOf(fields),
-      initial: item.defaultProps,
+      initial: initialOf(item),
     };
   }
   cache.set(item.id, form);

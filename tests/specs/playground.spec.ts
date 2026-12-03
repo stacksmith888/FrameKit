@@ -116,6 +116,15 @@ test.describe("playground", () => {
     await expect(page).toHaveURL(/[?&]item=line-chart/);
   });
 
+  test("controls work from the first keystroke, before their code has loaded", async ({ page }) => {
+    // Until the visitor interacts, the controls are the server's HTML (see Island.tsx). Typing
+    // straight into one (no pointer first) must still reach the preview.
+    await page.goto("/playground?item=counter");
+    await page.getByRole("spinbutton", { name: "To" }).fill("4321");
+    await expect(page.getByTestId("pg-web")).toContainText("$4,321", { timeout: 10_000 });
+    await expect(page.getByRole("spinbutton", { name: "To" })).toHaveValue("4321");
+  });
+
   test("free items have no watermark", async ({ page }) => {
     await page.goto("/playground?item=counter");
     await expect(page.getByTestId("pg-video")).toBeVisible();

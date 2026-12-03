@@ -100,3 +100,13 @@ export function sameValue(a: unknown, b: unknown): boolean {
     sameValue((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]),
   );
 }
+
+export const isLocal = (v: unknown): v is string => typeof v === "string" && v.startsWith("blob:");
+
+/** True if any string in `value` is a local object URL. */
+export function hasLocalImages(value: unknown): boolean {
+  if (isLocal(value)) return true;
+  if (Array.isArray(value)) return value.some(hasLocalImages);
+  if (value && typeof value === "object") return Object.values(value).some(hasLocalImages);
+  return false;
+}
