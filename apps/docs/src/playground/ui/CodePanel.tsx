@@ -13,7 +13,10 @@ import { isCodeLocked, PLACEHOLDER_CODE, UNLOCK_HREF } from "../gating";
 import type { PlaygroundState } from "../state";
 import { useHighlighted } from "./highlight";
 
-const FRAME = "overflow-hidden rounded-xl border border-slate-800 bg-[#0d1117] text-slate-200";
+// shrink-0: the playground's middle column is a fixed-height flex column that scrolls; a panel
+// that shrank to fit would cut the code off (its own scrolling area never gets shorter).
+const FRAME =
+  "shrink-0 overflow-hidden rounded-xl border border-slate-800 bg-[#0d1117] text-slate-200";
 const CODE_AREA =
   "max-h-[480px] min-h-48 overflow-auto p-4 font-mono text-[13px] leading-relaxed [&_pre]:m-0 [&_pre]:!bg-transparent";
 

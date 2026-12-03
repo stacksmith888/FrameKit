@@ -76,7 +76,7 @@ export function Toolbar({
 }) {
   return (
     <div
-      className="flex flex-wrap items-center gap-x-4 gap-y-2"
+      className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2"
       aria-label="Preview options"
       role="toolbar"
     >
@@ -361,7 +361,7 @@ export function PreviewArea({
   return (
     <div
       id="pg-preview"
-      className={`grid gap-6 rounded-xl p-4 transition-colors ${state.view === "split" ? "xl:grid-cols-2" : ""} ${
+      className={`grid shrink-0 gap-6 rounded-xl p-4 transition-colors ${state.view === "split" ? "xl:grid-cols-2" : ""} ${
         state.pageBg === "dark"
           ? "bg-slate-950 text-slate-200 [&_code]:text-slate-400"
           : "bg-slate-100 text-slate-900"

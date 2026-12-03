@@ -236,6 +236,33 @@ test.describe("playground", () => {
   });
 });
 
+test("the whole code is readable on a short screen: the panel is never cut off", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/playground?item=year-in-review");
+  const panel = code(page);
+  for (const tab of ["Web", "Remotion", "Props JSON", "Install", "Render"]) {
+    const button = panel.getByRole("tab", { name: tab, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-selected", "true");
+    // The code area sits whole inside the panel, and its last line can be scrolled to.
+    await expect
+      .poll(
+        () =>
+          panel.evaluate((el) => {
+            const a = el.querySelector<HTMLElement>('[role="tabpanel"] > div')!;
+            const inside =
+              a.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom + 1;
+            a.scrollTop = a.scrollHeight;
+            return inside && Math.abs(a.scrollTop + a.clientHeight - a.scrollHeight) <= 1;
+          }),
+        { message: tab },
+      )
+      .toBe(true);
+  }
+});
+
 test.describe("playground on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

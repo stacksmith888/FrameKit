@@ -229,7 +229,7 @@ export function Playground({ start }: { start: PlaygroundStart }) {
     >
       <main className="order-1 flex min-w-0 flex-col gap-4 overflow-y-auto p-4 max-lg:pb-24 lg:order-2 lg:p-6">
         <Island live={live}>
-          <header className="flex flex-wrap items-center gap-3">
+          <header className="flex shrink-0 flex-wrap items-center gap-3">
             <h1 className="m-0 text-2xl font-bold tracking-tight">{item.title}</h1>
             <TierBadge tier={item.tier} />
             <span className="text-sm text-slate-500">{item.category}</span>
