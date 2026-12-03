@@ -12,8 +12,9 @@ is built and tested by `pnpm check`, `pnpm test:e2e` and CI.
 
 ## Templates (when a template's props or look change)
 
-The templates ship inside `@framekit/cli` (`packages/cli/templates/`, copied from the studio's
-`build-automation/` when the CLI is built), so a template change is a CLI release.
+The templates ship inside `@framekit/cli` as one Remotion bundle (`packages/cli/templates/`,
+copied from the studio's `build-automation/` when the CLI is built), so a template change is a
+CLI release. A new template also goes in `apps/studio/src/automation/index.tsx`.
 
 1. Bump the template's version in `apps/studio/src/automation/versions.ts` and the same entry in
    `packages/cli/src/bundle/versions.ts` (a test fails if they differ).
@@ -24,9 +25,8 @@ The templates ship inside `@framekit/cli` (`packages/cli/templates/`, copied fro
 1. Bump `packages/cli/package.json`'s version; update its README if behavior changed.
 2. `pnpm check` and `pnpm test:e2e`.
 3. `pnpm build && cd packages/cli && npm pack --dry-run`: check that the file list is `dist/`,
-   `schema/`, `templates/changelog/`, `templates/stats-recap/`, `templates/LICENSE.md`,
-   `README.md`, `LICENSE` and
-   `package.json`. `prepack` refuses to pack if a template was not built.
+   `schema/`, `templates/` (one bundle with `index.html` and `LICENSE.md`), `README.md`,
+   `LICENSE` and `package.json`. `prepack` refuses to pack if the templates were not built.
 4. `npm publish --access public` from `packages/cli`, with the npm token.
 
 ## GitHub Action

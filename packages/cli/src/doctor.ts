@@ -104,7 +104,7 @@ function checkBundle(bundleDir: string | undefined): Check {
       : {
           name: "Templates",
           status: "fail",
-          detail: `this build of the CLI has no ${missing.join(", ")} template`,
+          detail: "this build of the CLI has no templates",
           fix: "Reinstall @framekit/cli, or pass --bundle <dir> with a template bundle folder.",
         };
   }

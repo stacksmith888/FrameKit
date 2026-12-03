@@ -121,7 +121,6 @@ jobs:
         run: >
           node packages/cli/dist/bin.js render changelog --release v2.4.0
           --notes-file packages/cli/test/fixtures/github-generated.md
-          --bundle apps/studio/build-automation/changelog
           --sizes landscape --preview-seconds 3
           --out framekit-out --json framekit-out/result.json
       - run: test -s framekit-out/poster-landscape.png && ls framekit-out/*.mp4 && cat framekit-out/result.json

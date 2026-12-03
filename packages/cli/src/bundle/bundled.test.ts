@@ -1,19 +1,16 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { bundledTemplate, TEMPLATES_DIR } from "./bundled.js";
 
 describe("bundled templates", () => {
-  it("are found in the package's templates folder", () => {
+  it("are one bundle in the package's templates folder", () => {
     const root = mkdtempSync(path.join(os.tmpdir(), "fk-templates-"));
-    mkdirSync(path.join(root, "changelog"));
-    writeFileSync(path.join(root, "changelog", "index.html"), "<html></html>");
-    expect(bundledTemplate("changelog", root)).toEqual({
-      dir: path.join(root, "changelog"),
-      id: "changelog@1.0.0",
-    });
-    expect(() => bundledTemplate("stats-recap", root)).toThrow(/no stats-recap template.*--bundle/);
+    expect(() => bundledTemplate("stats-recap", root)).toThrow(/no templates.*--bundle/);
+    writeFileSync(path.join(root, "index.html"), "<html></html>");
+    expect(bundledTemplate("changelog", root)).toEqual({ dir: root, id: "changelog@1.0.0" });
+    expect(bundledTemplate("stats-recap", root)).toEqual({ dir: root, id: "stats-recap@1.0.0" });
   });
 
   it("are published with the package", () => {

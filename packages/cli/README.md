@@ -20,8 +20,8 @@ Output, in `framekit-out/` (or `--out`):
 
 ## Templates
 
-The video templates (Changelog and Stats Recap) ship inside this package, in `templates/`, so
-nothing is downloaded and no account or key is needed. `--bundle <dir>` (or
+The video templates (Changelog and Stats Recap) ship inside this package, in `templates/` (one
+Remotion bundle holding both), so nothing is downloaded and no account or key is needed. `--bundle <dir>` (or
 `FRAMEKIT_BUNDLE_DIR`) renders another bundle folder instead, such as one you built from the
 FrameKit studio after changing a template.
 
@@ -176,13 +176,12 @@ License (https://remotion.dev/pricing). Rendering in CI counts as using Remotion
 ## Development
 
 ```sh
-pnpm --filter @framekit/studio build:automation   # apps/studio/build-automation/<slug>
+pnpm --filter @framekit/studio build:automation   # apps/studio/build-automation/
 pnpm --filter @framekit/cli build                # copies them into templates/
 pnpm --filter @framekit/cli test
-pnpm --filter @framekit/cli gen:schema        # after changing src/config/schema.ts
-pnpm --filter @framekit/studio build:automation   # apps/studio/build-automation/<slug>
+pnpm --filter @framekit/cli gen:schema           # after changing src/config/schema.ts
 node packages/cli/dist/bin.js render changelog --release v2.4.0 \
-  --notes-file packages/cli/test/fixtures/github-generated.md --bundle apps/studio/build-automation/changelog
+  --notes-file packages/cli/test/fixtures/github-generated.md
 ```
 
 `src/changelog/template-schema.ts` mirrors the Changelog template's schema and
