@@ -43,7 +43,6 @@ export type TemplateData = DataBase & {
   kind: "template";
   tier: "pro";
   category: "Video templates";
-  description: string;
   /** `pnpm render:<script>` */
   script: string;
   /** Seconds into the video that make a good still (the docs poster frame). */
@@ -98,7 +97,6 @@ const templates: TemplateData[] = TEMPLATE_INFO.map((info) => {
     id: info.slug,
     name: info.id,
     title: info.title,
-    description: info.description,
     script: info.script,
     category: "Video templates",
     tier: "pro",
