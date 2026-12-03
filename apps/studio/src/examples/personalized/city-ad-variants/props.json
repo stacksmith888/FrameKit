@@ -1,0 +1,19 @@
+{
+  "theme": "light",
+  "accent": "#16a34a",
+  "brand": {
+    "name": "Bramblebox",
+    "tagline": "Groceries in 30 minutes",
+    "url": "bramblebox.example"
+  },
+  "note": "Fictional service · sample prices",
+  "city": {
+    "id": "lisbon",
+    "city": "Lisbon",
+    "country": "Portugal",
+    "lat": 38.72,
+    "lng": -9.14,
+    "headline": "Dinner in Alfama, on its way.",
+    "deliveryFee": "€2.99"
+  }
+}

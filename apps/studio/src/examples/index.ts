@@ -12,6 +12,8 @@ import { example as captionsCharByChar } from "./social-captions/captions-char-b
 import { example as captionsWordByWord } from "./social-captions/captions-word-by-word";
 import { example as podcastAudiogram } from "./social-captions/podcast-audiogram";
 import { example as tipsListicle } from "./social-captions/tips-listicle";
+import { example as cityAdVariants } from "./personalized/city-ad-variants";
+import { example as yearInReviewBatch } from "./personalized/year-in-review-batch";
 import { example as channelIntro } from "./motion-graphics/channel-intro";
 import { example as eventCountdown } from "./motion-graphics/event-countdown";
 import { example as interviewLowerThirds } from "./motion-graphics/interview-lower-thirds";
@@ -35,6 +37,8 @@ export const EXAMPLE_MODULES: Record<string, ExampleModule> = {
   "captions-char-by-char": captionsCharByChar as unknown as ExampleModule,
   "tips-listicle": tipsListicle as unknown as ExampleModule,
   "podcast-audiogram": podcastAudiogram as unknown as ExampleModule,
+  "year-in-review-batch": yearInReviewBatch as unknown as ExampleModule,
+  "city-ad-variants": cityAdVariants as unknown as ExampleModule,
 };
 
 export * from "./catalog";

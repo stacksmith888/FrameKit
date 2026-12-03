@@ -21,6 +21,7 @@ const EXAMPLES: Record<string, string[]> = {
     "tips-listicle",
     "podcast-audiogram",
   ],
+  personalized: ["year-in-review-batch", "city-ad-variants"],
 };
 const ALL = Object.values(EXAMPLES).flat();
 
@@ -194,6 +195,32 @@ test("a video example plays its recording in the Player", async ({ page }) => {
   await page.getByRole("button", { name: "Play the Screen recording explainer example" }).click();
   await clip;
   expect(errors).toEqual([]);
+});
+
+test("a batch example shows sample outputs, its data and the batch command", async ({ page }) => {
+  await page.goto("/examples/year-in-review-batch");
+  const section = page.getByRole("region", { name: "One video per row" });
+  const samples = section.getByRole("list", { name: "Sample outputs" }).getByRole("img");
+  await expect(samples).toHaveCount(3);
+  await expect(samples.first()).toHaveAttribute("alt", "The video for Amara L.");
+  const table = section.getByRole("table", { name: "The first rows of customers.csv" });
+  await expect(table.getByRole("columnheader")).toHaveText([
+    "id",
+    "name",
+    "visits",
+    "favorite_drink",
+    "top_month",
+    "total_points",
+  ]);
+  await expect(table.getByRole("row")).toHaveCount(7);
+  await expect(section.getByText("…and 44 more rows.")).toBeVisible();
+  await expect(
+    section.getByText("pnpm examples:batch year-in-review-batch --limit 10").first(),
+  ).toBeVisible();
+  await expect(section.getByRole("link", { name: "Remotion Company License" })).toHaveAttribute(
+    "href",
+    "https://remotion.dev/pricing",
+  );
 });
 
 test("the gallery is linked from the nav, the home page and component pages", async ({ page }) => {

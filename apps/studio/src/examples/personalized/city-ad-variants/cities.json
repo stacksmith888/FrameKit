@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lisbon",
+    "city": "Lisbon",
+    "country": "Portugal",
+    "lat": 38.72,
+    "lng": -9.14,
+    "headline": "Dinner in Alfama, on its way.",
+    "deliveryFee": "€2.99"
+  },
+  {
+    "id": "porto",
+    "city": "Porto",
+    "country": "Portugal",
+    "lat": 41.15,
+    "lng": -8.61,
+    "headline": "From the market to the Ribeira.",
+    "deliveryFee": "€2.99"
+  },
+  {
+    "id": "madrid",
+    "city": "Madrid",
+    "country": "Spain",
+    "lat": 40.42,
+    "lng": -3.7,
+    "headline": "Late dinner? We're still open.",
+    "deliveryFee": "€3.49"
+  },
+  {
+    "id": "barcelona",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.39,
+    "lng": 2.17,
+    "headline": "Fresh bread before the beach.",
+    "deliveryFee": "€3.49"
+  },
+  {
+    "id": "lyon",
+    "city": "Lyon",
+    "country": "France",
+    "lat": 45.76,
+    "lng": 4.84,
+    "headline": "Your weekly shop, sorted by noon.",
+    "deliveryFee": "€3.99"
+  },
+  {
+    "id": "berlin",
+    "city": "Berlin",
+    "country": "Germany",
+    "lat": 52.52,
+    "lng": 13.4,
+    "headline": "Groceries up four flights of stairs.",
+    "deliveryFee": "€2.49"
+  },
+  {
+    "id": "hamburg",
+    "city": "Hamburg",
+    "country": "Germany",
+    "lat": 53.55,
+    "lng": 9.99,
+    "headline": "Rain or shine, at your door.",
+    "deliveryFee": "€2.49"
+  },
+  {
+    "id": "amsterdam",
+    "city": "Amsterdam",
+    "country": "Netherlands",
+    "lat": 52.37,
+    "lng": 4.9,
+    "headline": "Faster than your bike ride.",
+    "deliveryFee": "€2.99"
+  },
+  {
+    "id": "copenhagen",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "lat": 55.68,
+    "lng": 12.57,
+    "headline": "Everything for a cozy night in.",
+    "deliveryFee": "€3.99"
+  },
+  {
+    "id": "vienna",
+    "city": "Vienna",
+    "country": "Austria",
+    "lat": 48.21,
+    "lng": 16.37,
+    "headline": "Coffee, cake and the rest of the list.",
+    "deliveryFee": "€3.49"
+  }
+]

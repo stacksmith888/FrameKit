@@ -94,7 +94,11 @@ export type ExampleEntry = {
   offlineProps?: Readonly<Record<string, unknown>>;
   /** Templates it is built from or close to, by slug: linked both ways on the docs site. */
   templates?: readonly string[];
-  /** Personalized examples: one video per row of a data file (pnpm examples:batch <id>). */
+  /**
+   * Personalized examples: one video per row of `rows` (a CSV or JSON file in the example's
+   * folder), rendered by pnpm examples:batch <id>. The example's batch.ts says how a row becomes
+   * props.
+   */
   batch?: { rows: string };
 };
 
@@ -374,6 +378,39 @@ export const EXAMPLES: readonly ExampleEntry[] = [
     templates: ["audiogram"],
     missingAudio:
       "The podcast clip itself (about 17 s, in the transcript's timing): set `audio` to your own recording or a CC0 one.",
+  },
+  {
+    id: "year-in-review-batch",
+    title: "Year in review, per customer",
+    category: "personalized",
+    description:
+      "“Your 2026 with Fernwood Coffee”: one vertical video per row of a 50-customer CSV.",
+    sizes: ["vertical"],
+    seconds: 18,
+    components: ["KineticHeadline", "AnimatedCounter", "Enter"],
+    tags: ["personalized", "batch", "csv", "year in review", "wrapped"],
+    seoTitle: "Personalized video with Remotion: batch render a year in review from a CSV",
+    posterSeconds: 6,
+    preview: [3, 8],
+    remix: { item: "year-in-review", label: "Remix the Year in review template" },
+    templates: ["year-in-review"],
+    batch: { rows: "customers.csv" },
+  },
+  {
+    id: "city-ad-variants",
+    title: "City ad variants",
+    category: "personalized",
+    description:
+      "“Now delivering in <city>”: ten square ads from a JSON file, each with a map pin.",
+    sizes: ["square"],
+    seconds: 10,
+    components: ["MapPins", "KineticHeadline", "Enter"],
+    tags: ["personalized", "batch", "json", "ads", "map", "localized"],
+    seoTitle: "Remotion localized ads example: batch render city variants from JSON",
+    posterSeconds: 6,
+    preview: [0.5, 5.5],
+    remix: { item: "map-pins", label: "Remix the MapPins" },
+    batch: { rows: "cities.json" },
   },
 ];
 

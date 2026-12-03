@@ -1,0 +1,17 @@
+{
+  "theme": "midnight",
+  "accent": "#c084fc",
+  "brand": {
+    "name": "Fernwood Coffee",
+    "year": 2026
+  },
+  "note": "Sample data · fictional customer",
+  "customer": {
+    "id": "C001",
+    "name": "Amara L.",
+    "visits": 48,
+    "favorite_drink": "Cappuccino",
+    "top_month": "September",
+    "total_points": 505
+  }
+}

@@ -11,8 +11,10 @@ import {
   componentEntry,
   EXAMPLE_SIZES,
   EXAMPLES,
+  batchRows,
   exampleSources,
   posterSrc,
+  samplePosterSrc,
 } from "@/lib/examples";
 
 type Params = { params: Promise<{ id: string }> };
@@ -40,6 +42,7 @@ export default async function ExamplePage({ params }: Params) {
   if (!e) notFound();
   const category = categoryOf(e);
   const sources = exampleSources(e);
+  const batch = batchRows(e);
   const folder = `apps/studio/src/examples/${e.category}/${e.id}`;
   const compositions = e.sizes.map((s) => `${e.id}-${s}`);
 
@@ -151,7 +154,90 @@ export default async function ExamplePage({ params }: Params) {
         </section>
       </div>
 
-      <section className="fk-below-fold space-y-4" aria-labelledby="source">
+      {batch && (
+        <section className="flex flex-col gap-4" aria-labelledby="one-per-row">
+          <h2 id="one-per-row" className="m-0 text-2xl font-semibold">
+            One video per row
+          </h2>
+          <p className="m-0 text-slate-600">
+            The batch script renders this example once for every row of <code>{batch.file}</code> (
+            {batch.total} rows), each with that row&apos;s data. Three of them:
+          </p>
+          <ul className="m-0 grid grid-cols-3 gap-4 p-0" aria-label="Sample outputs">
+            {batch.samples.map((label, i) => (
+              <li key={i} className="flex list-none flex-col gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a fixed-size still, served as is */}
+                <img
+                  src={samplePosterSrc(e.id, i + 1)}
+                  alt={`The video for ${label}`}
+                  width={EXAMPLE_SIZES[e.sizes[0]!].width / 2}
+                  height={EXAMPLE_SIZES[e.sizes[0]!].height / 2}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full rounded-lg border border-slate-200 bg-slate-950"
+                />
+                <span className="text-sm text-slate-700">{label}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table
+              className="w-full text-left text-sm"
+              aria-label={`The first rows of ${batch.file}`}
+            >
+              <thead className="bg-slate-50 text-slate-600">
+                <tr>
+                  {batch.columns.map((c) => (
+                    <th key={c} className="px-3 py-2 font-mono font-medium">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {batch.rows.map((r, i) => (
+                  <tr key={i} className="border-t border-slate-200">
+                    {r.map((v, j) => (
+                      <td key={j} className="px-3 py-1.5 whitespace-nowrap">
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="m-0 border-t border-slate-200 px-3 py-2 text-sm text-slate-600">
+              …and {batch.total - batch.rows.length} more rows.
+            </p>
+          </div>
+          <CodeBlock
+            lang="bash"
+            title="Render them all"
+            code={[
+              `pnpm examples:batch ${e.id}                 # every row -> out/${e.id}/<slug>.mp4`,
+              `pnpm examples:batch ${e.id} --limit 10      # the first 10`,
+              `pnpm examples:batch ${e.id} --concurrency 2 # two at a time`,
+              `pnpm examples:batch ${e.id} --force         # render existing videos again`,
+            ].join("\n")}
+          />
+          <p className="m-0 text-slate-600">
+            Each row is checked with the Zod schema in <code>batch.ts</code> first; invalid rows are
+            reported and skipped, a failed render doesn&apos;t stop the others, and{" "}
+            <code>out/{e.id}/manifest.json</code> lists every row with its file, length, status and
+            any error.
+          </p>
+          <p className="m-0 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            Rendering many videos is an automation under Remotion&apos;s license. It&apos;s free for
+            individuals and companies of up to 3 people; larger companies need a{" "}
+            <a href="https://remotion.dev/pricing" className="underline">
+              Remotion Company License
+            </a>
+            .
+          </p>
+        </section>
+      )}
+
+      <section className="space-y-4" aria-labelledby="source">
         <h2 id="source" className="m-0 text-2xl font-semibold">
           Source
         </h2>
@@ -167,7 +253,7 @@ export default async function ExamplePage({ params }: Params) {
         />
       </section>
 
-      <section className="fk-below-fold space-y-4">
+      <section className="space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Render</h2>
         <p className="m-0 text-slate-600">From the FrameKit repository:</p>
         <CodeBlock
@@ -195,7 +281,7 @@ export default async function ExamplePage({ params }: Params) {
         </p>
       </section>
 
-      <section className="fk-below-fold space-y-4">
+      <section className="space-y-4">
         <h2 className="m-0 text-2xl font-semibold">Open in Studio</h2>
         <ol className="m-0 space-y-2 pl-5 text-slate-700">
           <li>

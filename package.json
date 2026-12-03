@@ -34,6 +34,7 @@
     "render:launchkit": "pnpm build:kit && pnpm --filter @framekit/studio render:launchkit",
     "examples:render": "pnpm build:kit && pnpm --filter @framekit/studio examples:render",
     "examples:media": "pnpm build:kit && pnpm --filter @framekit/studio examples:media",
+    "examples:batch": "pnpm build:kit && pnpm --filter @framekit/studio examples:batch",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
     "test:e2e": "pnpm --filter @framekit/tests test",
     "fulfill:retry": "pnpm --filter @framekit/docs fulfill:retry"

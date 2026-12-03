@@ -65,6 +65,12 @@ ship no audio. Third-party material they use:
   about fictional languages, a fictional company and a fictional app, labeled "Sample data" in
   each video. The cities in `users-map` are real places with their public coordinates.
 
+### Personalized examples
+
+- `year-in-review-batch/customers.csv` (50 rows) and `city-ad-variants/cities.json` (10 rows):
+  invented for FrameKit. The customers, Fernwood Coffee and Bramblebox are fictional; the cities
+  are real places with their public coordinates, and the delivery fees are made up.
+
 ### Screen recording (screen-recording-explainer)
 
 - `recording.mp4` is rendered by FrameKit from `RecordingSource.tsx` (kit components, sample

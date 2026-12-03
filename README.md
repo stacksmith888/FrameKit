@@ -216,15 +216,25 @@ absolute path, or a path inside `public/`.
 Finished sample videos in `apps/studio/src/examples/<category>/<id>/`, each with `index.tsx` (the
 composition, using the kit through `@framekit/kit/remotion` as your own code would), `schema.ts`
 (Zod), `props.json` (sample data) and a README. They are listed in
-`apps/studio/src/examples/catalog.ts` and shown at `/examples` on the docs site. Brands, people
-and data in them are fictional.
+`apps/studio/src/examples/catalog.ts` and shown at `/examples` on the docs site: 18 examples in
+five categories (motion graphics, data viz, product demos, social captions, personalized).
+Brands, people and data in them are fictional, and invented numbers are labeled "Sample data"
+in the videos. No audio ships; the examples that would have a voice-over list it as missing.
 
 ```bash
 pnpm examples:render channel-intro              # out/examples/channel-intro-landscape.mp4
 pnpm examples:render kinetic-quote --all-sizes  # every size it has
-pnpm examples:render --category=motion-graphics --frames=0-59   # 2-second clips, as CI does
+pnpm examples:render --category=data-viz --frames=0-59 --offline   # 2-second clips, as CI does
 pnpm examples:media                             # re-render the gallery's posters and previews
+pnpm examples:batch year-in-review-batch --limit 10   # one video per CSV row -> out/<id>/
 ```
+
+`examples:batch` bundles once, validates every row with the example's Zod schema, renders each
+with `@remotion/renderer`, skips videos already rendered (`--force` to redo), carries on past
+failures, and writes `out/<id>/manifest.json`. Rendering many videos is an automation under
+Remotion's license: free for individuals and companies up to 3 people; larger companies need a
+Remotion Company License (https://remotion.dev/pricing). `live-weather-api` calls the free
+Open-Meteo API (non-commercial use only); `--offline` uses its recorded response.
 
 In Remotion Studio (`pnpm dev:studio`) they are under **Examples / &lt;category&gt;**.
 

@@ -153,6 +153,9 @@ importers:
       '@remotion/media-utils':
         specifier: 4.0.548
         version: 4.0.548(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@remotion/renderer':
+        specifier: 4.0.548
+        version: 4.0.548(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@remotion/tailwind-v4':
         specifier: 4.0.548
         version: 4.0.548(@remotion/bundler@4.0.548(@swc/helpers@0.5.23)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@rspack/core@2.3.0(@swc/helpers@0.5.23))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.34))

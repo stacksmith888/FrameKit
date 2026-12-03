@@ -14,6 +14,10 @@
     "./examples": "./src/examples/index.ts",
     "./examples/catalog": "./src/examples/catalog.ts",
     "./examples/loaders": "./src/examples/loaders.ts",
+    "./examples/batch-core": {
+      "types": "./scripts/batch/core.d.mts",
+      "default": "./scripts/batch/core.mjs"
+    },
     "./templates": "./src/templates/index.tsx",
     "./templates/meta": "./src/templates/meta.ts",
     "./templates/info": "./src/templates/info.ts",
@@ -55,7 +59,8 @@
     "test": "vitest run",
     "render:posters": "node scripts/render-posters.mjs",
     "examples:render": "node scripts/render-examples.mjs",
-    "examples:media": "node scripts/render-example-media.mjs"
+    "examples:media": "node scripts/render-example-media.mjs",
+    "examples:batch": "node scripts/batch.mjs"
   },
   "dependencies": {
     "@framekit/kit": "workspace:*",
@@ -64,6 +69,7 @@
     "@remotion/google-fonts": "4.0.548",
     "@remotion/media": "4.0.548",
     "@remotion/media-utils": "4.0.548",
+    "@remotion/renderer": "4.0.548",
     "@remotion/tailwind-v4": "4.0.548",
     "@remotion/zod-types": "4.0.548",
     "react": "^19.3.1",

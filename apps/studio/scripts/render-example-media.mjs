@@ -6,6 +6,8 @@
 //     shows (landscape when the example has it, otherwise its first size), half
 //     size, low bitrate, played when a gallery card is hovered or focused:
 //     apps/docs/public/examples/previews/<id>.mp4 (kept under 2 MB; the script fails otherwise)
+//   - for batch examples, a poster of each of the first three rows' videos:
+//     apps/docs/public/examples/posters/<id>-sample-<1..3>.webp
 //
 //   pnpm --filter @framekit/studio examples:media                  # every example
 //   pnpm --filter @framekit/studio examples:media channel-intro    # only these ids
@@ -13,8 +15,9 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { compositionId, EXAMPLE_FPS, examplePath, EXAMPLES } from "../src/examples/catalog.ts";
+import { readRows } from "./batch/core.mjs";
 import { syncExampleData } from "./example-data.mjs";
 
 const studio = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,6 +69,26 @@ for (const e of picked) {
       "--scale=0.5",
       ...propsFlag(e),
     ]);
+  }
+  if (e.batch) {
+    const dir = join(studio, "src/examples", examplePath(e));
+    const { batch } = await import(pathToFileURL(join(dir, "batch.ts")).href);
+    const sample = JSON.parse(readFileSync(join(dir, "props.json"), "utf8"));
+    const rows = readRows(join(dir, e.batch.rows)).slice(0, 3);
+    rows.forEach((raw, i) => {
+      const file = join(tmpdir(), `framekit-example-${e.id}-sample-${i + 1}.json`);
+      writeFileSync(file, JSON.stringify({ ...sample, ...batch.props(batch.row.parse(raw)) }));
+      remotion([
+        "still",
+        bundleDir,
+        compositionId(e.id, e.sizes[0]),
+        join(publicDir, "posters", `${e.id}-sample-${i + 1}.webp`),
+        `--frame=${Math.round(e.posterSeconds * EXAMPLE_FPS)}`,
+        "--image-format=webp",
+        "--scale=0.5",
+        `--props=${file}`,
+      ]);
+    });
   }
   const preview = join(publicDir, "previews", `${e.id}.mp4`);
   const [from, to] = e.preview.map((s) => Math.round(s * EXAMPLE_FPS));

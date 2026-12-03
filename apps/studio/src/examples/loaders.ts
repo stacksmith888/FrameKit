@@ -25,4 +25,6 @@ export const EXAMPLE_LOADERS: Record<string, Loader> = {
   "captions-char-by-char": pick(() => import("./social-captions/captions-char-by-char")),
   "tips-listicle": pick(() => import("./social-captions/tips-listicle")),
   "podcast-audiogram": pick(() => import("./social-captions/podcast-audiogram")),
+  "year-in-review-batch": pick(() => import("./personalized/year-in-review-batch")),
+  "city-ad-variants": pick(() => import("./personalized/city-ad-variants")),
 };

@@ -10,6 +10,7 @@ import {
   examplePath,
   type ExampleEntry,
 } from "@framekit/studio/examples/catalog";
+import { readRows } from "@framekit/studio/examples/batch-core";
 import { catalog, type CatalogEntry } from "./catalog";
 
 export { EXAMPLE_CATEGORIES, EXAMPLE_SIZES, EXAMPLES, type ExampleEntry };
@@ -69,3 +70,25 @@ export const formatSeconds = (s: number) => `${Number.isInteger(s) ? s : s.toFix
 
 export const posterSrc = (id: string, size: string) => `/examples/posters/${id}-${size}.webp`;
 export const previewSrc = (id: string) => `/examples/previews/${id}.mp4`;
+
+/** The three sample videos' posters of a batch example (its first three rows). */
+export const SAMPLE_COUNT = 3;
+export const samplePosterSrc = (id: string, n: number) =>
+  `/examples/posters/${id}-sample-${n}.webp`;
+
+/** A batch example's data file, for the preview table: its columns, first rows and size. */
+export function batchRows(e: ExampleEntry, show = 6) {
+  if (!e.batch) return null;
+  const rows = readRows(join(EXAMPLES_DIR, examplePath(e), e.batch.rows));
+  const columns = Object.keys(rows[0] ?? {});
+  // A row's name for captions: its first text column other than the id.
+  const labelKey =
+    columns.find((c) => c !== "id" && typeof rows[0]?.[c] === "string") ?? columns[0]!;
+  return {
+    file: e.batch.rows,
+    columns,
+    rows: rows.slice(0, show).map((r) => columns.map((c) => String(r[c] ?? ""))),
+    total: rows.length,
+    samples: rows.slice(0, SAMPLE_COUNT).map((r) => String(r[labelKey] ?? "")),
+  };
+}

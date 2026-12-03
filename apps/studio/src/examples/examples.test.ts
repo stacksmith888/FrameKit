@@ -22,7 +22,10 @@ import {
 import { usersMapSchema, topCity, totalUsers } from "./data-viz/users-map/schema";
 import { forecastFrom, forecastUrl, skyOf } from "./data-viz/live-weather-api/schema";
 import fixture from "./data-viz/live-weather-api/fixture.json";
+import { readRows } from "../../scripts/batch/core.mjs";
 import { EXAMPLE_MODULES } from "./index";
+import { batch as cityAdBatch } from "./personalized/city-ad-variants/batch";
+import { batch as yearInReviewBatch } from "./personalized/year-in-review-batch/batch";
 import { typedLength } from "./social-captions/captions-char-by-char/CharCaptions";
 import { wordByWordSchema } from "./social-captions/captions-word-by-word/schema";
 import { envelopeFromTranscript } from "./social-captions/podcast-audiogram/schema";
@@ -470,5 +473,61 @@ describe("social captions", () => {
     expect(env).toHaveLength(84);
     expect(env[6]!).toBeGreaterThan(0.3);
     expect(env[27]!).toBeLessThan(0.1);
+  });
+});
+
+describe.each(EXAMPLES.filter((e) => e.batch).map((e) => [e.id, e] as const))(
+  "%s (batch)",
+  (id, e) => {
+    const dir = join(here, examplePath(e));
+
+    it("every row of its data file passes the row schema, with a unique file name", () => {
+      const batches: Record<string, typeof yearInReviewBatch | typeof cityAdBatch> = {
+        "year-in-review-batch": yearInReviewBatch,
+        "city-ad-variants": cityAdBatch,
+      };
+      const batch = batches[id] as unknown as {
+        row: { parse: (r: unknown) => never };
+        slug: (r: never) => string;
+        props: (r: never) => Record<string, unknown>;
+      };
+      expect(batch, "add the example's batch.ts here").toBeDefined();
+      const rows = readRows(join(dir, e.batch!.rows));
+      const slugs = rows.map((raw: unknown) => batch.slug(batch.row.parse(raw)));
+      expect(new Set(slugs).size).toBe(rows.length);
+      // Each row's props make a valid video.
+      const m = EXAMPLE_MODULES[id]!;
+      for (const raw of rows) {
+        const r = m.schema.safeParse({ ...m.props, ...batch.props(batch.row.parse(raw)) });
+        expect(r.error?.issues ?? []).toEqual([]);
+      }
+    });
+
+    it("has three sample posters and the Remotion license note in its README", () => {
+      for (const n of [1, 2, 3])
+        expect(existsSync(join(docsPublic, "posters", `${id}-sample-${n}.webp`))).toBe(true);
+      const readme = readFileSync(join(dir, "README.md"), "utf8");
+      expect(readme).toContain(`pnpm examples:batch ${id}`);
+      expect(readme).toContain("https://remotion.dev/pricing");
+    });
+  },
+);
+
+describe("year-in-review-batch data", () => {
+  it("has 50 fictional customers with the columns the brief lists", () => {
+    const rows = readRows(join(here, "personalized/year-in-review-batch/customers.csv"));
+    expect(rows).toHaveLength(50);
+    expect(Object.keys(rows[0]!)).toEqual([
+      "id",
+      "name",
+      "visits",
+      "favorite_drink",
+      "top_month",
+      "total_points",
+    ]);
+  });
+
+  it("has 10 cities for the city ads", () => {
+    expect(readRows(join(here, "personalized/city-ad-variants/cities.json"))).toHaveLength(10);
   });
 });

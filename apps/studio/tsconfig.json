@@ -6,5 +6,5 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["src", "remotion.config.ts"]
+  "include": ["src", "scripts/**/*.ts", "scripts/**/*.d.mts", "remotion.config.ts"]
 }
