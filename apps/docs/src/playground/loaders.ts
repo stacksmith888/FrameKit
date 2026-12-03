@@ -97,6 +97,32 @@ export const WEB_LOADERS: Record<ComponentName, () => Promise<AnyComponent>> = {
     import("@framekit/kit/web/AudioWaveform").then(
       (m) => m.AudioWaveform as unknown as AnyComponent,
     ),
+  ChatConversation: () =>
+    import("@framekit/kit/web/ChatConversation").then(
+      (m) => m.ChatConversation as unknown as AnyComponent,
+    ),
+  TerminalTyper: () =>
+    import("@framekit/kit/web/TerminalTyper").then(
+      (m) => m.TerminalTyper as unknown as AnyComponent,
+    ),
+  NotificationStack: () =>
+    import("@framekit/kit/web/NotificationStack").then(
+      (m) => m.NotificationStack as unknown as AnyComponent,
+    ),
+  DashboardMockup: () =>
+    import("@framekit/kit/web/DashboardMockup").then(
+      (m) => m.DashboardMockup as unknown as AnyComponent,
+    ),
+  SocialPostCard: () =>
+    import("@framekit/kit/web/SocialPostCard").then(
+      (m) => m.SocialPostCard as unknown as AnyComponent,
+    ),
+  CameraZoom: () =>
+    import("@framekit/kit/web/CameraZoom").then((m) => m.CameraZoom as unknown as AnyComponent),
+  SpotlightMask: () =>
+    import("@framekit/kit/web/SpotlightMask").then(
+      (m) => m.SpotlightMask as unknown as AnyComponent,
+    ),
 };
 
 /** Remotion adapter of each component. */
@@ -215,6 +241,34 @@ export const REMOTION_LOADERS: Record<ComponentName, () => Promise<AnyComponent>
     import("@framekit/kit/remotion/AudioWaveform").then(
       (m) => m.AudioWaveform as unknown as AnyComponent,
     ),
+  ChatConversation: () =>
+    import("@framekit/kit/remotion/ChatConversation").then(
+      (m) => m.ChatConversation as unknown as AnyComponent,
+    ),
+  TerminalTyper: () =>
+    import("@framekit/kit/remotion/TerminalTyper").then(
+      (m) => m.TerminalTyper as unknown as AnyComponent,
+    ),
+  NotificationStack: () =>
+    import("@framekit/kit/remotion/NotificationStack").then(
+      (m) => m.NotificationStack as unknown as AnyComponent,
+    ),
+  DashboardMockup: () =>
+    import("@framekit/kit/remotion/DashboardMockup").then(
+      (m) => m.DashboardMockup as unknown as AnyComponent,
+    ),
+  SocialPostCard: () =>
+    import("@framekit/kit/remotion/SocialPostCard").then(
+      (m) => m.SocialPostCard as unknown as AnyComponent,
+    ),
+  CameraZoom: () =>
+    import("@framekit/kit/remotion/CameraZoom").then(
+      (m) => m.CameraZoom as unknown as AnyComponent,
+    ),
+  SpotlightMask: () =>
+    import("@framekit/kit/remotion/SpotlightMask").then(
+      (m) => m.SpotlightMask as unknown as AnyComponent,
+    ),
 };
 
 /** A template as the playground uses it: its component and its length for a set of props. */
@@ -247,4 +301,12 @@ export const TEMPLATE_LOADERS: Record<string, () => Promise<LoadedTemplate>> = {
     import("@framekit/studio/templates/speaker-announcement").then((m) =>
       asLoaded(m.speakerAnnouncement),
     ),
+  "feature-spotlight": () =>
+    import("@framekit/studio/templates/feature-spotlight").then((m) =>
+      asLoaded(m.featureSpotlight),
+    ),
+  "ai-product-demo": () =>
+    import("@framekit/studio/templates/ai-product-demo").then((m) => asLoaded(m.aiProductDemo)),
+  "app-preview": () =>
+    import("@framekit/studio/templates/app-preview").then((m) => asLoaded(m.appPreview)),
 };

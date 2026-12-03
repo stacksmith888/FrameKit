@@ -60,6 +60,13 @@ export const PRESENTATION: Record<ComponentName, Presentation> = {
   KineticHeadline: { className: "text-[96px] text-center" },
   TickerMarquee: { className: "w-[1100px] text-[30px]" },
   AudioWaveform: { className: "w-[900px] text-[40px]" },
+  ChatConversation: { className: "w-[720px] text-[24px]" },
+  TerminalTyper: { className: "w-[820px] text-[22px]" },
+  NotificationStack: { className: "w-[560px] text-[24px]" },
+  DashboardMockup: { className: "w-[1100px] text-[18px]" },
+  SocialPostCard: { className: "w-[640px] text-[26px]" },
+  CameraZoom: { className: "w-[1000px]" },
+  SpotlightMask: { className: "w-[1000px] text-[22px]" },
 };
 
 /** The browser frame AnimatedCursor moves over. */

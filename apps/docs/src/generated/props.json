@@ -2666,5 +2666,424 @@
       "required": false,
       "description": "Extra classes for the root element."
     }
+  ],
+  "ChatConversation": [
+    {
+      "name": "messages",
+      "type": "ChatMessage[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "\"Assistant\"",
+      "description": "Name in the header."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "description": "Small line under the title, e.g. `\"Online\"`."
+    },
+    {
+      "name": "streaming",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Stream assistant replies word by word (with a typing indicator first)."
+    },
+    {
+      "name": "showHeader",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the header bar."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "the whole conversation",
+      "description": "Accessible description."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "default": "\"18em\"",
+      "description": "Height of the message area, any CSS length. Older messages scroll off the top."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the width and font size here."
+    }
+  ],
+  "TerminalTyper": [
+    {
+      "name": "steps",
+      "type": "TerminalStep[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "required": false,
+      "default": "\"$\"",
+      "description": "Prompt before each command."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "\"Terminal\"",
+      "description": "Title in the window bar."
+    },
+    {
+      "name": "showTitleBar",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the window bar."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "the commands and their output",
+      "description": "Accessible description."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "default": "\"14em\"",
+      "description": "Height of the screen, any CSS length. Older lines scroll off the top."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the width and font size here."
+    }
+  ],
+  "NotificationStack": [
+    {
+      "name": "notifications",
+      "type": "StackNotification[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "visible",
+      "type": "number",
+      "required": false,
+      "default": "3",
+      "description": "Cards shown at full size; older ones tuck behind as a stack."
+    },
+    {
+      "name": "from",
+      "type": "\"top\" | \"bottom\"",
+      "required": false,
+      "default": "\"top\"",
+      "description": "New cards arrive at the top (newest first) or the bottom."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "every notification",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the width and font size here."
+    }
+  ],
+  "DashboardMockup": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "App or page title in the header."
+    },
+    {
+      "name": "nav",
+      "type": "string[]",
+      "required": false,
+      "description": "Sidebar items. Empty: no sidebar."
+    },
+    {
+      "name": "activeNav",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "The highlighted sidebar item."
+    },
+    {
+      "name": "metrics",
+      "type": "DashboardMetric[]",
+      "required": false,
+      "description": "A row of metric tiles above the panels."
+    },
+    {
+      "name": "panelTitles",
+      "type": "string[]",
+      "required": false,
+      "description": "Panel titles, matched to the panels (children) by position."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "required": false,
+      "default": "2",
+      "description": "Number of panel columns."
+    },
+    {
+      "name": "panels",
+      "type": "ReactNode[]",
+      "required": false,
+      "description": "The panels: any content, e.g. kit charts. Each fills one cell of the grid."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "title, metrics and panel titles",
+      "description": "Accessible description."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "required": false,
+      "default": "\"16 / 10\"",
+      "description": "Aspect ratio of the dashboard (CSS)."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the width and font size here."
+    }
+  ],
+  "SocialPostCard": [
+    {
+      "name": "author",
+      "type": "string",
+      "required": true,
+      "description": "Display name."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The post. #hashtags,"
+    },
+    {
+      "name": "handle",
+      "type": "string",
+      "required": false,
+      "description": "Handle, e.g. \"@acme\"."
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "required": false,
+      "description": "Avatar image URL. Empty: initials."
+    },
+    {
+      "name": "verified",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show a check badge after the name."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false,
+      "description": "Time label, e.g. \"2h\" or \"Mar 12\"."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "description": "An attached image URL."
+    },
+    {
+      "name": "replies",
+      "type": "number",
+      "required": false,
+      "description": "Counts that tick up at the end."
+    },
+    {
+      "name": "reposts",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "likes",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "liked",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Fill the like icon with a pop at the end."
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Compact numbers (\"1.2K\")."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "author, post and likes",
+      "description": "Accessible description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the root element. Set the width and font size here."
+    }
+  ],
+  "CameraZoom": [
+    {
+      "name": "regions",
+      "type": "FocusRegion[]",
+      "required": true,
+      "description": "The regions to zoom to, in order."
+    },
+    {
+      "name": "returnToFull",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Zoom back out to the whole content at the end."
+    },
+    {
+      "name": "maxZoom",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "The closest zoom."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of each move."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The content the camera moves over, e.g. a screenshot or a dashboard. It fills the frame."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "the tour's regions",
+      "description": "Accessible description."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "required": false,
+      "default": "\"16 / 10\"",
+      "description": "Aspect ratio of the frame (CSS)."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the frame. Set its width here."
+    }
+  ],
+  "SpotlightMask": [
+    {
+      "name": "spots",
+      "type": "FocusRegion[]",
+      "required": true,
+      "description": "The areas to light up, in order (fractions of the content). Labels caption each one."
+    },
+    {
+      "name": "shape",
+      "type": "\"rounded\" | \"circle\" | \"rect\"",
+      "required": false,
+      "default": "\"rounded\"",
+      "description": "Shape of the light."
+    },
+    {
+      "name": "dim",
+      "type": "number",
+      "required": false,
+      "default": "0.62",
+      "description": "Darkness outside the light, 0..1."
+    },
+    {
+      "name": "padding",
+      "type": "number",
+      "required": false,
+      "default": "0.015",
+      "description": "Extra room around each spot, as a fraction of the content's width."
+    },
+    {
+      "name": "easing",
+      "type": "EasingName",
+      "required": false,
+      "default": "\"easeInOutCubic\"",
+      "description": "Easing of each move."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The content to light up, e.g. a screenshot. It fills the frame."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "the spots' labels",
+      "description": "Accessible description."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "required": false,
+      "default": "\"16 / 10\"",
+      "description": "Aspect ratio of the frame (CSS)."
+    },
+    {
+      "name": "feather",
+      "type": "number",
+      "required": false,
+      "default": "0.8",
+      "description": "Softness of the light's edge, in em."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes for the frame. Set its width here; the font size scales the label."
+    }
   ]
 }

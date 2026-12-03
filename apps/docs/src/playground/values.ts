@@ -58,6 +58,8 @@ export function emptyValue(field: Field): unknown {
       return [];
     case "audioFile":
       return field.schemaDefault ?? "";
+    case "regions":
+      return [];
     case "list":
       return Array.from({ length: field.minItems ?? 0 }, () => emptyValue(field.item));
     case "object":

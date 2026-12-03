@@ -34,6 +34,13 @@ import type { CaptionsViewProps } from "../views/CaptionsView.js";
 import type { KineticHeadlineViewProps } from "../views/KineticHeadlineView.js";
 import type { TickerMarqueeViewProps } from "../views/TickerMarqueeView.js";
 import type { AudioWaveformViewProps } from "../views/AudioWaveformView.js";
+import type { ChatConversationViewProps } from "../views/ChatConversationView.js";
+import type { TerminalTyperViewProps } from "../views/TerminalTyperView.js";
+import type { NotificationStackViewProps } from "../views/NotificationStackView.js";
+import type { DashboardMockupViewProps } from "../views/DashboardMockupView.js";
+import type { SocialPostCardViewProps } from "../views/SocialPostCardView.js";
+import type { CameraZoomViewProps } from "../views/CameraZoomView.js";
+import type { SpotlightMaskViewProps } from "../views/SpotlightMaskView.js";
 
 export const fixtures = {
   Counter: { from: 0, to: 12840, prefix: "$" } satisfies CounterViewProps,
@@ -211,6 +218,54 @@ export const fixtures = {
   AudioWaveform: {
     samples: [0, 0.2, 0.8, 0.5, 0.1, 0, 0.6, 0.9, 0.4, 0.2, 0],
   } satisfies AudioWaveformViewProps,
+  ChatConversation: {
+    title: "Assistant",
+    messages: [
+      { role: "user", text: "Which plan grew fastest?" },
+      { role: "assistant", text: "Team, up 38% in seats." },
+    ],
+  } satisfies ChatConversationViewProps,
+  TerminalTyper: {
+    steps: [
+      { command: "npx acme init", output: ["✓ Wrote acme.config.ts", "✗ No tests found"] },
+      { command: "npm test" },
+    ],
+  } satisfies TerminalTyperViewProps,
+  NotificationStack: {
+    visible: 2,
+    notifications: [
+      { app: "Billing", title: "New subscription", time: "now" },
+      { app: "Deploys", title: "v4.2 is live", body: "Shipped in 3m" },
+      { title: "Signups +32%", icon: "↗" },
+    ],
+  } satisfies NotificationStackViewProps,
+  DashboardMockup: {
+    title: "Acme",
+    nav: ["Overview", "Revenue"],
+    metrics: [{ label: "MRR", value: "$128k", change: 4.7 }],
+    panelTitles: ["Revenue"],
+  } satisfies DashboardMockupViewProps,
+  SocialPostCard: {
+    author: "Mira Osei",
+    handle: "@mira",
+    time: "2h",
+    text: "Shipped with @acme #buildinpublic acme.dev",
+    replies: 4,
+    likes: 1843,
+  } satisfies SocialPostCardViewProps,
+  CameraZoom: {
+    returnToFull: false,
+    regions: [
+      { x: 0.1, y: 0.1, width: 0.4, height: 0.3 },
+      { x: 0.5, y: 0.5, width: 0.5, height: 0.5 },
+    ],
+  } satisfies CameraZoomViewProps,
+  SpotlightMask: {
+    spots: [
+      { x: 0.1, y: 0.1, width: 0.4, height: 0.3, label: "Revenue" },
+      { x: 0.5, y: 0.6, width: 0.4, height: 0.3 },
+    ],
+  } satisfies SpotlightMaskViewProps,
 };
 
 export type FixtureName = keyof typeof fixtures;

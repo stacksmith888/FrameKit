@@ -9,6 +9,8 @@ export type TemplateCopy = {
   outline: string[];
   /** SEO title for the docs page. */
   seoTitle: string;
+  /** A caveat shown under the scenes on the docs page. */
+  note?: string;
 };
 
 export const productLaunchCopy = {
@@ -103,6 +105,48 @@ export const speakerAnnouncementCopy = {
     "LogoReveal, KineticHeadline call to action and the sign-up link",
   ],
   seoTitle: "Speaker announcement video template for React and Remotion",
+} satisfies TemplateCopy;
+
+export const featureSpotlightCopy = {
+  description:
+    "Show off one feature of your product: a kinetic headline, a screenshot in a browser frame with a spotlight moving from part to part, a camera tour zooming into each part with a caption, and a call to action.",
+  seconds: [15, 25],
+  outline: [
+    "KineticHeadline with the feature name and a WordReveal tagline",
+    "BrowserFrame with your screenshot under a SpotlightMask moving over each highlight",
+    "CameraZoom touring the same highlights, each with its caption",
+    "LogoReveal, KineticHeadline call to action and the URL",
+  ],
+  seoTitle: "Feature spotlight video template for React and Remotion",
+} satisfies TemplateCopy;
+
+export const aiProductDemoCopy = {
+  description:
+    "Demo an AI assistant or copilot: a question and a streamed answer in a chat window, the dashboard the answer produced, the same thing from the command line, and a call to action.",
+  seconds: [18, 30],
+  outline: [
+    "KineticHeadline with your opening line",
+    "ChatConversation: typing indicator, then the answer streamed word by word",
+    "DashboardMockup with metrics, a BarChart and a LineChart",
+    "TerminalTyper with your CLI commands and their output (optional)",
+    "LogoReveal, KineticHeadline call to action and the URL",
+  ],
+  seoTitle: "AI product demo video template for React and Remotion",
+} satisfies TemplateCopy;
+
+export const appPreviewCopy = {
+  description:
+    "A vertical-first preview of a mobile app for social feeds and your site: the icon and tagline, each screen in a phone with a caption, notifications arriving, a quote from a user, and where to get the app.",
+  seconds: [15, 30],
+  outline: [
+    "LogoReveal with the app icon and a WordReveal tagline",
+    "PhoneFrame per screen, with a WordReveal caption",
+    "NotificationStack arriving on the phone (optional)",
+    "SocialPostCard with a user's review (optional)",
+    "LogoReveal, KineticHeadline call to action, the URL and availability",
+  ],
+  seoTitle: "App preview video template for React and Remotion",
+  note: "App stores set their own rules for preview videos: sizes per device, length limits, and whether captions, people or device frames may appear. Check the current store guidelines before uploading; this template is made for social feeds and your own site.",
 } satisfies TemplateCopy;
 
 export const testimonialReelCopy = {

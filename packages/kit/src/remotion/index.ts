@@ -49,6 +49,13 @@ export {
   samplesFromAudioData,
   type RemotionAudioWaveformProps,
 } from "./AudioWaveform.js";
+export { ChatConversation, type RemotionChatConversationProps } from "./ChatConversation.js";
+export { TerminalTyper, type RemotionTerminalTyperProps } from "./TerminalTyper.js";
+export { NotificationStack, type RemotionNotificationStackProps } from "./NotificationStack.js";
+export { DashboardMockup, type RemotionDashboardMockupProps } from "./DashboardMockup.js";
+export { SocialPostCard, type RemotionSocialPostCardProps } from "./SocialPostCard.js";
+export { CameraZoom, type RemotionCameraZoomProps } from "./CameraZoom.js";
+export { SpotlightMask, type RemotionSpotlightMaskProps } from "./SpotlightMask.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -85,6 +92,13 @@ export type {
   KineticHeadlineViewProps,
   TickerMarqueeViewProps,
   AudioWaveformViewProps,
+  ChatConversationViewProps,
+  TerminalTyperViewProps,
+  NotificationStackViewProps,
+  DashboardMockupViewProps,
+  SocialPostCardViewProps,
+  CameraZoomViewProps,
+  SpotlightMaskViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

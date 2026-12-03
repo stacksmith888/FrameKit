@@ -9,6 +9,7 @@ function walk(fields: Field[], visit: (f: Field) => void) {
     visit(f);
     if (f.kind === "object") walk(f.fields, visit);
     if (f.kind === "list") walk([f.item], visit);
+    if (f.kind === "regions") walk([f.list], visit);
     if (f.kind === "union") for (const v of f.variants) walk(v.fields, visit);
   }
 }

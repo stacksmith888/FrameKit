@@ -731,6 +731,185 @@ export const Launch = () => (
       </div>
     ),
   },
+  {
+    slug: "chat-conversation",
+    component: "ChatConversation",
+    durationInFrames: 240,
+    render: ({ K, t }) => (
+      <K.ChatConversation
+        title="Acme Assistant"
+        subtitle="Answers from your workspace"
+        messages={[
+          { role: "user", text: "Which plans grew fastest last quarter?" },
+          {
+            role: "assistant",
+            text: "Team grew fastest: +38% in seats, mostly from accounts that started on Pro in January.",
+          },
+          { role: "user", text: "Draft a note for the sales team." },
+          {
+            role: "assistant",
+            text: "Done. I shared “Q3 Team growth” in #sales with the chart and three accounts to call first.",
+          },
+        ]}
+        height="440px"
+        {...t(7, 0.1)}
+        className="w-[760px] text-[24px]"
+      />
+    ),
+  },
+  {
+    slug: "terminal-typer",
+    component: "TerminalTyper",
+    durationInFrames: 165,
+    render: ({ K, t }) => (
+      <K.TerminalTyper
+        title="~/acme"
+        steps={[
+          {
+            command: "npx acme init",
+            output: ["✓ Found a Next.js app", "✓ Wrote acme.config.ts", "✓ Added 3 scripts"],
+          },
+          {
+            command: "npm run acme:deploy",
+            output: ["Building…", "✓ Deployed to acme.app/demo in 4.2s"],
+          },
+        ]}
+        height="330px"
+        {...t(5, 0.1)}
+        className="w-[880px] text-[24px]"
+      />
+    ),
+  },
+  {
+    slug: "notification-stack",
+    component: "NotificationStack",
+    durationInFrames: 135,
+    render: ({ K, t }) => (
+      <K.NotificationStack
+        notifications={[
+          {
+            app: "Billing",
+            title: "New subscription",
+            body: "Northwind upgraded to Team",
+            time: "now",
+            icon: "$",
+          },
+          {
+            app: "Deploys",
+            title: "Production is live",
+            body: "v4.2 shipped in 3m 12s",
+            time: "now",
+            icon: "▲",
+          },
+          {
+            app: "Support",
+            title: "Ticket resolved",
+            body: "“Export to CSV” answered in 4 min",
+            time: "now",
+            icon: "✓",
+          },
+          {
+            app: "Growth",
+            title: "Signups +32% today",
+            body: "Best day this quarter",
+            time: "now",
+            icon: "↗",
+          },
+        ]}
+        {...t(4, 0.1)}
+        className="w-[620px] text-[24px]"
+      />
+    ),
+  },
+  {
+    slug: "dashboard-mockup",
+    component: "DashboardMockup",
+    durationInFrames: 90,
+    render: ({ K, t }) => (
+      <K.DashboardMockup
+        title="Acme"
+        nav={["Overview", "Revenue", "Customers", "Reports", "Settings"]}
+        metrics={[
+          { label: "MRR", value: "$128.4k", change: 4.7 },
+          { label: "Active teams", value: "8,930", change: 3.1 },
+          { label: "Churn", value: "1.8%", change: -0.4 },
+        ]}
+        panelTitles={["Revenue by month", "Signups"]}
+        panels={[
+          <K.BarChart
+            key="bars"
+            data={months.map((label, i) => ({ label, value: [42, 51, 58, 66, 74, 88][i]! }))}
+            height="100%"
+            {...t(1.4, 1)}
+            className="text-[14px]"
+          />,
+          <K.LineChart
+            key="line"
+            series={[{ name: "Signups", values: [120, 180, 160, 240, 310, 380] }]}
+            labels={months}
+            height="100%"
+            {...t(1.6, 1.1)}
+            className="text-[14px]"
+          />,
+        ]}
+        {...t(2.4, 0.1)}
+        className="w-[1140px] text-[18px]"
+      />
+    ),
+  },
+  {
+    slug: "social-post-card",
+    component: "SocialPostCard",
+    durationInFrames: 100,
+    render: ({ K, t }) => (
+      <K.SocialPostCard
+        author="Mira Osei"
+        handle="@mira"
+        verified
+        time="2h"
+        text="We moved our weekly report to @acme and it now writes itself. Two hours back every Monday. #buildinpublic acme.dev/reports"
+        replies={48}
+        reposts={212}
+        likes={1843}
+        {...t(3, 0.1)}
+        className="w-[680px] text-[26px]"
+      />
+    ),
+  },
+  {
+    slug: "camera-zoom",
+    component: "CameraZoom",
+    durationInFrames: 165,
+    render: ({ K, t }) => (
+      <K.CameraZoom
+        regions={[
+          { x: 0.175, y: 0.085, width: 0.28, height: 0.17, label: "MRR" },
+          { x: 0.55, y: 0.3, width: 0.44, height: 0.66, label: "Growth" },
+        ]}
+        {...t(5.2, 0.1)}
+        className="w-[1040px] rounded-[18px] border border-fk-border"
+      >
+        <MockDashboard />
+      </K.CameraZoom>
+    ),
+  },
+  {
+    slug: "spotlight-mask",
+    component: "SpotlightMask",
+    durationInFrames: 150,
+    render: ({ K, t }) => (
+      <K.SpotlightMask
+        spots={[
+          { x: 0.18, y: 0.09, width: 0.27, height: 0.15, label: "Live revenue" },
+          { x: 0.18, y: 0.26, width: 0.8, height: 0.7, label: "Growth, month by month" },
+        ]}
+        {...t(4.5, 0.1)}
+        className="w-[1040px] rounded-[18px] border border-fk-border text-[22px]"
+      >
+        <MockDashboard />
+      </K.SpotlightMask>
+    ),
+  },
 ];
 
 export const demoBySlug = Object.fromEntries(demos.map((d) => [d.slug, d])) as Record<string, Demo>;

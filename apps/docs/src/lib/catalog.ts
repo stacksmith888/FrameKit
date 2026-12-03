@@ -441,6 +441,77 @@ const samples = [0, 0.4, 0.9, 0.6, 0.2 /* … */];`,
     usage: `<AudioWaveform samples={samples} samplesPerSecond={30} />`,
     seconds: 8,
   },
+  "chat-conversation": {
+    summary:
+      "A chat window for AI product demos: user messages pop in, the assistant shows a typing indicator, then its reply streams in word by word.",
+    seoTitle: "AI Chat Animation React Component | Remotion streaming chat",
+    seoDescription:
+      "An animated AI chat for React and Remotion: user messages pop in, a typing indicator, then the assistant's reply streams word by word with a caret. Deterministic, no timers.",
+    usage: `<ChatConversation messages={[{ role: "user", text: "Which plan grew?" }, { role: "assistant", text: "Team, up 38%." }]} {TIMING} />`,
+    seconds: 7,
+  },
+  "terminal-typer": {
+    summary:
+      "A terminal for install and CLI demos: each command types out after the prompt, then its output prints line by line, with success and error lines in color.",
+    seoTitle: "Terminal Typing Animation React Component | Remotion CLI demo",
+    seoDescription:
+      "An animated terminal for React and Remotion: commands type after the prompt, output appears line by line, success and error lines colored. For install and CLI demos.",
+    usage: `<TerminalTyper steps={[{ command: "npx acme init", output: ["✓ Wrote acme.config.ts"] }]} {TIMING} />`,
+    seconds: 5,
+  },
+  "notification-stack": {
+    summary:
+      "Notifications that arrive one after another: each new card lands on top, older ones move down, and past the visible count they tuck into a stack.",
+    seoTitle: "Notification Stack Animation React Component | Remotion notifications",
+    seoDescription:
+      "Animated stacked notifications for React and Remotion: cards arrive one by one, push older ones down and tuck into a stack. Generic, with your own icons and sources.",
+    usage: `<NotificationStack notifications={[{ app: "Billing", title: "New subscription", time: "now" }]} {TIMING} />`,
+    seconds: 4,
+  },
+  "dashboard-mockup": {
+    summary:
+      "A generic SaaS dashboard (sidebar, header, metric tiles) whose panels are slots: drop in kit charts or any React content and they stagger in.",
+    seoTitle: "Dashboard Mockup React Component | Remotion SaaS dashboard",
+    seoDescription:
+      "An animated SaaS dashboard mockup for React and Remotion with slot panels: put kit charts or any component inside. Sidebar, metric tiles and panels stagger in.",
+    setup: `const panels = [
+  <BarChart key="a" data={revenue} />,
+  <LineChart key="b" series={signups} labels={months} />,
+];`,
+    usage: `<DashboardMockup title="Acme" nav={["Overview", "Revenue"]} panelTitles={["Revenue", "Signups"]} panels={panels} {TIMING} />`,
+    seconds: 2.4,
+  },
+  "social-post-card": {
+    summary:
+      "A generic social media post card for testimonials and launch buzz: it rises in, reveals its text with #tags and @mentions highlighted, ticks up its counts and pops the like. No platform's branding.",
+    seoTitle: "Social Post Card Animation React Component | Remotion testimonial post",
+    seoDescription:
+      "An animated, platform-neutral social post card for React and Remotion: text reveal with highlighted tags and mentions, counting replies, reposts and likes, and a like pop.",
+    usage: `<SocialPostCard author="Mira Osei" handle="@mira" text="Shipped it! #buildinpublic" likes={1843} {TIMING} />`,
+    seconds: 3,
+  },
+  "camera-zoom": {
+    summary:
+      "A camera over any content: it zooms and pans from region to region (zoom at an even rate, never past the content's edges), then back out.",
+    seoTitle: "Camera Zoom and Pan React Component | Remotion zoom to region",
+    seoDescription:
+      "Zoom and pan over a screenshot or any React content in React and Remotion: list regions as fractions, the camera tours them smoothly and never shows past the edges.",
+    usage: `<CameraZoom regions={[{ x: 0.1, y: 0.1, width: 0.4, height: 0.3 }]} {TIMING}>
+  <img src="/screenshot.png" alt="" className="h-full w-full object-cover" />
+</CameraZoom>`,
+    seconds: 5,
+  },
+  "spotlight-mask": {
+    summary:
+      "A spotlight for walkthroughs: everything but one area dims, and the light glides from spot to spot with a caption for each.",
+    seoTitle: "Spotlight Highlight React Component | Remotion product walkthrough",
+    seoDescription:
+      "Spotlight parts of a screenshot or any React content in React and Remotion: the rest dims, the light moves from spot to spot with captions. For feature walkthroughs.",
+    usage: `<SpotlightMask spots={[{ x: 0.1, y: 0.1, width: 0.4, height: 0.3, label: "Revenue" }]} {TIMING}>
+  <img src="/screenshot.png" alt="" className="h-full w-full object-cover" />
+</SpotlightMask>`,
+    seconds: 4.5,
+  },
 };
 
 export const catalog: CatalogEntry[] = catalogIndex.map((entry) => {

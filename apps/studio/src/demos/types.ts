@@ -34,6 +34,13 @@ import type {
   KineticHeadlineViewProps,
   TickerMarqueeViewProps,
   AudioWaveformViewProps,
+  ChatConversationViewProps,
+  TerminalTyperViewProps,
+  NotificationStackViewProps,
+  DashboardMockupViewProps,
+  SocialPostCardViewProps,
+  CameraZoomViewProps,
+  SpotlightMaskViewProps,
 } from "@framekit/kit/views";
 import type { ComponentType, ReactNode } from "react";
 
@@ -84,6 +91,13 @@ export type DemoKit = {
   KineticHeadline: C<KineticHeadlineViewProps>;
   TickerMarquee: C<TickerMarqueeViewProps>;
   AudioWaveform: C<AudioWaveformViewProps>;
+  ChatConversation: C<ChatConversationViewProps>;
+  TerminalTyper: C<TerminalTyperViewProps>;
+  NotificationStack: C<NotificationStackViewProps>;
+  DashboardMockup: C<DashboardMockupViewProps>;
+  SocialPostCard: C<SocialPostCardViewProps>;
+  CameraZoom: C<CameraZoomViewProps>;
+  SpotlightMask: C<SpotlightMaskViewProps>;
 };
 
 /** Every component name in the kit, in catalog order. */
@@ -123,6 +137,13 @@ export const KIT_COMPONENTS = [
   "KineticHeadline",
   "TickerMarquee",
   "AudioWaveform",
+  "ChatConversation",
+  "TerminalTyper",
+  "NotificationStack",
+  "DashboardMockup",
+  "SocialPostCard",
+  "CameraZoom",
+  "SpotlightMask",
 ] as const satisfies readonly (keyof DemoKit)[];
 
 /** Builds a demo kit by picking each component from a module (or mapping it). */

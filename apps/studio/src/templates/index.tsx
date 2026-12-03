@@ -1,4 +1,7 @@
 import { Folder } from "remotion";
+import { appPreview } from "./app-preview/AppPreview";
+import { aiProductDemo } from "./ai-product-demo/AIProductDemo";
+import { featureSpotlight } from "./feature-spotlight/FeatureSpotlight";
 import { speakerAnnouncement } from "./speaker-announcement/SpeakerAnnouncement";
 import { audiogram } from "./audiogram/Audiogram";
 import { changelog } from "./changelog/Changelog";
@@ -10,6 +13,9 @@ import { TemplateFolder } from "./TemplateFolder";
 import { yearInReview } from "./year-in-review/YearInReview";
 
 export {
+  appPreview,
+  aiProductDemo,
+  featureSpotlight,
   speakerAnnouncement,
   audiogram,
   changelog,
@@ -30,6 +36,9 @@ export const TEMPLATES = [
   milestoneCelebration,
   audiogram,
   speakerAnnouncement,
+  featureSpotlight,
+  aiProductDemo,
+  appPreview,
 ] as const;
 export { FORMATS, TEMPLATE_FPS, type FormatName } from "./shared/format";
 export type { Template } from "./shared/template";
@@ -46,6 +55,9 @@ export function TemplateCompositions() {
       <TemplateFolder template={milestoneCelebration} />
       <TemplateFolder template={audiogram} />
       <TemplateFolder template={speakerAnnouncement} />
+      <TemplateFolder template={featureSpotlight} />
+      <TemplateFolder template={aiProductDemo} />
+      <TemplateFolder template={appPreview} />
     </Folder>
   );
 }

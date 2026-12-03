@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1900" viewBox="0 0 780 1900" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<rect width="780" height="1900" fill="#0b1020"/>
+<text x="48" y="110" font-size="56" font-weight="800" fill="#e6eaf5">Revenue</text>
+<text x="48" y="160" font-size="28" fill="#8a94ad">Last 30 days</text>
+<rect x="40" y="220" width="700" height="620" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<text x="80" y="320" font-size="72" font-weight="800" fill="#e6eaf5">$84,210</text>
+<text x="80" y="372" font-size="28" font-weight="600" fill="#34d399">+14.2% vs last month</text>
+<polygon points="80,800 80.0,610.0 101.4,585.2 122.8,561.5 144.1,539.9 165.5,521.4 186.9,506.7 208.3,496.2 229.7,490.2 251.0,488.5 272.4,491.0 293.8,496.9 315.2,505.5 336.6,515.8 357.9,526.8 379.3,537.3 400.7,546.2 422.1,552.5 443.4,555.4 464.8,554.4 486.2,548.9 507.6,539.0 529.0,524.8 550.3,506.8 571.7,485.6 593.1,462.1 614.5,437.4 635.9,412.5 657.2,388.6 678.6,366.7 700.0,347.7 700,800" fill="#7c83ff" fill-opacity="0.22"/>
+<polyline points="80.0,610.0 101.4,585.2 122.8,561.5 144.1,539.9 165.5,521.4 186.9,506.7 208.3,496.2 229.7,490.2 251.0,488.5 272.4,491.0 293.8,496.9 315.2,505.5 336.6,515.8 357.9,526.8 379.3,537.3 400.7,546.2 422.1,552.5 443.4,555.4 464.8,554.4 486.2,548.9 507.6,539.0 529.0,524.8 550.3,506.8 571.7,485.6 593.1,462.1 614.5,437.4 635.9,412.5 657.2,388.6 678.6,366.7 700.0,347.7" fill="none" stroke="#7c83ff" stroke-width="6" stroke-linejoin="round"/>
+<rect x="40" y="880" width="700" height="170" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<text x="80" y="955" font-size="34" font-weight="700" fill="#e6eaf5">Team plan</text>
+<text x="80" y="1000" font-size="26" fill="#34d399">+22%</text>
+<text x="700" y="980" font-size="38" font-weight="700" fill="#e6eaf5" text-anchor="end">$41,900</text>
+<rect x="40" y="1080" width="700" height="170" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<text x="80" y="1155" font-size="34" font-weight="700" fill="#e6eaf5">Starter</text>
+<text x="80" y="1200" font-size="26" fill="#34d399">+9%</text>
+<text x="700" y="1180" font-size="38" font-weight="700" fill="#e6eaf5" text-anchor="end">$23,480</text>
+<rect x="40" y="1280" width="700" height="170" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<text x="80" y="1355" font-size="34" font-weight="700" fill="#e6eaf5">Enterprise</text>
+<text x="80" y="1400" font-size="26" fill="#34d399">+6%</text>
+<text x="700" y="1380" font-size="38" font-weight="700" fill="#e6eaf5" text-anchor="end">$15,600</text>
+<rect x="40" y="1480" width="700" height="170" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<text x="80" y="1555" font-size="34" font-weight="700" fill="#e6eaf5">Add-ons</text>
+<text x="80" y="1600" font-size="26" fill="#34d399">+3%</text>
+<text x="700" y="1580" font-size="38" font-weight="700" fill="#e6eaf5" text-anchor="end">$3,230</text>
+</svg>

@@ -35,6 +35,13 @@ import { captionsProps } from "./captions.schema.js";
 import { kineticHeadlineProps } from "./kineticHeadline.schema.js";
 import { tickerMarqueeProps } from "./tickerMarquee.schema.js";
 import { audioWaveformProps } from "./audioWaveform.schema.js";
+import { chatConversationProps } from "./chatConversation.schema.js";
+import { terminalTyperProps } from "./terminalTyper.schema.js";
+import { notificationStackProps } from "./notificationStack.schema.js";
+import { dashboardMockupProps } from "./dashboardMockup.schema.js";
+import { socialPostCardProps } from "./socialPostCard.schema.js";
+import { cameraZoomProps } from "./cameraZoom.schema.js";
+import { spotlightMaskProps } from "./spotlightMask.schema.js";
 
 export * from "./shared.js";
 export * from "./animatedCursor.schema.js";
@@ -72,6 +79,13 @@ export * from "./captions.schema.js";
 export * from "./kineticHeadline.schema.js";
 export * from "./tickerMarquee.schema.js";
 export * from "./audioWaveform.schema.js";
+export * from "./chatConversation.schema.js";
+export * from "./terminalTyper.schema.js";
+export * from "./notificationStack.schema.js";
+export * from "./dashboardMockup.schema.js";
+export * from "./socialPostCard.schema.js";
+export * from "./cameraZoom.schema.js";
+export * from "./spotlightMask.schema.js";
 
 /** Every component's prop spec, keyed by the exported component name. */
 export const COMPONENT_PROPS = {
@@ -110,6 +124,13 @@ export const COMPONENT_PROPS = {
   KineticHeadline: kineticHeadlineProps,
   TickerMarquee: tickerMarqueeProps,
   AudioWaveform: audioWaveformProps,
+  ChatConversation: chatConversationProps,
+  TerminalTyper: terminalTyperProps,
+  NotificationStack: notificationStackProps,
+  DashboardMockup: dashboardMockupProps,
+  SocialPostCard: socialPostCardProps,
+  CameraZoom: cameraZoomProps,
+  SpotlightMask: spotlightMaskProps,
 } as const;
 
 export type ComponentName = keyof typeof COMPONENT_PROPS;

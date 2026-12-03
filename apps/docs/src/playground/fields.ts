@@ -76,6 +76,8 @@ export type TranscriptField = Common & { kind: "transcript" };
 export type AudioSamplesField = Common & { kind: "audioSamples" };
 /** An audio file: a URL, a path in public/, or a local file (blob URL, this tab only). */
 export type AudioFileField = Common & { kind: "audioFile" };
+/** Boxes on the content (x, y, width, height as fractions): drawn on a picture, then listed. */
+export type RegionsField = Common & { kind: "regions"; list: ListField };
 /** Anything the generator does not understand is edited as JSON. */
 export type JsonField = Common & { kind: "json" };
 
@@ -93,6 +95,7 @@ export type Field =
   | TranscriptField
   | AudioSamplesField
   | AudioFileField
+  | RegionsField
   | JsonField;
 
 export type Section = { title: string; fields: Field[] };
@@ -236,13 +239,15 @@ function toField(key: string, s: JsonSchema, optional: boolean, ctx: Ctx, asItem
       };
     }
     const item = toField("item", items, false, childPath(ctx, key, true), true);
-    return {
+    const list: ListField = {
       ...common,
       kind: "list",
       item: { ...item, label: meta.label ? singular(meta.label) : singular(humanize(key)) },
       ...(s.minItems !== undefined ? { minItems: s.minItems } : {}),
       ...(s.maxItems !== undefined ? { maxItems: s.maxItems } : {}),
     };
+    if (meta.control === "regions") return { ...common, kind: "regions", list };
+    return list;
   }
 
   if (isType(s, "object") && s.properties) {

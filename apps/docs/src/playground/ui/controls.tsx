@@ -19,6 +19,7 @@ import type {
   TranscriptField,
   AudioSamplesField,
   AudioFileField,
+  RegionsField,
 } from "../fields";
 import {
   formatSeconds,
@@ -937,6 +938,116 @@ function AudioSamplesControl({ field, path, ...ctx }: ControlProps<AudioSamplesF
   );
 }
 
+type Box = { x: number; y: number; width: number; height: number; label?: string };
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * Regions on the content: drag on the picture to add one; the list below edits them exactly
+ * (and by keyboard). The picture is the sibling `children` image, if any.
+ */
+function RegionsControl({ field, path, ...ctx }: ControlProps<RegionsField>) {
+  const value = getIn(ctx.values, path);
+  const boxes = Array.isArray(value) ? (value as Box[]) : [];
+  const parent = path.slice(0, -1);
+  const image = getIn(ctx.values, [...parent, "children"]);
+  const ratio = getIn(ctx.values, [...parent, "aspectRatio"]);
+  const [draft, setDraft] = useState<{ x0: number; y0: number; x1: number; y1: number }>();
+  const areaRef = useRef<HTMLDivElement>(null);
+  const max = field.list.maxItems ?? 12;
+  const at = (e: { clientX: number; clientY: number }) => {
+    const r = areaRef.current!.getBoundingClientRect();
+    return {
+      x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+      y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)),
+    };
+  };
+  const shown = draft
+    ? {
+        x: Math.min(draft.x0, draft.x1),
+        y: Math.min(draft.y0, draft.y1),
+        width: Math.abs(draft.x1 - draft.x0),
+        height: Math.abs(draft.y1 - draft.y0),
+      }
+    : undefined;
+  return (
+    <div className="space-y-2">
+      <div
+        ref={areaRef}
+        role="presentation"
+        className="relative w-full cursor-crosshair touch-none overflow-hidden rounded-md border border-slate-300 bg-slate-100 select-none"
+        style={{ aspectRatio: typeof ratio === "string" ? ratio : "16 / 10" }}
+        onPointerDown={(e) => {
+          if (boxes.length >= max) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const p = at(e);
+          setDraft({ x0: p.x, y0: p.y, x1: p.x, y1: p.y });
+        }}
+        onPointerMove={(e) => {
+          if (!draft) return;
+          const p = at(e);
+          setDraft({ ...draft, x1: p.x, y1: p.y });
+        }}
+        onPointerUp={() => {
+          if (shown && shown.width > 0.02 && shown.height > 0.02) {
+            const box = {
+              x: round2(shown.x),
+              y: round2(shown.y),
+              width: round2(shown.width),
+              height: round2(shown.height),
+            };
+            ctx.onChange(path, [...boxes, box]);
+          }
+          setDraft(undefined);
+        }}
+      >
+        {typeof image === "string" && image && (
+          // eslint-disable-next-line @next/next/no-img-element -- user-provided preview thumbnail
+          <img
+            src={resolvePreviewSrc(image)}
+            alt=""
+            draggable={false}
+            className="pointer-events-none h-full w-full object-cover object-top"
+          />
+        )}
+        {boxes.map((b, i) => (
+          <span
+            key={i}
+            className="pointer-events-none absolute rounded-sm border-2 border-indigo-500 bg-indigo-500/15"
+            style={{
+              left: `${b.x * 100}%`,
+              top: `${b.y * 100}%`,
+              width: `${b.width * 100}%`,
+              height: `${b.height * 100}%`,
+            }}
+          >
+            <span className="absolute top-0 left-0 rounded-br-sm bg-indigo-500 px-1 text-[10px] leading-4 font-bold text-white">
+              {i + 1}
+            </span>
+          </span>
+        ))}
+        {shown && (
+          <span
+            className="pointer-events-none absolute border-2 border-dashed border-indigo-600"
+            style={{
+              left: `${shown.x * 100}%`,
+              top: `${shown.y * 100}%`,
+              width: `${shown.width * 100}%`,
+              height: `${shown.height * 100}%`,
+            }}
+          />
+        )}
+      </div>
+      <p className="m-0 text-xs text-slate-500">
+        {boxes.length >= max
+          ? `At most ${max}: remove one to draw another.`
+          : "Drag on the picture to add a region in order; fine-tune or reorder below."}
+      </p>
+      <ListControl field={field.list} path={path} {...ctx} />
+    </div>
+  );
+}
+
 /** An audio file prop: a URL or path, or a local file played from a blob URL (this tab only). */
 function AudioFileControl({ field, path, ...ctx }: ControlProps<AudioFileField>) {
   const id = domId("pg", path);
@@ -1022,6 +1133,8 @@ export function FieldControl({ field, path, ...ctx }: ControlProps<Field>) {
       return <AudioSamplesControl field={field} path={path} {...ctx} />;
     case "audioFile":
       return <AudioFileControl field={field} path={path} {...ctx} />;
+    case "regions":
+      return <RegionsControl field={field} path={path} {...ctx} />;
     case "json":
       return <JsonControl field={field} path={path} {...ctx} />;
   }

@@ -11,6 +11,9 @@ import {
   milestoneCelebrationInfo,
   audiogramInfo,
   speakerAnnouncementInfo,
+  featureSpotlightInfo,
+  aiProductDemoInfo,
+  appPreviewInfo,
   type TemplateInfo,
 } from "./info";
 import {
@@ -22,6 +25,9 @@ import {
   milestoneCelebrationCopy,
   audiogramCopy,
   speakerAnnouncementCopy,
+  featureSpotlightCopy,
+  aiProductDemoCopy,
+  appPreviewCopy,
   type TemplateCopy,
 } from "./copy";
 import { changelogSample, changelogSchema } from "./changelog/schema";
@@ -40,6 +46,12 @@ import {
   speakerAnnouncementSample,
   speakerAnnouncementSchema,
 } from "./speaker-announcement/schema";
+
+import { featureSpotlightSample, featureSpotlightSchema } from "./feature-spotlight/schema";
+
+import { aiProductDemoSample, aiProductDemoSchema } from "./ai-product-demo/schema";
+
+import { appPreviewSample, appPreviewSchema } from "./app-preview/schema";
 
 export type TemplateMeta<S extends z.ZodType = z.ZodType> = TemplateInfo &
   TemplateCopy & {
@@ -107,6 +119,27 @@ export const speakerAnnouncementMeta = meta({
   sample: speakerAnnouncementSample,
 });
 
+export const featureSpotlightMeta = meta({
+  ...featureSpotlightInfo,
+  ...featureSpotlightCopy,
+  schema: featureSpotlightSchema,
+  sample: featureSpotlightSample,
+});
+
+export const aiProductDemoMeta = meta({
+  ...aiProductDemoInfo,
+  ...aiProductDemoCopy,
+  schema: aiProductDemoSchema,
+  sample: aiProductDemoSample,
+});
+
+export const appPreviewMeta = meta({
+  ...appPreviewInfo,
+  ...appPreviewCopy,
+  schema: appPreviewSchema,
+  sample: appPreviewSample,
+});
+
 export const TEMPLATE_META = [
   productLaunchMeta,
   statsRecapMeta,
@@ -116,6 +149,9 @@ export const TEMPLATE_META = [
   milestoneCelebrationMeta,
   audiogramMeta,
   speakerAnnouncementMeta,
+  featureSpotlightMeta,
+  aiProductDemoMeta,
+  appPreviewMeta,
 ] as const satisfies readonly TemplateMeta[];
 
 export { FORMAT_SIZES, TEMPLATE_INFO, type TemplateInfo } from "./info";

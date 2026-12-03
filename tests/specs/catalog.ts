@@ -42,6 +42,13 @@ const DECLARED: Array<{ slug: string; tier: "free" | "pro"; pack?: "pack2" }> = 
   { slug: "kinetic-headline", tier: "free", pack: "pack2" },
   { slug: "ticker-marquee", tier: "free", pack: "pack2" },
   { slug: "audio-waveform", tier: "free", pack: "pack2" },
+  { slug: "chat-conversation", tier: "free", pack: "pack2" },
+  { slug: "terminal-typer", tier: "free", pack: "pack2" },
+  { slug: "notification-stack", tier: "free", pack: "pack2" },
+  { slug: "dashboard-mockup", tier: "free", pack: "pack2" },
+  { slug: "social-post-card", tier: "free", pack: "pack2" },
+  { slug: "camera-zoom", tier: "free", pack: "pack2" },
+  { slug: "spotlight-mask", tier: "free", pack: "pack2" },
 ];
 
 /** The tiers of the build under test: without paid plans, every component is free. */

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1900" viewBox="0 0 780 1900" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<rect width="780" height="1900" fill="#0b1020"/>
+<text x="48" y="110" font-size="56" font-weight="800" fill="#e6eaf5">Goals</text>
+<text x="48" y="160" font-size="28" fill="#8a94ad">This quarter · 3 of 4 on track</text>
+<rect x="40" y="220" width="700" height="300" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="160" cy="370" r="78" fill="none" stroke="#1f2a44" stroke-width="22"/>
+<circle cx="160" cy="370" r="78" fill="none" stroke="#7c83ff" stroke-width="22" stroke-linecap="round" stroke-dasharray="411.7 490.1" transform="rotate(-90 160 370)"/>
+<text x="160" y="383" font-size="36" font-weight="800" fill="#e6eaf5" text-anchor="middle">84%</text>
+<text x="290" y="360" font-size="36" font-weight="700" fill="#e6eaf5">MRR $100k</text>
+<text x="290" y="410" font-size="26" fill="#8a94ad">$84.2k so far</text>
+<rect x="40" y="550" width="700" height="300" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="160" cy="700" r="78" fill="none" stroke="#1f2a44" stroke-width="22"/>
+<circle cx="160" cy="700" r="78" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" stroke-dasharray="303.9 490.1" transform="rotate(-90 160 700)"/>
+<text x="160" y="713" font-size="36" font-weight="800" fill="#e6eaf5" text-anchor="middle">62%</text>
+<text x="290" y="690" font-size="36" font-weight="700" fill="#e6eaf5">2,000 new accounts</text>
+<text x="290" y="740" font-size="26" fill="#8a94ad">1,240 so far</text>
+<rect x="40" y="880" width="700" height="300" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="160" cy="1030" r="78" fill="none" stroke="#1f2a44" stroke-width="22"/>
+<circle cx="160" cy="1030" r="78" fill="none" stroke="#38bdf8" stroke-width="22" stroke-linecap="round" stroke-dasharray="465.6 490.1" transform="rotate(-90 160 1030)"/>
+<text x="160" y="1043" font-size="36" font-weight="800" fill="#e6eaf5" text-anchor="middle">95%</text>
+<text x="290" y="1020" font-size="36" font-weight="700" fill="#e6eaf5">Churn under 2%</text>
+<text x="290" y="1070" font-size="26" fill="#8a94ad">1.8% this month</text>
+<rect x="40" y="1210" width="700" height="300" rx="36" fill="#121a2e" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="160" cy="1360" r="78" fill="none" stroke="#1f2a44" stroke-width="22"/>
+<circle cx="160" cy="1360" r="78" fill="none" stroke="#fbbf24" stroke-width="22" stroke-linecap="round" stroke-dasharray="235.2 490.1" transform="rotate(-90 160 1360)"/>
+<text x="160" y="1373" font-size="36" font-weight="800" fill="#e6eaf5" text-anchor="middle">48%</text>
+<text x="290" y="1350" font-size="36" font-weight="700" fill="#e6eaf5">NPS 50</text>
+<text x="290" y="1400" font-size="26" fill="#8a94ad">Now 24, needs work</text>
+</svg>

@@ -144,6 +144,34 @@ export const SPEC_LOADERS: Record<ComponentName, () => Promise<PropsSpec>> = {
     import("@framekit/kit/schemas/audioWaveform.schema").then(
       (m) => m.audioWaveformProps as unknown as PropsSpec,
     ),
+  ChatConversation: () =>
+    import("@framekit/kit/schemas/chatConversation.schema").then(
+      (m) => m.chatConversationProps as unknown as PropsSpec,
+    ),
+  TerminalTyper: () =>
+    import("@framekit/kit/schemas/terminalTyper.schema").then(
+      (m) => m.terminalTyperProps as unknown as PropsSpec,
+    ),
+  NotificationStack: () =>
+    import("@framekit/kit/schemas/notificationStack.schema").then(
+      (m) => m.notificationStackProps as unknown as PropsSpec,
+    ),
+  DashboardMockup: () =>
+    import("@framekit/kit/schemas/dashboardMockup.schema").then(
+      (m) => m.dashboardMockupProps as unknown as PropsSpec,
+    ),
+  SocialPostCard: () =>
+    import("@framekit/kit/schemas/socialPostCard.schema").then(
+      (m) => m.socialPostCardProps as unknown as PropsSpec,
+    ),
+  CameraZoom: () =>
+    import("@framekit/kit/schemas/cameraZoom.schema").then(
+      (m) => m.cameraZoomProps as unknown as PropsSpec,
+    ),
+  SpotlightMask: () =>
+    import("@framekit/kit/schemas/spotlightMask.schema").then(
+      (m) => m.spotlightMaskProps as unknown as PropsSpec,
+    ),
 };
 
 /** A template's schema and sample props, apart from its component. */
@@ -184,5 +212,17 @@ export const TEMPLATE_SCHEMA_LOADERS: Record<string, () => Promise<TemplateSchem
   "speaker-announcement": () =>
     import("@framekit/studio/templates/speaker-announcement/schema").then((m) =>
       asSchema(m.speakerAnnouncementSchema, m.speakerAnnouncementSample),
+    ),
+  "feature-spotlight": () =>
+    import("@framekit/studio/templates/feature-spotlight/schema").then((m) =>
+      asSchema(m.featureSpotlightSchema, m.featureSpotlightSample),
+    ),
+  "ai-product-demo": () =>
+    import("@framekit/studio/templates/ai-product-demo/schema").then((m) =>
+      asSchema(m.aiProductDemoSchema, m.aiProductDemoSample),
+    ),
+  "app-preview": () =>
+    import("@framekit/studio/templates/app-preview/schema").then((m) =>
+      asSchema(m.appPreviewSchema, m.appPreviewSample),
     ),
 };

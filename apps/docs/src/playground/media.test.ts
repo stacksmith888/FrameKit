@@ -74,3 +74,17 @@ describe("media fields", () => {
     expect(kind("audiogram", "audio")).toBe("audioFile");
   });
 });
+
+describe("region fields", () => {
+  it("camera zoom regions and spotlight spots get the region editor, listing exact values", () => {
+    for (const [id, key] of [
+      ["camera-zoom", "regions"],
+      ["spotlight-mask", "spots"],
+    ] as const) {
+      const f = formOf(getItem(id)!).fields.find((x) => x.key === key)!;
+      expect(f.kind).toBe("regions");
+      if (f.kind !== "regions") continue;
+      expect(f.list.item.kind).toBe("object");
+    }
+  });
+});

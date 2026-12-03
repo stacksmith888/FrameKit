@@ -62,5 +62,12 @@ describe("schema output fits the component props", () => {
     expectTypeOf<Out<typeof S.kineticHeadlineProps>>().toExtend<V.KineticHeadlineViewProps>();
     expectTypeOf<Out<typeof S.tickerMarqueeProps>>().toExtend<V.TickerMarqueeViewProps>();
     expectTypeOf<Out<typeof S.audioWaveformProps>>().toExtend<V.AudioWaveformViewProps>();
+    expectTypeOf<Out<typeof S.chatConversationProps>>().toExtend<V.ChatConversationViewProps>();
+    expectTypeOf<Out<typeof S.terminalTyperProps>>().toExtend<V.TerminalTyperViewProps>();
+    expectTypeOf<Out<typeof S.notificationStackProps>>().toExtend<V.NotificationStackViewProps>();
+    expectTypeOf<Out<typeof S.dashboardMockupProps>>().toExtend<V.DashboardMockupViewProps>();
+    expectTypeOf<Out<typeof S.socialPostCardProps>>().toExtend<V.SocialPostCardViewProps>();
+    expectTypeOf<Out<typeof S.cameraZoomProps>>().toExtend<V.CameraZoomViewProps>();
+    expectTypeOf<Out<typeof S.spotlightMaskProps>>().toExtend<V.SpotlightMaskViewProps>();
   });
 });

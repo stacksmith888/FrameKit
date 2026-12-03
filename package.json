@@ -28,6 +28,9 @@
     "render:milestone": "pnpm build:kit && pnpm --filter @framekit/studio render:milestone",
     "render:audiogram": "pnpm build:kit && pnpm --filter @framekit/studio render:audiogram",
     "render:speaker": "pnpm build:kit && pnpm --filter @framekit/studio render:speaker",
+    "render:feature": "pnpm build:kit && pnpm --filter @framekit/studio render:feature",
+    "render:aidemo": "pnpm build:kit && pnpm --filter @framekit/studio render:aidemo",
+    "render:app": "pnpm build:kit && pnpm --filter @framekit/studio render:app",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
     "test:e2e": "pnpm --filter @framekit/tests test",
     "fulfill:retry": "pnpm --filter @framekit/docs fulfill:retry"

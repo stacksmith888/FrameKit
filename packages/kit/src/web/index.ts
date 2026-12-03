@@ -44,6 +44,13 @@ export { Captions, type WebCaptionsProps } from "./Captions.js";
 export { KineticHeadline, type WebKineticHeadlineProps } from "./KineticHeadline.js";
 export { TickerMarquee, type WebTickerMarqueeProps } from "./TickerMarquee.js";
 export { AudioWaveform, type WebAudioWaveformProps } from "./AudioWaveform.js";
+export { ChatConversation, type WebChatConversationProps } from "./ChatConversation.js";
+export { TerminalTyper, type WebTerminalTyperProps } from "./TerminalTyper.js";
+export { NotificationStack, type WebNotificationStackProps } from "./NotificationStack.js";
+export { DashboardMockup, type WebDashboardMockupProps } from "./DashboardMockup.js";
+export { SocialPostCard, type WebSocialPostCardProps } from "./SocialPostCard.js";
+export { CameraZoom, type WebCameraZoomProps } from "./CameraZoom.js";
+export { SpotlightMask, type WebSpotlightMaskProps } from "./SpotlightMask.js";
 export type {
   CounterViewProps,
   BarChartViewProps,
@@ -80,6 +87,13 @@ export type {
   KineticHeadlineViewProps,
   TickerMarqueeViewProps,
   AudioWaveformViewProps,
+  ChatConversationViewProps,
+  TerminalTyperViewProps,
+  NotificationStackViewProps,
+  DashboardMockupViewProps,
+  SocialPostCardViewProps,
+  CameraZoomViewProps,
+  SpotlightMaskViewProps,
 } from "../views/index.js";
 export type * from "../core/types.js";
 export * from "../theme/index.js";

@@ -79,6 +79,11 @@ export default async function TemplatePage({ params }: Params) {
           <p className="m-0 text-sm text-slate-500">
             Intended length {meta.seconds[0]}–{meta.seconds[1]} seconds; it follows your props.
           </p>
+          {"note" in meta && meta.note && (
+            <p className="m-0 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              {meta.note}
+            </p>
+          )}
         </section>
         <section className="space-y-3">
           <h2 className="m-0 text-2xl font-semibold">Formats</h2>

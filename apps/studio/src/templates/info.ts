@@ -85,6 +85,33 @@ export const speakerAnnouncementInfo = {
   pack: "pack2",
 } satisfies TemplateInfo;
 
+export const featureSpotlightInfo = {
+  slug: "feature-spotlight",
+  posterSeconds: 5.4,
+  id: "FeatureSpotlight",
+  title: "Feature spotlight",
+  script: "feature",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
+export const aiProductDemoInfo = {
+  slug: "ai-product-demo",
+  posterSeconds: 4.4,
+  id: "AIProductDemo",
+  title: "AI product demo",
+  script: "aidemo",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
+export const appPreviewInfo = {
+  slug: "app-preview",
+  posterSeconds: 4.6,
+  id: "AppPreview",
+  title: "App preview",
+  script: "app",
+  pack: "pack2",
+} satisfies TemplateInfo;
+
 export const TEMPLATE_INFO = [
   productLaunchInfo,
   statsRecapInfo,
@@ -94,6 +121,9 @@ export const TEMPLATE_INFO = [
   milestoneCelebrationInfo,
   audiogramInfo,
   speakerAnnouncementInfo,
+  featureSpotlightInfo,
+  aiProductDemoInfo,
+  appPreviewInfo,
 ] as const satisfies readonly TemplateInfo[];
 
 export const FORMAT_SIZES = [

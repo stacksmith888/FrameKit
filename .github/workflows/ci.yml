@@ -91,6 +91,9 @@ jobs:
           - { template: milestone, format: landscape }
           - { template: audiogram, format: landscape }
           - { template: speaker, format: landscape }
+          - { template: feature, format: landscape }
+          - { template: aidemo, format: landscape }
+          - { template: app, format: landscape }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

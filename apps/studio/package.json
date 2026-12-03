@@ -23,7 +23,10 @@
     "./templates/year-in-review": "./src/templates/year-in-review/YearInReview.tsx",
     "./templates/milestone-celebration": "./src/templates/milestone-celebration/MilestoneCelebration.tsx",
     "./templates/audiogram": "./src/templates/audiogram/Audiogram.tsx",
-    "./templates/speaker-announcement": "./src/templates/speaker-announcement/SpeakerAnnouncement.tsx"
+    "./templates/speaker-announcement": "./src/templates/speaker-announcement/SpeakerAnnouncement.tsx",
+    "./templates/feature-spotlight": "./src/templates/feature-spotlight/FeatureSpotlight.tsx",
+    "./templates/ai-product-demo": "./src/templates/ai-product-demo/AIProductDemo.tsx",
+    "./templates/app-preview": "./src/templates/app-preview/AppPreview.tsx"
   },
   "scripts": {
     "dev": "remotion studio",
@@ -40,6 +43,9 @@
     "render:milestone": "node scripts/render-template.mjs MilestoneCelebration milestone",
     "render:audiogram": "node scripts/render-template.mjs Audiogram audiogram",
     "render:speaker": "node scripts/render-template.mjs SpeakerAnnouncement speaker",
+    "render:feature": "node scripts/render-template.mjs FeatureSpotlight feature",
+    "render:aidemo": "node scripts/render-template.mjs AIProductDemo aidemo",
+    "render:app": "node scripts/render-template.mjs AppPreview app",
     "gen:placeholders": "node scripts/gen-placeholders.mjs",
     "test": "vitest run",
     "render:posters": "node scripts/render-posters.mjs"
