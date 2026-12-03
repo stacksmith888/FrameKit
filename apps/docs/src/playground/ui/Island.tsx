@@ -13,8 +13,11 @@
 // is in (focus, clicks, keys such as the arrows in a tab list, and text typed into a field) is
 // noted and done again on the same control once live: found by its position in the markup,
 // which the live render reproduces. Typed values go through the element's value setter and an
-// input event, so React's onChange sees them. Mounted after hydration (a client-side visit), the
-// children render at once.
+// input event, so React's onChange sees them. Before the page has hydrated there are no React
+// handlers at all: clicks and keys are then recorded by an inline script (early-events.ts, on
+// the `data-island` markup), and focus and typed values are read from the markup itself when
+// going live (captureIslands()). Mounted after hydration (a client-side visit), the children
+// render at once.
 import {
   useLayoutEffect,
   useRef,
@@ -24,6 +27,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { CLICKABLE, NATIVE_KEYS as NATIVE, type EarlyWindow } from "./early-events";
 
 type Path = number[];
 
@@ -46,16 +50,12 @@ function follow(root: Element, path: Path): HTMLElement | null {
   return node instanceof HTMLElement ? node : null;
 }
 
-/** Controls whose click does something: replayed once live. */
-const CLICKABLE = 'button, [role="tab"], summary, input[type="checkbox"], input[type="radio"]';
-
 const isField = (el: Element) =>
   el instanceof HTMLInputElement ||
   el instanceof HTMLTextAreaElement ||
   el instanceof HTMLSelectElement;
 
-/** Keys the browser handles itself (focus moves, button activation, which becomes a click). */
-const NATIVE_KEYS = new Set(["Tab", "Enter", " ", "Escape"]);
+const NATIVE_KEYS = new Set(NATIVE);
 
 type Replay =
   | { kind: "click"; path: Path }
@@ -69,6 +69,67 @@ function typeValue(el: HTMLElement, value: string) {
   el.dispatchEvent(
     new Event(el instanceof HTMLSelectElement ? "change" : "input", { bubbles: true }),
   );
+}
+
+/** Adds a replay; for a field, its latest value is enough. */
+function withReplay(queue: Replay[], r: Replay): Replay[] {
+  const same = (q: Replay) =>
+    r.kind === "value" && q.kind === "value" && q.path.join() === r.path.join();
+  return [...queue.filter((q) => !same(q)), r];
+}
+
+/** True if a field no longer holds what the server rendered into it. */
+function edited(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): boolean {
+  if (el instanceof HTMLSelectElement)
+    return [...el.options].some((o) => o.selected !== o.defaultSelected);
+  if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
+    return el.checked !== el.defaultChecked;
+  }
+  return el.value !== el.defaultValue;
+}
+
+// Static islands on the page, each with a check of what was done to its markup.
+const statics = new Set<() => boolean>();
+
+/**
+ * Notes, in every static island, what its event handlers could not see: a focus or a value
+ * typed before the page had hydrated. Returns true if anything was. Call before going live.
+ */
+export function captureIslands(): boolean {
+  let touched = false;
+  for (const capture of statics) touched = capture() || touched;
+  return touched;
+}
+
+/** Quiet time after typing in a static field before it is swapped for the live one. */
+const TYPING_PAUSE_MS = 400;
+let waitingOnField = false;
+
+/**
+ * If the visitor is in a field of a static island, calls `go` once they pause typing or leave
+ * it, and returns true: swapping the field mid-typing would lose a selection (select all, then
+ * type) that can't be carried over to the live field. Otherwise returns false.
+ */
+export function afterTypingPause(go: () => void): boolean {
+  const el = document.activeElement;
+  if (!el || !isField(el) || !el.closest("[data-island]")) return false;
+  if (waitingOnField) return true;
+  waitingOnField = true;
+  let timer = setTimeout(done, TYPING_PAUSE_MS);
+  function again() {
+    clearTimeout(timer);
+    timer = setTimeout(done, TYPING_PAUSE_MS);
+  }
+  function done() {
+    clearTimeout(timer);
+    el!.removeEventListener("input", again);
+    el!.removeEventListener("blur", done);
+    waitingOnField = false;
+    go();
+  }
+  el.addEventListener("input", again);
+  el.addEventListener("blur", done);
+  return true;
 }
 
 const subscribe = () => () => {};
@@ -86,6 +147,53 @@ export function Island({ live, children }: { live: boolean; children: ReactNode 
   const ref = useRef<HTMLDivElement>(null);
   const focused = useRef<Path | null>(null);
   const replays = useRef<Replay[]>([]);
+
+  useLayoutEffect(() => {
+    if (!isStatic) return;
+    // From here on this island's own handlers see events: the inline recorder stops.
+    const w = window as EarlyWindow;
+    w.__fkHydrated = true;
+    const capture = () => {
+      const root = ref.current;
+      if (!root) return false;
+      let touched = false;
+      // Clicks and keys from before hydration (the server markup is still this root).
+      const early = w.__fkEarly ?? [];
+      w.__fkEarly = early.filter((e) => e.root !== root);
+      for (const e of early) {
+        if (e.root !== root) continue;
+        const path = pathTo(root, e.el);
+        if (!path) continue;
+        touched = true;
+        replays.current = withReplay(
+          replays.current,
+          e.kind === "click" ? { kind: "click", path } : { kind: "key", path, init: e.init },
+        );
+      }
+      const active = document.activeElement;
+      if (active && active !== root && root.contains(active)) {
+        focused.current ??= pathTo(root, active);
+        touched = true;
+      }
+      for (const el of root.querySelectorAll("input, textarea, select")) {
+        if (!isField(el) || !edited(el)) continue;
+        touched = true;
+        const path = pathTo(root, el);
+        if (!path) continue;
+        const toggle =
+          el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio");
+        replays.current = withReplay(
+          replays.current,
+          toggle ? { kind: "click", path } : { kind: "value", path, value: el.value },
+        );
+      }
+      return touched;
+    };
+    statics.add(capture);
+    return () => {
+      statics.delete(capture);
+    };
+  }, [isStatic]);
 
   useLayoutEffect(() => {
     const root = ref.current;
@@ -106,16 +214,17 @@ export function Island({ live, children }: { live: boolean; children: ReactNode 
   }, [isStatic]);
 
   const note = (r: Replay) => {
-    // A field's latest value is enough.
-    const queue = replays.current.filter(
-      (q) => !(r.kind === "value" && q.kind === "value" && q.path.join() === r.path.join()),
-    );
-    replays.current = [...queue, r];
+    replays.current = withReplay(replays.current, r);
   };
 
   if (!isStatic) {
     return (
-      <div ref={ref} className="contents">
+      // data-island: on the server markup only (hydration keeps it), for early-events.ts.
+      <div
+        ref={ref}
+        className="contents"
+        data-island={typeof window === "undefined" ? "" : undefined}
+      >
         {children}
       </div>
     );

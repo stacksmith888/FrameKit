@@ -11,10 +11,11 @@
 // chunk is in. Picking another item loads its definition first (fetched ahead on hover or focus
 // in the sidebar) and then switches.
 //
-// The controls and the code panel are the heaviest part to start (generated form fields, code
-// generation, many inputs) and are often below the fold on phones. Their server HTML is shown
-// as is, without React, until the visitor interacts with the page or changes something; then
-// they load and take over (see Island.tsx).
+// Only the toolbar and the preview start with the page. The item list, the header, the controls
+// and the code panel (generated form fields, code generation, dozens of buttons and inputs)
+// are shown as the server's HTML, without React, until the visitor interacts with the page or
+// changes something; then they load and take over (see Island.tsx). Nothing in them changes
+// before that, and anything done to them meanwhile is replayed.
 import { useSearchParams } from "next/navigation";
 import {
   lazy,
@@ -33,15 +34,17 @@ import { DEFAULT_ITEM_ID, getInfo, loadItem } from "../catalog";
 import { encodeShare, parseShare, restoreShare, type SharedLink } from "../share";
 import { DEFAULT_THEME, usePlayground, type PlaygroundDispatch } from "../state";
 import { hasLocalImages } from "../values";
-import { Island } from "./Island";
+import { replayPageClicks } from "./early-events";
+import { afterTypingPause, captureIslands, Island } from "./Island";
 import { PreviewArea, Toolbar } from "./Preview";
 import { ShareButton } from "./ShareButton";
-import { Sidebar } from "./Sidebar";
 
 const loadCodePanel = () => import("./CodePanel");
 const loadControlsPanel = () => import("./ControlsPanel");
+const loadSidebar = () => import("./Sidebar");
 const CodePanel = lazy(() => loadCodePanel().then((m) => ({ default: m.CodePanel })));
 const ControlsPanel = lazy(() => loadControlsPanel().then((m) => ({ default: m.ControlsPanel })));
+const Sidebar = lazy(() => loadSidebar().then((m) => ({ default: m.Sidebar })));
 
 /** What counts as the visitor starting to use the page. */
 const INTERACTIONS = [
@@ -69,17 +72,26 @@ export function Playground() {
     shared: start.link && restoreShare(start.link, startItem),
   });
 
-  // Controls and code panel: static server HTML until `live` (see the note at the top). Going
+  // List, header, controls and code panel: static server HTML until `live` (see the note at the top). Going
   // live is a transition, so it renders in slices and the static HTML stays up until the
   // panels' code has arrived.
   const [live, setLive] = useState(false);
+  // Taps on the hydrated parts (toolbar, Edit props) from before hydration: done again now.
+  useEffect(() => replayPageClicks(), []);
   const goLive = useCallback(() => {
     void loadCodePanel();
     void loadControlsPanel();
-    startTransition(() => setLive(true));
+    void loadSidebar();
+    const swap = () => {
+      captureIslands();
+      startTransition(() => setLive(true));
+    };
+    if (!afterTypingPause(swap)) swap();
   }, []);
   useEffect(() => {
     if (live) return;
+    // Interaction before hydration, which no listener saw (a focused or edited field).
+    if (captureIslands()) goLive();
     const options = { capture: true, passive: true } as const;
     for (const type of INTERACTIONS) window.addEventListener(type, goLive, options);
     return () => {
@@ -198,23 +210,30 @@ export function Playground() {
   }, [url, state.itemId]);
 
   return (
-    <div className="grid min-h-[calc(100dvh-57px)] grid-cols-1 lg:h-[calc(100dvh-57px)] lg:grid-cols-[240px_minmax(0,1fr)_minmax(320px,380px)]">
+    <div
+      data-pg=""
+      className="grid min-h-[calc(100dvh-57px)] grid-cols-1 lg:h-[calc(100dvh-57px)] lg:grid-cols-[240px_minmax(0,1fr)_minmax(320px,380px)]"
+    >
       <aside className="order-2 border-slate-200 max-lg:max-h-80 max-lg:border-t lg:order-1 lg:flex lg:min-h-0 lg:flex-col lg:border-r">
-        <Sidebar selected={item.id} onSelect={select} />
+        <Island live={live}>
+          <Sidebar selected={item.id} onSelect={select} />
+        </Island>
       </aside>
       <main className="order-1 flex min-w-0 flex-col gap-4 overflow-y-auto p-4 max-lg:pb-24 lg:order-2 lg:p-6">
-        <header className="flex flex-wrap items-center gap-3">
-          <h1 className="m-0 text-2xl font-bold tracking-tight">{item.title}</h1>
-          <TierBadge tier={item.tier} />
-          <span className="text-sm text-slate-500">{item.category}</span>
-          <div className="ml-auto">
-            <ShareButton
-              url={url}
-              localImages={localImages}
-              onShare={() => track("share_click", { itemId: item.id, localImages })}
-            />
-          </div>
-        </header>
+        <Island live={live}>
+          <header className="flex flex-wrap items-center gap-3">
+            <h1 className="m-0 text-2xl font-bold tracking-tight">{item.title}</h1>
+            <TierBadge tier={item.tier} />
+            <span className="text-sm text-slate-500">{item.category}</span>
+            <div className="ml-auto">
+              <ShareButton
+                url={url}
+                localImages={localImages}
+                onShare={() => track("share_click", { itemId: item.id, localImages })}
+              />
+            </div>
+          </header>
+        </Island>
         <Toolbar item={item} state={state} dispatch={act} />
         <PreviewArea item={item} state={state} dispatch={act} />
         <Island live={live}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { AccessProvider } from "@/playground/access";
 import { Playground } from "@/playground/ui/Playground";
+import { EARLY_EVENTS_SCRIPT } from "@/playground/ui/early-events";
 
 export const metadata: Metadata = {
   title: "Playground: edit animated React and Remotion components live",
@@ -23,8 +24,12 @@ export default async function PlaygroundPage() {
   // the first request.
   await connection();
   return (
-    <AccessProvider>
-      <Playground />
-    </AccessProvider>
+    <>
+      {/* Records clicks and keys on the not-yet-live parts before the page hydrates. */}
+      <script dangerouslySetInnerHTML={{ __html: EARLY_EVENTS_SCRIPT }} />
+      <AccessProvider>
+        <Playground />
+      </AccessProvider>
+    </>
   );
 }
