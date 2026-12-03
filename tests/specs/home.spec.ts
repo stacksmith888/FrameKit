@@ -32,3 +32,28 @@ test("reduced motion shows the final value immediately", async ({ browser }) => 
   });
   await context.close();
 });
+
+test("the hero is a still until the visitor interacts, then plays", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("response", async (res) => {
+    if (res.request().resourceType() === "script") scripts.push(await res.text().catch(() => ""));
+  });
+  // The chart's axis code (only BarChart needs it here): the counter demo further down already
+  // loads the Counter adapter at startup.
+  const hasAdapter = () => scripts.some((s) => s.includes("includeZero"));
+  await page.goto("/");
+  const hero = page.locator("[data-hero]");
+  const revenue = hero.locator("[data-fk-value]").first();
+  // The finished state, as server HTML; no adapter code.
+  await expect(revenue).toHaveText("$128,400");
+  await page.waitForLoadState("networkidle");
+  await expect(hero).toHaveAttribute("data-hero", "still");
+  expect(hasAdapter()).toBe(false);
+
+  await page.mouse.move(10, 10);
+  await expect(hero).toHaveAttribute("data-hero", "live");
+  await expect.poll(hasAdapter).toBe(true);
+  // Plays from the start and ends where the still was.
+  await expect(revenue).not.toHaveText("$128,400");
+  await expect(revenue).toHaveText("$128,400", { timeout: 10_000 });
+});
