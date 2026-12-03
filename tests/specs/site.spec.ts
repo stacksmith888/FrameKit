@@ -79,8 +79,15 @@ for (const slug of TEMPLATES) {
     const poster = preview.locator("img");
     await expect(poster).toHaveAttribute("src", `/posters/${slug}-landscape.jpg`);
     expect(await poster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    await page.getByRole("button", { name: /^Play the / }).click();
-    await expect(preview.locator("[data-fk-theme]").first()).toBeVisible({ timeout: 15_000 });
+    // Play, unless the player is already mounting: scrolling the button into view for the click
+    // mounts it by design (useScrolledIntoView), and the button goes away. A click made before
+    // hydration does nothing, so it is tried again.
+    const play = page.getByRole("button", { name: /^Play the / });
+    await expect(async () => {
+      if ((await preview.getAttribute("data-live")) === "false")
+        await play.click({ timeout: 2_000 });
+      await expect(preview.locator("[data-fk-theme]").first()).toBeVisible({ timeout: 5_000 });
+    }).toPass({ timeout: 20_000 });
     await expect(page.getByTestId("schema-table").locator("tbody tr").first()).toBeVisible();
     await expect(page.getByText("npx remotion render", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: "Download the templates" })).toHaveAttribute(

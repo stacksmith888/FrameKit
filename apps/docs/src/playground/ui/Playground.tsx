@@ -219,11 +219,6 @@ export function Playground({ start }: { start: PlaygroundStart }) {
       data-pg=""
       className="grid min-h-[calc(100dvh-57px)] grid-cols-1 lg:h-[calc(100dvh-57px)] lg:grid-cols-[240px_minmax(0,1fr)_minmax(320px,380px)]"
     >
-      <aside className="order-2 border-slate-200 max-lg:max-h-80 max-lg:border-t lg:order-1 lg:flex lg:min-h-0 lg:flex-col lg:border-r">
-        <Island live={live}>
-          <Sidebar selected={item.id} onSelect={select} />
-        </Island>
-      </aside>
       <main className="order-1 flex min-w-0 flex-col gap-4 overflow-y-auto p-4 max-lg:pb-24 lg:order-2 lg:p-6">
         <Island live={live}>
           <header className="flex flex-wrap items-center gap-3">
@@ -251,6 +246,15 @@ export function Playground({ start }: { start: PlaygroundStart }) {
         <PreviewArea item={item} loaded={loaded} state={state} dispatch={act} live={live} />
         <Island live={live}>{loaded && <CodePanel item={loaded} state={state} />}</Island>
       </main>
+      {/* The item list comes after <main> in the markup (CSS puts it first on large screens), so
+          the preview and the code are parsed and painted first. Small screens: the list is below
+          the preview and the props sheet starts off screen, so neither is laid out for the first
+          paint (content-visibility: auto). */}
+      <aside className="order-2 border-slate-200 max-lg:max-h-80 max-lg:border-t max-lg:[contain-intrinsic-size:auto_320px] max-lg:[content-visibility:auto] lg:order-1 lg:flex lg:min-h-0 lg:flex-col lg:border-r">
+        <Island live={live}>
+          <Sidebar selected={item.id} onSelect={select} />
+        </Island>
+      </aside>
       {/* Large screens: the right column. Small screens: a bottom sheet over the page, opened
           from the "Edit props" button, with the preview still visible above it. */}
       <aside
@@ -259,7 +263,7 @@ export function Playground({ start }: { start: PlaygroundStart }) {
         onKeyDown={(e) => {
           if (e.key === "Escape" && sheetOpen) closeSheet();
         }}
-        className={`order-3 flex min-h-0 flex-col border-slate-200 bg-white lg:border-l max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:h-[min(52dvh,520px)] max-lg:rounded-t-2xl max-lg:border-t max-lg:shadow-[0_-12px_40px_rgb(15_23_42/0.18)] max-lg:motion-safe:duration-200 ${
+        className={`order-3 flex min-h-0 flex-col border-slate-200 bg-white lg:border-l max-lg:[content-visibility:auto] max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:h-[min(52dvh,520px)] max-lg:rounded-t-2xl max-lg:border-t max-lg:shadow-[0_-12px_40px_rgb(15_23_42/0.18)] max-lg:motion-safe:duration-200 ${
           // Visibility flips at once on open (so focus can move in) and after the slide on close.
           sheetOpen
             ? "max-lg:motion-safe:transition-transform"
