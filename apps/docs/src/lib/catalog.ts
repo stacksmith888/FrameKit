@@ -1,16 +1,11 @@
-export type Tier = "free" | "pro";
-export type Category =
-  "Data & charts" | "Text & titles" | "Product UI mockups" | "Layout & transitions" | "Brand";
+// The component catalog: the index (catalog-index.ts) plus each component's copy for the docs
+// pages, keyed by slug. Add a component to both.
+import { catalogIndex, type CatalogIndexEntry } from "./catalog-index";
 
-export type CatalogEntry = {
-  /** URL and registry slug. */
-  slug: string;
-  /** Exported component name. */
-  name: string;
-  /** Display name. */
-  title: string;
-  category: Category;
-  tier: Tier;
+export { CATEGORIES, type Category, type Tier } from "./catalog-index";
+
+/** A component's copy for its docs page, cards and snippets. */
+export type CatalogCopy = {
   /** One-sentence pitch shown on cards and as the page intro. */
   summary: string;
   /** <title> for search, e.g. "Animated bar chart React component". */
@@ -26,21 +21,10 @@ export type CatalogEntry = {
   seconds: number;
 };
 
-export const CATEGORIES: Category[] = [
-  "Data & charts",
-  "Text & titles",
-  "Product UI mockups",
-  "Layout & transitions",
-  "Brand",
-];
+export type CatalogEntry = CatalogIndexEntry & CatalogCopy;
 
-export const catalog: CatalogEntry[] = [
-  {
-    slug: "counter",
-    name: "Counter",
-    title: "AnimatedCounter",
-    category: "Data & charts",
-    tier: "free",
+const copy: Record<string, CatalogCopy> = {
+  counter: {
     summary:
       "A number that counts up (or down) to its value, with formatting, prefix and suffix and a width that never jumps.",
     seoTitle: "Animated Counter React Component | Remotion counter animation",
@@ -49,12 +33,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<Counter from={0} to={128400} prefix="$" {TIMING} className="text-6xl font-bold" />`,
     seconds: 2,
   },
-  {
-    slug: "bar-chart",
-    name: "BarChart",
-    title: "BarChart",
-    category: "Data & charts",
-    tier: "free",
+  "bar-chart": {
     summary:
       "Bars that grow in one after another with values counting up. Auto-scaled axis, vertical or horizontal.",
     seoTitle: "Animated Bar Chart React Component | Remotion bar chart",
@@ -69,12 +48,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<BarChart data={data} height={320} {TIMING} />`,
     seconds: 1.4,
   },
-  {
-    slug: "line-chart",
-    name: "LineChart",
-    title: "LineChart",
-    category: "Data & charts",
-    tier: "pro",
+  "line-chart": {
     summary:
       "Lines that draw on from left to right, with smooth non-overshooting curves, gradient fills, dots and end labels.",
     seoTitle: "Animated Line Chart React Component | Remotion line chart draw-on",
@@ -87,12 +61,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<LineChart labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]} series={series} {TIMING} />`,
     seconds: 1.8,
   },
-  {
-    slug: "progress-ring",
-    name: "ProgressRing",
-    title: "ProgressRing / Donut",
-    category: "Data & charts",
-    tier: "pro",
+  "progress-ring": {
     summary:
       "A ring that fills to a value with a counting center label, or a donut whose slices sweep in with a legend.",
     seoTitle: "Animated Progress Ring & Donut Chart React | Remotion donut chart",
@@ -101,12 +70,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<ProgressRing value={72} label="Quarterly goal" size={200} {TIMING} />`,
     seconds: 1.4,
   },
-  {
-    slug: "kpi-card",
-    name: "KpiCard",
-    title: "KpiCard",
-    category: "Data & charts",
-    tier: "pro",
+  "kpi-card": {
     summary:
       "A metric card: label, counting value, colored up/down delta and an optional sparkline that draws on.",
     seoTitle: "Animated KPI Card React Component | Remotion stats card",
@@ -123,12 +87,7 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 1.6,
   },
-  {
-    slug: "comparison-bars",
-    name: "ComparisonBars",
-    title: "ComparisonBars",
-    category: "Data & charts",
-    tier: "pro",
+  "comparison-bars": {
     summary:
       "Before-vs-after bars per metric with the percent change, for case studies and launch results.",
     seoTitle: "Animated Before and After Comparison Chart React | Remotion",
@@ -141,12 +100,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<ComparisonBars items={items} suffix="h" lowerIsBetter {TIMING} />`,
     seconds: 1.8,
   },
-  {
-    slug: "word-reveal",
-    name: "WordReveal",
-    title: "WordReveal",
-    category: "Text & titles",
-    tier: "free",
+  "word-reveal": {
     summary:
       "Text that rises, fades or un-blurs in word by word (or letter by letter), while screen readers hear the whole sentence.",
     seoTitle: "Word by Word Text Reveal Animation React | Remotion text animation",
@@ -155,12 +109,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<WordReveal as="h1" text="Ship your launch video before lunch." {TIMING} className="text-5xl font-bold" />`,
     seconds: 1.2,
   },
-  {
-    slug: "typewriter",
-    name: "Typewriter",
-    title: "Typewriter",
-    category: "Text & titles",
-    tier: "free",
+  typewriter: {
     summary:
       "Types text out with a caret and a natural, seeded keystroke rhythm. The block never reflows while typing.",
     seoTitle: "Typewriter Text Effect React Component | Remotion typewriter",
@@ -169,12 +118,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<Typewriter text="npx shadcn add framekit/bar-chart" {TIMING} className="font-mono text-2xl" />`,
     seconds: 2,
   },
-  {
-    slug: "highlight-sweep",
-    name: "HighlightSweep",
-    title: "HighlightSweep",
-    category: "Text & titles",
-    tier: "pro",
+  "highlight-sweep": {
     summary:
       "A marker highlight (or underline) that sweeps across key phrases, continuing across line breaks.",
     seoTitle: "Animated Text Highlight React Component | Remotion highlight",
@@ -187,12 +131,7 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 1,
   },
-  {
-    slug: "title-card",
-    name: "TitleCard",
-    title: "TitleCard",
-    category: "Text & titles",
-    tier: "pro",
+  "title-card": {
     summary:
       "Eyebrow, title words, accent rule and subtitle entering in sequence. Scales from one font size.",
     seoTitle: "Animated Title Card React Component | Remotion title card",
@@ -206,12 +145,7 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 1.6,
   },
-  {
-    slug: "quote-card",
-    name: "QuoteCard",
-    title: "QuoteCard",
-    category: "Text & titles",
-    tier: "pro",
+  "quote-card": {
     summary:
       "A testimonial card: the quote fades in word by word, then the author with avatar or initials.",
     seoTitle: "Animated Testimonial Quote Card React | Remotion testimonial",
@@ -226,12 +160,7 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 2.4,
   },
-  {
-    slug: "browser-frame",
-    name: "BrowserFrame",
-    title: "BrowserFrame",
-    category: "Product UI mockups",
-    tier: "free",
+  "browser-frame": {
     summary:
       "A clean browser window that rises in around your product: pass live React children or a screenshot that scrolls.",
     seoTitle: "Animated Browser Mockup React Component | Remotion browser frame",
@@ -240,12 +169,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<BrowserFrame url="app.acme.com" screenshot="/dashboard.png" scroll={0.4} {TIMING} />`,
     seconds: 1.2,
   },
-  {
-    slug: "phone-frame",
-    name: "PhoneFrame",
-    title: "PhoneFrame",
-    category: "Product UI mockups",
-    tier: "pro",
+  "phone-frame": {
     summary:
       "A modern phone with status bar and dynamic island that enters, then shows your app screen or a scrolling screenshot.",
     seoTitle: "Animated Phone Mockup React Component | Remotion iPhone frame",
@@ -254,12 +178,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<PhoneFrame width={300} screenshot="/app.png" scroll={0.5} {TIMING} />`,
     seconds: 1.2,
   },
-  {
-    slug: "typing-input",
-    name: "TypingInput",
-    title: "TypingInput",
-    category: "Product UI mockups",
-    tier: "pro",
+  "typing-input": {
     summary:
       "A mock text field that focuses, types with a human rhythm and presses its button: search bars, signups, prompts.",
     seoTitle: "Animated Typing Input React Component | Remotion search bar typing",
@@ -275,12 +194,7 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 2.4,
   },
-  {
-    slug: "animated-cursor",
-    name: "AnimatedCursor",
-    title: "AnimatedCursor",
-    category: "Product UI mockups",
-    tier: "pro",
+  "animated-cursor": {
     summary:
       "A cursor that glides between waypoints and clicks with a ripple. Drop it into any relative box, like a BrowserFrame.",
     seoTitle: "Animated Cursor React Component | Remotion mouse click animation",
@@ -300,12 +214,7 @@ export const catalog: CatalogEntry[] = [
 </BrowserFrame>`,
     seconds: 3,
   },
-  {
-    slug: "toast-pop",
-    name: "ToastPop",
-    title: "ToastPop",
-    category: "Product UI mockups",
-    tier: "pro",
+  "toast-pop": {
     summary:
       "A notification toast that springs in from the top, bottom or side, with success, info, warning and error styles.",
     seoTitle: "Animated Toast Notification React Component | Remotion notification",
@@ -314,12 +223,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<ToastPop title="Deploy finished" description="Production is live." showTimer {TIMING} />`,
     seconds: 1.6,
   },
-  {
-    slug: "code-typer",
-    name: "CodeTyper",
-    title: "CodeTyper",
-    category: "Product UI mockups",
-    tier: "pro",
+  "code-typer": {
     summary:
       "Types syntax-highlighted code into an editor window. Colors follow the theme; the window never changes size.",
     seoTitle: "Animated Code Typing React Component | Remotion code animation",
@@ -329,12 +233,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<CodeTyper filename="total.ts" language="ts" code={code} {TIMING} />`,
     seconds: 3,
   },
-  {
-    slug: "stagger-list",
-    name: "StaggerList",
-    title: "StaggerList",
-    category: "Layout & transitions",
-    tier: "free",
+  "stagger-list": {
     summary:
       "List items that enter one after another, with optional dot, check or number markers and eight entrance effects.",
     seoTitle: "Animated Stagger List React Component | Remotion list animation",
@@ -347,12 +246,7 @@ export const catalog: CatalogEntry[] = [
 />`,
     seconds: 1.4,
   },
-  {
-    slug: "grid-reveal",
-    name: "GridReveal",
-    title: "GridReveal",
-    category: "Layout & transitions",
-    tier: "pro",
+  "grid-reveal": {
     summary:
       "Grid cells enter by rows, columns, diagonal, center-out or a seeded random order: feature grids and logo walls.",
     seoTitle: "Animated Grid Reveal React Component | Remotion grid animation",
@@ -361,12 +255,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<GridReveal columns={3} pattern="diagonal" items={cards} {TIMING} />`,
     seconds: 1.6,
   },
-  {
-    slug: "enter",
-    name: "Enter",
-    title: "Enter",
-    category: "Layout & transitions",
-    tier: "pro",
+  enter: {
     summary:
       "A wrapper that fades, rises, slides, zooms, pops or un-blurs anything in, so any content can join the timeline.",
     seoTitle: "React Enter Animation Wrapper | Remotion fade and slide in",
@@ -377,12 +266,7 @@ export const catalog: CatalogEntry[] = [
 </Enter>`,
     seconds: 0.8,
   },
-  {
-    slug: "wipe-transition",
-    name: "WipeTransition",
-    title: "WipeTransition",
-    category: "Layout & transitions",
-    tier: "pro",
+  "wipe-transition": {
     summary:
       "Wipes from one piece of content to another in any direction, or as an expanding circle, with a glowing edge.",
     seoTitle: "Wipe Transition React Component | Remotion wipe transition",
@@ -391,12 +275,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<WipeTransition from={<OldScreen />} to={<NewScreen />} direction="right" {TIMING} />`,
     seconds: 1,
   },
-  {
-    slug: "split-compare",
-    name: "SplitCompare",
-    title: "SplitCompare",
-    category: "Layout & transitions",
-    tier: "pro",
+  "split-compare": {
     summary:
       "A before/after comparison whose divider sweeps across on its own, with labels that fade as each side is covered.",
     seoTitle: "Before After Slider React Component | Remotion split comparison",
@@ -405,12 +284,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<SplitCompare before={<OldUI />} after={<NewUI />} positions={[1, 0.15, 0.5]} {TIMING} />`,
     seconds: 2.4,
   },
-  {
-    slug: "logo-reveal",
-    name: "LogoReveal",
-    title: "LogoReveal",
-    category: "Brand",
-    tier: "pro",
+  "logo-reveal": {
     summary:
       "Your mark pops in with a ring burst, then the name types in letter by letter and the tagline follows.",
     seoTitle: "Logo Reveal Animation React Component | Remotion logo animation",
@@ -419,12 +293,7 @@ export const catalog: CatalogEntry[] = [
     usage: `<LogoReveal logo="/logo.svg" name="Acme" tagline="Ship faster" {TIMING} />`,
     seconds: 1.8,
   },
-  {
-    slug: "lower-third",
-    name: "LowerThird",
-    title: "LowerThird",
-    category: "Brand",
-    tier: "pro",
+  "lower-third": {
     summary:
       "A broadcast-style name and role caption: accent bar, panel wipe, then text, with an optional exit.",
     seoTitle: "Lower Third React Component | Remotion lower third animation",
@@ -433,7 +302,19 @@ export const catalog: CatalogEntry[] = [
     usage: `<LowerThird name="Ada Park" role="CTO, Northwind" {TIMING} />`,
     seconds: 1.4,
   },
-];
+};
+
+export const catalog: CatalogEntry[] = catalogIndex.map((entry) => {
+  const c = copy[entry.slug];
+  if (!c) throw new Error(`catalog: no copy for ${entry.slug}`);
+  return { ...entry, ...c };
+});
+
+for (const slug of Object.keys(copy)) {
+  if (!catalogIndex.some((e) => e.slug === slug)) {
+    throw new Error(`catalog: copy for ${slug}, which is not in catalog-index.ts`);
+  }
+}
 
 export const catalogBySlug = Object.fromEntries(catalog.map((c) => [c.slug, c])) as Record<
   string,

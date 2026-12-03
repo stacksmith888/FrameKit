@@ -4,7 +4,8 @@
 // loaders for the browser.
 //
 // Nothing here is new data. It joins what already exists:
-//  - tier, category and title: the docs catalog (src/lib/catalog.ts) and the template info;
+//  - tier, category and title: the docs catalog index (src/lib/catalog-index.ts, without the
+//    docs pages' copy) and the template info;
 //  - schema, sample props, UI hints and timing: the kit schemas (@framekit/kit/schemas) and the
 //    template schemas.
 import type { ComponentName, MetaMap, PropsSpec, Timing } from "@framekit/kit/schemas";
@@ -12,7 +13,7 @@ import { DEMO_STAGE } from "@framekit/studio/demos";
 import { PRESENTATION, type Presentation } from "@framekit/studio/props";
 import { FORMAT_SIZES, TEMPLATE_INFO } from "@framekit/studio/templates/info";
 import type { z } from "zod";
-import { catalog as docsCatalog, type Category, type Tier } from "@/lib/catalog";
+import { catalogIndex as docsCatalog, type Category, type Tier } from "@/lib/catalog-index";
 import { SPEC_LOADERS, TEMPLATE_SCHEMA_LOADERS } from "./schema-loaders";
 
 export type Props = Record<string, unknown>;
