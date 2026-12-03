@@ -82,6 +82,20 @@ export type ExampleEntry = {
   remix?: { item: string; label: string };
   /** Audio the example would use but doesn't ship (no suitable CC0 file): for the owner to add. */
   missingAudio?: string;
+  /**
+   * Files in the example's folder it loads while rendering (a CSV, a recording). They are copied
+   * to public/example-data/<id>/ in the studio and the docs site (scripts/example-data.mjs).
+   */
+  data?: readonly string[];
+  /**
+   * Props merged over props.json wherever the example must not depend on the network: CI
+   * renders, the gallery's posters and previews, and the docs Player.
+   */
+  offlineProps?: Readonly<Record<string, unknown>>;
+  /** Templates it is built from or close to, by slug: linked both ways on the docs site. */
+  templates?: readonly string[];
+  /** Personalized examples: one video per row of a data file (pnpm examples:batch <id>). */
+  batch?: { rows: string };
 };
 
 export const EXAMPLES: readonly ExampleEntry[] = [
@@ -143,7 +157,71 @@ export const EXAMPLES: readonly ExampleEntry[] = [
     preview: [2, 7],
     remix: { item: "counter", label: "Remix the AnimatedCounter" },
   },
+  {
+    id: "race-bar-languages",
+    title: "Language race",
+    category: "data-viz",
+    description:
+      "Ten fictional languages race through ten years of sample data in a bar chart race.",
+    sizes: ["landscape"],
+    seconds: 24,
+    components: ["RaceBarChart", "KineticHeadline", "AnimatedCounter", "Enter"],
+    tags: ["bar chart race", "chart", "ranking", "json"],
+    seoTitle: "Remotion bar chart race example: ten years of rankings from JSON",
+    posterSeconds: 13.5,
+    preview: [6, 11],
+    remix: { item: "race-bar-chart", label: "Remix the RaceBarChart" },
+  },
+  {
+    id: "spreadsheet-kpis",
+    title: "Spreadsheet KPIs",
+    category: "data-viz",
+    description:
+      "A metrics review read from a CSV export: KPI cards, an area chart and trend lines.",
+    sizes: ["landscape", "vertical"],
+    seconds: 20,
+    components: ["KpiCard", "AreaChart", "Sparkline", "Enter"],
+    tags: ["csv", "kpi", "dashboard", "spreadsheet", "metrics"],
+    seoTitle: "Remotion CSV data video example: KPI cards and charts from a spreadsheet",
+    posterSeconds: 14,
+    preview: [0.5, 5.5],
+    remix: { item: "kpi-card", label: "Remix the KpiCard" },
+    data: ["metrics.csv"],
+  },
+  {
+    id: "users-map",
+    title: "Users map",
+    category: "data-viz",
+    description:
+      "Pins drop on a world map city by city, routes arc from home and a counter adds up.",
+    sizes: ["landscape"],
+    seconds: 15,
+    components: ["MapPins", "AnimatedCounter", "Enter"],
+    tags: ["map", "pins", "geo", "lat/lng", "json"],
+    seoTitle: "Remotion map example: animated pins and routes from latitude and longitude",
+    posterSeconds: 12,
+    preview: [0.5, 5.5],
+    remix: { item: "map-pins", label: "Remix the MapPins" },
+  },
+  {
+    id: "live-weather-api",
+    title: "Live weather forecast",
+    category: "data-viz",
+    description: "A vertical 7-day forecast fetched from the free Open-Meteo API while it renders.",
+    sizes: ["vertical"],
+    seconds: 12,
+    components: ["AnimatedCounter", "StaggerList", "Enter"],
+    tags: ["api", "weather", "fetch", "calculateMetadata", "vertical"],
+    seoTitle: "Remotion API data example: a live weather forecast video with calculateMetadata",
+    posterSeconds: 8,
+    preview: [0, 5],
+    remix: { item: "stagger-list", label: "Remix the StaggerList" },
+    offlineProps: { dataSource: "fixture" },
+  },
 ];
+
+/** Where an example's data files are served from, under public/. */
+export const exampleDataPath = (id: string, file: string) => `example-data/${id}/${file}`;
 
 export function getExample(id: string): ExampleEntry | undefined {
   return EXAMPLES.find((e) => e.id === id);

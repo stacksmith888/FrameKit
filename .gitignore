@@ -20,6 +20,11 @@ apps/docs/.registry/
 apps/docs/public/r/
 apps/docs/public/templates/
 
+# examples' data files (a CSV, a recording), copied from apps/studio/src/examples/ by
+# apps/studio/scripts/example-data.mjs
+apps/studio/public/example-data/
+apps/docs/public/example-data/
+
 # store: local data (embedded database, saved dev emails)
 .data/
 .dev-emails/

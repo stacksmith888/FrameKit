@@ -13,4 +13,8 @@ export const EXAMPLE_LOADERS: Record<string, Loader> = {
   "kinetic-quote": pick(() => import("./motion-graphics/kinetic-quote")),
   "interview-lower-thirds": pick(() => import("./motion-graphics/interview-lower-thirds")),
   "event-countdown": pick(() => import("./motion-graphics/event-countdown")),
+  "race-bar-languages": pick(() => import("./data-viz/race-bar-languages")),
+  "spreadsheet-kpis": pick(() => import("./data-viz/spreadsheet-kpis")),
+  "users-map": pick(() => import("./data-viz/users-map")),
+  "live-weather-api": pick(() => import("./data-viz/live-weather-api")),
 };

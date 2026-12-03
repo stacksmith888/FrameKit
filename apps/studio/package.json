@@ -33,8 +33,8 @@
     "./templates/launch-day-kit": "./src/templates/launch-day-kit/LaunchDayKit.tsx"
   },
   "scripts": {
-    "dev": "remotion studio",
-    "build": "remotion bundle --out-dir build && node scripts/build-automation.mjs",
+    "dev": "node scripts/example-data.mjs && remotion studio",
+    "build": "node scripts/example-data.mjs && remotion bundle --out-dir build && node scripts/build-automation.mjs",
     "build:automation": "node scripts/build-automation.mjs",
     "typecheck": "tsc --noEmit",
     "render:counter": "remotion render CounterShowcase ../../out/counter.mp4",

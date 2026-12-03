@@ -1,0 +1,9 @@
+{
+  "theme": "light",
+  "accent": "#0ea5e9",
+  "company": "Brightloom",
+  "title": "2026 in numbers",
+  "dataNote": "Sample data · fictional company",
+  "currency": "$",
+  "csvFile": "metrics.csv"
+}

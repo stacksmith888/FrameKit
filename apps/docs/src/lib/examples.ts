@@ -30,10 +30,12 @@ const LANGS: Record<string, string> = {
 /** The files shown on the example's page first, in this order; any others follow, sorted. */
 const FIRST = ["index.tsx", "schema.ts", "props.json"];
 
-/** The example's source files (everything in its folder except the README). */
+/** The example's source files: its text files except the README (a recording isn't shown). */
 export function exampleSources(e: ExampleEntry): SourceFile[] {
   const dir = join(EXAMPLES_DIR, examplePath(e));
-  const names = readdirSync(dir).filter((n) => n !== "README.md" && !n.endsWith(".test.ts"));
+  const names = readdirSync(dir).filter(
+    (n) => n !== "README.md" && !n.endsWith(".test.ts") && extname(n) in LANGS,
+  );
   const ordered = [
     ...FIRST.filter((n) => names.includes(n)),
     ...names.filter((n) => !FIRST.includes(n)).sort(),

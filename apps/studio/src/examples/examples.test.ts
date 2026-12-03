@@ -1,16 +1,27 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import * as kit from "@framekit/kit/remotion";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   compositionId,
   EXAMPLE_CATEGORIES,
+  exampleDataPath,
   EXAMPLE_FPS,
   EXAMPLE_SIZES,
   EXAMPLES,
   examplePath,
   getExample,
 } from "./catalog";
+import { parseCsv } from "./data-viz/spreadsheet-kpis/csv";
+import { kpisOf, rowsFromCsv } from "./data-viz/spreadsheet-kpis/schema";
+import {
+  leaderOf,
+  raceBarLanguagesSchema,
+  totalSeconds as raceTotal,
+} from "./data-viz/race-bar-languages/schema";
+import { usersMapSchema, topCity, totalUsers } from "./data-viz/users-map/schema";
+import { forecastFrom, forecastUrl, skyOf } from "./data-viz/live-weather-api/schema";
+import fixture from "./data-viz/live-weather-api/fixture.json";
 import { EXAMPLE_MODULES } from "./index";
 import { EXAMPLE_LOADERS } from "./loaders";
 import { eventCountdownSchema, totalSeconds } from "./motion-graphics/event-countdown/schema";
@@ -21,10 +32,35 @@ const here = resolve(import.meta.dirname);
 const repo = resolve(here, "../../../..");
 const docsPublic = join(repo, "apps/docs/public/examples");
 
-const metadataOf = async (id: string) => {
+/**
+ * Serves the examples' data files as the studio does (staticFile("example-data/<id>/<file>")),
+ * from their folders. Any other request fails: tests never touch the network.
+ */
+function serveExampleData(input: RequestInfo | URL) {
+  const url = String(input);
+  for (const e of EXAMPLES) {
+    for (const file of e.data ?? []) {
+      if (url.endsWith(`/${exampleDataPath(e.id, file)}`)) {
+        return Promise.resolve(new Response(readFileSync(join(here, examplePath(e), file))));
+      }
+    }
+  }
+  return Promise.reject(new TypeError(`network disabled in tests: ${url}`));
+}
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn(serveExampleData));
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+/** Metadata with the sample props, offline (catalog offlineProps), as CI renders it. */
+const metadataOf = async (id: string, extra: Record<string, unknown> = {}) => {
   const m = EXAMPLE_MODULES[id]!;
+  const props = { ...m.props, ...getExample(id)!.offlineProps, ...extra };
   return m.calculateMetadata({
-    props: m.props,
+    props,
     defaultProps: m.props,
     abortSignal: new AbortController().signal,
     compositionId: id,
@@ -54,7 +90,9 @@ describe("examples catalog", () => {
 
   it("renders every category with examples in CI, a 2-second clip each", () => {
     const ci = readFileSync(join(repo, ".github/workflows/ci.yml"), "utf8");
-    expect(ci).toContain("pnpm examples:render --category=${{ matrix.category }} --frames=0-59");
+    expect(ci).toContain(
+      "pnpm examples:render --category=${{ matrix.category }} --frames=0-59 --offline",
+    );
     for (const c of EXAMPLE_CATEGORIES) {
       if (EXAMPLES.some((e) => e.category === c.id)) expect(ci).toContain(`- ${c.id}`);
     }
@@ -103,6 +141,10 @@ describe.each(EXAMPLES.map((e) => [e.id, e] as const))("%s", (id, e) => {
     const preview = join(docsPublic, "previews", `${id}.mp4`);
     expect(existsSync(preview)).toBe(true);
     expect(statSync(preview).size).toBeLessThan(2 * 1024 * 1024);
+  });
+
+  it("ships the data files it loads", () => {
+    for (const f of e.data ?? []) expect(existsSync(join(dir, f)), f).toBe(true);
   });
 
   it("uses only known sizes", () => {
@@ -158,5 +200,155 @@ describe("event-countdown", () => {
   it("lasts the count plus the intro and the closing card", () => {
     const p = eventCountdownSchema.parse(EXAMPLE_MODULES["event-countdown"]!.props);
     expect(totalSeconds(p)).toBeCloseTo(p.countFrom + 2);
+  });
+});
+
+describe("race-bar-languages", () => {
+  const sample = raceBarLanguagesSchema.parse(EXAMPLE_MODULES["race-bar-languages"]!.props);
+
+  it("labels its invented numbers as sample data", () => {
+    expect(sample.dataNote).toMatch(/sample data/i);
+  });
+
+  it("needs one value per period for every language", () => {
+    const bad = {
+      ...sample,
+      series: [{ ...sample.series[0]!, values: [1, 2] }, ...sample.series.slice(1)],
+    };
+    const r = raceBarLanguagesSchema.safeParse(bad);
+    expect(r.error!.issues[0]!.message).toBe("Halyard has 2 values; there are 10 periods");
+  });
+
+  it("names the leader of the last period and where it started", () => {
+    expect(leaderOf(sample)).toEqual({
+      name: "Halyard",
+      value: 31,
+      firstRank: 8,
+      firstPeriod: "2017",
+      lastPeriod: "2026",
+    });
+    expect(raceTotal(sample)).toBe(24);
+  });
+});
+
+describe("spreadsheet-kpis", () => {
+  it("reads the rows from the CSV in calculateMetadata", async () => {
+    const meta = await metadataOf("spreadsheet-kpis");
+    const rows = (meta.props as { rows: Array<{ month: string }> }).rows;
+    expect(rows).toHaveLength(12);
+    expect(rows[0]).toEqual({
+      month: "Jan",
+      revenue_starter: 18200,
+      revenue_team: 26400,
+      revenue_enterprise: 31000,
+      active_users: 8420,
+      churn_pct: 3.4,
+      signups: 610,
+    });
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/example-data\/spreadsheet-kpis\/metrics\.csv$/),
+      expect.anything(),
+    );
+  });
+
+  it("works out the KPIs: last month against the one before", async () => {
+    const meta = await metadataOf("spreadsheet-kpis");
+    const k = kpisOf((meta.props as { rows: Parameters<typeof kpisOf>[0] }).rows);
+    expect(k.mrr.value).toBe(122_500);
+    expect(k.mrr.delta).toBeCloseTo(4.52, 2);
+    expect(k.users.value).toBe(14_310);
+    expect(k.churn.delta).toBeCloseTo(-0.1, 5);
+  });
+
+  it("names the CSV line of a bad value, and reports a missing file", async () => {
+    const csv =
+      "month,revenue_starter,revenue_team,revenue_enterprise,active_users,churn_pct,signups\nJan,1,2,3,4,1.5,6\nFeb,1,2,3,4,1.5,lots\n";
+    expect(() => rowsFromCsv(parseCsv(csv))).toThrow(/^CSV line 3, signups:/);
+    await expect(metadataOf("spreadsheet-kpis", { csvFile: "missing.csv" })).rejects.toThrow();
+  });
+
+  it("parses quoted fields, escaped quotes and CRLF line ends", () => {
+    expect(parseCsv('a,b\r\n"x, y","say ""hi"""\r\n\r\n3,4')).toEqual([
+      { a: "x, y", b: 'say "hi"' },
+      { a: "3", b: "4" },
+    ]);
+  });
+});
+
+describe("users-map", () => {
+  const sample = usersMapSchema.parse(EXAMPLE_MODULES["users-map"]!.props);
+
+  it("adds up the users and finds the top city", () => {
+    expect(totalUsers(sample)).toBe(48_790);
+    expect(topCity(sample).name).toBe("New York");
+  });
+
+  it("rejects a route to a city that isn't there", () => {
+    const r = usersMapSchema.safeParse({ ...sample, routesTo: [1, 40] });
+    expect(r.error!.issues[0]!.message).toBe("there is no city 40: cities run from 0 to 9");
+  });
+});
+
+describe("live-weather-api", () => {
+  it("asks Open-Meteo for the daily forecast at the coordinates, and nothing else", () => {
+    const url = new URL(forecastUrl({ latitude: 38.72, longitude: -9.14 }));
+    expect(url.origin + url.pathname).toBe("https://api.open-meteo.com/v1/forecast");
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      latitude: "38.72",
+      longitude: "-9.14",
+      daily: "temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max",
+      timezone: "auto",
+      forecast_days: "7",
+    });
+  });
+
+  it("renders offline from the recorded response (CI, the gallery)", async () => {
+    const meta = await metadataOf("live-weather-api");
+    const f = (meta.props as { forecast: ReturnType<typeof forecastFrom> }).forecast;
+    expect(f.source).toBe("recorded");
+    expect(f.recordedOn).toBe(fixture.recordedOn);
+    expect(f.days).toHaveLength(7);
+    expect(f.days[0]).toEqual({ date: "2026-12-03", max: 12.9, min: 8, code: 3, rain: 0 });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("calls the API when live, and shows an error card instead of failing offline", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json(fixture.response));
+    const live = await metadataOf("live-weather-api", { dataSource: "live" });
+    expect((live.props as { forecast: { source: string } }).forecast.source).toBe("live");
+
+    // fetch is stubbed to reject anything but example data: the network is "down".
+    const offline = await metadataOf("live-weather-api", { dataSource: "live" });
+    expect(offline.props).toMatchObject({
+      forecast: null,
+      error: "Open-Meteo couldn't be reached",
+    });
+    expect(offline.durationInFrames).toBe(12 * EXAMPLE_FPS);
+
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("busy", { status: 503 }));
+    const busy = await metadataOf("live-weather-api", { dataSource: "live" });
+    expect(busy.props).toMatchObject({ forecast: null, error: "Open-Meteo answered HTTP 503" });
+  });
+
+  it("skips days the API has no values for, and rejects a malformed response", () => {
+    const r = structuredClone(fixture.response);
+    (r.daily.temperature_2m_max as Array<number | null>)[6] = null;
+    expect(forecastFrom(r, "Lisbon", "live").days).toHaveLength(6);
+    expect(() => forecastFrom({ daily: {} }, "Lisbon", "live")).toThrow();
+  });
+
+  it("groups WMO weather codes for the icons", () => {
+    expect([0, 2, 3, 45, 53, 63, 75, 81, 86, 95].map((c) => skyOf(c).sky)).toEqual([
+      "clear",
+      "partly",
+      "cloudy",
+      "fog",
+      "rain",
+      "rain",
+      "snow",
+      "rain",
+      "snow",
+      "storm",
+    ]);
   });
 });

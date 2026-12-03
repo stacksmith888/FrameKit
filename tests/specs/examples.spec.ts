@@ -8,6 +8,7 @@ const EXAMPLES: Record<string, string[]> = {
     "interview-lower-thirds",
     "event-countdown",
   ],
+  "data-viz": ["race-bar-languages", "spreadsheet-kpis", "users-map", "live-weather-api"],
 };
 const ALL = Object.values(EXAMPLES).flat();
 
@@ -121,6 +122,38 @@ test.describe("an example page", () => {
     await expect(
       page.getByText("pnpm examples:render interview-lower-thirds").first(),
     ).toBeVisible();
+  });
+});
+
+test("an API example plays its recorded response in the Player, offline", async ({ page }) => {
+  // The page must not call the weather API: the Player uses the catalog's offlineProps.
+  const api: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("api.open-meteo.com")) api.push(r.url());
+  });
+  await page.goto("/examples/live-weather-api");
+  await page.getByRole("button", { name: "Play the Live weather forecast example" }).click();
+  const player = page.getByTestId("example-player");
+  await expect(player.getByText("Recorded forecast from Dec 3, 2026")).toBeVisible({
+    timeout: 15_000,
+  });
+  expect(api).toEqual([]);
+});
+
+test("a CSV example reads its file in the Player and shows the CSV in the source", async ({
+  page,
+}) => {
+  await page.goto("/examples/spreadsheet-kpis");
+  const tabs = page.getByRole("tablist", { name: "Source files" });
+  await tabs.getByRole("tab", { name: "metrics.csv" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("month,revenue_starter");
+  const csv = page.waitForResponse((r) =>
+    r.url().endsWith("/example-data/spreadsheet-kpis/metrics.csv"),
+  );
+  await page.getByRole("button", { name: "Play the Spreadsheet KPIs example" }).click();
+  expect((await csv).status()).toBe(200);
+  await expect(page.getByTestId("example-player").getByText("From metrics.csv")).toBeVisible({
+    timeout: 15_000,
   });
 });
 

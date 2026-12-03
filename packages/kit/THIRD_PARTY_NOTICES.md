@@ -51,6 +51,20 @@ ship no audio. Third-party material they use:
 - The word timings in `kinetic-quote/props.json` are a sample reading pace made for FrameKit,
   not a recording.
 
+### Weather data (live-weather-api)
+
+- Source: Open-Meteo forecast API, https://open-meteo.com/ (fetched while the example renders).
+- License: Creative Commons Attribution 4.0 (CC BY 4.0); credited on screen as "Weather data by
+  Open-Meteo.com (CC BY 4.0)". The free API is for non-commercial use.
+- `live-weather-api/fixture.json` is one real response from that API, for Lisbon, recorded on
+  3 December 2026, used when rendering offline (CI, the docs gallery).
+
+### Sample data (data-viz examples)
+
+- `race-bar-languages`, `spreadsheet-kpis` (`metrics.csv`) and `users-map`: invented numbers
+  about fictional languages, a fictional company and a fictional app, labeled "Sample data" in
+  each video. The cities in `users-map` are real places with their public coordinates.
+
 ### Fonts (Google Fonts, loaded at render time with `@remotion/google-fonts`)
 
 Not bundled: Remotion downloads them from Google Fonts when the example renders.

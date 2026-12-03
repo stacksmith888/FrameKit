@@ -2,6 +2,7 @@
 // The Remotion Player for an example page. Loaded on demand by ExamplePreview (it brings in
 // Remotion and the example's code), never on first paint. The length comes from the example's
 // calculateMetadata, as when it renders.
+import { getExample } from "@framekit/studio/examples/catalog";
 import { EXAMPLE_LOADERS } from "@framekit/studio/examples/loaders";
 import type { ExampleModule } from "@framekit/studio/examples";
 import { Player } from "@remotion/player";
@@ -19,9 +20,12 @@ function loadExample(id: string, compositionId: string): Promise<Loaded> {
   if (!p) {
     const load = EXAMPLE_LOADERS[id];
     if (!load) throw new Error(`unknown example ${id}`);
+    // Examples that call an API play their recorded response here (catalog offlineProps).
+    const offline = getExample(id)?.offlineProps ?? {};
     p = load().then(async (module) => {
+      const props = { ...module.props, ...offline };
       const meta = await module.calculateMetadata({
-        props: module.props,
+        props,
         defaultProps: module.props,
         abortSignal: new AbortController().signal,
         compositionId,
@@ -29,7 +33,7 @@ function loadExample(id: string, compositionId: string): Promise<Loaded> {
       });
       return {
         module,
-        props: meta.props ?? module.props,
+        props: meta.props ?? props,
         durationInFrames: meta.durationInFrames ?? FPS * 10,
       };
     });

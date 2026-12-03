@@ -10,10 +10,12 @@
 //   pnpm --filter @framekit/studio examples:media                  # every example
 //   pnpm --filter @framekit/studio examples:media channel-intro    # only these ids
 import { spawnSync } from "node:child_process";
-import { mkdirSync, statSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compositionId, EXAMPLE_FPS, EXAMPLES } from "../src/examples/catalog.ts";
+import { compositionId, EXAMPLE_FPS, examplePath, EXAMPLES } from "../src/examples/catalog.ts";
+import { syncExampleData } from "./example-data.mjs";
 
 const studio = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = resolve(studio, "../docs/public/examples");
@@ -35,6 +37,18 @@ if (picked.length === 0) {
   process.exit(1);
 }
 
+/** Examples that call an API render with their offlineProps (a recorded response). */
+function propsFlag(e) {
+  if (!e.offlineProps) return [];
+  const sample = JSON.parse(
+    readFileSync(join(studio, "src/examples", examplePath(e), "props.json"), "utf8"),
+  );
+  const file = join(tmpdir(), `framekit-example-${e.id}-props.json`);
+  writeFileSync(file, JSON.stringify({ ...sample, ...e.offlineProps }));
+  return [`--props=${file}`];
+}
+
+syncExampleData();
 const bundleDir = join(studio, "build");
 remotion(["bundle", "--out-dir", bundleDir]);
 mkdirSync(join(publicDir, "posters"), { recursive: true });
@@ -50,6 +64,7 @@ for (const e of picked) {
       `--frame=${Math.round(e.posterSeconds * EXAMPLE_FPS)}`,
       "--image-format=webp",
       "--scale=0.5",
+      ...propsFlag(e),
     ]);
   }
   const preview = join(publicDir, "previews", `${e.id}.mp4`);
@@ -64,6 +79,7 @@ for (const e of picked) {
     "--codec=h264",
     "--crf=26",
     "--muted",
+    ...propsFlag(e),
   ]);
   const bytes = statSync(preview).size;
   console.log(`\n✓ ${e.id}: preview ${(bytes / 1024).toFixed(0)} kB`);

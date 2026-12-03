@@ -1,5 +1,9 @@
 // Every example's module, by id, for the Remotion studio and the scripts. The docs site loads
 // them one at a time instead (loaders.ts), so a page only downloads the example it shows.
+import { example as liveWeatherApi } from "./data-viz/live-weather-api";
+import { example as raceBarLanguages } from "./data-viz/race-bar-languages";
+import { example as spreadsheetKpis } from "./data-viz/spreadsheet-kpis";
+import { example as usersMap } from "./data-viz/users-map";
 import { example as channelIntro } from "./motion-graphics/channel-intro";
 import { example as eventCountdown } from "./motion-graphics/event-countdown";
 import { example as interviewLowerThirds } from "./motion-graphics/interview-lower-thirds";
@@ -11,6 +15,10 @@ export const EXAMPLE_MODULES: Record<string, ExampleModule> = {
   "kinetic-quote": kineticQuote as unknown as ExampleModule,
   "interview-lower-thirds": interviewLowerThirds as unknown as ExampleModule,
   "event-countdown": eventCountdown as unknown as ExampleModule,
+  "race-bar-languages": raceBarLanguages as unknown as ExampleModule,
+  "spreadsheet-kpis": spreadsheetKpis as unknown as ExampleModule,
+  "users-map": usersMap as unknown as ExampleModule,
+  "live-weather-api": liveWeatherApi as unknown as ExampleModule,
 };
 
 export * from "./catalog";

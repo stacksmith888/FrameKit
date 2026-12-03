@@ -128,6 +128,7 @@ jobs:
         # 2-second clip of every example in it, in its first size.
         category:
           - motion-graphics
+          - data-viz
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -138,7 +139,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install Remotion's Chrome dependencies
         run: pnpm --filter @framekit/studio exec remotion browser ensure
-      - run: pnpm examples:render --category=${{ matrix.category }} --frames=0-59
+      - run: pnpm examples:render --category=${{ matrix.category }} --frames=0-59 --offline
       - run: ls -la out/examples && test -n "$(ls out/examples/*.mp4)"
       - uses: actions/upload-artifact@v4
         with:
