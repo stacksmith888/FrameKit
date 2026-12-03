@@ -7,6 +7,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { OpenInPlayground } from "@/components/OpenInPlayground";
 import { TemplatePreview } from "@/components/TemplatePreview";
 import { TierBadge } from "@/components/TierBadge";
+import { examplesForTemplate } from "@/lib/examples";
 import { TEMPLATES_ZIP } from "@/lib/plans";
 import { schemaRows } from "@/lib/schemaDoc";
 
@@ -186,6 +187,24 @@ export default async function TemplatePage({ params }: Params) {
         </div>
         <CodeBlock lang="json" title="Sample props" code={JSON.stringify(meta.sample, null, 2)} />
       </section>
+
+      {examplesForTemplate(meta.slug).length > 0 && (
+        <section className="fk-below-fold flex flex-col gap-3" aria-labelledby="used-in-examples">
+          <h2 id="used-in-examples" className="m-0 text-2xl font-semibold">
+            Used in examples
+          </h2>
+          <ul className="m-0 flex flex-col gap-1 pl-5">
+            {examplesForTemplate(meta.slug).map((ex) => (
+              <li key={ex.id}>
+                <Link href={`/examples/${ex.id}`} className="font-semibold text-indigo-600">
+                  {ex.title}
+                </Link>
+                <span className="text-slate-600">: {ex.description}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

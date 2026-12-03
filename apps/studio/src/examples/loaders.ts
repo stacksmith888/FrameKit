@@ -17,4 +17,8 @@ export const EXAMPLE_LOADERS: Record<string, Loader> = {
   "spreadsheet-kpis": pick(() => import("./data-viz/spreadsheet-kpis")),
   "users-map": pick(() => import("./data-viz/users-map")),
   "live-weather-api": pick(() => import("./data-viz/live-weather-api")),
+  "saas-launch": pick(() => import("./product-demos/saas-launch")),
+  "screen-recording-explainer": pick(() => import("./product-demos/screen-recording-explainer")),
+  "ai-assistant-demo": pick(() => import("./product-demos/ai-assistant-demo")),
+  "mobile-app-preview": pick(() => import("./product-demos/mobile-app-preview")),
 };

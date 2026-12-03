@@ -1,0 +1,55 @@
+{
+  "theme": "dark",
+  "accent": "#f97316",
+  "product": {
+    "name": "Copperleaf",
+    "assistant": "Copperleaf Assist",
+    "url": "copperleaf.example"
+  },
+  "hook": "Ask your dashboard anything.",
+  "dashboard": {
+    "title": "Sample data · fictional product",
+    "metrics": [
+      { "label": "Sign-ups", "value": "2,914", "change": -6.2 },
+      { "label": "Trials", "value": "684", "change": 4.8 },
+      { "label": "Revenue", "value": "$41.2k", "change": 9.6 }
+    ],
+    "line": {
+      "title": "Sign-ups per day",
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "values": [452, 371, 438, 466, 489, 341, 357]
+    },
+    "bars": {
+      "title": "Sign-ups by source",
+      "data": [
+        { "label": "Search", "value": 1180 },
+        { "label": "Referral", "value": 720 },
+        { "label": "Social", "value": 610 },
+        { "label": "Ads", "value": 404 }
+      ]
+    }
+  },
+  "messages": [
+    { "role": "user", "text": "Why did sign-ups drop on Tuesday?" },
+    {
+      "role": "assistant",
+      "text": "Sign-ups fell 18% on Tuesday. Most of the drop came from search: the pricing page was slow between 9 and 11 am."
+    },
+    { "role": "user", "text": "Send me this as a weekly report." },
+    { "role": "assistant", "text": "Done. You'll get it every Monday at 9:00, starting next week." }
+  ],
+  "terminal": {
+    "title": "Or ask from your terminal",
+    "steps": [
+      {
+        "command": "leafctl connect --source warehouse",
+        "output": ["Found 14 tables", "✓ Connected in 3.2 s"]
+      },
+      {
+        "command": "leafctl ask \"sign-ups by plan this week\"",
+        "output": ["Starter 1,604 · Team 1,071 · Enterprise 239", "✓ Saved to Overview"]
+      }
+    ]
+  },
+  "outro": "Your data, in plain words."
+}

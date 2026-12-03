@@ -1,0 +1,299 @@
+{
+  "theme": "light",
+  "accent": "#0d9488",
+  "app": {
+    "name": "Dewdrop",
+    "url": "dewdrop.example",
+    "availability": "Fictional app · iOS and Android mockup"
+  },
+  "headlines": [
+    {
+      "text": "Build habits that stick.",
+      "from": 0
+    },
+    {
+      "text": "Never break the streak.",
+      "from": 7
+    },
+    {
+      "text": "Your week at a glance.",
+      "from": 13.5
+    }
+  ],
+  "habits": [
+    {
+      "name": "Drink water",
+      "detail": "8 glasses"
+    },
+    {
+      "name": "Read",
+      "detail": "20 minutes"
+    },
+    {
+      "name": "Stretch",
+      "detail": "10 minutes"
+    },
+    {
+      "name": "Walk",
+      "detail": "6,000 steps"
+    }
+  ],
+  "streakDays": 12,
+  "week": [
+    {
+      "day": "M",
+      "done": 4
+    },
+    {
+      "day": "T",
+      "done": 3
+    },
+    {
+      "day": "W",
+      "done": 4
+    },
+    {
+      "day": "T",
+      "done": 2
+    },
+    {
+      "day": "F",
+      "done": 4
+    },
+    {
+      "day": "S",
+      "done": 3
+    },
+    {
+      "day": "S",
+      "done": 4
+    }
+  ],
+  "narration": [
+    {
+      "text": "Meet",
+      "startMs": 600,
+      "endMs": 832
+    },
+    {
+      "text": "Dewdrop,",
+      "startMs": 872,
+      "endMs": 1188
+    },
+    {
+      "text": "a",
+      "startMs": 1378,
+      "endMs": 1526
+    },
+    {
+      "text": "habit",
+      "startMs": 1566,
+      "endMs": 1826
+    },
+    {
+      "text": "tracker",
+      "startMs": 1866,
+      "endMs": 2182
+    },
+    {
+      "text": "that",
+      "startMs": 2222,
+      "endMs": 2454
+    },
+    {
+      "text": "stays",
+      "startMs": 2494,
+      "endMs": 2754
+    },
+    {
+      "text": "out",
+      "startMs": 2794,
+      "endMs": 2998
+    },
+    {
+      "text": "of",
+      "startMs": 3038,
+      "endMs": 3214
+    },
+    {
+      "text": "your",
+      "startMs": 3254,
+      "endMs": 3486
+    },
+    {
+      "text": "way.",
+      "startMs": 3526,
+      "endMs": 3730
+    },
+    {
+      "text": "Tick",
+      "startMs": 4200,
+      "endMs": 4432
+    },
+    {
+      "text": "off",
+      "startMs": 4472,
+      "endMs": 4676
+    },
+    {
+      "text": "a",
+      "startMs": 4716,
+      "endMs": 4864
+    },
+    {
+      "text": "habit",
+      "startMs": 4904,
+      "endMs": 5164
+    },
+    {
+      "text": "with",
+      "startMs": 5204,
+      "endMs": 5436
+    },
+    {
+      "text": "one",
+      "startMs": 5476,
+      "endMs": 5680
+    },
+    {
+      "text": "tap.",
+      "startMs": 5720,
+      "endMs": 5924
+    },
+    {
+      "text": "Your",
+      "startMs": 7400,
+      "endMs": 7632
+    },
+    {
+      "text": "streak",
+      "startMs": 7672,
+      "endMs": 7960
+    },
+    {
+      "text": "grows",
+      "startMs": 8000,
+      "endMs": 8260
+    },
+    {
+      "text": "every",
+      "startMs": 8300,
+      "endMs": 8560
+    },
+    {
+      "text": "day",
+      "startMs": 8600,
+      "endMs": 8804
+    },
+    {
+      "text": "you",
+      "startMs": 8844,
+      "endMs": 9048
+    },
+    {
+      "text": "show",
+      "startMs": 9088,
+      "endMs": 9320
+    },
+    {
+      "text": "up.",
+      "startMs": 9360,
+      "endMs": 9536
+    },
+    {
+      "text": "Miss",
+      "startMs": 11200,
+      "endMs": 11432
+    },
+    {
+      "text": "a",
+      "startMs": 11472,
+      "endMs": 11620
+    },
+    {
+      "text": "day?",
+      "startMs": 11660,
+      "endMs": 11864
+    },
+    {
+      "text": "Your",
+      "startMs": 12054,
+      "endMs": 12286
+    },
+    {
+      "text": "streak",
+      "startMs": 12326,
+      "endMs": 12614
+    },
+    {
+      "text": "gets",
+      "startMs": 12654,
+      "endMs": 12886
+    },
+    {
+      "text": "one",
+      "startMs": 12926,
+      "endMs": 13130
+    },
+    {
+      "text": "free",
+      "startMs": 13170,
+      "endMs": 13402
+    },
+    {
+      "text": "pass",
+      "startMs": 13442,
+      "endMs": 13674
+    },
+    {
+      "text": "a",
+      "startMs": 13714,
+      "endMs": 13862
+    },
+    {
+      "text": "week.",
+      "startMs": 13902,
+      "endMs": 14134
+    },
+    {
+      "text": "And",
+      "startMs": 14600,
+      "endMs": 14804
+    },
+    {
+      "text": "every",
+      "startMs": 14844,
+      "endMs": 15104
+    },
+    {
+      "text": "Sunday,",
+      "startMs": 15144,
+      "endMs": 15432
+    },
+    {
+      "text": "see",
+      "startMs": 15622,
+      "endMs": 15826
+    },
+    {
+      "text": "how",
+      "startMs": 15866,
+      "endMs": 16070
+    },
+    {
+      "text": "your",
+      "startMs": 16110,
+      "endMs": 16342
+    },
+    {
+      "text": "week",
+      "startMs": 16382,
+      "endMs": 16614
+    },
+    {
+      "text": "went.",
+      "startMs": 16654,
+      "endMs": 16886
+    }
+  ]
+}

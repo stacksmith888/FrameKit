@@ -19,7 +19,8 @@ const ExampleComposition = Composition as unknown as ComponentType<{
 
 /**
  * Registers every example in Remotion Studio: Examples / <category> / <id>-<size>. The length
- * (and any data an example loads) comes from the example's calculateMetadata.
+ * (and any data an example loads) comes from the example's calculateMetadata. An example's
+ * `sources` (compositions its assets are rendered from) sit next to it.
  */
 export function ExampleCompositions() {
   return (
@@ -29,20 +30,34 @@ export function ExampleCompositions() {
           {EXAMPLES.filter((e) => e.category === category.id).flatMap((e) => {
             const m = EXAMPLE_MODULES[e.id];
             if (!m) throw new Error(`examples: no module for ${e.id}`);
-            return e.sizes.map((size) => (
-              <ExampleComposition
-                key={size}
-                id={compositionId(e.id, size)}
-                component={m.component}
-                schema={m.schema}
-                defaultProps={m.props}
-                calculateMetadata={m.calculateMetadata}
-                durationInFrames={Math.round(e.seconds * EXAMPLE_FPS)}
+            const sources = (m.sources ?? []).map((src) => (
+              <Composition
+                key={src.name}
+                id={`${e.id}-${src.name}`}
+                component={src.component}
+                durationInFrames={Math.round(src.seconds * EXAMPLE_FPS)}
                 fps={EXAMPLE_FPS}
-                width={EXAMPLE_SIZES[size].width}
-                height={EXAMPLE_SIZES[size].height}
+                width={src.width}
+                height={src.height}
               />
             ));
+            return [
+              ...e.sizes.map((size) => (
+                <ExampleComposition
+                  key={size}
+                  id={compositionId(e.id, size)}
+                  component={m.component}
+                  schema={m.schema}
+                  defaultProps={m.props}
+                  calculateMetadata={m.calculateMetadata}
+                  durationInFrames={Math.round(e.seconds * EXAMPLE_FPS)}
+                  fps={EXAMPLE_FPS}
+                  width={EXAMPLE_SIZES[size].width}
+                  height={EXAMPLE_SIZES[size].height}
+                />
+              )),
+              ...sources,
+            ];
           })}
         </Folder>
       ))}

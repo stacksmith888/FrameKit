@@ -65,6 +65,13 @@ ship no audio. Third-party material they use:
   about fictional languages, a fictional company and a fictional app, labeled "Sample data" in
   each video. The cities in `users-map` are real places with their public coordinates.
 
+### Screen recording (screen-recording-explainer)
+
+- `recording.mp4` is rendered by FrameKit from `RecordingSource.tsx` (kit components, sample
+  data): original, MIT like the rest of the repository.
+- The narration in the product-demo examples is a sample transcript written for FrameKit; no
+  audio ships.
+
 ### Fonts (Google Fonts, loaded at render time with `@remotion/google-fonts`)
 
 Not bundled: Remotion downloads them from Google Fonts when the example renders.

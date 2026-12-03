@@ -107,6 +107,20 @@ export default async function ExamplePage({ params }: Params) {
             Imported from <code>@framekit/kit/remotion</code>, exactly as in your own project. The
             data is in <code>props.json</code>, checked by the Zod schema in <code>schema.ts</code>.
           </p>
+          {e.templates && e.templates.length > 0 && (
+            <p className="m-0 text-sm text-slate-600">
+              A ready-made template does the same with props only:{" "}
+              {e.templates.map((t, i) => (
+                <span key={t}>
+                  {i > 0 && ", "}
+                  <Link href={`/templates/${t}`} className="font-semibold text-indigo-600">
+                    {t}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {e.missingAudio && (
             <p className="m-0 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
               Silent on purpose: no suitable public-domain audio ships with it. To add sound:{" "}

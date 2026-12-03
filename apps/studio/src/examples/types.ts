@@ -15,4 +15,15 @@ export type ExampleModule<P extends Record<string, unknown> = Record<string, unk
   props: P;
   /** Works out the length from the props (and may load data, e.g. a CSV or an API). */
   calculateMetadata: CalculateMetadataFunction<P>;
+  /**
+   * Compositions the example makes its own assets from, e.g. the screen recording it plays:
+   * registered in the studio next to it as <example-id>-<name>, rendered once and committed.
+   */
+  sources?: ReadonlyArray<{
+    name: string;
+    component: ComponentType;
+    width: number;
+    height: number;
+    seconds: number;
+  }>;
 };

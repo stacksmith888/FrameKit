@@ -9,6 +9,12 @@ const EXAMPLES: Record<string, string[]> = {
     "event-countdown",
   ],
   "data-viz": ["race-bar-languages", "spreadsheet-kpis", "users-map", "live-weather-api"],
+  "product-demos": [
+    "saas-launch",
+    "screen-recording-explainer",
+    "ai-assistant-demo",
+    "mobile-app-preview",
+  ],
 };
 const ALL = Object.values(EXAMPLES).flat();
 
@@ -20,7 +26,11 @@ test("the gallery lists every example with its poster, grouped by category", asy
   for (const id of ALL) {
     const poster = page.locator(`a[href="/examples/${id}"] img`);
     await expect(poster).toHaveAttribute("src", new RegExp(`/examples/posters/${id}-`));
-    expect(await poster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    // Posters below the fold load lazily: bring each into view first.
+    await poster.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => poster.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
   }
   await expect(
     page.getByRole("heading", { level: 2, name: "Motion graphics and kinetic typography" }),
@@ -155,6 +165,29 @@ test("a CSV example reads its file in the Player and shows the CSV in the source
   await expect(page.getByTestId("example-player").getByText("From metrics.csv")).toBeVisible({
     timeout: 15_000,
   });
+});
+
+test("template pages and examples link each other", async ({ page }) => {
+  await page.goto("/templates/app-preview");
+  const used = page.getByRole("region", { name: "Used in examples" });
+  await used.getByRole("link", { name: "Mobile app preview" }).click();
+  await expect(page).toHaveURL(/\/examples\/mobile-app-preview$/);
+  await expect(page.getByRole("link", { name: "app-preview", exact: true })).toHaveAttribute(
+    "href",
+    "/templates/app-preview",
+  );
+});
+
+test("a video example plays its recording in the Player", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/examples/screen-recording-explainer");
+  const clip = page.waitForRequest((r) =>
+    r.url().includes("/example-data/screen-recording-explainer/recording.mp4"),
+  );
+  await page.getByRole("button", { name: "Play the Screen recording explainer example" }).click();
+  await clip;
+  expect(errors).toEqual([]);
 });
 
 test("the gallery is linked from the nav, the home page and component pages", async ({ page }) => {

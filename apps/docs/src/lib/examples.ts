@@ -57,6 +57,11 @@ export function examplesUsing(entry: Pick<CatalogEntry, "name" | "title">): Exam
   return EXAMPLES.filter((e) => e.components.some((c) => c === entry.name || c === entry.title));
 }
 
+/** Examples built from, or close to, a template (catalog `templates`), by template slug. */
+export function examplesForTemplate(slug: string): ExampleEntry[] {
+  return EXAMPLES.filter((e) => e.templates?.includes(slug));
+}
+
 export const categoryOf = (e: ExampleEntry) => EXAMPLE_CATEGORIES.find((c) => c.id === e.category)!;
 
 /** "6.5 s" */

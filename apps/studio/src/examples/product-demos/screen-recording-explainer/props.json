@@ -1,0 +1,301 @@
+{
+  "theme": "midnight",
+  "accent": "#22d3ee",
+  "product": "Tallyhouse",
+  "title": "Reading your dashboard",
+  "eyebrow": "Product tour · 30 seconds",
+  "recording": "recording.mp4",
+  "zoom": [
+    {
+      "x": 0.16,
+      "y": 0.07,
+      "width": 0.83,
+      "height": 0.12,
+      "label": "Visitors, sign-ups and bounce rate"
+    },
+    {
+      "x": 0.16,
+      "y": 0.19,
+      "width": 0.41,
+      "height": 0.79,
+      "label": "Visitors per day"
+    },
+    {
+      "x": 0.575,
+      "y": 0.19,
+      "width": 0.415,
+      "height": 0.79,
+      "label": "Top pages"
+    }
+  ],
+  "spotlights": [
+    {
+      "x": 0.16,
+      "y": 0.07,
+      "width": 0.27,
+      "height": 0.12,
+      "label": "Visitors this week"
+    },
+    {
+      "x": 0.16,
+      "y": 0.19,
+      "width": 0.41,
+      "height": 0.79,
+      "label": "Open the daily trend"
+    },
+    {
+      "x": 0.575,
+      "y": 0.19,
+      "width": 0.415,
+      "height": 0.79,
+      "label": "Your most visited pages"
+    }
+  ],
+  "narration": [
+    {
+      "text": "Here's",
+      "startMs": 3300,
+      "endMs": 3588
+    },
+    {
+      "text": "your",
+      "startMs": 3628,
+      "endMs": 3860
+    },
+    {
+      "text": "Tallyhouse",
+      "startMs": 3900,
+      "endMs": 4300
+    },
+    {
+      "text": "dashboard",
+      "startMs": 4340,
+      "endMs": 4712
+    },
+    {
+      "text": "at",
+      "startMs": 4752,
+      "endMs": 4928
+    },
+    {
+      "text": "a",
+      "startMs": 4968,
+      "endMs": 5116
+    },
+    {
+      "text": "glance.",
+      "startMs": 5156,
+      "endMs": 5444
+    },
+    {
+      "text": "Up",
+      "startMs": 7200,
+      "endMs": 7376
+    },
+    {
+      "text": "top:",
+      "startMs": 7416,
+      "endMs": 7620
+    },
+    {
+      "text": "this",
+      "startMs": 7810,
+      "endMs": 8042
+    },
+    {
+      "text": "week's",
+      "startMs": 8082,
+      "endMs": 8370
+    },
+    {
+      "text": "visitors,",
+      "startMs": 8410,
+      "endMs": 8754
+    },
+    {
+      "text": "sign-ups",
+      "startMs": 8944,
+      "endMs": 9288
+    },
+    {
+      "text": "and",
+      "startMs": 9328,
+      "endMs": 9532
+    },
+    {
+      "text": "bounce",
+      "startMs": 9572,
+      "endMs": 9860
+    },
+    {
+      "text": "rate.",
+      "startMs": 9900,
+      "endMs": 10132
+    },
+    {
+      "text": "The",
+      "startMs": 11300,
+      "endMs": 11504
+    },
+    {
+      "text": "line",
+      "startMs": 11544,
+      "endMs": 11776
+    },
+    {
+      "text": "shows",
+      "startMs": 11816,
+      "endMs": 12076
+    },
+    {
+      "text": "how",
+      "startMs": 12116,
+      "endMs": 12320
+    },
+    {
+      "text": "traffic",
+      "startMs": 12360,
+      "endMs": 12676
+    },
+    {
+      "text": "moved,",
+      "startMs": 12716,
+      "endMs": 12976
+    },
+    {
+      "text": "day",
+      "startMs": 13166,
+      "endMs": 13370
+    },
+    {
+      "text": "by",
+      "startMs": 13410,
+      "endMs": 13586
+    },
+    {
+      "text": "day.",
+      "startMs": 13626,
+      "endMs": 13830
+    },
+    {
+      "text": "And",
+      "startMs": 14600,
+      "endMs": 14804
+    },
+    {
+      "text": "here",
+      "startMs": 14844,
+      "endMs": 15076
+    },
+    {
+      "text": "are",
+      "startMs": 15116,
+      "endMs": 15320
+    },
+    {
+      "text": "the",
+      "startMs": 15360,
+      "endMs": 15564
+    },
+    {
+      "text": "pages",
+      "startMs": 15604,
+      "endMs": 15864
+    },
+    {
+      "text": "people",
+      "startMs": 15904,
+      "endMs": 16192
+    },
+    {
+      "text": "visit",
+      "startMs": 16232,
+      "endMs": 16492
+    },
+    {
+      "text": "most.",
+      "startMs": 16532,
+      "endMs": 16764
+    },
+    {
+      "text": "Every",
+      "startMs": 18400,
+      "endMs": 18660
+    },
+    {
+      "text": "number",
+      "startMs": 18700,
+      "endMs": 18988
+    },
+    {
+      "text": "opens",
+      "startMs": 19028,
+      "endMs": 19288
+    },
+    {
+      "text": "a",
+      "startMs": 19328,
+      "endMs": 19476
+    },
+    {
+      "text": "full",
+      "startMs": 19516,
+      "endMs": 19748
+    },
+    {
+      "text": "report.",
+      "startMs": 19788,
+      "endMs": 20076
+    },
+    {
+      "text": "Set",
+      "startMs": 22000,
+      "endMs": 22204
+    },
+    {
+      "text": "it",
+      "startMs": 22244,
+      "endMs": 22420
+    },
+    {
+      "text": "up",
+      "startMs": 22460,
+      "endMs": 22636
+    },
+    {
+      "text": "once,",
+      "startMs": 22676,
+      "endMs": 22908
+    },
+    {
+      "text": "and",
+      "startMs": 23098,
+      "endMs": 23302
+    },
+    {
+      "text": "it",
+      "startMs": 23342,
+      "endMs": 23518
+    },
+    {
+      "text": "updates",
+      "startMs": 23558,
+      "endMs": 23874
+    },
+    {
+      "text": "every",
+      "startMs": 23914,
+      "endMs": 24174
+    },
+    {
+      "text": "hour.",
+      "startMs": 24214,
+      "endMs": 24446
+    }
+  ],
+  "outro": {
+    "headline": "Try it with your own data.",
+    "url": "tallyhouse.example"
+  },
+  "dataNote": "Sample data · fictional product"
+}

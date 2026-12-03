@@ -4,6 +4,10 @@ import { example as liveWeatherApi } from "./data-viz/live-weather-api";
 import { example as raceBarLanguages } from "./data-viz/race-bar-languages";
 import { example as spreadsheetKpis } from "./data-viz/spreadsheet-kpis";
 import { example as usersMap } from "./data-viz/users-map";
+import { example as aiAssistantDemo } from "./product-demos/ai-assistant-demo";
+import { example as mobileAppPreview } from "./product-demos/mobile-app-preview";
+import { example as saasLaunch } from "./product-demos/saas-launch";
+import { example as screenRecordingExplainer } from "./product-demos/screen-recording-explainer";
 import { example as channelIntro } from "./motion-graphics/channel-intro";
 import { example as eventCountdown } from "./motion-graphics/event-countdown";
 import { example as interviewLowerThirds } from "./motion-graphics/interview-lower-thirds";
@@ -19,6 +23,10 @@ export const EXAMPLE_MODULES: Record<string, ExampleModule> = {
   "spreadsheet-kpis": spreadsheetKpis as unknown as ExampleModule,
   "users-map": usersMap as unknown as ExampleModule,
   "live-weather-api": liveWeatherApi as unknown as ExampleModule,
+  "saas-launch": saasLaunch as unknown as ExampleModule,
+  "screen-recording-explainer": screenRecordingExplainer as unknown as ExampleModule,
+  "ai-assistant-demo": aiAssistantDemo as unknown as ExampleModule,
+  "mobile-app-preview": mobileAppPreview as unknown as ExampleModule,
 };
 
 export * from "./catalog";

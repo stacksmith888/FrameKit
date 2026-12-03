@@ -1,0 +1,55 @@
+{
+  "theme": "light",
+  "accent": "#7c3aed",
+  "brand": {
+    "name": "Notely",
+    "url": "notely.example",
+    "tagline": "Every note your team writes, one search away."
+  },
+  "hook": "Your team's notes are everywhere.",
+  "hookEmphasis": ["everywhere."],
+  "notes": [
+    {
+      "title": "Weekly sync",
+      "snippet": "Agenda: hiring, roadmap, the offsite",
+      "body": ["Hiring: two interviews this week.", "Roadmap review moves to Thursday."],
+      "tag": "Meetings"
+    },
+    {
+      "title": "Q3 launch plan",
+      "snippet": "Launch checklist and owners for Q3",
+      "body": [
+        "Beta invites go out on the 4th.",
+        "Pricing page: copy review with Sam.",
+        "Launch post drafted, needs screenshots."
+      ],
+      "tag": "Launch"
+    },
+    {
+      "title": "Customer interviews",
+      "snippet": "Notes from five calls about search",
+      "body": ["Everyone searches by meeting name.", "Two teams asked for offline mode."],
+      "tag": "Research"
+    },
+    {
+      "title": "Design review",
+      "snippet": "Feedback on the new editor toolbar",
+      "body": ["Keep the toolbar to one row.", "Bigger tap targets on mobile."],
+      "tag": "Design"
+    },
+    {
+      "title": "Onboarding ideas",
+      "snippet": "Make the first note feel useful",
+      "body": ["Start from a template, not a blank page."],
+      "tag": "Product"
+    }
+  ],
+  "searchQuery": "launch",
+  "features": [
+    "Search every note as you type",
+    "Share any page with one link",
+    "Works offline, syncs when you're back",
+    "Free for teams up to five"
+  ],
+  "cta": "Try it free"
+}

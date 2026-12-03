@@ -23,6 +23,12 @@ import { usersMapSchema, topCity, totalUsers } from "./data-viz/users-map/schema
 import { forecastFrom, forecastUrl, skyOf } from "./data-viz/live-weather-api/schema";
 import fixture from "./data-viz/live-weather-api/fixture.json";
 import { EXAMPLE_MODULES } from "./index";
+import { matchingNotes, saasLaunchSchema } from "./product-demos/saas-launch/schema";
+import {
+  SCENES as TOUR,
+  screenRecordingSchema,
+} from "./product-demos/screen-recording-explainer/schema";
+import { mobileAppSchema } from "./product-demos/mobile-app-preview/schema";
 import { EXAMPLE_LOADERS } from "./loaders";
 import { eventCountdownSchema, totalSeconds } from "./motion-graphics/event-countdown/schema";
 import { interviewLowerThirdsSchema } from "./motion-graphics/interview-lower-thirds/schema";
@@ -350,5 +356,57 @@ describe("live-weather-api", () => {
       "snow",
       "storm",
     ]);
+  });
+});
+
+describe("saas-launch", () => {
+  const sample = saasLaunchSchema.parse(EXAMPLE_MODULES["saas-launch"]!.props);
+
+  it("searches the notes the way the app in the video does", () => {
+    expect(matchingNotes(sample).map((n) => n.title)).toEqual(["Q3 launch plan"]);
+    expect(matchingNotes({ ...sample, searchQuery: "SEARCH calls" }).map((n) => n.title)).toEqual([
+      "Customer interviews",
+    ]);
+  });
+
+  it("rejects a search that finds nothing (the demo would open an empty note)", () => {
+    const r = saasLaunchSchema.safeParse({ ...sample, searchQuery: "invoices" });
+    expect(r.error!.issues[0]!.message).toBe(`"invoices" matches no note's title or snippet`);
+  });
+});
+
+describe("screen-recording-explainer", () => {
+  const e = getExample("screen-recording-explainer")!;
+  const sample = screenRecordingSchema.parse(EXAMPLE_MODULES[e.id]!.props);
+
+  it("registers the composition its recording is rendered from", () => {
+    const [src] = EXAMPLE_MODULES[e.id]!.sources!;
+    expect(src).toMatchObject({ name: "recording", width: 1280, height: 800, seconds: 14 });
+    expect(TOUR.zoom).toBe(src!.seconds);
+  });
+
+  it("keeps zoom and spotlight regions inside the recording", () => {
+    const outside = { ...sample.zoom[0]!, x: 0.9, width: 0.3 };
+    expect(screenRecordingSchema.safeParse({ ...sample, zoom: [outside] }).success).toBe(false);
+  });
+
+  it("finishes the narration before the end card", () => {
+    const end = Math.max(...sample.narration.map((w) => w.endMs));
+    expect(end).toBeLessThanOrEqual((TOUR.title + TOUR.zoom + TOUR.spotlight) * 1000);
+  });
+});
+
+describe("mobile-app-preview", () => {
+  const sample = mobileAppSchema.parse(EXAMPLE_MODULES["mobile-app-preview"]!.props);
+
+  it("keeps each headline on screen for at least 1.5 s", () => {
+    const fast = { ...sample, headlines: [sample.headlines[0]!, { text: "Too soon", from: 1 }] };
+    const r = mobileAppSchema.safeParse(fast);
+    expect(r.error!.issues[0]!.message).toContain("give it at least 1.5 s");
+  });
+
+  it("can't do more habits in a day than there are", () => {
+    const week = sample.week.map((d, i) => (i === 0 ? { ...d, done: 9 } : d));
+    expect(mobileAppSchema.safeParse({ ...sample, week }).success).toBe(false);
   });
 });
