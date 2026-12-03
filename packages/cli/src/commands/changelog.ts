@@ -9,8 +9,7 @@ import type { BrandConfigInput, SizeName } from "../config/schema.js";
 import { fetchRelease, type Release } from "../github/release.js";
 import type { Logger } from "../log.js";
 import { renderTemplate, type RenderedSize } from "../render/render.js";
-import { ensureBundle, type BundleResult } from "../bundle/download.js";
-import { apiUrl } from "../license.js";
+import { bundledTemplate } from "../bundle/bundled.js";
 
 /** Seconds into the Changelog video that make a good poster (the change list, fully in). */
 export const CHANGELOG_POSTER_SECONDS = 7.5;
@@ -29,7 +28,7 @@ export type ChangelogOptions = {
   outDir: string;
   configPath?: string;
   overrides?: Partial<BrandConfigInput>;
-  /** A template bundle folder; by default the CLI downloads it with FRAMEKIT_LICENSE_KEY. */
+  /** A template bundle folder; by default the one shipped with the CLI. */
   bundleDir?: string;
   /** Write props.json and stop. */
   propsOnly?: boolean;
@@ -38,8 +37,6 @@ export type ChangelogOptions = {
   previewSeconds?: number;
   env?: NodeJS.ProcessEnv;
   fetch?: typeof fetch;
-  /** Waits between download retries (tests). */
-  sleep?: (ms: number) => Promise<void>;
   log: Logger;
 };
 
@@ -50,13 +47,8 @@ export type ChangelogResult = {
   /** Props per rendered size (square may list fewer changes: props-square.json). */
   propsBySize: Partial<Record<SizeName, ChangelogProps>>;
   propsFile: string;
-  /** Where the template came from: a folder given, or the download (see ensureBundle). */
-  bundle?: {
-    dir: string;
-    source: BundleResult["source"] | "local";
-    id?: string;
-    sha256?: string;
-  };
+  /** Where the template came from: the one shipped with the CLI, or a folder given. */
+  bundle?: { dir: string; source: "bundled" | "local"; id?: string };
   /** The release page, when known. */
   releaseUrl?: string;
   /** Written when the square video lists fewer changes. */
@@ -134,24 +126,9 @@ export async function renderChangelog(o: ChangelogOptions): Promise<ChangelogRes
   let rendered: RenderedSize[] = [];
   let bundle: ChangelogResult["bundle"];
   if (!o.propsOnly) {
-    if (o.bundleDir) bundle = { dir: o.bundleDir, source: "local" };
-    else {
-      const got = await ensureBundle({
-        slug: "changelog",
-        key: env.FRAMEKIT_LICENSE_KEY,
-        api: apiUrl(env),
-        log: o.log,
-        env,
-        ...(o.fetch ? { fetch: o.fetch } : {}),
-        ...(o.sleep ? { sleep: o.sleep } : {}),
-      });
-      o.log.info(
-        got.source === "download"
-          ? `Downloaded the ${got.id} template.`
-          : `Using the cached ${got.id} template.`,
-      );
-      bundle = { dir: got.dir, source: got.source, id: got.id, sha256: got.sha256 };
-    }
+    bundle = o.bundleDir
+      ? { dir: o.bundleDir, source: "local" }
+      : { ...bundledTemplate("changelog"), source: "bundled" };
     rendered = await renderTemplate({
       bundleDir: bundle.dir,
       template: "Changelog",

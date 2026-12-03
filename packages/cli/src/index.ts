@@ -18,7 +18,7 @@ export {
 } from "./config/schema.js";
 export { doctor, type Check } from "./doctor.js";
 export { fetchRelease, parseRepo, ReleaseError, type Release } from "./github/release.js";
-export { checkLicense, LicenseError, type LicenseInfo } from "./license.js";
+export { bundledTemplate, TEMPLATES_DIR } from "./bundle/bundled.js";
 export { createLogger, type Logger } from "./log.js";
 export { cacheDir, ensureCachedBrowser } from "./render/browser.js";
 export { defaultConcurrency, renderTemplate, type RenderedSize } from "./render/render.js";

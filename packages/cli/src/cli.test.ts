@@ -67,43 +67,6 @@ describe("framekit CLI", () => {
     });
   });
 
-  it("asks for the license key before downloading the template", async () => {
-    const code = await run("render", "changelog", "--release", "v2.4.0", "--notes-file", fixture);
-    expect(code).toBe(1);
-    expect(errors.join("\n")).toMatch(/FRAMEKIT_LICENSE_KEY is not set/);
-  });
-
-  it("skips with exit code 3 and a warning when FrameKit is down", async () => {
-    const env = {
-      FRAMEKIT_LICENSE_KEY: `fk_live_${"a".repeat(42)}`,
-      FRAMEKIT_API_URL: "https://framekit.test",
-      FRAMEKIT_CACHE_DIR: path.join(root, "cache"),
-    };
-    let calls = 0;
-    const code = await main(
-      ["render", "changelog", "--release", "v2.4.0", "--notes-file", fixture, "--json", "r.json"],
-      {
-        log,
-        env,
-        cwd: root,
-        sleep: async () => {},
-        fetch: async () => {
-          calls++;
-          throw new TypeError("fetch failed");
-        },
-      },
-    );
-    expect(code).toBe(3);
-    expect(calls).toBe(4);
-    expect(errors.join("\n")).toMatch(/^Skipped: FrameKit could not be reached/);
-    expect(JSON.parse(readFileSync(path.join(root, "r.json"), "utf8"))).toMatchObject({
-      status: "skipped",
-      reason: expect.stringMatching(/could not be reached/),
-    });
-    // The props are still written, for the record.
-    expect(readFileSync(path.join(root, "framekit-out", "props.json"), "utf8")).toContain("2.4.0");
-  });
-
   it("reports usage errors with exit code 2", async () => {
     expect(await run("render", "changelog")).toBe(2);
     expect(errors.join("\n")).toMatch(/--release <tag> is required/);

@@ -6,8 +6,8 @@
 //   ... --push      to push the commit and the tags (without it, nothing leaves this machine)
 //
 // Only action.yml, dist/, README.md and LICENSE are published: dist/ holds this action's code
-// and the Actions toolkit, never template code (the templates are downloaded at run time with a
-// license key). The check below refuses to publish if that ever changes.
+// and the Actions toolkit. The templates ship with @framekit/cli, which the action installs, so
+// the check below keeps them (and Remotion) out of dist/.
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import os from "node:os";
@@ -31,7 +31,7 @@ const git = (args, cwd) =>
 
 execFileSync(process.execPath, ["scripts/build.mjs"], { cwd: root, stdio: "inherit" });
 
-// No template code in what is published.
+// No template code in dist/: it belongs to the CLI.
 const bundle = readFileSync(path.join(root, "dist", "index.mjs"), "utf8");
 for (const marker of ["@framekit/studio", "registerRoot", "ChangelogVideo", "remotion/"]) {
   if (bundle.includes(marker))

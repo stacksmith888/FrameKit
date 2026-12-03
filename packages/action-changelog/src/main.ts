@@ -3,8 +3,8 @@
 // CLI; this file wires it to GitHub. Dependencies are passed in (index.ts gives the real ones),
 // so the flow is tested without GitHub (main.test.ts).
 //
-// Failure policy: a problem (the CLI failing, FrameKit unreachable, an upload refused) is a
-// warning annotation and the job goes on, unless fail-on-error is true.
+// Failure policy: a problem (the CLI failing, an upload refused) is a warning annotation and the
+// job goes on, unless fail-on-error is true.
 import os from "node:os";
 import path from "node:path";
 import { withVideoSection, type GitHubClient, type GitHubRelease } from "./github.js";
@@ -45,13 +45,11 @@ export type Deps = {
 };
 
 type CliResult = {
-  status: "rendered" | "skipped" | "failed";
+  status: "rendered" | "failed";
   version?: string;
   releaseUrl?: string;
   props?: string;
   videos?: { size: string; video: string; poster: string }[];
-  bundle?: { source: string; sha256?: string };
-  reason?: string;
   error?: string;
   seconds?: number;
 };
@@ -76,15 +74,12 @@ export async function run(d: Deps): Promise<void> {
     } else core.warning(message);
   };
 
-  const licenseKey = input("license-key");
-  if (licenseKey) core.setSecret(licenseKey);
   const token = input("github-token");
   if (token) core.setSecret(token);
   const tag = input("tag") || d.event().release?.tag_name || "";
   const repo = env.GITHUB_REPOSITORY ?? "";
   core.setOutput("status", "failed");
 
-  if (!licenseKey) return problem("license-key is empty: pass your FrameKit license key secret.");
   if (!tag) {
     return problem(
       "No release tag: run on `release: published`, or pass `tag` (e.g. from workflow_dispatch).",
@@ -131,9 +126,7 @@ export async function run(d: Deps): Promise<void> {
     cwd: env.GITHUB_WORKSPACE || process.cwd(),
     env: {
       ...env,
-      FRAMEKIT_LICENSE_KEY: licenseKey,
       FRAMEKIT_CACHE_DIR: cacheRoot,
-      ...(input("api-url") ? { FRAMEKIT_API_URL: input("api-url") } : {}),
       ...(token ? { GITHUB_TOKEN: token } : {}),
     },
   });
@@ -146,19 +139,13 @@ export async function run(d: Deps): Promise<void> {
   }
 
   if (result.status !== "rendered" || code !== 0) {
-    const skipped = result.status === "skipped" || code === 3;
-    core.setOutput("status", skipped ? "skipped" : "failed");
-    const why = result.reason ?? result.error ?? `@framekit/cli exited with code ${code}.`;
-    await core.summary(
-      `<h2>Release video for ${escape(tag)}: ${skipped ? "skipped" : "not made"}</h2><p>${escape(why)}</p>`,
-    );
-    return problem(
-      skipped ? `The release video was skipped: ${why}` : `The release video was not made: ${why}`,
-    );
+    const why = result.error ?? `@framekit/cli exited with code ${code}.`;
+    await core.summary(`<h2>Release video for ${escape(tag)}: not made</h2><p>${escape(why)}</p>`);
+    return problem(`The release video was not made: ${why}`);
   }
 
-  // The cache now holds the CLI, the browser and the template: keep it if anything changed.
-  const key = `${cachePrefix}${result.bundle?.sha256?.slice(0, 16) ?? "local"}`;
+  // The cache now holds the CLI (with its templates) and the browser: keep it if it is new.
+  const key = `${cachePrefix}v1`;
   if (key !== restored) {
     try {
       await d.cache.save([cacheRoot], key);

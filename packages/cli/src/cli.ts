@@ -2,7 +2,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { BundleError } from "./bundle/download.js";
 import { renderChangelog } from "./commands/changelog.js";
 import { renderStats } from "./commands/stats.js";
 import { SOURCES, type SourceName } from "./stats/types.js";
@@ -25,8 +24,8 @@ render changelog
                          a whole CHANGELOG.md works)
   --date <YYYY-MM-DD>    Release date for --notes-file (default: from the notes, else today)
   --out <dir>            Output folder (default: framekit-out)
-  --bundle <dir>         Use this template bundle folder instead of downloading the
-                         template with $FRAMEKIT_LICENSE_KEY (default: $FRAMEKIT_BUNDLE_DIR)
+  --bundle <dir>         Use this template bundle folder instead of the one shipped
+                         with the CLI (default: $FRAMEKIT_BUNDLE_DIR)
   --props-only           Write props.json only, no video
   --concurrency <n>      Frames rendered in parallel (default: CPU count, at most 8)
   --preview-seconds <n>  Render only the first n seconds of each video (quick checks)
@@ -51,15 +50,13 @@ Brand (override .framekit.json):
   --max-items <n>        Changes listed before "+ N more" (2 to 6)
 
 doctor
-  Checks Node.js, the browser, the template bundle, the license key, the brand
-  config and the tokens, and says how to fix what is missing.
+  Checks Node.js, the browser, the templates, the brand config and the tokens,
+  and says how to fix what is missing.
   --fix                  Download the browser if it is missing
 
-Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped (FrameKit unreachable and no
-cached template).
+Exit codes: 0 done, 1 failed, 2 usage error.
 
-Environment: FRAMEKIT_LICENSE_KEY, FRAMEKIT_API_URL, FRAMEKIT_BUNDLE_DIR,
-FRAMEKIT_CACHE_DIR, GITHUB_TOKEN, STRIPE_RESTRICTED_KEY, PLAUSIBLE_API_KEY,
+Environment: FRAMEKIT_BUNDLE_DIR, FRAMEKIT_CACHE_DIR, GITHUB_TOKEN, STRIPE_RESTRICTED_KEY, PLAUSIBLE_API_KEY,
 PLAUSIBLE_SITE_ID, PLAUSIBLE_BASE_URL. See the README.
 `;
 
@@ -78,9 +75,6 @@ const num = (v: string | undefined, flag: string): number | undefined => {
 };
 
 class UsageError extends Error {}
-
-/** Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped because FrameKit was unreachable. */
-export const EXIT_SKIPPED = 3;
 
 function brandOverrides(
   v: Record<string, string | boolean | undefined>,
@@ -190,7 +184,6 @@ export async function main(
         env,
         propsOnly: Boolean(values["props-only"]),
         ...(doFetch ? { fetch: doFetch } : {}),
-        ...(sleep ? { sleep } : {}),
         overrides: brandOverrides(values),
         ...(values.repo ? { repo: values.repo } : {}),
         ...(values["notes-file"] ? { notesFile: values["notes-file"] } : {}),
@@ -220,7 +213,7 @@ export async function main(
           ? {
               bundle: {
                 source: result.bundle.source,
-                ...(result.bundle.id ? { id: result.bundle.id, sha256: result.bundle.sha256 } : {}),
+                ...(result.bundle.id ? { id: result.bundle.id } : {}),
               },
             }
           : {}),
@@ -283,7 +276,7 @@ export async function main(
           ? {
               bundle: {
                 source: result.bundle.source,
-                ...(result.bundle.id ? { id: result.bundle.id, sha256: result.bundle.sha256 } : {}),
+                ...(result.bundle.id ? { id: result.bundle.id } : {}),
               },
             }
           : {}),
@@ -304,12 +297,6 @@ Wrote ${path.relative(cwd, result.propsFile) || result.propsFile}`);
     }
     throw new UsageError(`Unknown command: ${positionals.join(" ")}`);
   } catch (err) {
-    // FrameKit's outage: report it, and let the caller tell a skip from a failure.
-    if (err instanceof BundleError && err.code === "unavailable") {
-      log.warn(`Skipped: ${err.message} The video was not rendered.`);
-      report({ status: "skipped", reason: err.message });
-      return EXIT_SKIPPED;
-    }
     report({ status: "failed", error: (err as Error).message });
     if (
       err instanceof UsageError ||

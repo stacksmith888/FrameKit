@@ -1,6 +1,6 @@
 # Dogfooding: FrameKit's own releases get a changelog video, made by the action in
-# packages/action-changelog running the CLI from this checkout (not from npm). Needs the
-# FRAMEKIT_TEST_LICENSE_KEY secret and the FRAMEKIT_API_URL variable: see RELEASING.md.
+# packages/action-changelog running the CLI from this checkout (not from npm), with the
+# templates built here.
 name: Release video
 
 on:
@@ -30,14 +30,13 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:kit && pnpm --filter @framekit/cli --filter @framekit/action-changelog build
+      - run: pnpm build:kit && pnpm --filter @framekit/studio build:automation
+      - run: pnpm --filter @framekit/cli --filter @framekit/action-changelog build
       - id: video
         uses: ./packages/action-changelog
         env:
           FRAMEKIT_CLI: ${{ github.workspace }}/packages/cli/dist/bin.js
         with:
-          license-key: ${{ secrets.FRAMEKIT_TEST_LICENSE_KEY }}
-          api-url: ${{ vars.FRAMEKIT_API_URL }}
           tag: ${{ inputs.tag }}
           update-release-body: true
       - run: echo "Status ${{ steps.video.outputs.status }}; videos ${{ steps.video.outputs.videos }}"

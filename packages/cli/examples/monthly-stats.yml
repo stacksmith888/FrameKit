@@ -1,10 +1,10 @@
 # Copy to .github/workflows/monthly-stats.yml. On the 1st of each month, renders last month's
-# stats video and keeps it as a workflow artifact. Your numbers stay on the runner: only the
-# license key goes to FrameKit, and the optional Slack message holds a link, not the numbers.
+# stats video and keeps it as a workflow artifact. Your numbers stay on the runner (nothing goes
+# to FrameKit), and the optional Slack message holds a link, not the numbers.
 #
-# Secrets: FRAMEKIT_LICENSE_KEY, and for the sources you use STRIPE_RESTRICTED_KEY (read access
-# to Subscriptions) and PLAUSIBLE_API_KEY; optional SLACK_WEBHOOK_URL (a Slack incoming webhook).
-# Variables: FRAMEKIT_API_URL, PLAUSIBLE_SITE_ID.
+# Secrets, for the sources you use: STRIPE_RESTRICTED_KEY (read access to Subscriptions) and
+# PLAUSIBLE_API_KEY; optional SLACK_WEBHOOK_URL (a Slack incoming webhook).
+# Variables: PLAUSIBLE_SITE_ID.
 name: Monthly stats video
 
 on:
@@ -33,14 +33,12 @@ jobs:
           node-version: 24
       - uses: actions/cache@v6
         with:
-          path: ~/.cache/framekit # the CLI's browser and template cache
+          path: ~/.cache/framekit # the CLI's browser
           key: framekit-${{ runner.os }}-stats-${{ github.run_id }}
           restore-keys: framekit-${{ runner.os }}-stats-
       - name: Render
         run: npx --yes @framekit/cli@0 render stats ${{ inputs.month && format('--month {0}', inputs.month) || '' }} --out framekit-out
         env:
-          FRAMEKIT_LICENSE_KEY: ${{ secrets.FRAMEKIT_LICENSE_KEY }}
-          FRAMEKIT_API_URL: ${{ vars.FRAMEKIT_API_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           STRIPE_RESTRICTED_KEY: ${{ secrets.STRIPE_RESTRICTED_KEY }}
           PLAUSIBLE_API_KEY: ${{ secrets.PLAUSIBLE_API_KEY }}

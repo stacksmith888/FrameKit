@@ -134,7 +134,8 @@ test.describe("/try", () => {
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
     const yaml = await page.evaluate(() => navigator.clipboard.readText());
     expect(yaml).toContain("types: [published]");
-    expect(yaml).toContain("license-key: ${{ secrets.FRAMEKIT_LICENSE_KEY }}");
+    expect(yaml).toContain("uses: framekit/changelog-video@v1");
+    expect(yaml).not.toContain("license-key");
   });
 
   test("is linked from the home page, the Changelog template and the playground", async ({
@@ -183,7 +184,7 @@ test.describe("/try", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Videos from your releases and numbers",
     );
-    await expect(page.getByText("license-key: ${{ secrets.FRAMEKIT_LICENSE_KEY }}")).toBeVisible();
+    await expect(page.getByText("uses: framekit/changelog-video@v1")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
     await expect(page.getByRole("link", { name: "remotion.dev/pricing" })).toBeVisible();
   });

@@ -4,10 +4,9 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
-import { cachedBundle } from "./bundle/download.js";
-import { BUNDLE_VERSIONS } from "./bundle/versions.js";
+import { bundledTemplate } from "./bundle/bundled.js";
+import { BUNDLE_VERSIONS, type BundleSlug } from "./bundle/versions.js";
 import { loadConfig } from "./config/load.js";
-import { apiUrl, checkLicense, LicenseError, LICENSE_KEY } from "./license.js";
 import { ensureCachedBrowser, findCachedBrowser } from "./render/browser.js";
 import type { Logger } from "./log.js";
 
@@ -21,7 +20,6 @@ export type DoctorOptions = {
   /** Download the browser if it is missing. */
   fix?: boolean;
   env?: NodeJS.ProcessEnv;
-  fetch?: typeof fetch;
   log: Logger;
 };
 
@@ -90,25 +88,24 @@ async function checkBrowser(o: DoctorOptions, env: NodeJS.ProcessEnv): Promise<C
   return { name: "Browser", status: "ok", detail: executable };
 }
 
-function checkBundle(bundleDir: string | undefined, env: NodeJS.ProcessEnv): Check {
+function checkBundle(bundleDir: string | undefined): Check {
   if (!bundleDir) {
-    const cached = Object.entries(BUNDLE_VERSIONS)
-      .map(([slug, version]) => `${slug}@${version}`)
-      .filter((id) => cachedBundle(id, env));
-    if (cached.length > 0) {
-      return { name: "Templates", status: "ok", detail: `cached: ${cached.join(", ")}` };
+    const found: string[] = [];
+    const missing: string[] = [];
+    for (const slug of Object.keys(BUNDLE_VERSIONS) as BundleSlug[]) {
+      try {
+        found.push(bundledTemplate(slug).id);
+      } catch {
+        missing.push(slug);
+      }
     }
-    return apiUrl(env)
-      ? {
-          name: "Templates",
-          status: "ok",
-          detail: "not cached yet (downloaded with your license key on the first render)",
-        }
+    return missing.length === 0
+      ? { name: "Templates", status: "ok", detail: `bundled: ${found.join(", ")}` }
       : {
           name: "Templates",
-          status: "warn",
-          detail: "FRAMEKIT_API_URL is not set, so templates cannot be downloaded",
-          fix: "Set FRAMEKIT_API_URL, or pass --bundle <dir> with a template bundle folder.",
+          status: "fail",
+          detail: `this build of the CLI has no ${missing.join(", ")} template`,
+          fix: "Reinstall @framekit/cli, or pass --bundle <dir> with a template bundle folder.",
         };
   }
   return existsSync(path.join(bundleDir, "index.html"))
@@ -119,56 +116,6 @@ function checkBundle(bundleDir: string | undefined, env: NodeJS.ProcessEnv): Che
         detail: `${bundleDir} has no index.html`,
         fix: "Point --bundle / FRAMEKIT_BUNDLE_DIR at a template bundle folder.",
       };
-}
-
-async function checkKey(env: NodeJS.ProcessEnv, doFetch?: typeof fetch): Promise<Check> {
-  const name = "License key";
-  const key = env.FRAMEKIT_LICENSE_KEY?.trim();
-  if (!key) {
-    return {
-      name,
-      status: "warn",
-      detail: "FRAMEKIT_LICENSE_KEY is not set",
-      fix: "Add your key as a repository secret and pass it as FRAMEKIT_LICENSE_KEY.",
-    };
-  }
-  if (!LICENSE_KEY.test(key)) {
-    return {
-      name,
-      status: "fail",
-      detail: "FRAMEKIT_LICENSE_KEY is set but is not a FrameKit key (fk_live_…)",
-      fix: "Copy the key again from your FrameKit account page, without spaces or quotes.",
-    };
-  }
-  const api = apiUrl(env);
-  if (!api) {
-    return {
-      name,
-      status: "warn",
-      detail: "set, well-formed; not checked online (FRAMEKIT_API_URL is not set)",
-    };
-  }
-  try {
-    const info = await checkLicense({ key, api, ...(doFetch ? { fetch: doFetch } : {}) });
-    return info.templates
-      ? { name, status: "ok", detail: `active, ${info.tier} plan, templates included` }
-      : {
-          name,
-          status: "fail",
-          detail: `active, ${info.tier} plan, which does not include the video templates`,
-          fix: "Upgrade to Pro or Team on the pricing page.",
-        };
-  } catch (err) {
-    if (err instanceof LicenseError && err.code === "unavailable") {
-      return { name, status: "warn", detail: `not checked: ${err.message}` };
-    }
-    return {
-      name,
-      status: "fail",
-      detail: (err as Error).message,
-      fix: "Check the secret's value against your FrameKit account page.",
-    };
-  }
 }
 
 async function checkConfig(o: DoctorOptions): Promise<Check> {
@@ -224,8 +171,7 @@ export async function doctor(o: DoctorOptions): Promise<{ checks: Check[]; ok: b
   const checks = [
     checkNode(),
     await checkBrowser(o, env),
-    checkBundle(o.bundleDir, env),
-    await checkKey(env, o.fetch),
+    checkBundle(o.bundleDir),
     await checkConfig(o),
     ...checkTokens(env),
   ];

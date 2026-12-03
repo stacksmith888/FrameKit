@@ -42,7 +42,7 @@ export type RenderOptions = {
   previewSeconds?: number;
   log: Logger;
   logLevel?: LogLevel;
-  /** The buyer's own Remotion license key, if any (see the README's privacy notes). */
+  /** Your own Remotion license key, if any (see the README's privacy notes). */
   remotionLicenseKey?: string;
 };
 

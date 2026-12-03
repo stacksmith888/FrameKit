@@ -18,7 +18,7 @@ const RENDERED = {
     video: `/tmp/out/changelog-${size}.mp4`,
     poster: `/tmp/out/changelog-${size}.png`,
   })),
-  bundle: { source: "download", sha256: "ab".repeat(32) },
+  bundle: { source: "bundled", id: "changelog@1.0.0" },
   seconds: 80,
 };
 
@@ -38,8 +38,7 @@ function setup(inputs: Record<string, string> = {}, result: object | null = REND
   };
   const deps = {
     core: {
-      getInput: (name: string) =>
-        ({ "license-key": "fk_live_secret", "github-token": "ghs_token", ...inputs })[name] ?? "",
+      getInput: (name: string) => ({ "github-token": "ghs_token", ...inputs })[name] ?? "",
       setOutput: (n: string, v: string) => void (outputs[n] = v),
       setSecret: (v: string) => void secrets.push(v),
       info: () => {},
@@ -71,7 +70,7 @@ describe("run", () => {
     const t = setup();
     await run(t.deps);
 
-    expect(t.secrets).toEqual(["fk_live_secret", "ghs_token"]);
+    expect(t.secrets).toEqual(["ghs_token"]);
     const [, args, opts] = t.deps.runCli.mock.calls[0] as unknown as [
       string,
       string[],
@@ -86,9 +85,11 @@ describe("run", () => {
       "acme/app",
     ]);
     expect(args).toContain("--json");
-    expect(opts.env.FRAMEKIT_LICENSE_KEY).toBe("fk_live_secret");
     expect(opts.env.GITHUB_TOKEN).toBe("ghs_token");
-    expect(opts.env.FRAMEKIT_API_URL).toBeUndefined();
+    // Nothing FrameKit-specific to pass: the templates ship with the CLI.
+    expect(Object.keys(opts.env).filter((k) => k.startsWith("FRAMEKIT_"))).toEqual([
+      "FRAMEKIT_CACHE_DIR",
+    ]);
 
     expect(t.gh.uploadAsset).toHaveBeenCalledTimes(4);
     expect(t.gh.uploadAsset.mock.calls.map((c) => c[3])).toEqual([
@@ -105,7 +106,7 @@ describe("run", () => {
     );
     expect(t.deps.cache.save).toHaveBeenCalledWith(
       ["/cache"],
-      expect.stringMatching(/-abababababababab$/),
+      expect.stringMatching(/^framekit-1-.+-cli0\.1\.0-v1$/),
     );
 
     expect(t.outputs.status).toBe("rendered");
@@ -120,24 +121,15 @@ describe("run", () => {
       '<img src="https://github.com/acme/app/releases/download/v1.2.0/changelog-landscape.png"',
     );
     expect(t.warnings).toEqual([]);
-    // The key is never in the summary.
-    expect(t.summaries.join("")).not.toContain("fk_live_secret");
+    // The token is never in the summary.
+    expect(t.summaries.join("")).not.toContain("ghs_token");
   });
 
-  it("uses the tag input and api-url, and updates the release body when asked", async () => {
-    const t = setup({
-      tag: "v1.1.0",
-      "api-url": "https://api.example.test",
-      "update-release-body": "true",
-    });
+  it("uses the tag input, and updates the release body when asked", async () => {
+    const t = setup({ tag: "v1.1.0", "update-release-body": "true" });
     await run(t.deps);
-    const [, args, opts] = t.deps.runCli.mock.calls[0] as unknown as [
-      string,
-      string[],
-      { env: Record<string, string> },
-    ];
+    const [, args] = t.deps.runCli.mock.calls[0] as unknown as [string, string[]];
     expect(args[3]).toBe("v1.1.0");
-    expect(opts.env.FRAMEKIT_API_URL).toBe("https://api.example.test");
     expect(t.gh.updateBody).toHaveBeenCalledOnce();
     const body = (t.gh.updateBody.mock.calls[0] as unknown as [GitHubRelease, string])[1];
     expect(body).toContain("changelog-landscape.png");
@@ -153,16 +145,12 @@ describe("run", () => {
     expect(t.summaries[0]).not.toContain("workflow artifact");
   });
 
-  it("turns a skip into a warning, and keeps the job green", async () => {
-    const t = setup(
-      {},
-      { status: "skipped", reason: "FrameKit is unreachable and nothing is cached." },
-      3,
+  it("keeps the cache it restored", async () => {
+    const t = setup();
+    t.deps.cache.restore.mockResolvedValueOnce(
+      `framekit-1-${process.platform}-${process.arch}-cli0.1.0-v1` as never,
     );
     await run(t.deps);
-    expect(t.outputs.status).toBe("skipped");
-    expect(t.warnings[0]).toMatch(/skipped: FrameKit is unreachable/);
-    expect(t.failures).toEqual([]);
     expect(t.deps.cache.save).not.toHaveBeenCalled();
   });
 
@@ -171,6 +159,7 @@ describe("run", () => {
     await run(quiet.deps);
     expect(quiet.outputs.status).toBe("failed");
     expect(quiet.failures).toEqual([]);
+    expect(quiet.deps.cache.save).not.toHaveBeenCalled();
     expect(quiet.warnings[0]).toMatch(/exited with code 1/);
 
     const strict = setup(
@@ -182,15 +171,11 @@ describe("run", () => {
     expect(strict.failures).toEqual(["The release video was not made: Release v9 not found."]);
   });
 
-  it("reports a missing license key or tag without running the CLI", async () => {
-    const noKey = setup({ "license-key": "" });
-    await run(noKey.deps);
-    expect(noKey.warnings[0]).toMatch(/license-key is empty/);
+  it("reports a missing tag without running the CLI", async () => {
     const noTag = setup();
     noTag.deps.event = () => ({});
     await run(noTag.deps);
     expect(noTag.warnings[0]).toMatch(/No release tag/);
-    expect(noKey.deps.runCli).not.toHaveBeenCalled();
     expect(noTag.deps.runCli).not.toHaveBeenCalled();
   });
 

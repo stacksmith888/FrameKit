@@ -3,10 +3,9 @@
 // local renderer.
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { ensureBundle, type BundleResult } from "../bundle/download.js";
+import { bundledTemplate } from "../bundle/bundled.js";
 import { loadConfig } from "../config/load.js";
 import type { BrandConfigInput, SizeName } from "../config/schema.js";
-import { apiUrl } from "../license.js";
 import type { Logger } from "../log.js";
 import { renderTemplate, type RenderedSize } from "../render/render.js";
 import { githubStats } from "../stats/github.js";
@@ -48,7 +47,7 @@ export type StatsResult = {
   kpis: Metric[];
   sources: Partial<Record<SourceName, "ok" | "failed" | "skipped">>;
   warnings: string[];
-  bundle?: { dir: string; source: BundleResult["source"] | "local"; id?: string; sha256?: string };
+  bundle?: { dir: string; source: "bundled" | "local"; id?: string };
   rendered: RenderedSize[];
   seconds: number;
 };
@@ -169,19 +168,9 @@ export async function renderStats(o: StatsOptions): Promise<StatsResult> {
   let rendered: RenderedSize[] = [];
   let bundle: StatsResult["bundle"];
   if (!o.propsOnly) {
-    if (o.bundleDir) bundle = { dir: o.bundleDir, source: "local" };
-    else {
-      const got = await ensureBundle({
-        slug: "stats-recap",
-        key: env.FRAMEKIT_LICENSE_KEY,
-        api: apiUrl(env),
-        log: o.log,
-        env,
-        ...(o.fetch ? { fetch: o.fetch } : {}),
-        ...(o.sleep ? { sleep: o.sleep } : {}),
-      });
-      bundle = { dir: got.dir, source: got.source, id: got.id, sha256: got.sha256 };
-    }
+    bundle = o.bundleDir
+      ? { dir: o.bundleDir, source: "local" }
+      : { ...bundledTemplate("stats-recap"), source: "bundled" };
     rendered = await renderTemplate({
       bundleDir: bundle.dir,
       template: "StatsRecap",

@@ -24,3 +24,6 @@ apps/docs/public/templates/
 .data/
 .dev-emails/
 framekit-out/
+
+# @framekit/cli: template bundles copied from the studio at build time
+packages/cli/templates/

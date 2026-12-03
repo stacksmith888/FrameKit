@@ -6,13 +6,6 @@ branding:
   color: purple
 
 inputs:
-  license-key:
-    description: Your FrameKit license key (Pro or Team). Store it as a repository secret.
-    required: true
-  api-url:
-    description: FrameKit's address, for the license check and the template download.
-    required: false
-    default: ""
   tag:
     description: The release tag to render. Defaults to the release that triggered the workflow.
     required: false
@@ -48,7 +41,7 @@ inputs:
 
 outputs:
   status:
-    description: rendered, skipped (FrameKit was unreachable) or failed.
+    description: rendered or failed.
   videos:
     description: JSON array of { size, path, url } for each video (url when uploaded to the release).
   posters:

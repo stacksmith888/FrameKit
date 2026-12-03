@@ -20,31 +20,18 @@ Output, in `framekit-out/` (or `--out`):
 
 ## Templates
 
-The video templates are part of FrameKit Pro (plans that include the templates) and are not in
-this package. The CLI downloads the one it needs with your license key
-(`GET <FRAMEKIT_API_URL>/api/pro/bundles/changelog@1.0.0.tgz`), checks it against the SHA-256 the
-server sends, unpacks it into the cache (`FRAMEKIT_CACHE_DIR`, default your user cache folder)
-and reuses it: later runs only ask whether the cached copy is still current, which also checks
-the key again. `--bundle <dir>` (or `FRAMEKIT_BUNDLE_DIR`) renders a local bundle folder instead.
+The video templates (Changelog and Stats Recap) ship inside this package, in `templates/`, so
+nothing is downloaded and no account or key is needed. `--bundle <dir>` (or
+`FRAMEKIT_BUNDLE_DIR`) renders another bundle folder instead, such as one you built from the
+FrameKit studio after changing a template.
 
-When something goes wrong:
-
-| Problem                                       | What the CLI does                                                                                                                          | Exit code         |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
-| No key, malformed key, unknown key            | Fails and says how to fix the key                                                                                                          | 1                 |
-| Revoked key, or a plan without templates      | Fails with FrameKit's message (even with a cached copy)                                                                                    | 1                 |
-| This CLI's template version no longer offered | Fails: update `@framekit/cli`                                                                                                              | 1                 |
-| FrameKit unreachable, 5xx or 429              | Retries 3 times (1, 2, 4 s, or as Retry-After says), then uses the cached copy with a warning; without one, skips the video with a warning | 0, or 3 (skipped) |
-| Download does not match its checksum          | Retries; never unpacks it; then the cached copy, or fails                                                                                  | 0 or 1            |
-
-Exit codes: 0 done, 1 failed, 2 usage error, 3 skipped. In GitHub Actions, warnings and
-errors are annotations.
+Exit codes: 0 done, 1 failed, 2 usage error. In GitHub Actions, warnings and errors are
+annotations.
 
 ## Privacy
 
 Your release notes, metrics, logo and videos never leave the machine the CLI runs on. The CLI
-sends nothing to FrameKit except your license key, to check it and download the template. It has
-no analytics or telemetry.
+sends nothing to FrameKit and has no analytics or telemetry.
 
 Other network requests, all made only when needed:
 
@@ -169,10 +156,9 @@ override the file. Unknown fields are errors, so typos do not pass silently.
 
 ## Environment
 
-See `.env.example` for every variable. In short: `FRAMEKIT_LICENSE_KEY` (your key),
-`FRAMEKIT_API_URL` (FrameKit's address), `GITHUB_TOKEN` (private repositories, higher rate
-limits), `FRAMEKIT_CACHE_DIR` (browser and template cache), `FRAMEKIT_BUNDLE_DIR` (a local
-template bundle), `FRAMEKIT_RENDER_CONCURRENCY`.
+See `.env.example` for every variable. In short: `GITHUB_TOKEN` (private repositories, higher
+rate limits), `FRAMEKIT_CACHE_DIR` (browser cache), `FRAMEKIT_BUNDLE_DIR` (another template
+bundle), `FRAMEKIT_RENDER_CONCURRENCY`, and the stats sources' keys.
 
 ## Speed
 
@@ -190,7 +176,8 @@ License (https://remotion.dev/pricing). Rendering in CI counts as using Remotion
 ## Development
 
 ```sh
-pnpm --filter @framekit/cli build
+pnpm --filter @framekit/studio build:automation   # apps/studio/build-automation/<slug>
+pnpm --filter @framekit/cli build                # copies them into templates/
 pnpm --filter @framekit/cli test
 pnpm --filter @framekit/cli gen:schema        # after changing src/config/schema.ts
 pnpm --filter @framekit/studio build:automation   # apps/studio/build-automation/<slug>
@@ -199,7 +186,11 @@ node packages/cli/dist/bin.js render changelog --release v2.4.0 \
 ```
 
 `src/changelog/template-schema.ts` mirrors the Changelog template's schema and
-`src/bundle/versions.ts` the studio's bundle versions (the templates are Pro source and never
-ship in this package); tests fail if they drift. Change a template's props: bump its version in
-both, so released CLIs keep getting the version they understand. `src/leak.test.ts` fails if
-anything this package publishes contains template code.
+`src/bundle/versions.ts` the studio's bundle versions; tests fail if they drift. Change a
+template's props: bump its version in both. `npm pack` (prepack) refuses to pack without the
+templates built.
+
+## License
+
+The CLI's code is MIT. The video templates in `templates/` are FrameKit's, under the FrameKit
+license: free to use for your own and your clients' videos, not to resell as templates.

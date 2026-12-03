@@ -1,7 +1,7 @@
 {
   "name": "@framekit/cli",
   "version": "0.1.0",
-  "description": "Turn GitHub release notes into on-brand changelog videos (FrameKit Automation).",
+  "description": "Turn GitHub release notes and monthly metrics into on-brand videos (FrameKit Automation).",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -9,7 +9,8 @@
   },
   "files": [
     "dist",
-    "schema"
+    "schema",
+    "templates"
   ],
   "exports": {
     ".": {
@@ -30,11 +31,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && node scripts/copy-templates.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "gen:schema": "tsx scripts/gen-schema.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepack": "node scripts/copy-templates.mjs --require"
   },
   "dependencies": {
     "@remotion/renderer": "4.0.548",

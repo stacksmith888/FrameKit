@@ -1,7 +1,7 @@
 // Builds the template bundles FrameKit Automation renders, one per template in
 // src/automation/versions.ts: build-automation/<slug>/ (a Remotion bundle: index.html and the
-// compiled scripts). The docs build packs them for GET /api/pro/bundles (Pro, license only).
-// No source maps: they would carry the template source.
+// compiled scripts). @framekit/cli copies them into its package when it is built. No source
+// maps: they would only make the package bigger.
 //
 //   pnpm --filter @framekit/studio build:automation
 import { readFileSync, rmSync } from "node:fs";
@@ -29,7 +29,7 @@ for (const slug of slugs) {
     publicDir: join(studio, "public"),
     enableCaching: false,
     // Not minified: that triples the build time (about 2 minutes) to save 1.4 MB of a 4 MB
-    // download the CLI caches after the first render. Buyers get the template source anyway.
+    // package. The template source is public anyway.
     webpackOverride: (config) => enableTailwind({ ...config, devtool: false }),
   });
   console.log(`build-automation/${slug} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
